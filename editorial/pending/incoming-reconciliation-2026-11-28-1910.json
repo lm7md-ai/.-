@@ -1,0 +1,30 @@
+{
+  "reviewedAt": "2026-11-28T19:10:16+03:00",
+  "mainCommit": "ea7c5cedf1d227f0b51275b628a4c39e88294315",
+  "auditMethod": "literal id+url comparison across every editorial/incoming file against current feed.json, editorial.json and seen.json; 154 envelopes structurally checked with the current validator rules, one legacy envelope isolated",
+  "incomingFiles": 155,
+  "recordAppearances": 1630,
+  "classification": {
+    "exactlyImportedByIdAndUrl": 1403,
+    "currentFeedExactPairs": 146,
+    "currentFeedExactButNotImported": 0,
+    "seenOnly": 227,
+    "notInFeedEditorialOrSeen": 0,
+    "trueIdUrlMismatches": 0,
+    "confirmedExpired": 0,
+    "malformedEnvelopeFiles": 1,
+    "recordsNeedingEnvelopeCorrection": 6
+  },
+  "notes": [
+    "The 146 current-feed exact-pair appearances are already present in editorial.json; no eligible incoming pair remains to import.",
+    "One legacy URL appears under a different historical ID in the feed; the incoming historical id/url pair is already imported. Keep both identities distinct; do not alias by URL or title.",
+    "NVIDIA OpenShell, Canva Craft and 1Password agent sign-in IDs are absent from current feed and editorial but present in seen.json; they are not missing feed records and must not be recreated.",
+    "One incoming file uses schemaVersion instead of the required version field. Its seven records were checked literally; one is already imported and six remain quarantined below.",
+    "No record was marked expired without explicit source evidence."
+  ],
+  "untouched": [
+    "site/data/feed.json",
+    "site/data/seen.json",
+    "site/data/status.json"
+  ]
+}
