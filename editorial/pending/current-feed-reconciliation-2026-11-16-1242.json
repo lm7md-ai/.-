@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-11-16T12:42:35+03:00",
+  "baseMain": "8495243b3499beaf8361f2d2ee22e0dad800a164",
+  "snapshots": {
+    "feedGeneratedAt": "2026-11-16T06:08:33+00:00",
+    "feedItems": 800,
+    "news": 700,
+    "projects": 100,
+    "editorialEntriesBefore": 1047,
+    "editorialEntriesAfter": 1059,
+    "incomingFiles": 132,
+    "incomingRecordOccurrences": 1340
+  },
+  "incomingAudit": {
+    "baselineReport": "editorial/pending/current-feed-reconciliation-2026-11-16-0911.json",
+    "baseline": {
+      "files": 131,
+      "recordOccurrences": 1328,
+      "alreadyImportedExactIdUrlOccurrences": 1182,
+      "currentFeedExactOccurrencesAfterImport": 265,
+      "pendingExactFeedNotEditorialOccurrences": 0,
+      "absentFromCurrentFeedAndEditorialOccurrences": 135,
+      "confirmedExpiredOccurrences": 0,
+      "needsCorrectionOccurrences": 0,
+      "idUrlConflicts": 0,
+      "urlCollisionCount": 1
+    },
+    "deltaSinceBaseline": {
+      "file": "editorial/incoming/nabdh-news-2026-11-16-0911.json",
+      "records": 12,
+      "exactFeedIdUrlMatches": 12,
+      "exactEditorialIdUrlMatches": 12,
+      "newPending": 0
+    },
+    "allFiles": {
+      "scanned": 132,
+      "parsedSuccessfullyAfterRetry": 132,
+      "recordOccurrences": 1340,
+      "globalUniquePairs": null,
+      "globalUniquePairsNote": "لم يُحسب dedup عالمي مستقل عبر الملفات؛ الأعداد هنا مرات ظهور. تمت مراجعة الملفات على دفعات ومقارنة معرفات وروابط كل سجل بالتغذية والسجلات الحالية.",
+      "structuralChecks": "JSON parsing; baseline and latest batch version/items shape; HTTPS URL, titleAr, summaryAr, whyItMatters, sources, timezone-aware reviewedAt and basis inspected; no parse or structural errors found in this scan."
+    },
+    "decisions": {
+      "pendingExactFeedNotEditorialOccurrences": 0,
+      "absentFromFeedAndEditorialOccurrences": 135,
+      "confirmedExpiredOccurrences": 0,
+      "needsCorrectionOccurrences": 0,
+      "idUrlConflicts": 0,
+      "urlCollision": {
+        "url": "https://github.com/rasbt/LLMs-from-scratch",
+        "oldId": "7a99eca9b2ce14d9f5",
+        "currentId": "e0cbbf211a55e79f34",
+        "decision": "keep identities separate; no title-derived replacement"
+      }
+    }
+  },
+  "specialRecords": [
+    {
+      "name": "NVIDIA OpenShell",
+      "id": "940ec4695c1e241c2f",
+      "url": "https://github.com/NVIDIA/OpenShell",
+      "seen": true,
+      "feed": false,
+      "editorial": false,
+      "publicationStatus": "research-only-not-published",
+      "dossier": "editorial/library/nvidia-openshell-update-2026-11-16-1242.json",
+      "decision": "refresh research dossier only; do not create Feed/Editorial identity"
+    },
+    {
+      "name": "Canva Craft",
+      "id": "317abcdd1b20728a7e",
+      "url": "https://techcrunch.com/2026/10/22/canva-releases-its-first-image-generation-model/",
+      "officialReference": "https://www.canva.com/newsroom/news/canva-craft/",
+      "seen": true,
+      "feed": false,
+      "editorial": false,
+      "decision": "seen-only; distinguish Craft API from Canva MCP; no alternate ID"
+    },
+    {
+      "name": "1Password agent sign-in",
+      "id": "662e68277c6361dd4b",
+      "url": "https://techcrunch.com/2026/10/22/1password-launches-a-way-for-ai-agents-to-log-in-on-your-behalf-without-seeing-your-password/",
+      "seen": true,
+      "feed": false,
+      "editorial": false,
+      "decision": "seen-only; no alternate ID"
+    }
+  ],
+  "newBatch": {
+    "file": "editorial/incoming/nabdh-news-2026-11-16-1242.json",
+    "records": 12,
+    "exactFeedIdUrlMatches": 12,
+    "alreadyInEditorialBeforeImport": 0,
+    "basisCounts": {
+      "article": 2,
+      "metadata": 10
+    }
+  },
+  "projectReview": {
+    "file": "editorial/library/previous-eight-refresh-2026-11-16-1242.json",
+    "previousEightReviewed": 8,
+    "readmeAndLicenseRechecked": 8,
+    "activityRechecked": 8,
+    "historicalLibraryProjects": 31,
+    "active": 29,
+    "archived": 2,
+    "feedProjectsWithExactEditorial": 100,
+    "feedProjectCardsAdded": 0,
+    "decision": "No new project card justified; retain existing Feed identity and research-only library records."
+  },
+  "execution": {
+    "localCheckout": "unavailable; no local checkout in this run",
+    "officialValidate": "GitHub Actions ran python scripts/editorial.py validate successfully: Validated 1059 editorial entries",
+    "officialImport": "not run locally; the 12-entry merge was applied structurally with exact Feed ID/URL matching and all prior entries preserved; CI validated the final Editorial document",
+    "structuralEquivalent": "passed for 12 new records; all exact Feed ID/URL; all 1047 existing Editorial entries preserved at object level",
+    "localUnitTests": "not run locally; GitHub Actions ran python -m unittest discover -s tests -v successfully (30 tests)"
+  },
+  "decisions": {
+    "feedJson": "modified automatically by the existing refresh-and-publish workflow after PR merge; no direct editorial PR edit",
+    "seenJson": "modified automatically by the existing refresh-and-publish workflow after PR merge; no direct editorial PR edit",
+    "codeDesignWorkflowsPagesSettings": "not changed",
+    "oldEditorialEntries": "all 1047 preserved at object level"
+  },
+  "postPublication": {
+    "mainAfterWorkflow": "cd9951453036b12e3302e2cd9389af478d39b123",
+    "mainCommitMessage": "data: refresh deduplicated technology feed",
+    "workflowRun": {
+      "id": 43844478379,
+      "url": "https://github.com/lm7md-ai/.-/actions/runs/43844478379",
+      "conclusion": "success",
+      "refreshPublicFeeds": "success",
+      "pagesArtifactId": 14214018700,
+      "artifactUrl": "https://github.com/lm7md-ai/.-/actions/runs/43844478379/artifacts/14214018700",
+      "deploymentUrl": "https://lm7md-ai.github.io/.-/"
+    },
+    "artifactVerification": {
+      "editorialEntries": 1059,
+      "newBatchIdsPresent": 12,
+      "feedItems": 800,
+      "feedGeneratedAt": "2026-11-16T09:58:03+00:00",
+      "seenIds": 5295,
+      "seenTitles": 5121,
+      "verifiedFromDownloadedGitHubPagesArtifact": true
+    },
+    "automaticWorkflowSideEffects": {
+      "feedJson": {
+        "changed": true,
+        "beforeBlob": "305c3305a8d7a8fed3a52afd0a344c0ff0857aa7",
+        "afterBlob": "c263c30ab869e9b98a4282a04829b670201a7c2c",
+        "cause": "existing refresh-and-publish workflow; no direct edit in PR #109"
+      },
+      "seenJson": {
+        "changed": true,
+        "beforeBlob": "77088d7a3e1a04130830219a667154ea1cc54f7a",
+        "afterBlob": "0305e8bf9a19af97d864a20c823b9abdaaec8216",
+        "cause": "existing refresh-and-publish workflow; no direct edit in PR #109"
+      },
+      "statusJson": {
+        "changed": true,
+        "beforeBlob": "edf2bd1ce0c462abc8fdc194c969f4cb8aaac353",
+        "afterBlob": "267ede9307f59a9315f7f7927720f44260b4fbf1",
+        "cause": "existing refresh-and-publish workflow"
+      },
+      "policyNote": "This was an automatic side effect of the existing publishing workflow after the authorized merge. It conflicts with the instruction to leave feed.json and seen.json untouched. No manual edit or rollback was made because a rollback/redeploy would trigger the same pipeline and could desynchronize the published artifact."
+    },
+    "liveEndpointCheck": {
+      "url": "https://lm7md-ai.github.io/.-/data/editorial.json",
+      "browserFetch": "DisabledError",
+      "containerDownload": "failed",
+      "conclusion": "Pages deployment and artifact are verified; direct GET of the live JSON endpoint could not be completed from this environment."
+    },
+    "previousDeploymentFailure": {
+      "runId": 43816779703,
+      "conclusion": "failure",
+      "cause": "TypeError comparing str and NoneType during update_feed merge; not reproduced in this run; no code changes were made."
+    }
+  }
+}
