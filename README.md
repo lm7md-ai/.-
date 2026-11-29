@@ -99,3 +99,9 @@ node --check site/ideas.js
 - المسار الديني لا ينشئ نص القرآن أو الحديث ولا يُصدر فتاوى. يجب الرجوع للمراجع الأصلية ومراعاة الأذونات والتراخيص. Quran Foundation تتطلب إعداد تطبيق واعتمادًا لاستخدام Content API؛ وSunnah.com تطلب API key. راجع روابط التوثيق داخل تفاصيل كل مشروع.
 - ملف `site/data/research.json` هو كتالوج دراسات *تحريرية ثابتة* ولا تتغير دراساته تلقائيًا مع كل تحديث أخبار. جدولة GitHub Actions كل 3 ساعات تخص المقالات والمستودعات؛ مراجعة الدراسات تحتاج تدخّلًا بشريًا وإصدارًا جديدًا.
 - اختبارات `tests/test_research.py` تتحقق من وجود 30 دراسة مفصلة لكل مشروع مدقق، ومن سلامة روابط المصادر والبنية. نتائج الاختبارات البنيوية ليست إثباتًا للجدوى العلمية أو الشرعية لكل فكرة.
+
+## الهاكثونات والبرامج السعودية
+
+[افتح دليل الفرص](https://lm7md-ai.github.io/.-/opportunities/) · [مخطط البيانات ودورة التحديث والتحرير](docs/OPPORTUNITIES.md) · [تقرير تطوير المنصة](docs/PLATFORM_REVIEW.md)
+
+البيانات معروضة بحسب آخر مراجعة من مصادر الجهات. جرّب `python scripts/opportunities.py validate` ثم `node --test tests/opportunities.test.mjs`. لتشغيل اختبار المتصفح مع Chromium المتاح محليًا استخدم `NABD_CHROMIUM=/usr/bin/chromium python tests/browser_smoke.py`.

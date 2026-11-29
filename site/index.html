@@ -10,7 +10,9 @@
   <title>نَبض — أخبار التقنية والمصدر المفتوح</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./assets/theme.js"></script>
   <script defer src="./ideas.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -26,8 +28,10 @@
           <button class="nav-link" data-nav="library" type="button">المكتبة</button>
           <button class="nav-link" data-nav="ideas" type="button">الأفكار</button>
           <button class="nav-link" data-nav="religious" type="button">استخدامات دينية</button>
+          <a href="./opportunities/" class="nav-link opportunities-nav">الفرص السعودية</a>
           <button class="nav-link" data-nav="saved" type="button">المحفوظات</button>
         </nav>
+        <div class="mast-tools"><button id="global-search" type="button" class="nav-link" hidden>بحث شامل</button><button id="theme" type="button" class="nav-link">المظهر الداكن</button></div>
       </div>
     </header>
     <main class="container">
@@ -82,6 +86,8 @@
             <h2 id="projectsTitle">مشاريع للاستكشاف</h2><div id="shelfItems"></div>
             <button class="text-button" id="exploreProjects" type="button">جميع المشاريع</button>
           </section>
+          <div id="opportunity-brief" hidden></div>
+          <nav class="rail-nav" aria-label="أقسام إضافية"><a href="./opportunities/">الهاكثونات والبرامج السعودية</a></nav>
           <section class="content-health" aria-labelledby="healthTitle">
             <h2 id="healthTitle">حالة المحتوى</h2>
             <p id="freshnessMessage" role="status">جارٍ فحص المحتوى…</p>
@@ -100,6 +106,14 @@
     </section>
   </div>
 
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-head"><h2 id="search-title">ابحث في نَبض</h2><button type="button" id="close-search" class="secondary">إغلاق</button></div>
+    <label for="site-query" class="visually-hidden">بحث في الأخبار والمشاريع والفرص</label>
+    <input id="site-query" type="search" placeholder="عنوان خبر، مستودع، أو فرصة سعودية" autocomplete="off">
+    <p id="site-search-status" role="status"></p>
+    <div id="site-search-results"></div>
+  </dialog>
+  <script type="module" src="./site-search.mjs"></script>
   <div id="announcement" class="visually-hidden" role="status"></div>
   <noscript><p class="empty">فعّل JavaScript لعرض الأخبار والمشاريع.</p></noscript>
 </body>

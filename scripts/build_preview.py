@@ -6,7 +6,8 @@ import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 html=(ROOT/'site/index.html').read_text(encoding='utf8')
-css=(ROOT/'site/styles.css').read_text(encoding='utf8')
+css=(ROOT/'site/assets/theme.css').read_text(encoding='utf8')+'\n'+(ROOT/'site/styles.css').read_text(encoding='utf8')
+theme=(ROOT/'site/assets/theme.js').read_text(encoding='utf8')
 ideas=(ROOT/'site/ideas.js').read_text(encoding='utf8')
 app=(ROOT/'site/app.js').read_text(encoding='utf8')
 feed=(ROOT/'site/data/feed.json').read_text(encoding='utf8')
@@ -16,11 +17,15 @@ def csp_hash(text):
 
 
 # Authorize only the exact embedded scripts and stylesheet in the offline export.
-html = html.replace("script-src 'self';", "script-src " + " ".join(map(csp_hash, (ideas, app))) + ";")
+html = html.replace("script-src 'self';", "script-src " + " ".join(map(csp_hash, (theme, ideas, app))) + ";")
 html = html.replace("style-src 'self' ", "style-src " + csp_hash(css) + " ")
 html = html.replace("img-src 'self' https:;", "img-src data: https:;")
 html = re.sub(r'  <link rel="stylesheet" href="https://fonts.googleapis.com/[^"]+">\n', "", html)
+html = html.replace('<link rel="stylesheet" href="./assets/theme.css">', '')
 html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>'+css+'</style>')
+html = html.replace('<script src="./assets/theme.js"></script>', '<script>'+theme+'</script>')
+html = html.replace('<script type="module" src="./site-search.mjs"></script>', '')
+html = html.replace('href="./opportunities/"', 'href="https://lm7md-ai.github.io/.-/opportunities/"')
 html=html.replace('  <script defer src="./ideas.js"></script>','')
 html=html.replace('  <script defer src="./app.js"></script>','')
 html=html.replace('href="./assets/favicon.svg"','href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'%230c1521\'/%3E%3C/svg%3E"')

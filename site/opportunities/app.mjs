@@ -1,0 +1,427 @@
+import {categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
+
+const $ = id => document.getElementById(id);
+const currency = new Intl.NumberFormat('ar-SA',{style:'currency',currency:'SAR',maximumFractionDigits:0});
+const number = new Intl.NumberFormat('ar-SA');
+const monthLabel = new Intl.DateTimeFormat('ar-SA',{year:'numeric',month:'long',calendar:'gregory',timeZone:'UTC'});
+const clockFields = [['registrationDeadline','باقٍ للتسجيل',true],['startDate','باقٍ للبداية',false]];
+const openStatuses = new Set(['open','today','soon']);
+const storage = {
+  get(key,fallback) { try { return JSON.parse(localStorage.getItem('nabd-op-'+key)) ?? fallback; } catch { return fallback; } },
+  set(key,value) { try { localStorage.setItem('nabd-op-'+key,JSON.stringify(value)); } catch {} }
+};
+const today = dayKey(Date.now());
+const state = {items:[], library:new Map(), feeds:null, error:false, loaded:false, filters:{}, sort:'newest',
+  view:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
+  saved:new Set(storage.get('saved',[])), prefs:storage.get('prefs',{organizers:[],fields:[]}), detail:null};
+const esc = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const safe = value => { try { const u=new URL(value); return u.protocol==='https:'&&!u.username&&!u.password?u.href:''; } catch { return ''; } };
+const labelOr = value => value || 'غير معلن';
+const external = (url,label,kind='') => safe(url)?`<a class="${kind}" href="${esc(safe(url))}" rel="noopener noreferrer" target="_blank">${esc(label)}</a>`:'';
+const displayAmount = v => v?.amount!=null?(v.currency==='SAR'?currency.format(v.amount):`${number.format(v.amount)} ${v.currency}`):'';
+const amountText = v => [displayAmount(v),v?.text].filter(Boolean).join(' · ');
+const find = id => state.items.find(x=>x.id===id || x.aliases?.includes(id));
+const stateOf = (item,now) => registrationState(item,now);
+const buttons = selector => [...document.querySelectorAll(selector)];
+const announce = message => { $('announcement').textContent=message; };
+const distinct = values => [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+const list = values => `<ul>${values.map(value=>`<li>${esc(value)}</li>`).join('')}</ul>`;
+const dateRows = [['registrationStart','بداية التسجيل'],['registrationDeadline','آخر موعد للتسجيل'],['startDate','بداية البرنامج'],['endDate','نهاية البرنامج']];
+const filterLabels={ organizer:'الجهة المنظّمة',city:'المدينة',region:'المنطقة',status:'حالة التسجيل',
+  attendanceMode:'طريقة الحضور',cost:'التكلفة',targetAudience:'الفئة المستهدفة',technicalField:'المجال التقني',experienceLevel:'مستوى الخبرة',
+  startFrom:'بداية البرنامج من',startTo:'بداية البرنامج إلى',deadlineFrom:'آخر التسجيل من',deadlineTo:'آخر التسجيل إلى',minPrize:'حد الجوائز الأدنى (ر.س)' };
+
+function options(element, entries, defaultLabel) {
+  const saved=element.value;
+  element.replaceChildren(new Option(defaultLabel,''),...Object.entries(entries).map(([value,label])=>new Option(label,value)));
+  if(Object.hasOwn(entries,saved))element.value=saved;
+}
+const named = arr => Object.fromEntries(distinct(arr).map(value=>[value,value]));
+function setupFilters() {
+  const collections={
+    organizer:named(state.items.map(x=>x.organizer)), city:named(state.items.map(x=>x.city)), region:named(state.items.map(x=>x.region)),
+    status:statuses,attendanceMode:modes,cost:costs,experienceLevel:levels,
+    targetAudience:named(state.items.flatMap(x=>x.targetAudience)),technicalField:named(state.items.flatMap(x=>x.technicalFields)),
+  };
+  options($('category'),categories,'كل الأنواع');
+  options($('follow-organizer'),collections.organizer,'اختر جهة للمتابعة');
+  options($('follow-field'),collections.technicalField,'اختر مجالًا للمتابعة');
+  if(!$('filters').children.length) {
+    for(const [key,name] of Object.entries(filterLabels)){
+      const label=document.createElement('label');
+      label.textContent=name;
+      const control=document.createElement(key in collections?'select':'input');
+      if(control.tagName==='INPUT'){
+        control.type=key==='minPrize'?'number':'date';
+        if(key==='minPrize')control.min='0';
+      }
+      control.id='filter-'+key;control.dataset.filter=key;
+      label.append(control);$('filters').append(label);
+    }
+  }
+  for(const [key,values] of Object.entries(collections)){
+    const control=$('filter-'+key);
+    options(control,values,'الكل');
+    if(state.filters[key]&&!Object.hasOwn(values,state.filters[key])){
+      delete state.filters[key];
+      control.value='';
+    }
+  }
+}
+function statusBadge(item,now) {
+  const status=stateOf(item,now);
+  return `<span class="badge" data-status="${status}">${statuses[status]}</span>`;
+}
+function register(item,now) {
+  return openStatuses.has(stateOf(item,now))?external(item.registrationUrl,'التسجيل','primary').replace('<a ', '<a data-registration ') : '';
+}
+function clocks(item,now) {
+  return clockFields.filter(([key,,isEnd])=>(isEnd?openStatuses.has(stateOf(item,now)):!['cancelled','postponed'].includes(stateOf(item,now)))&&countdown(item[key],now,isEnd))
+    .map(([key,label,end])=>`<span class="clock-status" data-clock="${esc(item[key])}" data-end="${end}" data-label="${label}">${label} · ${countdown(item[key],now,end)}</span>`).join(' ');
+}
+function logo(item) {
+  return safe(item.organizerLogo)?`<img class="brand-avatar" src="${esc(safe(item.organizerLogo))}" alt="" loading="lazy" decoding="async">`:'';
+}
+function image(item) {
+  return safe(item.imageUrl)?`<img class="card-image" src="${esc(safe(item.imageUrl))}" alt="" loading="lazy" decoding="async">`:'';
+}
+function card(item,now) {
+  const saved=state.saved.has(item.id);
+  return `<article class="card">${image(item)}<div class="badges">${statusBadge(item,now)} <span class="badge">${categories[item.category]??''}</span></div>
+    <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div>
+    <h3 dir="auto"><button type="button" data-open="${esc(item.id)}">${esc(item.titleAr)}</button></h3>
+    <div><p>${esc(item.summaryAr||'تفاصيل الفرصة في إعلان الجهة المنظّمة.')}</p>
+    <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
+    <div class="meta">${clocks(item,now)}</div></div>
+    <div class="actions">${register(item,now)}<button type="button" data-open="${esc(item.id)}">عرض التفاصيل</button>
+      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button></div></article>`;
+}
+function highlighted(items,now) {
+  const feature=items.filter(x=>x.featured&&!isArchive(x,now)).slice(0,3);
+  const soon=order(items.filter(x=>['soon','today'].includes(stateOf(x,now))),'nearest',now,state.prefs).slice(0,3);
+  const block=(title,entries)=>entries.length?`<section class="highlight"><h3>${title}</h3>${entries.map(x=>`<button type="button" data-open="${esc(x.id)}">${esc(x.titleAr)}</button>`).join('')}</section>`:'';
+  return feature.length||soon.length?`<div class="highlights">${block('فرص مميزة',feature)}${block('ينتهي تسجيلها قريبًا',soon)}</div>`:'';
+}
+function renderList(now) {
+  const {view,filters}=state;
+  const all=state.items.filter(item=>view==='archive'?isArchive(item,now):view==='saved'?state.saved.has(item.id):!isArchive(item,now));
+  const result=order(all.filter(item=>match(item,filters,now)),state.sort,now,state.prefs);
+  const active=Object.values(filters).filter(Boolean).length;
+  $('filter-count').textContent=active?`(${number.format(active)})`:'';
+  $('reset').hidden=active===0;
+  $('highlights').innerHTML=view==='all'&&!active?highlighted(all,now):'';
+  $('result-title').textContent=view==='saved'?'الفرص المحفوظة':view==='archive'?'أرشيف الفرص':state.sort==='newest'&&!active?'أحدث الفرص':'نتائج الفرص';
+  $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
+  $('cards').classList.toggle('list',state.layout==='list');
+  $('cards').innerHTML=result.length?result.map(item=>card(item,now)).join(''):
+    state.error?'<p class="empty">تعذّر تحميل الفرص. <button type="button" data-retry>إعادة المحاولة</button></p>':
+    state.loaded?`<p class="empty">${view==='saved'&&!all.length?'احفظ فرصة للرجوع إليها هنا.':'لا توجد فرص مطابقة. جرّب تغيير المرشحات.'}</p>`:'';
+}
+function renderCalendar() {
+  const year=state.month.getUTCFullYear(),month=state.month.getUTCMonth();
+  const slots=monthItems(state.items,year,month);
+  $('calendar').innerHTML=`<div class="between month-head"><h2>${monthLabel.format(state.month)}</h2><div class="seg"><button type="button" data-month="-1">السابق</button><button type="button" data-month="1">التالي</button></div></div>
+    <div class="calendar-grid">${['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<span class="weekday">${x}</span>`).join('')}
+    ${slots.map(slot=>slot?`<div class="month-cell"><button type="button" data-day="${slot.date}" aria-pressed="${state.selectedDay===slot.date}" aria-label="${esc(readableDate(slot.date))}، ${number.format(slot.events.length)} مواعيد">${number.format(slot.day)}${slot.events.length?`<span>${number.format(slot.events.length)}</span>`:''}</button></div>`:'<span></span>').join('')}</div><div id="day-events"></div>`;
+  const selected=slots.find(x=>x?.date===state.selectedDay);
+  const entries=selected?.events??[];
+  $('day-events').innerHTML=`<h3>${esc(selected?readableDate(selected.date):'اختر يومًا')}</h3>${entries.length?`<ul>${entries.map(({item,type})=>`<li><button type="button" class="text-btn" data-open="${esc(item.id)}">${esc(item.titleAr)}</button> <span class="muted">${type==='start'?'بداية البرنامج':'آخر موعد للتسجيل'}</span></li>`).join('')}</ul>`:'<p class="muted">لا مواعيد معلنة لهذا اليوم.</p>'}`;
+}
+function grouped(items,get) {
+  const counts=new Map();
+  for(const item of items)for(const key of new Set(get(item).filter(Boolean)))counts.set(key,(counts.get(key)||0)+1);
+  return [...counts.entries()];
+}
+function chart(title, entries, key) {
+  if(!entries.length)return '';
+  const max=Math.max(...entries.map(([,value])=>value));
+  return `<section class="box"><h3>${title}</h3>${entries.map(([label,value])=>`<button type="button" class="bar-row" data-chart="${key}" data-value="${esc(label)}"><span>${esc(key==='startMonth'?monthLabel.format(new Date(label+'-01T00:00:00Z')):label)}</span><meter min="0" max="${max}" value="${value}" aria-label="${number.format(value)} فرص"></meter><b>${number.format(value)}</b></button>`).join('')}</section>`;
+}
+function renderStats(now) {
+  const all=state.items, active=all.filter(x=>!isArchive(x,now)&&stateOf(x,now)!=='postponed');
+  const pending=within=>active.filter(x=>{
+    const start=timestamp(x.startDate);
+    return start>=now&&start<=now+within*day;
+  }).length;
+  const sum=all.reduce((total,item)=>total+(item.prizes?.currency==='SAR'?item.prizes.amount??0:0),0);
+  const metrics=[['هاكثونات نشطة',active.filter(x=>x.category==='hackathon').length],['مفتوحة للتسجيل',active.filter(x=>openStatuses.has(stateOf(x,now))).length],
+    ['فرص مجانية نشطة',active.filter(x=>x.cost?.type==='free').length],['جوائز معلنة بالريال',currency.format(sum)],
+    ['تبدأ خلال 7 أيام',pending(7)],['تبدأ خلال 30 يومًا',pending(30)],['حضوري',active.filter(x=>x.attendanceMode==='onsite').length],
+    ['عن بعد',active.filter(x=>x.attendanceMode==='online').length],['هجين',active.filter(x=>x.attendanceMode==='hybrid').length]];
+  const top=rows=>rows.sort((a,b)=>b[1]-a[1]).slice(0,8);
+  $('dashboard').innerHTML=`<h2>إحصائيات الفرص السعودية</h2><p class="muted">تستند المؤشرات إلى سجل نبض. توزيع الشهور يعتمد تاريخ بدء البرنامج، والجوائز تشمل المبالغ المعروفة في الأرشيف.</p>
+    <div class="metrics">${metrics.map(([label,v])=>`<div class="mini"><strong>${typeof v==='number'?number.format(v):esc(v)}</strong><span>${label}</span></div>`).join('')}</div>
+    <div class="charts">${chart('توزيع المدن',top(grouped(all,x=>[x.city])),'city')}${chart('نشاط الجهات',top(grouped(all,x=>[x.organizer])),'organizer')}
+    ${chart('نشاط المجالات',top(grouped(all,x=>x.technicalFields)),'technicalField')}${chart('برامج حسب شهر البداية',grouped(all,x=>[dayKey(x.startDate).slice(0,7)]).sort().slice(-12),'startMonth')}</div>`;
+}
+function render(now=Date.now()) {
+  $('open-count').textContent=state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—';
+  const discovery=!['stats','calendar'].includes(state.view);
+  $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';
+  for(const b of buttons('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
+  for(const b of buttons('[data-layout]'))b.setAttribute('aria-pressed',String(b.dataset.layout===state.layout));
+  if(discovery)renderList(now);
+  if(state.view==='calendar')renderCalendar();
+  if(state.view==='stats')renderStats(now);
+}
+const analysisLabels={goals:'الأهداف',tracks:'المسارات والتحديات',skills:'المهارات',technologies:'التقنيات المقترحة',team:'تكوين الفريق',
+  preparation:'خطة الاستعداد',mvp:'خطة النموذج الأولي',pitch:'العرض أمام اللجنة',judging:'التحكيم المعلن',competitionTips:'تحسين المنافسة'};
+const ideaLabels={problem:'المشكلة',solution:'الحل',audience:'الفئة المستهدفة',technologies:'التقنيات',architecture:'البنية',steps:'خطوات التنفيذ',
+  estimatedCost:'التكلفة التقديرية',difficulty:'الصعوبة',duration:'المدة',advantages:'المزايا',risks:'المخاطر',successCriteria:'قياس النجاح'};
+function fields(record,keys) {
+  return Object.entries(keys).map(([key,label])=>{
+    const value=record[key];
+    return `<div><dt>${label}</dt><dd>${Array.isArray(value)?(value.length?list(value):'غير معلن'):esc(labelOr(value))}</dd></div>`;
+  }).join('');
+}
+function linkedTools(item) {
+  return (item.tools??[]).map(entry=>{
+    const library=state.library.get(entry.repository?.toLowerCase());
+    const url=library?.url||entry.url;
+    const title=library?entry.title+' · مكتبة نبض':entry.title;
+    return `<li>${external(url,title)||esc(title)} <span class="muted">${esc(entry.kind)}</span> — ${esc(entry.use)}</li>`;
+  }).join('');
+}
+function detail(item,now=Date.now(),replaceUrl=true) {
+  const dialog=$('dialog'), isNew=!dialog.open;
+  state.detail=item.id;
+  const analysis=item.analysis;
+  const toolRows=linkedTools(item);
+  const description=item.verification==='organizer-structured'?'بيانات منشورة آليًا من الجهة المنظّمة':'بيانات راجعها التحرير من مصادر الجهة المنظّمة';
+  const focused=document.activeElement?.dataset.save;
+  $('details').innerHTML=`<div class="badges">${statusBadge(item,now)}<span class="badge">${esc(categories[item.category])}</span></div>
+    <h2 id="detail-title" dir="auto">${esc(item.titleAr)}</h2>${item.titleEn?`<p dir="ltr">${esc(item.titleEn)}</p>`:''}
+    <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
+    <div class="actions">${register(item,now)}${external(item.officialUrl,'الإعلان الرسمي','primary')}
+      <button type="button" data-save="${esc(item.id)}" aria-pressed="${state.saved.has(item.id)}">${state.saved.has(item.id)?'محفوظة':'حفظ الفرصة'}</button>
+      <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button>
+      ${item.startDate&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="start">موعد البرنامج · ICS</button>`:''}
+      ${item.registrationDeadline&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="deadline">مهلة التسجيل · ICS</button>`:''}</div>
+    <div class="meta">${clocks(item,now)}</div>
+    <section><h3>حول الفرصة ومواعيدها</h3><dl class="facts">${dateRows.map(([key,label])=>`<div><dt>${label}</dt><dd>${esc(readableDate(item[key]))}</dd></div>`).join('')}
+    ${fields({...item,attendanceMode:modes[item.attendanceMode],experienceLevel:levels[item.experienceLevel],cost:[costs[item.cost?.type],amountText(item.cost)].filter(Boolean).join(' · '),prizes:amountText(item.prizes)},
+      {city:'المدينة',region:'المنطقة',attendanceMode:'طريقة الحضور',experienceLevel:'مستوى الخبرة',cost:'التكلفة',prizes:'الجوائز'})}</dl>${item.notes?`<p class="notice">${esc(item.notes)}</p>`:''}</section>
+    <section><h3>المشاركة</h3><dl class="facts">${fields(item,{objectives:'الأهداف',eligibility:'الشروط',targetAudience:'الفئة المستهدفة',requirements:'المتطلبات',benefits:'الفوائد',skills:'المهارات',technicalFields:'المجالات'})}</dl></section>
+    ${analysis?`<section><h3>تحليل المشاركة ومقترحات الذكاء الاصطناعي</h3><p class="muted">المقترحات والتكاليف تقديرية. راجع الإعلان الرسمي للمسارات والشروط.</p>
+      <dl class="facts">${fields(analysis,analysisLabels)}</dl>${analysis.ideas.map(idea=>`<details><summary>${esc(idea.name)}</summary><dl class="facts">${fields(idea,ideaLabels)}</dl></details>`).join('')}</section>`:
+      item.category==='hackathon'?'<section><h3>تحليل المشاركة</h3><p class="muted">التحليل غير متاح بعد. راجع المسارات في الإعلان الرسمي.</p></section>':''}
+    ${toolRows?`<section><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:''}
+    <section><h3>المصادر</h3><p class="muted">${description} · ${esc(readableDate(item.reviewedAt))}</p>
+    <ul>${item.sources.map(source=>`<li>${external(source.url,source.title)}</li>`).join('')}</ul></section>`;
+  if(isNew){dialog.showModal();dialog.querySelector('.dialog-head button').focus();}
+  else if(focused)dialog.querySelector('[data-save]')?.focus({preventScroll:true});
+  if(replaceUrl) history.replaceState(null,'','#op='+encodeURIComponent(item.id));
+}
+function deepLink() {
+  const id=new URLSearchParams(location.hash.slice(1)).get('op');
+  const item=id&&find(id);
+  if(item)detail(item,Date.now(),false);
+  else if($('dialog').open)$('dialog').close();
+  else if(id&&state.loaded)announce('تعذّر العثور على الفرصة المطلوبة.');
+}
+function toggleSaved(id) {
+  const saved=state.saved.has(id);
+  if(saved)state.saved.delete(id);else state.saved.add(id);
+  storage.set('saved',[...state.saved]);announce(saved?'أُزيلت الفرصة من المحفوظات':'أضيفت الفرصة إلى المحفوظات');
+  if($('dialog').open){
+    const control=$('details').querySelector('[data-save]');
+    if(control){control.setAttribute('aria-pressed',String(!saved));control.textContent=saved?'حفظ الفرصة':'محفوظة';}
+    const card=$('cards').querySelector(`[data-save="${CSS.escape(id)}"]`);
+    if(card){card.setAttribute('aria-pressed',String(!saved));card.textContent=saved?'حفظ':'محفوظة';}
+  }else{
+    render();
+    ($('cards').querySelector(`[data-save="${CSS.escape(id)}"]`)||$('results')).focus({preventScroll:true});
+  }
+}
+async function share(id) {
+  const link=new URL(location.href);link.hash='op='+encodeURIComponent(id);
+  try{await navigator.clipboard.writeText(link.href);announce('نُسخ رابط الفرصة');}
+  catch{announce('يمكنك نسخ رابط الفرصة من شريط العنوان.');}
+}
+function download(type) {
+  const item=find(state.detail);
+  if(!item)return;
+  const file=calendarFile(item,type);
+  if(!file)return;
+  const url=URL.createObjectURL(new Blob([file],{type:'text/calendar;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download=`${item.id}-${type}.ics`;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function resetFilters() {
+  state.filters={};$('query').value='';$('category').value='';
+  for(const x of buttons('[data-filter]'))x.value='';
+}
+function setView(view,focus=false) {
+  state.view=view;resetFilters();render();
+  if(focus)$('results').focus();
+}
+function selectChart(key,value) {
+  resetFilters();state.view='all';
+  if(key==='startMonth'){
+    const [y,m]=value.split('-').map(Number);
+    state.month=new Date(Date.UTC(y,m-1,1));state.selectedDay=value+'-01';state.view='calendar';
+  }else{
+    state.filters[key]=value;
+    $('filter-'+key).value=value;
+    $('refine').open=true;
+  }
+  render();$('results').focus();
+}
+function renderFollows() {
+  $('followed').innerHTML=['organizers','fields'].flatMap(key=>state.prefs[key].map(value=>`<button type="button" data-unfollow="${key}" data-value="${esc(value)}" aria-label="إلغاء متابعة ${esc(value)}">${esc(value)} ×</button>`)).join('');
+}
+let worker=null;
+async function browserNotifications() {
+  if(!('Notification' in window)){
+    $('notification-status').textContent='الإشعارات غير متاحة في هذا المتصفح.';
+    return;
+  }
+  try {
+    const granted=await Notification.requestPermission();
+    if(granted!=='granted'){
+      $('notification-status').textContent='لم يمنح المتصفح إذن الإشعارات.';
+      return;
+    }
+    if('serviceWorker' in navigator)worker=await navigator.serviceWorker.register('./notifications.js');
+    $('notification-status').textContent='الإشعارات مفعّلة أثناء فتح القسم.';
+    notify(true);
+  }catch{
+    $('notification-status').textContent='تذكيرات القسم متاحة داخل الصفحة.';
+  }
+}
+function notify(showBrowser=false, now=Date.now()) {
+  if(document.hidden||!state.loaded)return;
+  const seen=new Set(storage.get('seen',[]));
+  const known=storage.get('known',null);
+  const events=[];
+  for(const item of state.items){
+    const follows=state.prefs.organizers.includes(item.organizer)||item.technicalFields.some(field=>state.prefs.fields.includes(field));
+    if(isArchive(item,now)||stateOf(item,now)==='postponed'||!follows&&!state.saved.has(item.id))continue;
+    if(follows&&known&&!known.includes(item.id))events.push([item,'new','فرصة جديدة',item.id]);
+    for(const [field,type,label,isEnd] of [['registrationDeadline','deadline','ينتهي التسجيل خلال 24 ساعة',true],['startDate','start','يبدأ البرنامج خلال 24 ساعة',false]]){
+      const remaining=timestamp(item[field],isEnd)-now;
+      if(remaining>0&&remaining<=day&&(!isEnd||openStatuses.has(stateOf(item,now))))events.push([item,type,label,item[field]]);
+    }
+  }
+  for(const [item,type,label,stamp] of events){
+    const key=`${item.id}:${type}:${stamp}`;
+    if(seen.has(key))continue;
+    seen.add(key);
+    const notice=$('alert-summary');
+    notice.hidden=false;
+    const line=document.createElement('p');
+    line.textContent=label+' · ';
+    const button=document.createElement('button');
+    button.type='button';button.dataset.open=item.id;button.className='text-btn';button.textContent=item.titleAr;
+    line.append(button);notice.append(line);
+    if(showBrowser&&window.Notification?.permission==='granted'){
+      const message={body:item.titleAr,tag:key,data:{url:'./#op='+encodeURIComponent(item.id)}};
+      if(worker)worker.showNotification(label,message).catch(()=>{});
+      else { try{new Notification(label,message);}catch{} }
+    }
+  }
+  storage.set('seen',[...seen].slice(-1000));
+  storage.set('known',state.items.map(x=>x.id));
+}
+function renderHealth() {
+  const labels={ok:'تم استخراج فرص',unstructured:'لم تُنشر بيانات منظّمة قابلة للاستخراج',partial:'فحص جزئي',error:'تعذّر الوصول'};
+  $('updated').textContent=state.feeds?.generatedAt?'آخر تحديث للبيانات · '+readableDate(state.feeds.generatedAt):'تاريخ التحديث غير معلن.';
+  $('source-health').innerHTML=(state.feeds?.sources??[]).map(x=>`<li>${external(x.url,x.organizer)} · ${labels[x.state]??'غير معروف'}${x.items?` · ${number.format(x.items)}`:''}</li>`).join('')||'<li>لم يُسجَّل فحص آلي بعد.</li>';
+}
+async function update() {
+  try{
+    const response=await fetch('../data/opportunities.json',{cache:'no-cache'});
+    if(!response.ok)throw Error(response.status);
+    const data=await response.json();
+    if(data.schemaVersion!==1||!Array.isArray(data.items))throw Error('schema');
+    const changed=data.generatedAt!==state.feeds?.generatedAt;
+    state.feeds=data;state.items=data.items;state.error=false;state.loaded=true;
+    if(changed){
+      setupFilters();renderHealth();render();notify(true);
+      if(!$('dialog').open)deepLink();
+    }
+  }catch{
+    if(!state.loaded){state.error=true;$('updated').textContent='تعذّر تحميل بيانات الفرص.';render();}
+  }
+}
+function tick() {
+  if(document.hidden)return;
+  const now=Date.now();
+  for(const element of buttons('[data-clock]')){
+    const time=countdown(element.dataset.clock,now,element.dataset.end==='true');
+    element.textContent=time?element.dataset.label+' · '+time:'';
+  }
+  const signature=state.items.map(x=>stateOf(x,now)).join(',');
+  if(state.signature!==signature){
+    state.signature=signature;
+    if(!document.activeElement?.closest('#cards,#calendar,#dashboard'))render(now);
+    if($('dialog').open){
+      const item=find(state.detail);
+      const badge=$('details').querySelector('[data-status]');
+      const status=item&&stateOf(item,now);
+      if(badge&&status!==badge.dataset.status){
+        badge.dataset.status=status;badge.textContent=statuses[status];
+        if(!openStatuses.has(status))$('details').querySelector('a[data-registration]')?.remove();
+      }
+    }
+  }
+  notify(true,now);
+}
+function bind() {
+  $('query').addEventListener('input',e=>{state.filters.q=e.target.value;render();});
+  $('category').addEventListener('change',e=>{state.filters.category=e.target.value;render();});
+  $('sort').addEventListener('change',e=>{state.sort=e.target.value;render();});
+  $('filters').addEventListener('change',e=>{
+    if(e.target.dataset.filter){state.filters[e.target.dataset.filter]=e.target.value;render();}
+  });
+  $('reset').addEventListener('click',()=>{resetFilters();render();$('query').focus();});
+  $('notifications').addEventListener('click',browserNotifications);
+  for(const [control,key] of [['follow-organizer','organizers'],['follow-field','fields']]){
+    $(control).addEventListener('change',e=>{
+      if(!e.target.value)return;
+      state.prefs[key]=[...new Set([...state.prefs[key],e.target.value])];
+      storage.set('prefs',state.prefs);e.target.value='';renderFollows();notify(true);
+    });
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    const d=b.dataset;
+    if(d.view)setView(d.view);
+    if(d.layout){state.layout=d.layout;storage.set('layout',d.layout);render();}
+    if(d.open){const item=find(d.open);if(item)detail(item);}
+    if(d.save)toggleSaved(d.save);
+    if(d.share)share(d.share);
+    if(d.ics)download(d.ics);
+    if(Object.hasOwn(d,'retry'))update();
+    if(d.month){
+      state.month=new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+Number(d.month),1));
+      state.selectedDay='';renderCalendar();$('calendar').querySelector(`[data-month="${d.month}"]`).focus();
+    }
+    if(d.day){state.selectedDay=d.day;renderCalendar();$('calendar').querySelector(`[data-day="${d.day}"]`).focus();}
+    if(d.chart)selectChart(d.chart,d.value);
+    if(d.unfollow){
+      state.prefs[d.unfollow]=state.prefs[d.unfollow].filter(x=>x!==d.value);
+      storage.set('prefs',state.prefs);renderFollows();$('follow-organizer').focus();
+    }
+  });
+  $('dialog').addEventListener('close',()=>{
+    state.detail=null;
+    if(location.hash.startsWith('#op='))history.replaceState(null,'',location.pathname+location.search);
+    if(state.view==='saved')render();
+  });
+  $('dialog').querySelector('.dialog-head button').addEventListener('click',e=>{e.preventDefault();$('dialog').close();});
+  document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true;},true);
+  window.addEventListener('hashchange',deepLink);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){update();tick();}});
+}
+setupFilters();bind();renderFollows();render();
+if('serviceWorker' in navigator&&window.Notification?.permission==='granted'){
+  navigator.serviceWorker.getRegistration('./').then(value=>{worker=value;}).catch(()=>{});
+}
+fetch('../data/library.json').then(r=>r.ok?r.json():null).then(data=>{
+  state.library=new Map((data?.entries??[]).map(x=>[x.repository.toLowerCase(),x]));
+  if(state.detail&&$('dialog').open)detail(find(state.detail),Date.now(),false);
+}).catch(()=>{});
+update();setInterval(tick,30000);setInterval(()=>{if(!document.hidden)update();},5*60*1000);
