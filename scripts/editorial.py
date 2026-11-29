@@ -10,6 +10,9 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / 'site/data/feed.json'
 EDITORIAL = ROOT / 'site/data/editorial.json'
+READING_INDEX = ROOT / 'site/data/editorial-index.json'
+INBOX = ROOT / 'editorial/inbox'
+INBOX_ARCHIVE = ROOT / 'editorial/incoming/imported'
 TEXT_FIELDS = ('titleAr', 'summaryAr', 'whyItMatters', 'audience', 'overview', 'requirements', 'quickStart', 'limitations')
 PROPOSAL_FIELDS = ('title', 'problem', 'approach', 'stack', 'metric', 'difficulty', 'risks')
 
@@ -93,29 +96,113 @@ def merge_documents(existing, incoming, feed):
     return validate(merged)
 
 
+def reading_index(feed, editorial):
+    active = {item['id']: item.get('url') for item in feed['items']}
+    entries = {}
+    for item_id, item in editorial['items'].items():
+        if active.get(item_id) != item['url']:
+            continue
+        entries[item_id] = {
+            'url': item['url'], 'titleAr': item['titleAr'], 'summaryAr': item['summaryAr'],
+            'hasStudy': any(isinstance(item.get(k), list) for k in ('improvements', 'spinoffs', 'religious')),
+        }
+    return {'version': 1, 'items': entries}
+
+
+def iter_inbox_files(inbox_dir=INBOX):
+    """Return sorted JSON batch files queued in the editorial inbox."""
+    if not inbox_dir.exists():
+        return []
+    return sorted(p for p in inbox_dir.iterdir() if p.is_file() and p.suffix == '.json' and not p.name.startswith('.'))
+
+
+def _archive_path(archive_dir, filename):
+    candidate = archive_dir / filename
+    if not candidate.exists():
+        return candidate
+    stem = candidate.stem
+    suffix = candidate.suffix
+    counter = 1
+    while (archive_dir / f'{stem}-{counter}{suffix}').exists():
+        counter += 1
+    return archive_dir / f'{stem}-{counter}{suffix}'
+
+
+def validate_inbox(inbox_dir=INBOX):
+    """Validate every queued JSON batch inside editorial/inbox."""
+    files = iter_inbox_files(inbox_dir)
+    total_entries = 0
+    for path in files:
+        doc = validate(json.loads(path.read_text(encoding='utf-8')))
+        total_entries += len(doc['items'])
+    return len(files), total_entries
+
+
+def import_inbox(editorial_path=EDITORIAL, feed_path=FEED, inbox_dir=INBOX, archive_dir=INBOX_ARCHIVE):
+    """Validate and merge queued inbox batches into editorial.json, then archive processed files."""
+    files = iter_inbox_files(inbox_dir)
+    if not files:
+        return 0, 0, 0
+    feed = json.loads(feed_path.read_text(encoding='utf-8'))
+    active = {x['id']: x for x in feed['items']}
+    current = validate(json.loads(editorial_path.read_text(encoding='utf-8')))
+    imported_count = 0
+    skipped_count = 0
+    for path in files:
+        batch = validate(json.loads(path.read_text(encoding='utf-8')))
+        matching = {}
+        for item_id, entry in batch['items'].items():
+            if item_id in active and active[item_id]['url'] == entry['url']:
+                matching[item_id] = entry
+            else:
+                skipped_count += 1
+        if matching:
+            current = merge_documents(current, {'version': 1, 'items': matching}, feed)
+            imported_count += len(matching)
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        path.replace(_archive_path(archive_dir, path.name))
+    if imported_count:
+        temp = editorial_path.with_suffix('.tmp')
+        temp.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        temp.replace(editorial_path)
+    return len(files), imported_count, skipped_count
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['queue', 'validate', 'import'])
+    parser.add_argument('command', choices=['queue', 'validate', 'import', 'index', 'validate-inbox', 'import-inbox'])
     parser.add_argument('file', nargs='?', type=Path)
     parser.add_argument('--limit', type=int, default=20)
     parser.add_argument('--kind', choices=['all','news','project'], default='all')
     args = parser.parse_args()
-    if args.command == 'queue':
-        feed = json.loads(FEED.read_text())
-        editorial = validate(json.loads(EDITORIAL.read_text()))
+    if args.command == 'index':
+        data = reading_index(json.loads(FEED.read_text(encoding='utf-8')), validate(json.loads(EDITORIAL.read_text(encoding='utf-8'))))
+        path = args.file or READING_INDEX
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
+        temporary.replace(path)
+    elif args.command == 'queue':
+        feed = json.loads(FEED.read_text(encoding='utf-8'))
+        editorial = validate(json.loads(EDITORIAL.read_text(encoding='utf-8')))
         # Unenriched items first; a bounded queue keeps scheduled work manageable.
         items = sorted([x for x in feed['items'] if args.kind == 'all' or x['kind'] == args.kind], key=lambda x:(x['id'] in editorial['items'], -(x.get('score') or 0)))
         result = {'generatedAt': feed.get('generatedAt'), 'items': items[:max(1, min(100, args.limit))]}
         output = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
         if args.file: args.file.write_text(output, encoding='utf-8')
         else: print(output, end='')
+    elif args.command == 'validate-inbox':
+        file_count, entry_count = validate_inbox()
+        print(f'Validated {entry_count} inbox entries across {file_count} file(s)')
+    elif args.command == 'import-inbox':
+        file_count, imported_count, skipped_count = import_inbox()
+        print(f'Processed {file_count} inbox file(s): imported {imported_count}, skipped {skipped_count} out-of-feed')
     else:
         path = args.file or EDITORIAL
         incoming = validate(json.loads(path.read_text(encoding='utf-8')))
         if args.command == 'import':
             if not args.file: parser.error('import requires an input file')
             current = json.loads(EDITORIAL.read_text(encoding='utf-8'))
-            merged = merge_documents(current, incoming, json.loads(FEED.read_text()))
+            merged = merge_documents(current, incoming, json.loads(FEED.read_text(encoding='utf-8')))
             temp = EDITORIAL.with_suffix('.tmp')
             temp.write_text(json.dumps(merged, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
             temp.replace(EDITORIAL)
