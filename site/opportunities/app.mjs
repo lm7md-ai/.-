@@ -309,7 +309,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     ${toolRows?`<section><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:''}
     <section><h3>المصادر</h3><p class="muted">${description} · ${esc(readableDate(item.reviewedAt))}</p>
     <ul>${item.sources.map(source=>`<li>${external(source.url,source.title)}</li>`).join('')}</ul></section>`;
-  if(isNew){dialog.showModal();dialog.querySelector('.dialog-head button').focus();}
+  if(isNew){dialog.showModal();dialog.scrollTop=0;dialog.querySelector('.dialog-head button').focus();}
   else if(focused)dialog.querySelector('[data-save]')?.focus({preventScroll:true});
   if(replaceUrl) history.replaceState(null,'','#op='+encodeURIComponent(item.id));
 }
@@ -496,7 +496,12 @@ function tick() {
 function bind() {
   $('query').addEventListener('input',e=>{state.filters.q=e.target.value;render();});
   $('category').addEventListener('change',e=>{state.filters.category=e.target.value;render();});
-  $('sort').addEventListener('change',e=>{state.sort=e.target.value;render();});
+  $('sort').addEventListener('change',event=>{
+    const positions=window.NabdMotion?.captureCards?.($('cards'));
+    state.sort=event.target.value;
+    render();
+    window.NabdMotion?.moveCards?.($('cards'),positions);
+  });
   $('filters').addEventListener('change',e=>{
     if(e.target.dataset.filter){state.filters[e.target.dataset.filter]=e.target.value;render();}
   });
@@ -522,7 +527,13 @@ function bind() {
     if(!b)return;
     const d=b.dataset;
     if(d.view)setView(d.view,b.closest('.intro')!==null);
-    if(d.layout){state.layout=d.layout;storage.set('layout',d.layout);render();}
+    if(d.layout){
+      const positions=window.NabdMotion?.captureCards?.($('cards'));
+      state.layout=d.layout;
+      storage.set('layout',d.layout);
+      render();
+      window.NabdMotion?.moveCards?.($('cards'),positions);
+    }
     if(d.open){
       const item=find(d.open);
       if(item){

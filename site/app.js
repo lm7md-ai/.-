@@ -43,7 +43,7 @@
     placeholder.setAttribute('role','status');
     text.textContent=message;
     placeholder.append(text);
-    $('edition-lead').replaceChildren(placeholder);
+    $('edition-lead-content').replaceChildren(placeholder);
   }
   function renderEdition(){
     const edition=$('edition');
@@ -65,20 +65,14 @@
     const picks=[];
     for(const item of [...arabic,...recent]){
       if(item!==lead&&!picks.some(pick=>pick.category===item.category))picks.push(item);
-      if(picks.length===3)break;
+      if(picks.length===4)break;
     }
     if(lead){
-      const image=safeUrl(lead.image);
-      $('edition-lead').innerHTML=`<article class="edition-lead">
-        <figure class="lead-media">
-          ${image?`<img src="${esc(image)}" alt="" referrerpolicy="no-referrer" fetchpriority="high">`:''}
-          <span class="motion-signal" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="lead-fallback" aria-hidden="true">${esc(label(lead))}</span>
-        </figure>
+      $('edition-lead-content').innerHTML=`<article class="edition-lead">
         <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
           <h2 dir="auto"><button type="button" data-open="${esc(lead.id)}">${esc(lead.title)}</button></h2>
           ${lead.description?`<p dir="auto">${esc(trimmed(lead.description,160))}</p>`:''}
-          <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر</button>
+          <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow" aria-hidden="true"></span></button>
         </div></article>`;
     }else if(state.loaded){
       editionMessage('لا توجد أخبار متاحة الآن.');
@@ -251,6 +245,7 @@
     $('languageField').hidden=$('languageFilter').options.length<2;
   }
   const savedNumber=new Intl.NumberFormat('ar-SA');
+  let displayedView;
   function render(){
     const active=document.activeElement;
     const key=active?.dataset.save?'save':active?.dataset.open?'open':null;
@@ -258,6 +253,10 @@
     const [title,description]=sectionLabels[state.view];
     $('sectionTitle').textContent=title;
     $('sectionDescription').textContent=description;
+    if(state.loaded&&state.view!==displayedView){
+      displayedView=state.view;
+      window.NabdMotion?.reveal([$('sectionTitle'),$('sectionDescription')]);
+    }
     $('topics').hidden=state.view!=='all';
     $('periodField').hidden=state.view!=='all';
     document.querySelectorAll('[data-nav]').forEach(b=>{if(b.dataset.nav===state.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
@@ -554,9 +553,11 @@
       render();
     });
     for(const button of document.querySelectorAll('[data-layout]'))button.addEventListener('click',()=>{
+      const positions=window.NabdMotion?.captureCards?.($('feedGrid'));
       state.layout=button.dataset.layout;
       try{localStorage.setItem('nabdh-layout',state.layout)}catch{}
       render();
+      window.NabdMotion?.moveCards?.($('feedGrid'),positions);
     });
     for(const [id,key] of [['sourceFilter','source'],['dateFilter','days'],['regionFilter','region'],['languageFilter','language'],['sortSelect','sort'],['periodFilter','period'],['reviewedFilter','reviewedOnly'],['imageOnly','imagesOnly']]){
       $(id).addEventListener('change',e=>{

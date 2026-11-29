@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#101c32">
+  <meta name="theme-color" content="#102522">
   <meta name="description" content="تابع أخبار التقنية والذكاء الاصطناعي، واستكشف المشاريع مفتوحة المصدر والهاكثونات والبرامج السعودية.">
   <title>نَبض — أخبار التقنية والمصدر المفتوح</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/motion.css">
+  <link rel="stylesheet" href="./assets/experience.css">
   <script src="./assets/theme.js"></script>
   <script defer src="./assets/interactions.js"></script>
   <script defer src="./ideas.js"></script>
@@ -42,19 +43,26 @@
       <section class="edition" id="edition" aria-labelledby="edition-title">
         <header class="edition-heading">
           <div><h1 id="edition-title">اليوم في نَبض</h1><p id="edition-date"></p></div>
-          <a href="#newsSection">أحدث الأخبار</a>
+          <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
         </header>
         <div class="edition-grid">
-          <div class="edition-lead-wrap" id="edition-lead"><div class="lead-placeholder" role="status"><p>جارٍ تحميل الخبر الرئيسي…</p></div></div>
-          <div id="opportunity-brief" class="edition-opportunity" aria-label="الفرص السعودية">
-            <div class="opportunity-cover"><strong>الفرص السعودية</strong><a href="./opportunities/">تصفّح الدليل</a></div>
-            <div id="edition-deadlines"><p id="edition-availability">جارٍ تحميل المواعيد…</p><a href="./opportunities/?view=calendar">تقويم الفرص</a></div>
+          <div class="edition-lead-wrap experience-scene" id="edition-lead">
+            <div class="lead-media" aria-hidden="true">
+              <img class="scene-art" src="./assets/najdi-skyline.webp" alt="" width="1400" height="933" fetchpriority="high">
+              <span class="scene-lattice"></span>
+              <span class="motion-signal"><i></i><i></i><i></i></span>
+            </div>
+            <div id="edition-lead-content"><div class="lead-placeholder" role="status"><p>جارٍ تحميل الخبر الرئيسي…</p></div></div>
           </div>
           <section id="edition-digest" class="edition-digest" aria-label="مختارات الأخبار">
             <h2>أخبار تستحق المتابعة</h2>
             <button id="edition-digest-toggle" type="button" aria-expanded="false" aria-controls="edition-stories">أخبار تستحق المتابعة</button>
             <div id="edition-stories"></div>
           </section>
+          <div id="opportunity-brief" class="edition-opportunity" aria-label="الفرص السعودية">
+            <div class="opportunity-cover"><strong>الفرص السعودية</strong><a href="./opportunities/">تصفّح الدليل <span class="action-arrow" aria-hidden="true"></span></a></div>
+            <div id="edition-deadlines"><p id="edition-availability">جارٍ تحميل المواعيد…</p><a href="./opportunities/?view=calendar">تقويم الفرص</a></div>
+          </div>
         </div>
       </section>
       <div class="workspace">
