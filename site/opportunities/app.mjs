@@ -231,6 +231,7 @@ function openComparison(){
     <tbody>${fields.map(([label,display])=>`<tr><th scope="row">${label}</th>${list.map(item=>`<td>${esc(display(item)||'غير معلن')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('comparison-dialog').showModal();
 }
+let animatedView;
 function render(now=Date.now()) {
   $('open-count').textContent=state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—';
   const discovery=!['stats','calendar','preparation'].includes(state.view);
@@ -242,6 +243,15 @@ function render(now=Date.now()) {
   if(state.view==='stats')renderStats(now);
   if(state.view==='preparation')renderPreparation();
   renderComparison();
+  const viewKey=discovery?state.view+'/'+state.layout:state.view;
+  if(state.loaded&&viewKey!==animatedView){
+    animatedView=viewKey;
+    const parts=discovery?$('cards').children:
+      state.view==='calendar'?$('calendar').children:
+      state.view==='preparation'?$('preparation').querySelectorAll('.prep-grid > *'):
+      $('dashboard').querySelectorAll('.mini');
+    window.NabdMotion?.reveal(parts);
+  }
 }
 const analysisLabels={goals:'الأهداف',tracks:'المسارات والتحديات',skills:'المهارات',technologies:'التقنيات المقترحة',team:'تكوين الفريق',
   preparation:'خطة الاستعداد',mvp:'خطة النموذج الأولي',pitch:'العرض أمام اللجنة',judging:'التحكيم المعلن',competitionTips:'تحسين المنافسة'};
@@ -509,10 +519,13 @@ function bind() {
     if(Object.hasOwn(d,'retry'))update();
     if(d.month){
       state.month=new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+Number(d.month),1));
-      state.selectedDay='';renderCalendar();$('calendar').querySelector(`[data-month="${d.month}"]`).focus();
+      state.selectedDay='';renderCalendar();
+      window.NabdMotion?.reveal($('calendar').querySelectorAll('.calendar-grid, .agenda'),Number(d.month));
+      $('calendar').querySelector(`[data-month="${d.month}"]`).focus();
     }
     if(d.day||d.agendaDay){
       state.selectedDay=d.day||d.agendaDay;renderCalendar();
+      window.NabdMotion?.reveal([$('day-events')]);
       $('calendar').querySelector(`[data-day="${state.selectedDay}"]`).focus();
     }
     if(d.chart)selectChart(d.chart,d.value);

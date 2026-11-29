@@ -20,6 +20,7 @@ const opportunityItems=()=>json('opportunities').then(data=>data.items??[]);
 const opportunities=opportunityItems().catch(()=>[]);
 let renderVersion=0;
 let searchType='all';
+let animatedSearchType;
 const details=id=>'#item='+encodeURIComponent(id);
 const opportunity=id=>'./opportunities/#op='+encodeURIComponent(id);
 const deadlineDay=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric',month:'short'});
@@ -51,7 +52,7 @@ async function render() {
   const result=$('site-search-results');
   const message=$('site-search-status');
   result.replaceChildren();
-  if(raw.length<2){message.textContent='اكتب حرفين أو أكثر للبحث.';return;}
+  if(raw.length<2){animatedSearchType=undefined;message.textContent='اكتب حرفين أو أكثر للبحث.';return;}
   message.textContent='جارٍ البحث…';
   const entries=await index(searchType);
   if(version!==renderVersion||!dialog.open)return;
@@ -67,10 +68,15 @@ async function render() {
     link.addEventListener('click',()=>{dialog.close();});
     result.append(link);
   }
+  if(matches.length&&animatedSearchType!==searchType){
+    animatedSearchType=searchType;
+    window.NabdMotion?.reveal(result.children);
+  }
 }
 function openSearch() {
   if(dialog.open||!$('detailWrap').hidden)return;
   dialog.showModal();
+  animatedSearchType=undefined;
   query.focus();
   render();
 }

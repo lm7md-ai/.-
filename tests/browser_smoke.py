@@ -97,6 +97,58 @@ def check_delayed_data(context, base):
                 route.abort()
         page.close()
 
+def check_motion(browser, base):
+    context=browser.new_context(reduced_motion="no-preference",viewport={"width":390,"height":850})
+    try:
+        page=context.new_page()
+        page.goto(base,wait_until="domcontentloaded")
+        expect(page.locator(".article-card").first).to_be_visible()
+        band=page.locator(".masthead").evaluate("""element => {
+          const style=getComputedStyle(element,'::after');
+          return [style.backgroundImage,style.animationName];
+        }""")
+        assert "conic-gradient" in band[0] and band[1]=="nabd-draw-band",band
+        assert page.evaluate("""() => {
+          document.querySelector('[data-nav="مفتوح المصدر"]').click();
+          return document.querySelector('#feedGrid .article-card')?.getAnimations().length > 0;
+        }""")
+        page.locator("#global-search").click()
+        expect(page.locator("#search-dialog")).to_be_visible()
+        assert page.locator("#search-dialog").evaluate("(el)=>getComputedStyle(el).animationName")=="nabd-enter-panel"
+        page.keyboard.press("Escape")
+
+        page.goto(base+"opportunities/",wait_until="domcontentloaded")
+        expect(page.locator("#cards .card").first).to_be_visible()
+        assert page.evaluate("""() => {
+          document.querySelector('.views [data-view="calendar"]').click();
+          return document.querySelector('.calendar-grid').getAnimations().length > 0;
+        }""")
+        assert page.evaluate("""() => {
+          document.querySelector('[data-month="-1"]').click();
+          const animation=document.querySelector('.calendar-grid').getAnimations()[0];
+          return animation.effect.getKeyframes()[0].transform.includes('-10px');
+        }""")
+        assert page.evaluate("""() => {
+          document.querySelector('.views [data-view="stats"]').click();
+          return document.querySelector('#dashboard .mini').getAnimations().length > 0;
+        }""")
+        page.locator("#reading-settings").click()
+        page.locator("#motion-mode").select_option("off")
+        expect(page.locator("html")).to_have_attribute("data-motion","off")
+        page.goto(base,wait_until="domcontentloaded")
+        expect(page.locator("html")).to_have_attribute("data-motion","off")
+        expect(page.locator(".article-card").first).to_be_visible()
+        page.locator("#reading-settings").click()
+        expect(page.locator("#motion-mode")).to_have_value("off")
+        page.locator("#motion-mode").select_option("system")
+        expect(page.locator("html")).to_have_attribute("data-motion","on")
+        page.emulate_media(reduced_motion="reduce")
+        expect(page.locator("html")).to_have_attribute("data-motion","off")
+        assert page.locator(".masthead").evaluate("(el)=>getComputedStyle(el,'::after').animationName")=="none"
+        assert not page.locator("#preferences-dialog").evaluate("(el)=>el.getAnimations().length")
+    finally:
+        context.close()
+
 def run():
     base=os.getenv("NABD_BROWSER_URL")
     server=None
@@ -316,6 +368,7 @@ def run():
             expect(page.locator("#edition-lead h2")).to_have_text("إصدار جديد لأداة برمجية")
             check_delayed_data(context,base)
         assert not errors,errors
+        check_motion(browser,base)
         print(json.dumps(results,ensure_ascii=False))
         browser.close()
     if server:

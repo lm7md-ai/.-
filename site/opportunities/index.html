@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="../assets/motion.css">
   <script src="../assets/theme.js"></script>
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -67,7 +68,7 @@
       </section>
       <aside aria-label="المتابعة والمصادر">
         <div id="highlights"></div>
-        <section class="box" id="following">
+        <section class="box" id="following" data-reveal-on-scroll>
           <h2>المتابعة والتنبيهات</h2>
           <p>تابع جهة أو مجالًا. تظهر التذكيرات أثناء فتح القسم، ويمكن إضافة تنبيه إلى تقويمك.</p>
           <div class="follow">
@@ -78,14 +79,14 @@
           <p id="notification-status" role="status"></p>
           <div id="followed"></div>
         </section>
-        <section class="box">
+        <section class="box" data-reveal-on-scroll>
           <h2>حالة البيانات</h2>
           <p id="updated">جارٍ تحميل حالة المصادر…</p>
           <details><summary>نتائج فحص الجهات</summary><ul id="source-health"></ul></details>
         </section>
       </aside>
     </div>
-    <footer><a href="../">نَبض</a><span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span></footer>
+    <footer data-reveal-on-scroll><a href="../">نَبض</a><span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span></footer>
   </main>
   <div id="comparison-bar" class="comparison-bar" hidden>
     <p id="comparison-summary" role="status"></p>
@@ -99,6 +100,7 @@
   <dialog class="preferences-dialog" id="preferences-dialog" aria-labelledby="preferences-title">
     <div class="preferences-head"><h2 id="preferences-title">إعدادات القراءة</h2><button type="button" data-close-preferences>إغلاق</button></div>
     <label>حجم النص <select id="reading-size"><option value="standard">قياسي</option><option value="large">كبير</option></select></label>
+    <label>حركة الواجهة <select id="motion-mode"><option value="system">حسب إعداد الجهاز</option><option value="off">إيقاف الحركة</option></select></label>
   </dialog>
   <dialog id="dialog" aria-labelledby="detail-title">
     <div class="dialog-head between"><span>تفاصيل الفرصة</span><form method="dialog"><button class="quiet" aria-label="إغلاق التفاصيل">إغلاق</button></form></div>
