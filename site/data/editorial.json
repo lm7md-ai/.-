@@ -48792,6 +48792,458 @@
         }
       ],
       "reviewedAt": "2026-11-19T23:39:43+03:00"
+    },
+    "2e1fba6f9ed9affbda": {
+      "titleAr": "السعودية تتصدر مؤشر الخدمات الإلكترونية وتأتي رابعة في مؤشر الأمم المتحدة للحكومة الإلكترونية",
+      "summaryAr": "أعلنت وكالة الأنباء السعودية في 19 نوفمبر 2026 أن المملكة جاءت أولًا عالميًا في مؤشر الخدمات الإلكترونية (OSI) ورابعًا في مؤشر الأمم المتحدة لتطور الحكومة الإلكترونية (EGDI)، فيما جاءت الرياض أولًا في مؤشر الخدمات الإلكترونية المحلية (LOSI). يدرس مسح الأمم المتحدة الخدمات والبنية التحتية ورأس المال البشري ويشير إلى أن الخدمات المدعومة بالذكاء الاصطناعي ما زالت ناشئة وتتطلب إشرافًا بشريًا.",
+      "whyItMatters": "تضع النتائج الخدمات الرقمية السعودية ضمن المقارنة العالمية، وتوضح أن تقييم الحكومة الرقمية يشمل البنية التحتية والمهارات وجودة الخدمة والمشاركة.",
+      "audience": "المهتمون بالتقنية في السعودية وطلاب الذكاء الاصطناعي والحكومة الرقمية ومطورو الخدمات العامة.",
+      "nextSteps": [
+        "ميّز بين OSI وEGDI وLOSI عند قراءة الترتيب.",
+        "راجع منهجية المؤشر قبل مقارنة الأعوام.",
+        "تابع جودة الخدمة وإمكانية الوصول والأمن إلى جانب الترتيب."
+      ],
+      "limitations": "المراتب التفصيلية من بيان SPA؛ أما UN DESA فيشرح إطار المسح وترتيبه العام. المؤشرات مركبة ولا تقيس تجربة كل مستخدم أو جودة كل خدمة على حدة.",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "SPA — المملكة الأولى عالميًا في الخدمات الحكومية الرقمية",
+          "url": "https://spa.gov.sa/N2731813"
+        },
+        {
+          "title": "UN DESA — 2026 E-Government Survey",
+          "url": "https://www.un.org/en/desa/digital-government-advances-worldwide-but-divides-persist-as-ai-transforms-public-administration-new-un-survey-shows"
+        }
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi1gRBVV95cUxQeDJlOE1TdUpmUjZZN2dxZG12NUJXbVA5MGIyRmlld0FyME1CRkljTTZxYi14VG1Dai1DRERCOXlQQnVsbGNpV0tkUERWZ1c3Zm9UNHBySkJxem9vU0VaWnZRSmRDdHR0SUtUc3FCR3QwMUNRVmVNY0o2M1AtWHJzc2RuTzl0c1JITVZsbVVpU2pLdWEzR1U0Z1dYekZJSDBpdFRQek1aeWJ3bDdiX2RRUF9FaTJPQWkyNjEyZlF3V3laWjFhbGVDOFVaTnVnWUYzT0pTOHRGQlNUZWIzWmNILWZXNG51bG9WNjZhb1UzWEJYQm5RaWhiVnhtU0U2MEtoS2NLOVJJTEp2NjllR0dKa0VLWVh3NnVDc2Y1Mlphdm1pdHd2b2xSbEVBUmhYb0w1U1BrRFMyZjBIUW1xOEh2aVU1V3Z4cHJ6Rm83TFRYU05LMGctQ215NzJhWDQ5UGg2bU5NbEY0TXRGYURYNU1uZzRNMjlmVEctaUpKVXNKRWYtOThOS1NpY3dHam53YzVEcTFsenZuU0VzRjZwMkstVGpiVTItT05PY0x6UnA2dU5WNjhsMnJISUJXbXc1cDZyTHVqN3RBUnJzcUZPYUpxdzFYekZvYTJYb2haMUZjNHZqNk9sLW1VZUV3dm1EWmFjNFZZbVZ3T1dxT08yZGtIek1takMyampyLWhxTlVmT2VKMy1JZDRHUDJBa0JnMnVadE9rM01YV2sxNVdpS2dBVm1kYlBuZU5BTzluUTNpNVRxTTEyWGVqaWYtZTZyZ0l2bUpscFZB?oc=5",
+      "reviewedAt": "2026-11-20T06:35:29+03:00"
+    },
+    "fdf1ebbcf783c618ab": {
+      "titleAr": "AWS تجعل Transfer Manager لنقل S3 بلغة Rust متاحًا عمومًا",
+      "summaryAr": "أطلقت AWS الإصدار العام من aws-s3-transfer بعد معاينة بدأت في مارس 2025. يضيف محرك جدولة عادلة ومجمع ذاكرة محدودًا افتراضيًا بما يصل إلى ربع ذاكرة الجهاز وبحد 32 GiB، ومسار تنزيل يقلل النسخ ودعم أهداف WebAssembly محددة. تتطلب أمثلة البدء حساب AWS وصلاحيات S3 ومشروع Rust يستخدم Tokio.",
+      "whyItMatters": "يخفف إدارة التوازي والذاكرة ونقل الملفات الكبيرة عن مطوري Rust، لكنه لا يلغي الحاجة إلى ضبط IAM ومراقبة التكلفة واختبار السلوك على بيانات التطبيق.",
+      "audience": "مطورو Rust ومهندسو البيانات ومطورو تطبيقات S3.",
+      "nextSteps": [
+        "ابدأ بحاوية S3 اختبارية وصلاحيات أقل امتيازًا.",
+        "قِس throughput والذاكرة على أحجام ملفات مختلفة.",
+        "احسب رسوم التخزين والطلبات ونقل البيانات قبل الإنتاج."
+      ],
+      "limitations": "الأرقام الافتراضية معلنة من AWS وليست benchmark مستقلًا. قد تترتب رسوم S3، ودعم WebAssembly يخص أهدافًا محددة لا كل بيئات WASM.",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "AWS Developer Tools Blog — S3 Transfer Manager for Rust GA",
+          "url": "https://aws.amazon.com/blogs/developer/high-throughput-transfer-manager-for-amazon-s3-in-rust-is-now-generally-available/"
+        },
+        {
+          "title": "aws-s3-transfer crate",
+          "url": "https://crates.io/crates/aws-s3-transfer"
+        },
+        {
+          "title": "aws-s3-transfer API docs",
+          "url": "https://docs.rs/aws-s3-transfer/latest/aws_s3_transfer/"
+        }
+      ],
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMDQ5aVduak1QSEVub2FLN21qRV9wbVNTZzRJZXF6WnI0MVp5ckdyVThhTER0MzZoVE1wTjdlX1ZvRnUwUzBTOU1vZm1iYjMwQkJMZ3lmWGxjWkpCUU15OXJoSlRYYW5ZV3Uxam5tbjRSdXpuMldSV1NuQ0JmTlk4dnhHYnRmTmJva3N5UkpBTjhObEV6X2JSSjkxOEpLaXhJSE5MMV95OWp5R0VGS1JPdmxJcnFiV3NKR0xKaTFn?oc=5",
+      "reviewedAt": "2026-11-20T06:35:29+03:00"
+    },
+    "8a369b2d17a9b0f043": {
+      "url": "https://arxiv.org/abs/2611.23365",
+      "titleAr": "بحث يقترح مراقبًا مستقلًا لرصد السلوك غير المقصود للنماذج اللغوية",
+      "summaryAr": "تقترح الورقة دور مراقب منفصل من منظور الغائب الثالث، يُدرَّب على الإجابة عن أسئلة قابلة للتحقق حول سلوك النموذج المساعد. يذكر الملخص أن مراقبًا مدرّبًا على Qwen3.6-27B حقق متوسط AUROC قدره 0.907 عبر خمسة تقييمات رقابية، مقارنةً بـ0.864 لتدريب الصدق و0.828 لمراقبة النصوص و0.796 لمقاربات فك الترميز من التنشيطات. هذه أرقام يوردها الباحثون وليست تحققًا مستقلًا.",
+      "whyItMatters": "يعالج فجوة في تقييم الوكلاء: سؤال النموذج عن سلوكه لا يكفي إذا لم يكن مدرّبًا على الإبلاغ الدقيق؛ وقد يساعد وجود مراقب منفصل قابل للتحقق في كشف بعض الأنماط غير المرغوبة.",
+      "audience": "باحثو سلامة الذكاء الاصطناعي، مطورو الوكلاء، وفرق تقييم النماذج.",
+      "nextSteps": [
+        "اقرأ الورقة كاملة لفهم إعدادات التقييم وحدود المقارنة.",
+        "اختبر الفكرة على مهام ذات سجل سلوك ونتائج مرجعية يمكن التحقق منها.",
+        "استخدم المراقب كطبقة مساعدة إلى جانب السجلات والاختبارات المستقلة."
+      ],
+      "limitations": "المراجعة اقتصرت على ملخص arXiv؛ النتائج من خمسة تقييمات كما يصفها المؤلفون، ولم تُعَد التجارب بصورة مستقلة. وجود مراقب منفصل لا يضمن كشف كل سلوك خفي.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — Training Language Models for Introspective Oversight",
+          "url": "https://arxiv.org/abs/2611.23365"
+        }
+      ]
+    },
+    "b048edc1eac377680e": {
+      "url": "https://arxiv.org/abs/2611.23375",
+      "titleAr": "ورقة تبحث في كلفة الرموز وما ينجزه وكلاء البرمجة فعليًا",
+      "summaryAr": "تقترح الورقة إطارًا بحثيًا يشبّه عمل وكلاء البرمجة بالديناميكا الحرارية، ويفصل بين الرموز التي تقابل عملًا مفيدًا وتلك التي تمثل كلفة لا تنتج تغييرًا مقبولًا. وتتعامل مع مجموعة الاختبارات بوصفها مرشحًا يحكم على التعديلات، ثم تدرس دورات متكررة من التعديل والتراجع لقياس تشتت الكلفة. يذكر الملخص أن ما يسميه الباحثان «درجة حرارة البرمجيات» ارتفع مع درجة أخذ العينات للنموذج.",
+      "whyItMatters": "عدد الرموز وحده لا يوضح قيمة عمل وكيل البرمجة؛ ربط الكلفة بالتغييرات التي تجتاز الاختبارات قد يعطي صورة أفضل عن الكفاءة من قياس الاستهلاك الخام فقط.",
+      "audience": "مطورو وكلاء البرمجة، مهندسو البرمجيات، وفرق تقييم النماذج.",
+      "nextSteps": [
+        "اقرأ الورقة كاملة قبل استخدام مصطلحاتها كمقاييس إنتاجية.",
+        "قارن عدد الرموز لكل تغيير مقبول واجتاز الاختبارات في تجارب مضبوطة.",
+        "افصل بين كلفة الاستكشاف وكلفة التعديل الذي بقي في النسخة النهائية."
+      ],
+      "limitations": "المراجعة اقتصرت على الملخص؛ الإطار تشبيهي وبحثي وليس معيارًا صناعيًا معتمدًا. لا تكفي هذه النتائج وحدها لمقارنة نماذج أو مهام مختلفة.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — Where the Tokens Go: Heat, Entropy and Error in Agentic Coding",
+          "url": "https://arxiv.org/abs/2611.23375"
+        }
+      ]
+    },
+    "cd580215f9c64a6ed2": {
+      "url": "https://arxiv.org/abs/2611.23398",
+      "titleAr": "HardwareDx: نموذج رسومي لتشخيص أعطال عتاد مراكز البيانات",
+      "summaryAr": "تعرض الورقة نظام HardwareDx لتشخيص أعطال الأجهزة في مراكز البيانات باستخدام نموذج أساس رسومي، بهدف دعم منصات عتاد متعددة وتسريع ضم منتجات جديدة إلى منظومة التشخيص. ويذكر الملخص أن النظام نُشر على نطاق إنتاجي في Google وأن الباحثين رصدوا مكاسب كفاءة عبر معماريات حوسبة متنوعة، لكنه لا يعرض في الملخص أرقامًا تفصيلية لحجم تلك المكاسب.",
+      "whyItMatters": "موثوقية العتاد تؤثر في استمرارية تدريب النماذج وتشغيل الخدمات؛ وأدوات التشخيص التي تعمل عبر منصات مختلفة قد تقلل زمن اكتشاف الأعطال إذا أثبتت فعاليتها.",
+      "audience": "فرق تشغيل مراكز البيانات، مهندسو البنية التحتية للذكاء الاصطناعي، وباحثو النماذج الرسومية.",
+      "nextSteps": [
+        "راجع الورقة كاملة لمعرفة أنواع الأعطال والبيانات المستخدمة.",
+        "ابحث عن مقاييس الدقة وزمن التشخيص ومعدل الإنذارات الخاطئة.",
+        "قارن النتائج عبر أجيال مختلفة من العتاد قبل تعميم الاستنتاج."
+      ],
+      "limitations": "المراجعة اقتصرت على ملخص arXiv؛ ادعاء النشر الإنتاجي ومكاسب الكفاءة من وصف المؤلفين، ولا توجد في الملخص أرقام كمية تسمح بتقييم حجم الأثر.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — HardwareDx: A Foundational Graph Model System for Datacenter Machine Repairs",
+          "url": "https://arxiv.org/abs/2611.23398"
+        }
+      ]
+    },
+    "f7a3b0193b2bb179c7": {
+      "url": "https://arxiv.org/abs/2611.23456",
+      "titleAr": "VeriMath: إطار بشري الإشراف لتوليد أسئلة رياضيات متوافقة مع المنهج",
+      "summaryAr": "تقترح الورقة إطارًا لتوليد مسودات أسئلة رياضيات تراعي القسم الدراسي ومستوى الاستدلال المطلوب، بالاستناد إلى أسئلة مرجعية مشروحة. تمر المسودات بتحقق آلي متتابع وإصلاح موجّه قبل عرضها على خبير تربوي لمراجعتها. يركز العمل على جعل التوليد مضبوطًا وقابلًا للمراجعة بدل الاكتفاء بإنتاج سؤال لغوي يبدو صحيحًا.",
+      "whyItMatters": "توضح الفكرة أن جودة أسئلة التقييم لا تعتمد على صحة المعادلة فقط؛ بل تشمل ملاءمة المنهج ومستوى الصعوبة وإمكانية مراجعة المعلم.",
+      "audience": "المعلمون، مطورو تقنيات التعليم، وباحثو الذكاء الاصطناعي التعليمي.",
+      "nextSteps": [
+        "اختبر أي نظام مشابه على المنهج المحلي ومخرجات تعلم محددة.",
+        "قِس صحة الحل وملاءمة المستوى واتساق السؤال مع القسم الدراسي.",
+        "اجعل اعتماد المعلم شرطًا قبل استخدام السؤال في تقييم فعلي."
+      ],
+      "limitations": "المراجعة اقتصرت على الملخص؛ لا تثبت الورقة في هذا العرض نتائج صفية طويلة الأمد، ولا تعني أن التوليد الآلي يغني عن مراجعة المعلم أو يضمن خلو الأسئلة من الأخطاء.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — VeriMath: Human-in-the-Loop Generation and Verification of Curriculum-Aligned Mathematics Assessment Items",
+          "url": "https://arxiv.org/abs/2611.23456"
+        }
+      ]
+    },
+    "e7264247c8d50ed476": {
+      "url": "https://arxiv.org/abs/2611.23817",
+      "titleAr": "بحث يقترح تغذية وكلاء البرمجة بمقاييس التعقيد والتغطية أثناء التنفيذ",
+      "summaryAr": "تقترح الورقة إدخال ملاحظات آلية قصيرة إلى سياق وكيل البرمجة بعد كل دور يغيّر الشيفرة: تنبيه عند تجاوز دالة معدّلة حدًا للتعقيد الدوري، وتنبيه عندما لا تغطي الاختبارات أسطرًا تغيّرت. الهدف إتاحة فرصة للوكيل كي يعيد الهيكلة أو يضيف اختبارات قبل متابعة المهمة. ويذكر الملخص أن التقييم شمل ثلاثة معايير طويلة الأمد وأربعة نماذج.",
+      "whyItMatters": "اجتياز الاختبارات لا يكشف وحده تراكم التعقيد أو مناطق الشيفرة التي لم تُختبر؛ ويمكن لملاحظات القياس المبكرة أن تحسن قابلية الصيانة قبل أن تتوسع التغييرات.",
+      "audience": "مهندسو البرمجيات، مطورو وكلاء البرمجة، ومشرفو مراجعة الشيفرة.",
+      "nextSteps": [
+        "جرّب قياس التعقيد والتغطية على التغييرات الجديدة دون جعل المؤشر حكمًا آليًا نهائيًا.",
+        "اعرض التحذير للوكيل قبل دمج التغيير وأتح له اقتراح إعادة هيكلة.",
+        "راقب أثر ذلك على زمن المراجعة والعيوب والتغييرات التي تتطلب إعادة عمل."
+      ],
+      "limitations": "المراجعة اقتصرت على ملخص arXiv؛ النتائج تجريبية وفق إعدادات الورقة ولم تُعَد هنا. التعقيد والتغطية مؤشرات مساعدة ولا يثبتان صحة السلوك أو جودة التصميم وحدهما.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — Metrics-in-the-Loop: Complexity Feedback Reshapes Agent-Written Code",
+          "url": "https://arxiv.org/abs/2611.23817"
+        }
+      ]
+    },
+    "2fb42fa5fa3e9829b6": {
+      "url": "https://arxiv.org/abs/2611.23588",
+      "titleAr": "ARISE: ذاكرة تتطور من إخفاقات الوكلاء لتحسين الدقة وتقليل كلفة التشغيل",
+      "summaryAr": "تقترح الورقة بنية ذاكرة لوكلاء المؤسسات تتعلم من الإخفاقات دون تعديل أوزان النموذج أو أدواته أو منطق سير العمل. تُحفظ التصحيحات كذكريات صغيرة قابلة للاسترجاع ثم تُدمج في قواعد أوسع، ولا يُقبل تحديث القاعدة إلا إذا تحسنت الدقة على بيانات تحقق منفصلة. يورد الملخص مكاسب قدرها 10.9 نقطة مئوية على SOP-Bench و5.8 نقاط على tau²-bench لنسخة تستخدم نموذجًا معلّمًا، عبر 14 مجالًا و5 نماذج.",
+      "whyItMatters": "تقدم الورقة مسارًا لتحسين الوكلاء عبر ذاكرة قابلة للمراجعة والقياس بدل إعادة تدريب النموذج في كل مرة؛ لكن نجاح الفكرة يعتمد على جودة إسناد سبب الإخفاق ومنع ترسيخ تصحيح خاطئ.",
+      "audience": "مطورو الوكلاء، مهندسو منصات الذكاء الاصطناعي، وفرق أتمتة سير العمل.",
+      "nextSteps": [
+        "اقرأ تفاصيل آلية إسناد الإخفاقات وقبول قواعد الذاكرة.",
+        "اختبر الذاكرة على سير عمل غير حرج مع مجموعة تحقق منفصلة.",
+        "احتفظ بسجل للتعديلات وإمكانية التراجع عن قاعدة تدهور الأداء."
+      ],
+      "limitations": "المراجعة اقتصرت على ملخص arXiv؛ الأرقام من تجارب المؤلفين على مجموعات معيارية ولا تضمن مكاسب مماثلة في بيئة إنتاجية. استخدام نموذج معلّم قد يغير الكلفة الفعلية.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — ARISE: Practical Self-Evolving Memory for Accurate and Cost-Efficient Enterprise Agents",
+          "url": "https://arxiv.org/abs/2611.23588"
+        }
+      ]
+    },
+    "e2dca3baf6f62afaf1": {
+      "url": "https://arxiv.org/abs/2611.23678",
+      "titleAr": "ورقة تقترح سجلًا حاكمًا لتجارب التعلم الآلي التي ينفذها الوكلاء",
+      "summaryAr": "تقترح الورقة فصل التحكم في دورة التجربة عن النموذج اللغوي الذي يقترح التغييرات: تتولى طبقة تحكم مستقلة فحص نطاق الملفات المسموح بتعديلها، وتقرر الاحتفاظ بالتجربة أو رفضها، وتسجل كل محاولة في دفتر إضافي لا يمحو السجلات السابقة. ويعرض الملخص 1,445 تجربة عبر ست مهام، ويذكر أن تسجيل النجاحات فقط أخفى 43 من 50 محاولة في مقارنة مضادة، بينما احتفظ السجل الحاكم بكل المحاولات.",
+      "whyItMatters": "عند استخدام الوكلاء لتشغيل تجارب تعلم آلي، لا تكفي أفضل نتيجة رقمية؛ يلزم معرفة ما عُدّل، وما فشل، ولماذا قُبلت النتيجة، حتى تبقى التجارب قابلة لإعادة الإنتاج والمراجعة.",
+      "audience": "مهندسو تعلم الآلة، فرق أدوات البحث، ومطورو أنظمة الوكلاء.",
+      "nextSteps": [
+        "افصل صلاحية اقتراح التغيير عن صلاحية اعتماده وتثبيته.",
+        "سجل كل محاولة ناجحة وفاشلة مع الملفات والأدلة وقرار الاحتفاظ أو الرفض.",
+        "قِس معدل الأفعال المخالفة واكتمال مصدر البيانات وتكرار المقترحات الفاشلة."
+      ],
+      "limitations": "المراجعة اعتمدت على ملخص arXiv؛ الورقة عُرضت في ورشة غير أرشيفية، والنتائج على ست مهام بحثية. ينبغي مراجعة الكود وسجلات التجارب قبل اعتمادها معيارًا عامًا.",
+      "reviewedAt": "2026-11-20T20:44:11+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — Evaluating Governed LLM-Driven ML Experimentation: Lifecycle, Provenance, and Failure Metrics",
+          "url": "https://arxiv.org/abs/2611.23678"
+        }
+      ]
+    },
+    "f6f5282ad9e3c36bec": {
+      "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/",
+      "titleAr": "Signal تقيّد التقاط الشاشة للحد من وصول وكلاء الذكاء الاصطناعي إلى المحادثات",
+      "summaryAr": "أعلنت Signal في 20 نوفمبر 2026 أنها ستحد من التقاط محتوى الشاشة بواسطة بعض وكلاء أنظمة التشغيل: على iOS 27، وعلى إصدارات Android عندما تتمكن من اكتشاف محاولة مساعد ذكاء اصطناعي قراءة الشاشة. تقول المؤسسة إن البيانات الملتقطة قد تصبح متاحة لنظام الوكيل محليًا أو عبر خادم. وتوضح أن الحماية لا تغطي كل طرق الوصول إلى بيانات التطبيق، ولا يمكن تطبيقها حاليًا على macOS.",
+      "whyItMatters": "تشفير الرسائل لا يحل وحده مشكلة قراءة محتوى الشاشة بعد ظهوره على الجهاز. تبرز القصة حاجة المطورين إلى واجهات موثقة تسمح برفض وصول وكلاء النظام إلى بيانات التطبيقات الحساسة دون إضعاف وظائف التطبيق.",
+      "audience": "مستخدمو تطبيقات المراسلة المشفرة، ومطورو التطبيقات، ومهندسو أمن أنظمة التشغيل والخصوصية.",
+      "nextSteps": [
+        "راجع إعدادات Screen Security والحماية المتاحة في إصدار Signal ونظامك.",
+        "لا تفترض أن حظر لقطات الشاشة يغطي قراءة الملفات أو الإشعارات أو واجهات النظام الأخرى.",
+        "تابع توثيق Android وApple بشأن صلاحيات وكلاء النظام وواجهات منع الوصول.",
+        "عند تصميم تطبيق حساس، وثّق حدود الحماية لكل نظام تشغيل بدل تعميمها."
+      ],
+      "limitations": "هذا شرح مبني على بيان Signal الرسمي وتغطية TechCrunch؛ بعض الحماية تعتمد على قدرة التطبيق على اكتشاف محاولة الوصول، وتختلف بين توزيعات Android. تقول Signal إن الحماية لا تعالج كل طرق الوصول إلى البيانات، ولا تتوفر حاليًا على macOS. ادعاءات المخاطر هنا منسوبة إلى Signal وليست قياسًا مستقلًا لكل وكيل.",
+      "reviewedAt": "2026-11-22T23:47:26+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Signal — Signal is Serious About Protecting Your Privacy (20 Nov 2026)",
+          "url": "https://signal.org/blog/protecting-your-privacy/"
+        },
+        {
+          "title": "TechCrunch — Signal restricts mobile screenshots as it confronts AI surveillance (21 Nov 2026)",
+          "url": "https://techcrunch.com/2026/11/21/signal-restricts-mobile-screenshots-as-it-confronts-existential-threat-of-ai-surveillance/"
+        }
+      ]
+    },
+    "7ad44f990f0c53ef2e": {
+      "url": "https://openai.com/index/combatting-adversarial-distillation",
+      "titleAr": "OpenAI تعرض طبقات دفاع لمواجهة التقطير العدائي لقدرات النماذج",
+      "summaryAr": "تشرح OpenAI كيف يمكن للتقطير غير المصرح به نقل قدرات نموذج متقدم إلى نموذج آخر من دون نقل ضوابط السلامة نفسها. وتعرض الشركة دفاعات تجمع التدريب والتصنيفات وحماية آثار الاستدلال ورصد محاولات الاستخراج المنسقة. كما تقول الشركة إن اختبارًا داخليًا تكيفيًا خفّض متوسط نجاح استرجاع آثار الاستدلال من 54% إلى 0.2% بين إعدادين اختبرتهما.",
+      "whyItMatters": "التقطير تقنية مشروعة لبناء نماذج أصغر، لكن نقل قدرات حساسة من دون ضوابط مماثلة قد يخلق فجوة بين ما يستطيع النموذج فعله وما يُسمح له بتقديمه. هذا يربط حماية النماذج بأمن سلسلة التوريد والتقييم المستمر، لا بفلتر واحد.",
+      "audience": "باحثو النماذج، ومهندسو التعلم الآلي، وفرق السلامة والحوكمة.",
+      "nextSteps": [
+        "افصل في تقييمك بين التقطير المصرح به ومحاولات استخراج القدرات دون إذن.",
+        "راجع ما إذا كانت اختبارات الحماية تقيس المخرجات الظاهرة وآثار الاستدلال وأدوات الوكيل كلًا على حدة.",
+        "تعامل مع الأرقام الداخلية بوصفها نتائج اختبار الشركة إلى أن تتوفر إعادة تقييم مستقلة."
+      ],
+      "limitations": "الأرقام ونتائج التقييم الواردة من OpenAI نفسها، وليست دراسة مستقلة منشورة أو مقارنة شاملة بكل النماذج. لا تعني نتيجة الاختبار أن استخراج القدرات أصبح مستحيلًا.",
+      "reviewedAt": "2026-11-22T06:07:59.456+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "OpenAI — Combatting adversarial distillation",
+          "url": "https://openai.com/index/combatting-adversarial-distillation/"
+        }
+      ]
+    },
+    "f1bb42fd1c541aea28": {
+      "url": "https://www.bbc.co.uk/news/articles/c6pqr2g7w059o?at_medium=RSS&at_campaign=rss",
+      "titleAr": "موظف في Anthropic يقول إن Claude ساعده في صياغة برهان لفرضية ريمان",
+      "summaryAr": "نقلت Associated Press أن موظفًا في Anthropic أعلن أنه استخدم Claude للمساعدة في بناء برهان لفرضية ريمان، ونشر العمل بصيغة Lean تضم ملايين الأسطر. قال صاحب الادعاء إنه لم يستوعب كل الرياضيات بعد، وأوضح رئيس معهد كلاي أن التقييم والفهم المستقلين سيستغرقان وقتًا. ظل المعهد يصنف المسألة «غير محلولة» عند مراجعة صفحته.",
+      "whyItMatters": "إذا صمد البرهان أمام مراجعة رياضية مستقلة فسيكون تطورًا علميًا استثنائيًا، لكنه يوضح أيضًا الفرق بين إنتاج مخرجات قابلة للتحقق آليًا وبين امتلاك المجتمع الرياضي فهمًا كاملًا للبرهان.",
+      "audience": "طلاب الرياضيات وعلوم الحاسب، وباحثو الذكاء الاصطناعي، ومهندسو التحقق الصوري.",
+      "nextSteps": [
+        "تابع صفحة معهد كلاي وأي مراجعة رياضية منشورة بدل اعتماد إعلان صاحبه وحده.",
+        "افصل بين تحقق Lean من خطوات مكتوبة وبين تقييم صحة الصياغة الرياضية وسلامة الافتراضات.",
+        "راقب نشر شرح قابل للفهم ومراجعة مستقلة قبل وصف المسألة بأنها حُلّت."
+      ],
+      "limitations": "الخبر ينقل ادعاء الموظف ولا يثبت قبول البرهان. معهد كلاي ظل يضع الفرضية ضمن المسائل غير المحلولة وقت المراجعة، وصرّح بأن رحلة الفهم والتقييم ستكون طويلة.",
+      "reviewedAt": "2026-11-22T06:07:59.456+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Associated Press — Anthropic worker claims to have solved the Riemann Hypothesis",
+          "url": "https://apnews.com/article/4fe8b69a891f160f9e7f0c85af8c55c8"
+        },
+        {
+          "title": "Clay Mathematics Institute — Riemann Hypothesis",
+          "url": "https://www.claymath.org/millennium/riemann-hypothesis/"
+        }
+      ]
+    },
+    "0c359abaa9f0b87d93": {
+      "url": "https://news.google.com/rss/articles/CBMixgJBVV95cUxORm82UHpEX0dQQ0J4UWc3ZHRpQVNpaVRJZnFuU3A3OTlXbm1fRmwyX0F1RU11a2xwcWNrX1hRYWJWSFZZVTI5aGdla3RVLUNhM01rXzFsY3pDTjdhXzcxcFBuN2MtZHJGeE1ZTGdiVFhpVmhQczJjbU03OTEwSjJGbjFTT0hNellQNmc5dTFyUC1MN0pZazhpVWZDdTlhUmlicEQwcDM0SEtnQ19xOEV3ZmhDU2FfVS0zX3NsNUVvQnZHX3dmNHdJbE5BT1FpWWpVNXpKdEwxR3Y0d3FUSktlTVlCV053WmtIQWlNZ1pNODV2RnBJdld4cWprMGdxcGUxZ2RJRFdoR0h5WVhTYUVYZzRINkxEeFpWZUpHNmNoUXFuM1ZSWGpxZ0ZCbUcweGF0cGVMaEJvTXhaRGN3eHg5ZDIyWjZqQQ?oc=5",
+      "titleAr": "وزارة الاتصالات تطلق برنامج CODE AI Catalyst لدعم 280 شركة ومشروعًا ناشئًا في الذكاء الاصطناعي",
+      "summaryAr": "أعلنت وكالة الأنباء السعودية في 18 نوفمبر 2026 إطلاق مركز ريادة الأعمال الرقمية CODE، التابع لوزارة الاتصالات وتقنية المعلومات، برنامج CODE AI Catalyst لمدة أربعة أشهر. يستهدف البرنامج 280 شركة ومشروعًا رياديًا، ويعرض رحلة تشمل الإرشاد المتخصص وورش العمل والدعم التقني والأدوات الرقمية وفرص التواصل مع الخبراء والمستثمرين والشركاء، لمساعدة المشاركين على الانتقال من مرحلة المنتج الأولي القابل للتطبيق إلى دخول السوق.",
+      "whyItMatters": "البرنامج يركز على جاهزية المنتج والسوق وبناء شبكة علاقات للشركات الناشئة السعودية في الذكاء الاصطناعي. وهو إعلان عن مسار دعم، لا إعلان عن تمويل مضمون أو نتائج سوقية محققة.",
+      "audience": "مؤسسو الشركات الناشئة السعودية، وطلاب التقنية، والمطورون الذين لديهم منتجات أولية في الذكاء الاصطناعي.",
+      "nextSteps": [
+        "راجع شروط الأهلية ومواعيد التسجيل في صفحة CODE الرسمية قبل التقديم.",
+        "جهّز وصفًا واضحًا للمشكلة والعملاء والمنتج الأولي ومؤشرات الاستخدام.",
+        "تحقق من متطلبات الملكية الفكرية والبيانات قبل مشاركة مواد المشروع.",
+        "قيّم ملاءمة الإرشاد والدعم التقني والاتصال بالمستثمرين لمرحلة مشروعك."
+      ],
+      "limitations": "بيان SPA يصف أهداف البرنامج والخدمات المعلنة، ولا يضمن قبول جميع المتقدمين أو تمويلهم أو وصولهم إلى السوق. تفاصيل الأهلية والاختيار والالتزامات العملية يجب تأكيدها من صفحة التسجيل الرسمية.",
+      "reviewedAt": "2026-11-22T23:47:26+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "وكالة الأنباء السعودية — وزارة الاتصالات تطلق برنامج CODE AI Catalyst (18 نوفمبر 2026)",
+          "url": "https://spa.gov.sa/ar/w2730467"
+        },
+        {
+          "title": "Saudi Press Agency — MCIT Launches CODE AI Catalyst Program (18 November 2026)",
+          "url": "https://spa.gov.sa/en/N2730548"
+        }
+      ]
+    },
+    "199e518c255e6d239a": {
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRXQ5VnNBVjViT0hleUx0UFBnOGJGamRHa3B0UnUwWVIxLXBhUG9icjJpVzVqWFJ1VFR3cjF1WnFIRzJzSE9fUHBXb2hPRmlCZ1g1RkpLbGd3VlRTeVVzM3dhUDBNUDlDU0lzcDVEY2p5YldHRVRzNjd6WU91cVBSSHlRNGxkZF8xRjBfYjdzcXlvaFplOC1HUzl4YWhJRGJaZFdpd1NzNVJvakRvalNrWjlmV1loWG93bk4xQVFoSzFtUQ?oc=5",
+      "titleAr": "StepSecurity تجمع 20 مليون دولار لتوسيع حماية بيئات تطوير البرمجيات ووكلاء الذكاء الاصطناعي",
+      "summaryAr": "أعلنت StepSecurity جولة Series A بقيمة 20 مليون دولار بقيادة Elephant لتوسيع حماية أجهزة المطورين وتنزيل الحزم وخطوط CI/CD وبيئات الوكلاء. وتقول الشركة إن أكثر من 20 ألف مشروع مفتوح المصدر يستخدم Harden-Runner المجتمعي، الذي يراقب العمليات والاتصالات الشبكية وتغييرات الملفات أثناء البناء.",
+      "whyItMatters": "مع اعتماد الوكلاء على تنزيل الحزم وتشغيل أدوات في بيئات التطوير، تصبح محطة العمل وخط البناء جزءًا من سطح المخاطر. مراقبة سلوك الاعتمادات والاتصالات أثناء CI/CD قد تكشف نشاطًا غير متوقع قبل وصوله إلى الإنتاج.",
+      "audience": "مطورو البرمجيات، ومسؤولو DevOps وCI/CD، وفرق أمن سلسلة توريد البرمجيات.",
+      "nextSteps": [
+        "راجع صلاحيات الشبكة والأسرار التي تتاح لمهام CI/CD في مشاريعك.",
+        "افحص أدوات الحماية على مستودع تجريبي قبل تعميم سياسات الحظر.",
+        "قارن ادعاءات التغطية التي تنشرها الشركة بنتائج مستقلة وتجربة تناسب بيئتك."
+      ],
+      "limitations": "قيمة التمويل وأرقام التبني ومؤشرات النمو صادرة عن StepSecurity نفسها. الإعلان لا يثبت وحده فاعلية المنتج في كل بيئة أو أن كل مخاطر الوكلاء أصبحت مغطاة.",
+      "reviewedAt": "2026-11-22T06:07:59.456+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "StepSecurity — Protecting where software gets built: $20M Series A",
+          "url": "https://www.stepsecurity.io/blog/stepsecurity-20-million-series-a"
+        }
+      ]
+    },
+    "67c713471b464c7eae": {
+      "url": "https://arxiv.org/abs/2611.23322",
+      "titleAr": "ورقة بحثية: التكافل بين البشر والذكاء الاصطناعي لا يضمن توازنًا مستقرًا مع تفاوت القدرات",
+      "summaryAr": "تقدم ورقة على arXiv نموذجًا نظريًا قائمًا على نظرية الألعاب للتفاوض بين البشر والذكاء الاصطناعي. يجادل المؤلف بأن الاعتماد المتبادل لا يكفي وحده لضمان بقاء البشر بالمستوى نفسه من الرفاه؛ إذ يعتمد ذلك على امتلاكهم نفوذًا تفاوضيًا أو على تحقق المواءمة. الورقة منشورة كنسخة أولية من 35 صفحة.",
+      "whyItMatters": "تختبر الورقة افتراضًا شائعًا في نقاش مستقبل الذكاء الاصطناعي: أن احتياج الطرفين لبعضهما سيحافظ تلقائيًا على علاقة متوازنة. أهميتها أنها تجعل القوة التفاوضية والمواءمة افتراضين صريحين يمكن مناقشتهما بدل الاكتفاء بتشبيه «التكافل».",
+      "audience": "طلاب وباحثو الذكاء الاصطناعي، والاقتصاد، ونظرية الألعاب، وحوكمة التقنية.",
+      "nextSteps": [
+        "ابدأ بقراءة الفرضيات وتعريف الرفاه ونقطة فشل التفاوض في النموذج.",
+        "ميّز نتائج النموذج النظري عن التنبؤات التجريبية بشأن أنظمة مستقبلية.",
+        "قارن الاستنتاجات بأبحاث المواءمة والحوافز المؤسسية بدل تعميمها من ملخص واحد."
+      ],
+      "limitations": "المراجعة هنا للملخص وسجل arXiv فقط، وليس للنص الكامل أو إعادة إنتاج النموذج. النتيجة مشروطة بافتراضات رياضية محددة ولا تمثل إجماعًا علميًا أو تنبؤًا مثبتًا.",
+      "reviewedAt": "2026-11-22T06:07:59.456+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — Human-AI Mutualism Is Unstable under Capability Asymmetry",
+          "url": "https://arxiv.org/abs/2611.23322"
+        }
+      ]
+    },
+    "52d999e573eecf3812": {
+      "url": "https://contextgeneric.dev/blog/v0.8.0-release/",
+      "titleAr": "Context-Generic Programming 0.8 يضيف cargo-cgp ومساحات أسماء لتبسيط تطوير Rust",
+      "summaryAr": "يقدم إصدار CGP 0.8 أداة cargo-cgp لشرح أخطاء ربط المكونات بلغة أقرب إلى الشيفرة التي كتبها المطور، ويضيف namespaces لتجميع اختيارات المكونات في إعداد واحد، مع توثيق أوسع ومساندة لأدوات الوكلاء. يزيل الإصدار نظام presets السابق، لذلك يتطلب الانتقال من 0.7 تعديلات واستيرادات صريحة.",
+      "whyItMatters": "المشروع يحاول تقليل كلفة فهم أخطاء الماكرو والأنواع المجردة في Rust، ويجعل إعداد التطبيقات الكبيرة أكثر تنظيمًا. لكنه يظل إطارًا متخصصًا؛ القيمة تظهر لمن يستخدم نموذج CGP فعلًا لا لكل مشروع Rust.",
+      "audience": "مطورو Rust، ومهندسو المكتبات، ومن يبنون أنظمة بمكونات قابلة للاستبدال وقت الترجمة.",
+      "nextSteps": [
+        "ابدأ بدليل الترقية من 0.7 إلى 0.8 قبل تحديث مشروع قائم.",
+        "جرّب cargo cgp check على مثال صغير لمعرفة أنواع الأخطاء التي يعيد صياغتها.",
+        "استخدم namespaces تدريجيًا في موضع واحد وقارن وضوح إعداد المكونات قبل وبعد."
+      ],
+      "limitations": "المصدر تدوينة المؤلف وتوثيق المشروع، لا تقييم مستقل. أداة cargo-cgp تحتاج Rust 1.96 أو أحدث وتستخدم nightly مخصصًا للفحوص، بينما مكتبة CGP نفسها تعمل على stable Rust. الترقية تتضمن تغييرات كاسرة للتوافق.",
+      "reviewedAt": "2026-11-22T06:07:59.456+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "CGP — v0.8.0: cargo-cgp, documentation, and namespaces",
+          "url": "https://contextgeneric.dev/blog/v0.8.0-release/"
+        }
+      ]
+    },
+    "26c5ca669b14170471": {
+      "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/",
+      "titleAr": "OpenRouter تستبعد ثلاثة مزوّدين وتزيل 125 نقطة نهاية من أهلية الاحتفاظ الصفري بعد تحقيقات في بيانات الاستدلال",
+      "summaryAr": "في 22 نوفمبر 2026، قالت OpenRouter إن باحثين أبلغوا عن حالات اختراق أو عدم التزام بسياسات معالجة البيانات لدى بعض مزوّدي الاستدلال. وذكرت أن الاختبارات لم تُظهر اختراقًا أو وصولًا غير مصرح به إلى OpenRouter نفسها. قالت الشركة إنها أخرجت ثلاثة مزوّدين من المنصة، وأزالت 125 نقطة نهاية من أهلية Zero Data Retention، شملت حالات احترازية، وأخطرت العملاء المحتمل تأثرهم. كما أعلنت فحص مسارات الشبكة والتمرير إلى أطراف ثالثة قبل إعادة الأهلية.",
+      "whyItMatters": "توضح الواقعة أن وعد الخصوصية في طبقة التوجيه لا يكفي وحده إذا مر الطلب عبر مزوّدين أو بائعين وسيطين. يجب تقييم سلسلة المعالجة الفعلية وسياسة كل طرف، لا الاعتماد على وسم ZDR منفردًا. وتفصل القصة بين ما قالته OpenRouter عن سلامة خدمتها وبين تقارير حوادث لدى مزوّدين آخرين.",
+      "audience": "مطورو تطبيقات الذكاء الاصطناعي، وفرق الأمن والخصوصية، والمؤسسات التي ترسل شيفرة أو بيانات عملاء إلى واجهات الاستدلال.",
+      "nextSteps": [
+        "إذا وصلك إخطار من مزوّد، طابق النموذج والـendpoint وفترة الاستخدام مع نطاق الإخطار واتبع إرشاداته بشأن الأسرار المتأثرة.",
+        "تجنب إرسال مفاتيح API أو بيانات العملاء أو الشيفرة السرية إلى مسارات لا تعرف مزوّدها الفعلي.",
+        "عند استخدام وسيط توجيه، اختر المزوّد والـendpoint بوضوح وراجع شروط الاحتفاظ لكل طرف؛ لا تعامل وسم ZDR وحده كدليل تدقيق.",
+        "سجّل المزوّد والنموذج والـendpoint وسياسة البيانات وتاريخ تغييرها لتسهيل المراجعة."
+      ],
+      "limitations": "بيان OpenRouter يعرض نتائج تحقيق الشركة ولا يمثل تدقيقًا مستقلًا شاملًا؛ وقد قالت الشركة إن الاختبارات لم تُظهر اختراقًا لخدمتها نفسها. تقرير Dragos يعتمد على canary tokens واختبارات بحثية ولا يحصي كل طلبات السوق. تقارير بعض المزوّدين أولية ونطاقاتها مختلفة، وبعض الأطراف لم تنشر إفصاحًا عامًا. إزالة 125 نقطة نهاية من أهلية ZDR لا تعني بالضرورة إيقاف الخدمة، وشملت الإزالة إجراءات احترازية؛ ولم يُعلن إجمالي موحد للطلبات أو العملاء المتأثرين.",
+      "reviewedAt": "2026-11-22T18:41:12+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "OpenRouter — Data Processing Incidents on Inference Providers",
+          "url": "https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/"
+        },
+        {
+          "title": "Dragos — Three breaches, endless leaks: Your AI supply chain needs canaries",
+          "url": "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens"
+        },
+        {
+          "title": "Novita — Privacy Notice Regarding MiniMax Requests on Novita",
+          "url": "https://novita.ai/blog/minimax-requests-privacy-notice/"
+        },
+        {
+          "title": "Phala — Phala November Preliminary Incident Report",
+          "url": "https://phala.com/posts/phala-november-preliminary-incident-report"
+        },
+        {
+          "title": "Together AI — Security event: Prompt leakage for requests in June and July of 2026",
+          "url": "https://www.together.ai/blog/security-event-prompt-leakage-for-requests-in-june-and-july-of-2026"
+        }
+      ]
+    },
+    "47b2738e2872fd88c1": {
+      "url": "https://techcrunch.com/2026/11/22/why-data-centers-are-at-the-center-of-the-big-tech-backlash/",
+      "titleAr": "اعتراضات مراكز البيانات تتصاعد مع توسع البنية الحاسوبية للذكاء الاصطناعي",
+      "summaryAr": "في مقابلة نشرها TechCrunch في 22 نوفمبر 2026 حول كتاب Hyperscale، عرض الصحفي Paris Marx مخاوف من توسع مراكز البيانات فائقة الحجم، وربطها بضغوط محلية محتملة على الكهرباء والمياه والضوضاء. استشهد بأمثلة من تشيلي وأيرلندا وولاية أوريغون. هذه وجهة نظر الضيف وأمثلة أوردها في المقابلة، وليست تدقيقًا هندسيًا موحدًا.",
+      "whyItMatters": "توسع نماذج الذكاء الاصطناعي يعتمد على بنية مادية تستهلك الطاقة والتبريد والمساحة. تقييم المشاريع لا ينبغي أن يقتصر على سرعة الحوسبة أو كلفة GPU؛ بل يحتاج شفافية محلية حول استهلاك الموارد والأثر على المجتمعات.",
+      "audience": "مهندسو البنية التحتية السحابية، وفرق الاستدامة، ومخططو الطاقة والمياه، وصناع السياسات والمجتمعات القريبة من مراكز البيانات.",
+      "nextSteps": [
+        "اطلب بيانات الاستهلاك المحلي للكهرباء والمياه بدل الاكتفاء بمتوسطات وطنية.",
+        "قارن أنظمة التبريد مع أثرها على استهلاك الماء والطاقة في الموقع نفسه.",
+        "افصل بين تصريحات الشركات وأبحاث القياس المستقل عند تقييم أثر المنشأة.",
+        "تابع الإفصاح عن مصادر الطاقة والضغط على الشبكة وخطط إدارة المياه."
+      ],
+      "limitations": "المصدر مقابلة صحفية مع مؤلف كتاب، وتتضمن تقييمات وآراء وأمثلة من مواقع محددة. لا تمثل الأرقام والأمثلة جردًا عالميًا أو تدقيقًا مستقلًا لكل مركز بيانات، وقد تختلف الآثار حسب المناخ والتقنية ومزيج الطاقة والتبريد.",
+      "reviewedAt": "2026-11-22T23:47:26+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "TechCrunch — Why data centers are at the center of the Big Tech backlash (22 Nov 2026)",
+          "url": "https://techcrunch.com/2026/11/22/why-data-centers-are-at-the-center-of-the-big-tech-backlash/"
+        }
+      ]
+    },
+    "00cf06b3a862cb0571": {
+      "url": "https://news.google.com/rss/articles/CBMikARBVV95cUxQaXdPWkNpNVJmeExFdWs4aGEzVi00MG5odjVrRVIyeWE5cU5xT2NwckU2OE5Rd2N6c2ZBNjVXUHVQMWZRdDBhOXVLclZlcUIxUmNOSnFOMmF6aWtqM1dFMkQ5MWVDeFdMdXZNdVdUT3BkT045Q2VDTEdNeXRKaG9iMlVIV3lPXzZaV2s1R0FReTBIR2oxbWpVYVdTdGJ3QlR4ZGk3TGNJa2twUlFIVTJtcnJ6WmhndGNnaUVVSnFpbDNIdlRCeTdSNTBrd0xORlRWZTJwb3NwZ1RkM01uMndGS1FBLTdkVlpkREFzSGNMYXpYQTJHOHNnZGl3UklEbTBnUUQyaEd0aDBvS0VtWko4ZW5hOUdrbGE3bHQ4RmFqS3phalFCS0lmS2VYZF9zN2pISDU5Uk9MbUk4U0M2Tnd1TlYyVHBXZEU4d0ZkXzZqdy1lRkZNalVMYUd1cU1jczNZdmJZX1NpQTA3MUNSRXNSZ25DWE5aU2RCTEpwamxFWmREZnlUNnVCRGJpaWw4bFZmaFVNYkwtY3VhVnA5dHlmWHNvbVo4aWtZZ05EbjF0aTZ3eGZqME5xSDRrRk1FZWJod01PUDNEcXB1N0JFYmxUcG9MVTNtZVlMMG9nU0JyYnJsSzdxN2prNktMLS1CVFRXQW1sbVN3QzBXdnVMS0lBOHVvUjFRdm9Oc2hMOGdGUjHSAZAEQVVfeXFMUGl3T1pDaTVSZnhMRXVrOGhhM1YtNDBuaHY1a0VSMnlhOXFOcU9jcHJFNjhOUXdjenNmQTY1V1B1UDFmUXQwYTl1S3JWZXFCMVJjTkpxTjJhemlrajNXRTJEOTFlQ3hXTHV2TXVXVE9wZE9OOUNlQ0xHTXl0SmhvYjJVSFd5T182WldrNUdBUXkwSEdqMW1qVWFXU3Rid0JUeGRpN0xjSWtrcFJRSFUybXJyelpoZ3RjZ2lFVUpxaWwzSHZUQnk3UjUwa3dMTkZUVmUycG9zcGdUZDNNbjJ3RktRQS03ZFZaZERBc0hjTGF6WEEyRzhzZ2Rpd1JJRG0wZ1FEMmhHdGgwb0tFbVpKOGVuYTlHa2xhN2x0OEZhakt6YWpRQktJZktlWGRfczdqSEg1OVJPTG1JOFNDNk53dU5WMlRwV2RFOHdGZF82anctZUZGTWpVTGFHdXFNY3MzWXZiWV9TaUEwNzFDUkVzUmduQ1hOWlNkQkxKcGpsRVpkRGZ5VDZ1QkRiaWlsOGxWZmhVTWJMLWN1YVZwOXR5Zlhzb21aOGlrWWdORG4xdGk2d3hmajBOcUg0a0ZNRWViaHdNT1AzRHFwdTdCRWJsVHBvTFUzbWVZTDBvZ1NCcmJybEs3cTdqazZLTC0tQlRUV0FtbG1Td0MwV3Z1TEtJQTh1b1IxUXZvTnNoTDhnRlIx?oc=5",
+      "titleAr": "Nothing تحدد 8 ديسمبر 2026 موعدًا للكشف عن منتجها الأول المخصص للذكاء الاصطناعي",
+      "summaryAr": "أفادت Gadgets360 في 20 نوفمبر 2026 أن Nothing حددت 8 ديسمبر موعدًا لإطلاق منتج جديد، مستندة إلى منشور رسمي للشركة على X. وكانت Nothing قد وصفت منتجها الأول المعتمد على الذكاء الاصطناعي بأنه أداة إنتاجية بلا شاشة وليست مجرد تطبيق، وفق تصريح سابق للرئيس التنفيذي Carl Pei نقلته TechCrunch. لم تكشف الشركة حتى الآن الاسم أو السعر أو المواصفات أو الوظائف النهائية.",
+      "whyItMatters": "القصة تشير إلى تجربة جديدة في أجهزة الذكاء الاصطناعي المتخصصة، لكنها لا تثبت أن الجهاز سيقدم فائدة تتجاوز الهاتف أو السماعات. القيمة ستعتمد على الوظائف الفعلية والخصوصية والاتصال والتكلفة وسهولة الاستخدام.",
+      "audience": "مصممو الأجهزة، ومطورو المنتجات، والمهتمون بواجهات وأجهزة الذكاء الاصطناعي الاستهلاكية.",
+      "nextSteps": [
+        "انتظر الإعلان الرسمي قبل الحكم على المنتج أو مقارنته بأجهزة أخرى.",
+        "تحقق عند الإطلاق من الوظائف الفعلية والسعر والتوافر في الأسواق.",
+        "راجع ما إذا كانت المعالجة محلية أم سحابية وما البيانات التي يجمعها الجهاز.",
+        "قارن فائدته بتطبيقات الهاتف والأجهزة الموجودة بدل الاكتفاء بوصف AI-native."
+      ],
+      "limitations": "Gadgets360 نقل موعد 8 ديسمبر عن منشور Nothing الرسمي، بينما TechCrunch نقل وصف Carl Pei السابق للمنتج. رابط منشور X المباشر أعاد 403 أثناء المراجعة؛ لذلك لا تتوفر مواصفات مستقلة مؤكدة. لا ينبغي التعامل مع التسريبات أو توقعات الشكل والوظائف على أنها حقائق.",
+      "reviewedAt": "2026-11-22T23:47:26+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Gadgets360 — Nothing’s First Screenless AI Device Launches December 8 (20 Nov 2026)",
+          "url": "https://www.gadgets360.com/mobiles/news/nothing-launch-date-teaser-design-specifications-12354447"
+        },
+        {
+          "title": "TechCrunch — Nothing CEO says company’s mysterious AI-first device is dropping next month (4 Nov 2026)",
+          "url": "https://techcrunch.com/2026/11/04/nothing-ceo-says-companys-mysterious-ai-first-device-is-dropping-next-month/"
+        },
+        {
+          "title": "Nothing — official X post announcing 8 December (direct access returned 403)",
+          "url": "https://x.com/nothing/status/2123724078435520980"
+        }
+      ]
     }
   }
 }
