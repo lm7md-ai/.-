@@ -17,6 +17,16 @@ def news(url, desc="short", pts=0):
 
 
 class TestFeed(unittest.TestCase):
+    def test_restricted_requests_check_the_destination(self):
+        articles = mod.ARTICLE_REDIRECTS
+        self.assertTrue(articles.accepts("https://blog.python.org/news"))
+        self.assertFalse(articles.accepts("https://www.example.org/news"))
+        self.assertFalse(articles.accepts("http://blog.python.org/news"))
+
+        github = mod.GITHUB_REDIRECTS
+        self.assertTrue(github.accepts("https://api.github.com/repos/example/project"))
+        self.assertFalse(github.accepts("https://github.com/example/project"))
+
     def test_url_cleaning_removes_tracking(self):
         self.assertEqual(mod.canonical("https://example.com/news?utm_source=a&id=5#top"),
                          "https://example.com/news?id=5")
