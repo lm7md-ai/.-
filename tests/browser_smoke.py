@@ -55,6 +55,48 @@ def audit(page,name,results):
           return {passes:result.passes.length,violations:result.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)}))};
         }""")
 
+def check_delayed_data(context, base):
+    page=context.new_page()
+    held={"library":[], "editorial":[]}
+    page.route("**/data/library.json",lambda route:held["library"].append(route))
+    page.route("**/data/editorial.json",lambda route:held["editorial"].append(route))
+    try:
+        page.goto(base,wait_until="domcontentloaded")
+        expect(page.locator(".article-card").first).to_be_visible()
+
+        page.locator("#global-search").click()
+        page.locator('[data-search-type="فرصة سعودية"]').click()
+        page.locator("#site-query").fill("Telethon")
+        expect(page.locator("#site-search-results a").first).to_contain_text("فرصة سعودية")
+        page.keyboard.press("Escape")
+        expect(page.locator("#search-dialog")).not_to_be_visible()
+
+        data_folder=ROOT/"site/data"
+        items=json.loads((data_folder/"feed.json").read_text(encoding="utf8"))["items"]
+        indexed=json.loads((data_folder/"editorial-index.json").read_text(encoding="utf8"))["items"]
+        reviewed=next(item for item in items if item["kind"]=="news" and indexed.get(item["id"],{}).get("url")==item["url"])
+        page.evaluate("id => location.hash = 'item=' + encodeURIComponent(id)",reviewed["id"])
+        expect(page.locator("#detailTitle")).to_be_visible()
+        expect(page.get_by_role("link",name="اقرأ الخبر من المصدر")).to_be_visible()
+        expect(page.locator("#news-editorial")).to_contain_text("جارٍ تحميل الشرح المخصص")
+        page.locator("#closeDetail").click()
+
+        page.locator('[data-nav="ideas"]').click()
+        expect(page.locator("#sectionTitle")).to_have_text("أفكار للمشاريع")
+        expect(page.locator("#feedGrid")).to_contain_text("جارٍ تحميل الدراسات")
+        held["editorial"].pop().continue_()
+        expect(page.locator(".article-card").first).to_be_visible()
+
+        page.locator('[data-nav="library"]').click()
+        expect(page.locator("#feedGrid")).to_contain_text("جارٍ تحميل المكتبة")
+        held["library"].pop().continue_()
+        expect(page.locator(".article-card").first).to_be_visible()
+    finally:
+        for routes in held.values():
+            for route in routes:
+                route.abort()
+        page.close()
+
 def run():
     base=os.getenv("NABD_BROWSER_URL")
     server=None
@@ -104,7 +146,7 @@ def run():
             page.locator(f'[data-nav="{section}"]').click()
             expect(page.locator(f'[data-nav="{section}"]')).to_have_attribute('aria-current','page')
             if section!="saved":
-                assert page.locator(".article-card").count()>0, section
+                expect(page.locator(".article-card").first).to_be_visible()
         first=page.locator(".title-open").first
         first.focus()
         page.keyboard.press("Enter")
@@ -272,6 +314,7 @@ def run():
             page.route("**/data/feed.json",lambda route:route.fulfill(json={"items":stories}))
             page.goto(base)
             expect(page.locator("#edition-lead h2")).to_have_text("إصدار جديد لأداة برمجية")
+            check_delayed_data(context,base)
         assert not errors,errors
         print(json.dumps(results,ensure_ascii=False))
         browser.close()

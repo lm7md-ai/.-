@@ -421,7 +421,7 @@ function renderHealth() {
 }
 async function update() {
   try{
-    const response=await fetch('../data/opportunities.json',{cache:'no-cache'});
+    const response=await fetch('../data/opportunities.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)});
     if(!response.ok)throw Error(response.status);
     const data=await response.json();
     if(data.schemaVersion!==1||!Array.isArray(data.items))throw Error('schema');
