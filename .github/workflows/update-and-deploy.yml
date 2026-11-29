@@ -7,6 +7,12 @@ on:
     # Every three hours (UTC). Local Saudi Arabia time: 03:17, 06:17, ...
     - cron: '17 */3 * * *'
   workflow_dispatch:
+    inputs:
+      refresh_feed:
+        description: 'Refresh public RSS and GitHub feeds before deploying'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -36,11 +42,18 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
 
-      - name: Validate editorial content
-        run: python scripts/editorial.py validate
+      - name: Validate editorial content and inbox
+        run: |
+          python scripts/editorial.py validate
+          python scripts/editorial.py validate-inbox
 
       - name: Check opportunity data and browser scripts
         run: |
@@ -48,7 +61,8 @@ jobs:
           node --test tests/opportunities.test.mjs
           find site -type f \( -name '*.js' -o -name '*.mjs' \) -exec node --check {} \;
 
-      - name: Refresh public feeds
+      - name: Refresh public feeds (scheduled or manual dispatch only)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_feed != false)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_feed.py
@@ -57,6 +71,11 @@ jobs:
         if: github.event_name != 'push'
         run: python scripts/opportunities.py refresh
 
+      - name: Import queued editorial inbox batches
+        run: |
+          python scripts/editorial.py import-inbox
+          python scripts/editorial.py validate
+
       - name: Preserve source snapshots and editorial updates
         run: |
           git config user.name 'github-actions[bot]'
@@ -64,7 +83,7 @@ jobs:
           for attempt in 1 2 3; do
             python scripts/opportunities.py build
             python scripts/editorial.py index
-            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json
+            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming
             if ! git diff --cached --quiet; then
               git commit -m 'data: refresh Nabdh news and Saudi opportunity snapshots'
             fi
