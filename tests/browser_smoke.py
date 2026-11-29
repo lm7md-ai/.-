@@ -69,6 +69,7 @@ def check_delayed_data(context, base):
         page.locator("#site-query").fill("Telethon")
         expect(page.locator("#site-search-results a").first).to_contain_text("فرصة سعودية")
         page.keyboard.press("Escape")
+        expect(page.locator("#search-dialog")).not_to_be_visible()
 
         data_folder=ROOT/"site/data"
         items=json.loads((data_folder/"feed.json").read_text(encoding="utf8"))["items"]

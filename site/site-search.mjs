@@ -86,6 +86,11 @@ for(const control of dialog.querySelectorAll('[data-search-type]')){
   });
 }
 dialog.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){
+    event.preventDefault();
+    dialog.close();
+    return;
+  }
   if(!['ArrowDown','ArrowUp'].includes(event.key))return;
   const links=[...$('site-search-results').querySelectorAll('a')];
   if(!links.length)return;
