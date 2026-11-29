@@ -7,9 +7,12 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 html=(ROOT/'site/index.html').read_text(encoding='utf8')
 css='\n'.join((ROOT/path).read_text(encoding='utf8') for path in
-              ('site/assets/theme.css','site/styles.css','site/assets/motion.css'))
+              ('site/assets/theme.css','site/styles.css','site/assets/motion.css','site/assets/experience.css'))
 art = base64.b64encode((ROOT/'site/assets/riyadh-guide.webp').read_bytes()).decode('ascii')
 css = css.replace('./assets/riyadh-guide.webp', 'data:image/webp;base64,'+art)
+css = css.replace('./riyadh-guide.webp', 'data:image/webp;base64,'+art)
+skyline=base64.b64encode((ROOT/'site/assets/najdi-skyline.webp').read_bytes()).decode('ascii')
+html=html.replace('src="./assets/najdi-skyline.webp"','src="data:image/webp;base64,'+skyline+'"')
 theme=(ROOT/'site/assets/theme.js').read_text(encoding='utf8')
 interactions=(ROOT/'site/assets/interactions.js').read_text(encoding='utf8')
 ideas=(ROOT/'site/ideas.js').read_text(encoding='utf8')
@@ -29,6 +32,7 @@ html = re.sub(r'  <link rel="preload" as="font" href="\./assets/fonts/[^"]+"[^>]
 html = html.replace('<link rel="stylesheet" href="./assets/fonts.css">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/theme.css">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/motion.css">', '')
+html = html.replace('<link rel="stylesheet" href="./assets/experience.css">', '')
 html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>'+css+'</style>')
 html = html.replace('<script src="./assets/theme.js"></script>', '<script>'+theme+'</script>')
 html = html.replace('<script defer src="./assets/interactions.js"></script>', '')

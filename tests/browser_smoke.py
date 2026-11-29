@@ -111,7 +111,14 @@ def check_motion(browser, base):
         assert "conic-gradient" in band[0] and band[1]=="nabd-draw-band",band
         expect(page.locator("#edition")).to_have_attribute("data-signal-visible","")
         assert page.locator(".lead-media .motion-signal i").last.evaluate("(el)=>getComputedStyle(el).animationName")=="nabd-beat"
+        art=page.locator("#edition-lead .scene-art")
+        assert art.evaluate("(el)=>el.decode().then(()=>el.naturalWidth)")>0
+        assert art.evaluate("(el)=>getComputedStyle(el).animationName")=="nabd-scene-open"
+        marker=page.locator(".primary-nav .nav-motion-marker")
+        expect(marker).to_have_attribute("style",re.compile("--nav-x:"))
+        initial_marker=marker.get_attribute("style")
         page.locator('[data-nav="مفتوح المصدر"]').click()
+        expect(marker).not_to_have_attribute("style",initial_marker)
         project=page.locator("#feedGrid .article-card").first
         assert project.evaluate("""el => new Promise(resolve=>{
           let attempts=0;
@@ -142,6 +149,7 @@ def check_motion(browser, base):
 
         page.goto(base+"opportunities/",wait_until="domcontentloaded")
         expect(page.locator("#cards .card").first).to_be_visible()
+        assert page.locator(".directory-art .scene-art").evaluate("(el)=>el.decode().then(()=>el.naturalWidth)")>0
         page.locator("#cards [data-compare]").first.click()
         expect(page.locator("#comparison-count")).to_have_text("١")
         page.locator("#clear-comparison").click()
@@ -171,6 +179,7 @@ def check_motion(browser, base):
         page.emulate_media(reduced_motion="reduce")
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         assert page.locator(".masthead").evaluate("(el)=>getComputedStyle(el,'::after').animationName")=="none"
+        assert art.evaluate("(el)=>getComputedStyle(el).animationName")=="none"
         assert not page.locator("#preferences-dialog").evaluate("(el)=>el.getAnimations().length")
         expect(page.locator(".motion-progress")).to_be_hidden()
     finally:

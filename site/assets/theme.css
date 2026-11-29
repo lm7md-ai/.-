@@ -1,32 +1,32 @@
 /* Shared color, typography and focus tokens. */
 :root {
   color-scheme: light;
-  --nabd-paper: #f6f7fa;
-  --nabd-surface: #fff;
-  --nabd-ink: #142038;
-  --nabd-muted: #4f5d73;
-  --nabd-line: #d6ddea;
-  --nabd-tint: #ecf2ff;
-  --nabd-accent: #153fab;
+  --nabd-paper: #f4f0e7;
+  --nabd-surface: #fffdf7;
+  --nabd-ink: #152d28;
+  --nabd-muted: #52665c;
+  --nabd-line: #d2ddd0;
+  --nabd-tint: #e3efe5;
+  --nabd-accent: #0b644e;
   --nabd-on-accent: #fff;
-  --nabd-mast: #101c32;
-  --nabd-on-mast: #f8fbff;
-  --nabd-highlight: #ffd28b;
-  --nabd-radius: .8rem;
+  --nabd-mast: #102522;
+  --nabd-on-mast: #f8f5e8;
+  --nabd-highlight: #ffcf8a;
+  --nabd-radius: 1rem;
   --nabd-font: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --nabd-motion: 160ms cubic-bezier(.2, .7, .3, 1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --nabd-paper: #101827;
-  --nabd-surface: #172337;
-  --nabd-ink: #f0f5ff;
-  --nabd-muted: #bbc9de;
-  --nabd-line: #3b4e67;
-  --nabd-tint: #22344f;
-  --nabd-accent: #b4cbff;
-  --nabd-on-accent: #11213c;
-  --nabd-mast: #0c1628;
+  --nabd-paper: #0d1b19;
+  --nabd-surface: #152b25;
+  --nabd-ink: #f5f5e7;
+  --nabd-muted: #bbc9bb;
+  --nabd-line: #38584c;
+  --nabd-tint: #1d3b32;
+  --nabd-accent: #99e0c3;
+  --nabd-on-accent: #102a23;
+  --nabd-mast: #0c1e1b;
 }
 :root[data-reading-size="large"] { font-size: 112.5%; }
 @media (prefers-reduced-motion: reduce) { :root { --nabd-motion: 0ms linear; } }
