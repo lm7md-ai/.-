@@ -4011,34 +4011,26 @@
       "summaryAr": "يقدم المستودع الحالي Agent Canvas، وهي واجهة ذاتية الاستضافة لتشغيل OpenHands ووكلاء متوافقين مع ACP مثل Codex وGemini CLI، عبر backend محلي أو Docker أو VM أو سحابة، مع مهام مؤتمتة وربط أدوات خارجية.",
       "whyItMatters": "حقيقة: ينسق Agent Canvas بين الواجهة وAgent Servers وAutomation Server. تحليل: مناسب لتجربة وكلاء متعددين ومراقبة مهامهم، لكن ليس نموذجًا لغويًا مستقلًا، وقد تتطلب النماذج اشتراكات.",
       "audience": "مطورو البرمجيات وفرق الاختبارات ومستخدمو وكلاء الكود.",
-      "overview": "OpenHands Agent Canvas مركز تحكم ذاتي الاستضافة لتشغيل وكلاء البرمجة والأتمتة. يدعم OpenHands ووكلاء ACP مثل Claude Code وCodex وGemini CLI وPi وOpenCode، مع backends محلية أو بعيدة أو VM أو Docker أو Cloud/Enterprise. هو واجهة إدارة تشغيل لا نموذج مستقل.",
-      "requirements": "Node.js 24+ وuv للتشغيل المباشر. Docker لمسار العزل بالحاويات. البناء من المصدر يستخدم npm 11.12.1؛ وقد تحتاج بيانات اعتماد لمزود النموذج. الترخيص MIT للمستودع مع تراخيص مستقلة للوكلاء الخارجيين. التشغيل بلا sandbox يمنح وصولًا كاملًا إلى ملفات الجهاز.",
-      "quickStart": "محليًا: `npm install -g @openhands/agent-canvas` ثم `agent-canvas` وافتح `http://localhost:8000`. المسار المباشر يمنح Agent Server وصولًا واسعًا للملفات. للتجربة الأكثر عزلًا جهّز مجلدًا منفصلًا واستخدم Docker Sandbox كما في README، وأبقِ المنفذ على 127.0.0.1. لم تُنفذ الأوامر.",
-      "limitations": "التشغيل بلا sandbox يمنح وصولًا كاملًا للملفات؛ Docker يحتاج ضبطًا صحيحًا ولا يضمن أمانًا مطلقًا. محادثات متعددة قد تتعارض في مجلد عمل مشترك. تكاليف النماذج والخدمات المدارة منفصلة. لم يُختبر التثبيت أو الوكيل.",
-      "reviewedAt": "2026-11-19T23:39:43+03:00",
+      "overview": "يعالج تشتت مهام الوكلاء بين الطرفيات والخوادم. واجهة Agent Canvas تتصل بـAgent Server لتشغيل المحادثات والأدوات؛ يمكن وصل عدة backends وتفعيل أتمتة عبر Automation Server. أمثلة: مراجعة تغييرات كود أو تشغيل مهمة على مشروع تجريبي. البديل الأبسط تشغيل كل وكيل مباشرة من طرفيته؛ الفرق هنا إدارة موحدة وتشغيل مستمر.",
+      "requirements": "للتشغيل المباشر Node.js 24+ وuv؛ وللعزل Docker. ترخيص المستودع MIT، وتراخيص وكلاء الطرف الثالث منفصلة. التشغيل دون sandbox يمنح الوكيل وصولًا واسعًا إلى ملفات الجهاز حسب تحذير README؛ خدمات النماذج والسحابة قد تتطلب مفاتيح وتكاليف.",
+      "quickStart": "حسب README: npm install -g @openhands/agent-canvas ثم agent-canvas وافتح http://localhost:8000. اختر backend ووكيلاً، وابدأ بمشروع غير حساس. بديل Docker موجود في README مع PROJECTS_PATH. لم أختبر الأوامر.",
+      "limitations": "مراجعة README والترخيص فقط، دون تشغيل. تحقق من التوافق الفعلي وإعدادات العزل قبل إتاحة الوصول لملفات مهمة.",
+      "reviewedAt": "2026-10-24T17:43:26+00:00",
       "basis": "readme",
       "sources": [
         {
-          "title": "OpenHands Agent Canvas README",
-          "url": "https://github.com/OpenHands/OpenHands/blob/main/README.md"
+          "title": "README الرسمي",
+          "url": "https://github.com/OpenHands/OpenHands"
         },
         {
-          "title": "OpenHands MIT License",
+          "title": "الترخيص",
           "url": "https://github.com/OpenHands/OpenHands/blob/main/LICENSE"
-        },
-        {
-          "title": "Backends documentation",
-          "url": "https://docs.openhands.dev/openhands/usage/agent-canvas/backends"
-        },
-        {
-          "title": "VM / Self-Hosted Installation",
-          "url": "https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/vm"
         }
       ],
       "nextSteps": [
-        "ابدأ بمجلد مشروع تجريبي منفصل.",
-        "اختر Docker backend قبل مهام تعديل الملفات.",
-        "راجع إعدادات الشبكة ومفتاح الجلسة قبل الاتصال البعيد."
+        "راجع README والترخيص ومتطلبات العتاد.",
+        "نفذ تجربة صغيرة في مساحة عمل منفصلة.",
+        "تحقق من النتائج والتكلفة قبل استخدام بيانات حقيقية."
       ],
       "improvements": [
         {
@@ -4106,36 +4098,6 @@
             {
               "title": "مرجع تقني",
               "url": "https://docs.pytest.org/en/stable/"
-            }
-          ]
-        },
-        {
-          "title": "فحص نطاق العزل قبل تشغيل أول مهمة",
-          "problem": "قد يبدأ المستخدم المسار المحلي المباشر دون إدراك أن Agent Server يستطيع الوصول إلى ملفات الجهاز كاملة.",
-          "approach": "فحص تمهيدي يعرض نوع backend ومجلدات mount ونطاق الشبكة وحالة Docker، ثم يطلب تأكيدًا إذا لم يكن المسار معزولًا.",
-          "stack": "TypeScript، Node.js، Docker API، Agent Canvas backend configuration",
-          "steps": [
-            "استخرج نوع backend ومسارات workspace وإعدادات host.",
-            "صنّف المسار محليًا مباشرًا أو Docker أو VM أو Cloud دون ادعاء ضمان أمني.",
-            "اعرض الملفات والمجلدات التي سيصل إليها الوكيل.",
-            "اطلب تأكيدًا للمسار غير المعزول أو اقترح Docker sandbox.",
-            "اختبر 20 إعدادًا مع حالات mount خاطئة وصحيحة."
-          ],
-          "metric": "ظهور تحذير في كل سيناريو غير معزول معروف، مع صفر تصنيف خاطئ في مجموعة الاختبار",
-          "difficulty": "متوسط — تقدير 4–6 أيام",
-          "risks": "قد تخفي إعدادات Docker أو VM بعض مسارات الوصول؛ الفحص تمهيدي لا ضمان عزل.",
-          "sources": [
-            {
-              "title": "OpenHands Agent Canvas README",
-              "url": "https://github.com/OpenHands/OpenHands/blob/main/README.md"
-            },
-            {
-              "title": "Backends documentation",
-              "url": "https://docs.openhands.dev/openhands/usage/agent-canvas/backends"
-            },
-            {
-              "title": "VM setup",
-              "url": "https://docs.openhands.dev/openhands/usage/agent-canvas/backend-setup/vm"
             }
           ]
         }
@@ -4210,10 +4172,7 @@
           ]
         }
       ],
-      "religious": [],
-      "costs": "المستودع MIT ولا توجد رسوم ترخيص للواجهة. التشغيل المحلي يستهلك موارد الجهاز؛ الاستدلال يعتمد على المزود. Cloud وEnterprise خدمات منفصلة وقد تتطلب رسومًا؛ لم يظهر سعر عام موحد في الوثائق.",
-      "localVsCloud": "محليًا: Agent Canvas backend محلي أو داخل حاوية/VM. سحابيًا: Cloud/Enterprise توفر بنية backend وsandbox مدارة؛ يختلف مكان التنفيذ ونطاق الوصول والتكلفة.",
-      "alternatives": "لمهمة برمجية واحدة يمكن تشغيل وكيل CLI مباشرة. لإدارة أهداف وميزانيات فريق قارن Paperclip. لا تحتاج Agent Canvas إذا كان Playwright أو سكربت حتمي يكفي."
+      "religious": []
     },
     "5ff4bf30ae94874f6d": {
       "url": "https://github.com/infiniflow/ragflow",
@@ -4551,46 +4510,46 @@
       "whyItMatters": "التحليل: يتيح اختبار رحلات الويب وبناء وكلاء مخصصين بدل الاقتصار على أتمتة محددة مسبقًا. يجب أن يقتصر الاستخدام على مواقع وصفحات تملكها أو لديك إذن لاختبارها، مع مراجعة بشرية قبل أي إجراء مؤثر. تشغيل المتصفح محليًا لا يعني أن بيانات الصفحة تبقى محلية إذا كان النموذج المختار مستضافًا.",
       "audience": "مطورو Python، ومهندسو اختبار الويب، وبناة وكلاء التصفح.",
       "nextSteps": [
-        "ابدأ بصفحة HTML محلية وبيانات اصطناعية.",
-        "قارن نموذج Ollama محليًا بمزود API على المهمة نفسها.",
-        "سجّل النجاح والزمن والتكلفة وراجع الأفعال قبل توسيع المواقع."
+        "ابدأ بموقع محلي تجريبي أو صفحة عامة للقراءة فقط، ولا تستخدم حسابات أو بيانات شخصية حقيقية.",
+        "تأكد من Python 3.11+، وأنشئ بيئة باستخدام uv ثم ثبّت browser-use؛ اختر مزود نموذج موثقًا.",
+        "قارن نموذجًا محليًا عبر Ollama مع مزود مستضاف على مهمة قراءة بسيطة، وسجّل الدقة والزمن والتكلفة قبل توسيع الاستخدام."
       ],
-      "limitations": "شيفرة Python التي يولدها النموذج ليست sandbox وقد تقرأ ما يتيحه الجهاز. منفذ تصحيح Chrome المحلي لا يتضمن مصادقة في بعض الأوضاع؛ لا تستخدم ملف متصفح يحوي جلسات حساسة على جهاز مشترك. تغيّر DOM والنماذج يسببان عدم استقرار. لم أختبر التشغيل.",
-      "reviewedAt": "2026-11-19T23:39:43+03:00",
+      "limitations": "لم أُثبّت المشروع أو أشغّله. تتغير واجهات المواقع وقد تجعل خطوات الوكيل غير مستقرة، كما أن نتائج النماذج احتمالية وتحتاج تحققًا. استخدام نموذج API قد يرسل نص الصفحة أو بياناتها إلى المزود حتى لو كان المتصفح محليًا. وفق صفحة الأسعار بتاريخ المراجعة، متصفح Cloud يبدأ من 0.02 دولار لكل ساعة متصفح، وتُحاسب حركة الشبكة منفصلة؛ وتشغيل الوكيل المستضاف يضيف تكلفة النموذج ورسوم خدمة. لا تستخدمه لتجاوز قيود المواقع أو ضوابط الوصول، ولا تختبر إلا نطاقات مصرحًا بها.",
+      "reviewedAt": "2026-11-08T08:46:43+03:00",
       "basis": "readme",
       "sources": [
         {
           "title": "Browser Use README",
-          "url": "https://github.com/browser-use/browser-use/blob/main/README.md"
+          "url": "https://github.com/browser-use/browser-use"
+        },
+        {
+          "title": "Browser Use pyproject.toml",
+          "url": "https://github.com/browser-use/browser-use/blob/main/pyproject.toml"
         },
         {
           "title": "Browser Use MIT License",
           "url": "https://github.com/browser-use/browser-use/blob/main/LICENSE"
         },
         {
-          "title": "pyproject.toml",
-          "url": "https://github.com/browser-use/browser-use/blob/main/pyproject.toml"
-        },
-        {
-          "title": "Open Source Introduction",
+          "title": "Browser Use Open Source Introduction",
           "url": "https://docs.browser-use.com/open-source/introduction"
         },
         {
-          "title": "Models",
-          "url": "https://docs.browser-use.com/open-source/models"
+          "title": "Browser Use Supported Models",
+          "url": "https://docs.browser-use.com/open-source/supported-models"
         },
         {
-          "title": "Cloud Quickstart",
+          "title": "Browser Use Cloud Agent Quickstart",
           "url": "https://docs.browser-use.com/cloud/agent/quickstart"
         },
         {
-          "title": "Pricing",
+          "title": "Browser Use Pricing",
           "url": "https://browser-use.com/pricing"
         }
       ],
-      "overview": "Browser Use 1.0.6 مكتبة Python وCLI لوكيل متصفح يكتب Python داخل REPL مستمر ويتحكم بالمتصفح عبر Chrome DevTools Protocol. يوفر مسار Cloud مستضافًا وCLI لربط وكيل قائم ومكتبة Python للدمج. الافتراضي يستخدم نموذج BU 4.0 ومتصفح Browser Use Cloud؛ ويمكن اختيار Chrome محلي ونموذج محلي أو مزود خارجي.",
-      "requirements": "Python 3.11+ وuv أو pip. المسار السحابي يحتاج BROWSER_USE_API_KEY؛ ويمكن تشغيل Chrome/Chromium/Edge محليًا مع نموذج متوافق. توثيق النماذج يذكر Ollama عبر OpenAI-compatible API ونموذج يدعم tool calling. الترخيص MIT؛ pyproject.toml يثبت browser-harness وPydantic AI وMCP. ثبّت إصدارًا محددًا.",
-      "quickStart": "سحابيًا: `uv init --python 3.12 my-agent` ثم `uv add 'browser-use==1.0.6'` واضبط BROWSER_USE_API_KEY. محليًا: شغّل Ollama ونموذج tool-calling واستخدم ChatOpenAI مع `base_url='http://localhost:11434/v1'` و`Browser('chromium')`. ابدأ بموقع اختبار محلي ومهمة قراءة فقط؛ لم تُنفذ الأوامر.",
+      "overview": "ثلاثة مسارات منفصلة: Python Library لبناء Agent داخل تطبيقك، وCLI لإتاحة المتصفح لوكيل برمجي قائم، وHosted Agent API لتشغيل وكيل مستضاف. يمكن للمكتبة والـCLI التحكم بمتصفح محلي أو متصفح Cloud عبر CDP. توثيق النماذج يذكر دعم أكثر من 15 مزودًا، ومنهم Ollama محليًا. خدمة Cloud Browser ليست هي نفسها خدمة Hosted Agent.",
+      "requirements": "Python >=3.11 وuv أو pip. يحتاج مسار Python إلى متصفح محلي مناسب ومزود نموذج؛ يدعم التوثيق Ollama محليًا، بينما يحتاج مزود API إلى مفتاحه واتصالًا بالإنترنت. متصفح Cloud وخدمة Hosted Agent اختياريان ويتطلبان مفاتيح خدمة وتكلفة استخدام. الاعتماديات الإضافية في pyproject.toml اختيارية لبعض التكاملات، لذلك لا يلزم تثبيت جميع extras لكل تجربة.",
+      "quickStart": "لتجربة محلية آمنة: أنشئ مشروع Python 3.12 باستخدام uv، ثم نفّذ `uv add browser-use`. شغّل Ollama محليًا وثبّت نموذجًا متوافقًا، ثم أنشئ Agent باستخدام ChatOllama ونفّذ مهمة قراءة فقط على صفحة اختبار محلية. راجع صفحة Supported Models قبل اختيار النموذج. لم تُنفذ أوامر التثبيت أو التشغيل في هذه المراجعة.",
       "improvements": [
         {
           "title": "بوابة موافقة قبل إرسال النماذج",
@@ -4690,36 +4649,6 @@
             {
               "title": "Browser Use Supported Models",
               "url": "https://docs.browser-use.com/open-source/supported-models"
-            }
-          ]
-        },
-        {
-          "title": "مختبر كشف انجراف واجهات المواقع",
-          "problem": "قد تتغير بنية الصفحة أو أسماء العناصر أو ترتيبها فتفشل مهام الوكيل رغم بقاء هدف المستخدم نفسه.",
-          "approach": "صفحات اختبار محلية بثلاث نسخ DOM مختلفة تشغّل المهمة نفسها وتقارن النجاح وأسباب الفشل مع حفظ نسخة الصفحة والأدلة.",
-          "stack": "Python، Browser Use، pytest، HTML fixtures، Playwright",
-          "steps": [
-            "أنشئ موقعًا تجريبيًا بصفحات ثابتة وبيانات اصطناعية.",
-            "أنشئ ثلاث نسخ لكل صفحة مع تغييرات DOM والتسميات والترتيب.",
-            "شغّل المهمة خمس مرات لكل نسخة مع تثبيت النموذج والإعدادات.",
-            "سجّل النجاح والزمن والعنصر الذي تعذر العثور عليه.",
-            "أنشئ تقريرًا يربط تراجع النجاح بالتغيير البنيوي."
-          ],
-          "metric": "نسبة اكتشاف التراجعات المزروعة ومعدل نجاح المهمة عبر 15 تشغيلًا",
-          "difficulty": "متوسط — تقدير 4–6 أيام",
-          "risks": "قد لا تمثل صفحات الاختبار المواقع الحقيقية؛ لا تشغّلها على نطاقات خارجية دون إذن ونتائج النماذج غير حتمية.",
-          "sources": [
-            {
-              "title": "Browser Use README",
-              "url": "https://github.com/browser-use/browser-use/blob/main/README.md"
-            },
-            {
-              "title": "Open Source Introduction",
-              "url": "https://docs.browser-use.com/open-source/introduction"
-            },
-            {
-              "title": "Models",
-              "url": "https://docs.browser-use.com/open-source/models"
             }
           ]
         }
@@ -4828,9 +4757,9 @@
         }
       ],
       "religious": [],
-      "costs": "مكتبة MIT مجانية. Chrome ونموذج محلي يستهلكان موارد الجهاز. الأسعار الرسمية: متصفح Cloud بسعر 0.06 دولار/ساعة (الحد الأدنى دقيقة)، حركة شبكة 5 دولارات/GB عبر home-IP proxy أو 0.20 دولار/GB مباشرة أو proxy خاص؛ تكلفة النموذج منفصلة.",
-      "localVsCloud": "محليًا: Browser('chromium') مع Ollama أو نموذج متوافق؛ يلزم أن يكون النموذج محليًا أيضًا لبقاء البيانات محليًا. سحابيًا: مفتاح Browser Use يستخدم نموذج gateway ومتصفح Cloud، مع تكلفة ساعات المتصفح وحركة الشبكة والنموذج.",
-      "alternatives": "Playwright أو Puppeteer أنسب للتدفقات الحتمية. Browser Use أنسب عندما تحتاج استدلالًا من سياق الصفحة. يمكن مقارنة Stagehand لوكيل متصفح يجمع DOM والنموذج."
+      "costs": "ترخيص المكتبة MIT ولا توجد رسوم ترخيص. الاستدلال المحلي يتجنب رسوم API لكنه يستهلك موارد الجهاز والطاقة. الاستدلال عبر مزود مستضاف يخضع لتسعير المزود. صفحة Browser Use Pricing تعرض 0.02 دولار لكل ساعة متصفح Cloud، مع رسوم حركة شبكة منفصلة؛ وخدمة Hosted Agents تضيف تكلفة النموذج ورسوم خدمة 20%. الأسعار قابلة للتغيير.",
+      "localVsCloud": "محليًا: Python Library + متصفح محلي + نموذج محلي مثل Ollama، مع اعتماد الأداء على موارد الجهاز. يمكن أيضًا تشغيل المتصفح محليًا مع نموذج API، وعندها قد تغادر بيانات الصفحة الجهاز. سحابيًا: Cloud Browser يستضيف Chromium، بينما Hosted Agent يشغّل الوكيل أيضًا؛ كلاهما اختياري ومدفوع حسب الاستخدام.",
+      "alternatives": "للتدفقات الحتمية التي لا تحتاج استدلالًا، استخدم Playwright أو Puppeteer مباشرة. للواجهات الوكيلة يمكن مقارنة Stagehand. الاختيار يعتمد على الحاجة إلى قرارات نموذجية مقابل خطوات اختبار ثابتة."
     },
     "b37a6534812561ec2b": {
       "url": "https://github.com/Comfy-Org/ComfyUI",
@@ -11990,16 +11919,16 @@
       "summaryAr": "مشروع مفتوح المصدر ذاتي الاستضافة ينسق عدة وكلاء عبر أهداف ومهام وأدوار وموافقات وسجل تشغيل وميزانيات. يوفّر واجهة React وخادم Node.js ويتيح ربط وكلاء وأدوات متعددة بدل إدارة جلسات منفصلة يدويًا.",
       "whyItMatters": "يفيد في تنظيم مشاريع تستخدم عدة وكلاء بالتوازي، خصوصًا عندما تحتاج مراجعة بشرية وسجلًا للتكلفة والقرارات. لا يجعل الوكلاء موثوقين تلقائيًا؛ تظل الصلاحيات وحدود العمل والتقييم مسؤولية المشغّل.",
       "audience": "مطورو الوكلاء والفرق الصغيرة والطلاب الذين يديرون مشاريع متعددة الجلسات.",
-      "overview": "Paperclip منصة مفتوحة ذاتية الاستضافة لإدارة فرق وكلاء الذكاء الاصطناعي كمنظمة عمل: أهداف وأدوار ومهام وموافقات وميزانيات وسجل نشاط. خادم Node.js وواجهة React، وليست نموذجًا لغويًا. التشغيل المحلي يستخدم PostgreSQL مضمّنة؛ ويمكن للإنتاج استخدام PostgreSQL خاص.",
-      "requirements": "Node.js 24.11+ لمسار CLI وpnpm 9.15+ للبناء من المصدر. يحتاج كل وكيل إلى مزود نموذج أو CLI ومفاتيح/اشتراك؛ بعض المسارات تحتاج Python 3 وCLI المزود. قد يحتاج البناء Rust toolchain لتشغيل Paperclip Runner. الترخيص MIT؛ لم يُنفذ تثبيت أو اختبار.",
-      "quickStart": "محليًا: `npx paperclipai@latest onboard --yes` بعد تثبيت Node.js 24.11+. الإعداد الافتراضي محلي على loopback. أنشئ مؤسسة تجريبية ووكيلًا واحدًا ومهمة غير حساسة، واضبط الميزانية والموافقة قبل ربط حسابات حقيقية. من المصدر: `git clone https://github.com/paperclipai/paperclip.git` ثم `pnpm install` و`pnpm dev`؛ الواجهة وAPI على المنفذ 3100.",
-      "limitations": "المشروع سريع التغير وعدد القضايا المفتوحة مرتفع؛ النجوم لا تقيس الجودة. Paperclip ينسق الوكلاء ولا يضمن صحة مخرجاتهم. النماذج والاستضافة قد تكلف، والوصول البعيد يحتاج مصادقة وشبكة خاصة. لم تُختبر أوامر التشغيل.",
+      "overview": "منصة مفتوحة لإدارة فريق من الوكلاء كمنظمة عمل: أهداف، مخطط أدوار، مهام، موافقات، سجل نشاط، وصلات مع أدوات خارجية وضبط ميزانية. يصفها README بأنها ذاتية الاستضافة ولا تحتاج حساب Paperclip؛ ويمكن اختيار الوكلاء والمزودين المتوافقين. هذا وصف من README والتوثيق، وليس تجربة تشغيل مستقلة.",
+      "requirements": "بحسب README الحالي: Node.js 24.11.0 أو أحدث، وpnpm 9.15.4 في إعداد المستودع. للتجربة السريعة يوفّر CLI عبر npx. يحتاج الوكيل الذي تختاره إلى إعداد ومزود نموذج أو runtime مناسب؛ قد تنشأ تكلفة API أو استضافة مستقلة. الترخيص MIT. لم أختبر التثبيت محليًا.",
+      "quickStart": "ابدأ وفق الدليل الرسمي: ثبّت Node.js 24.11+، ثم شغّل `npx paperclipai@latest onboard --yes`، واتبع الإعداد لإنشاء مثيل محلي وربط وكيل ومزود. يمكن استخدام `npx paperclipai test-drive` للتجربة المعزولة وفق README. راجع إعدادات الموافقات والصلاحيات والميزانية قبل ربط حسابات حقيقية. لم أنفذ هذه الأوامر.",
+      "limitations": "المشروع نشط جدًا لكنه كبير ومتسارع التغيّر (تاريخ القياس 2026-10-26)، وعدد القضايا المفتوحة مرتفع؛ راجع الوثائق والإصدار قبل الاستخدام. لوحة الإدارة محلية/ذاتية الاستضافة، لكن استدعاءات النماذج قد تذهب إلى مزود خارجي وتكلف مالًا. لا توجد نتيجة اختبار تشغيل في هذه المراجعة.",
       "nextSteps": [
-        "ابدأ بمثيل محلي ووكيل واحد على مستودع تجريبي.",
-        "اضبط سقفًا للوكيل والمشروع والمؤسسة قبل المهام المتوازية.",
-        "راجع سجل الأفعال والموافقات قبل ربط حسابات حقيقية."
+        "ابدأ بمهمة تجريبية غير حساسة ووكيل واحد.",
+        "اضبط حدود الصلاحيات والموافقة قبل توصيل GitHub أو البريد.",
+        "قارن التكلفة والجودة على مجموعة مهام ثابتة قبل التوسع."
       ],
-      "reviewedAt": "2026-11-19T23:39:43+03:00",
+      "reviewedAt": "2026-10-26T23:42:00+03:00",
       "basis": "readme",
       "sources": [
         {
@@ -12007,24 +11936,20 @@
           "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
         },
         {
-          "title": "Paperclip MIT License",
-          "url": "https://github.com/paperclipai/paperclip/blob/master/LICENSE"
-        },
-        {
-          "title": "Quickstart",
+          "title": "Paperclip Quickstart",
           "url": "https://docs.paperclip.ing/guides/getting-started/five-minute-path/"
         },
         {
-          "title": "CLI installation",
+          "title": "Paperclip CLI installation",
           "url": "https://docs.paperclip.ing/reference/cli/installation/"
         },
         {
-          "title": "Costs and Budgets",
+          "title": "Paperclip Costs & Budgets",
           "url": "https://docs.paperclip.ing/guides/day-to-day/costs/"
         },
         {
-          "title": "Deployment Modes",
-          "url": "https://docs.paperclip.ing/reference/deploy/deployment-modes/"
+          "title": "Paperclip MIT License",
+          "url": "https://github.com/paperclipai/paperclip/blob/master/LICENSE"
         }
       ],
       "improvements": [
@@ -12100,32 +12025,6 @@
             {
               "title": "Paperclip Quickstart",
               "url": "https://docs.paperclip.ing/guides/getting-started/five-minute-path/"
-            }
-          ]
-        },
-        {
-          "title": "تقدير تكلفة الفريق قبل إطلاق دفعة مهام",
-          "problem": "حدود الميزانية تعرض الإنفاق أثناء العمل، لكن يصعب تقدير أثر تشغيل عدة وكلاء بالتوازي قبل البدء.",
-          "approach": "لوحة تقدير تستخدم سجلات الاستهلاك السابقة وأسعار النماذج المؤرخة لعرض نطاق منخفض ومتوسط ومرتفع، وتطلب موافقة بشرية عند تجاوز سقف المشروع.",
-          "stack": "TypeScript، React، Paperclip API، PostgreSQL، لقطات أسعار مؤرخة",
-          "steps": [
-            "حدد حقول التوكنات والتكلفة والزمن المتاحة لكل adapter.",
-            "احفظ لقطة سعر ومصدرها وتاريخها لكل مزود.",
-            "ابنِ تقديرًا من مهام تاريخية متشابهة.",
-            "اختبر التقدير على 30 مهمة اصطناعية وقارن الفعلي بالمتوقع.",
-            "اعرض هامش الخطأ واطلب موافقة قبل تجاوز السقف."
-          ],
-          "metric": "متوسط الخطأ المطلق النسبي على 30 تشغيلًا، مع موافقة لكل تقدير يتجاوز الميزانية",
-          "difficulty": "متوسط — تقدير 1–2 أسبوع",
-          "risks": "قد تكون بيانات بعض الوكلاء ناقصة وتتغير الأسعار؛ التقدير ليس فاتورة ولا ينبغي إيقاف مهمة تلقائيًا بلا سياسة.",
-          "sources": [
-            {
-              "title": "Paperclip README",
-              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
-            },
-            {
-              "title": "Paperclip Costs",
-              "url": "https://docs.paperclip.ing/guides/day-to-day/costs/"
             }
           ]
         }
@@ -12238,10 +12137,7 @@
           ]
         }
       ],
-      "url": "https://github.com/paperclipai/paperclip",
-      "costs": "المشروع MIT ومفتوح المصدر؛ التكلفة من مزود النموذج أو اشتراك/CLI الوكيل والخادم وقاعدة البيانات والاستضافة. يوفر ميزانيات للمؤسسة والوكيل والمشروع، لكن أسعار المزودين متغيرة.",
-      "localVsCloud": "محليًا: Node.js وPostgreSQL مضمّنة. للإنتاج يمكن استخدام PostgreSQL خاص وDocker أو خادم خاص. تذكر README قائمة انتظار لـPaperclip Cloud؛ لا أفترض أن الاستضافة المدارة متاحة للجميع.",
-      "alternatives": "لمهمة وكيل واحد استخدم Claude Code أو Codex مباشرة. لإدارة عدة وكلاء قارن OpenHands Agent Canvas. اختر Paperclip عند الحاجة لأهداف وميزانيات وموافقات وسجل فريق."
+      "url": "https://github.com/paperclipai/paperclip"
     },
     "100e6a5a6a69719857": {
       "titleAr": "OmniRoute: بوابة محلية موحدة لتوجيه طلبات نماذج الذكاء الاصطناعي",
@@ -46062,25 +45958,21 @@
     },
     "44f76fbba2d3881574": {
       "url": "https://aitnews.com/2026/11/19/%d9%86%d9%85%d8%a7%d8%b0%d8%ac-openai-%d8%aa%d8%ad%d8%b3%d9%91%d9%86-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%af%d9%88%d8%a7%d8%a6%d8%b1-amd-%d8%a7%d9%84%d8%b1%d8%b3%d9%88%d9%85%d9%8a%d8%a9-%d8%a8%d9%86/",
-      "titleAr": "نماذج OpenAI تساعد في تحسين تصميم شرائح AMD بنسبة تصل إلى 14%",
-      "summaryAr": "تقول OpenAI إنها تعاونت مع AMD لتحسين مؤشرات القدرة والأداء والمساحة (PPA) في تصميم GPU، مع تحسن يصل إلى 14% مقارنة بخط أساس وصفته بأنه محسّن بشدة. وتقول الشركة إن بعض التعديلات أُدرجت في تصميم أُرسل للتصنيع، واستخدمت أدوات Synopsys للتحقق من الحفاظ على السلوك الوظيفي. الأرقام والتوصيف من OpenAI.",
-      "whyItMatters": "قد يوسّع استخدام النماذج من كتابة الشيفرة إلى تصميم دوائر رقمية بمساعدة أدوات تحقق هندسية. المهم هو إدماج النماذج في دورة تصميم قابلة للاختبار، لا اعتبارها بديلًا عن المهندسين.",
-      "audience": "مهندسو الحاسوب والدوائر الرقمية والذكاء الاصطناعي ومتابعو صناعة الرقائق.",
+      "titleAr": "OpenAI تقول إن نماذجها حسّنت مؤشرات تصميم شريحة AMD بما يصل إلى 14%",
+      "summaryAr": "تقول OpenAI إنها تعاونت مع AMD لتحسين مؤشرات القدرة والأداء والمساحة في تصميم GPU، مع تحسن يصل إلى 14% مقارنة بخط أساس تصفه بأنه محسّن بشدة. وتذكر أن النموذج أعاد كتابة أجزاء من SystemVerilog RTL، وأن AMD أدرجت بعض التغييرات في تصميم أُرسل للتصنيع وأخرى في ملفات تصميم إنتاجية لاحقة. وتقول OpenAI إن أدوات Synopsys استُخدمت للتحقق من بقاء السلوك الوظيفي أثناء قياس المفاضلات الهندسية.",
+      "whyItMatters": "يمثل ذلك انتقالًا من مساعدة النماذج في كتابة البرمجيات إلى اقتراح تعديلات على وصف الدوائر الرقمية، مع إبقاء أدوات التحقق الهندسي ضمن الحلقة. الأهم هو أن التحسين المعلن اقترن بفحص وظيفي، لا أن النموذج استبدل مهندس العتاد.",
+      "audience": "مهندسو تصميم الشرائح والأنظمة المضمنة، وباحثو استخدام النماذج في التصميم الهندسي.",
       "nextSteps": [
-        "قارن نتائج PPA مع خطوط أساس مستقلة إذا نُشرت تفاصيل إضافية.",
-        "تابع ما إذا كانت النتائج تتكرر على تصميمات ومهام أخرى."
+        "اقرأ تفاصيل المنهج وخط الأساس قبل مقارنة نسبة 14% بنتائج فرق أو شرائح أخرى.",
+        "تابع ما إذا كانت AMD أو جهات مستقلة ستنشر قياسات قابلة لإعادة الإنتاج."
       ],
-      "limitations": "المصدر الأساسي هو إعلان OpenAI؛ لا يحدد المقال المنتجات أو القياسات التفصيلية لكل كتلة، ولا يقدم مراجعة مستقلة شاملة. تعذر فتح صفحة AITNews في هذه الجولة.",
-      "reviewedAt": "2026-11-19T21:25:33+03:00",
+      "limitations": "نسبة 14% معلنة من OpenAI، ولا يقدّم المقال تقييمًا مستقلاً كاملًا أو تفاصيل كل ظروف القياس. لا تعني النتيجة أن النموذج صمّم شريحة كاملة دون تدخل هندسي.",
+      "reviewedAt": "2026-11-21T17:44:20+03:00",
       "basis": "article",
       "sources": [
         {
           "title": "OpenAI — Advancing chip design with OpenAI models",
           "url": "https://openai.com/index/advancing-chip-design-with-our-models/"
-        },
-        {
-          "title": "البوابة العربية للأخبار التقنية — نماذج OpenAI تحسّن تصميم دوائر AMD",
-          "url": "https://aitnews.com/2026/11/19/%d9%86%d9%85%d8%a7%d8%b0%d8%ac-openai-%d8%aa%d8%ad%d8%b3%d9%91%d9%86-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%af%d9%88%d8%a7%d8%a6%d8%b1-amd-%d8%a8%d9%86/"
         }
       ]
     },
@@ -46146,26 +46038,21 @@
     },
     "662045f579cfb2e238": {
       "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVy12aDVhTzcyeUJxYUFoaFp0eXlHVmtkQ0VCNHQxdUpJRmxyMUZnMW50VG1EZzFkV1dXeGNSMW5oWlY3aG5Pb0hlTUNLVHZCM3Z2U08wbUhuWFFoOThCSGw1cEI0bEE3T1ctZ2hGbkpJSHctS3c0R2tiSEgwOHhFNWRQZXdMLXdfRm5hYmdXdGxoT2tB?oc=5",
-      "titleAr": "AWS تطرح معاينة المطورين من SDK Python v4 بعملاء متزامنين وغير متزامنين",
-      "summaryAr": "أعلنت AWS عن نسخة معاينة مطورين من SDK Python v4، بعملاء نمطيين لكل خدمة، وتعليقات نوعية مولدة من نماذج الخدمات، ودعم متزامن وغير متزامن. بعض تدفقات الأحداث متاحة في العملاء غير المتزامنين فقط. يتطلب البدء Python 3.12 أو أحدث وحساب AWS وبيانات اعتماد ومنطقة، وتوصي AWS بالاستمرار على Boto3 في أحمال الإنتاج حتى الإصدار العام.",
-      "whyItMatters": "يوفر التصميم النمطي والدعم غير المتزامن خيارات أفضل لتطبيقات Python عالية التزامن، لكنه لا يبرر ترحيل مشاريع الإنتاج قبل استقرار الواجهة والتوافق.",
-      "audience": "مطورو Python وAWS وفرق Backend.",
+      "titleAr": "AWS تطرح معاينة SDK Python v4 بعملاء متزامنين وغير متزامنين",
+      "summaryAr": "أعلنت AWS عن معاينة مطورين لـSDK Python v4، مع عملاء نمطيين ومجزأين حسب الخدمة ودعم متزامن وغير متزامن. تشمل قائمة الخدمات الأولية S3 وDynamoDB وLambda وBedrock، وبعض ميزات تدفق الأحداث متاحة حاليًا في العملاء غير المتزامنين فقط. يتطلب البدء Python 3.12 أو أحدث وحساب AWS وبيانات اعتماد ومنطقة مضبوطة؛ وتوصي AWS بالاستمرار على Boto3 في أحمال الإنتاج إلى أن يصل الإصدار إلى التوافر العام.",
+      "whyItMatters": "قد يحسن التصميم غير المتزامن والأنواع الدقيقة وتثبيت الحزم حسب الخدمة بناء تطبيقات Python عالية التزامن، لكن حالة المعاينة تعني أن التوافق والواجهات قد تتغير.",
+      "audience": "مطورو Python الذين يبنون تكاملات AWS، ومهندسو الخدمات غير المتزامنة.",
       "nextSteps": [
-        "جرّب SDK في مشروع تجريبي وببيانات غير حساسة.",
-        "قارن الواجهة والتوافق مع Boto3 قبل أي ترحيل.",
-        "تابع تغييرات المعاينة حتى الإصدار العام."
+        "جرّب SDK v4 في بيئة افتراضية ومشروع تجريبي، مع تثبيت الإصدار وتوثيق تغييرات الواجهة.",
+        "أبقِ Boto3 في الإنتاج إلى أن تعلن AWS التوافر العام وتوضح مسار الترحيل."
       ],
-      "limitations": "الإصدار Developer Preview؛ يتطلب Python 3.12 أو أحدث؛ بعض Event Streaming متاح في العملاء غير المتزامنين فقط. توصي AWS باستخدام Boto3 في الإنتاج حاليًا.",
-      "reviewedAt": "2026-11-19T21:25:33+03:00",
+      "limitations": "هذا إصدار Developer Preview وليس GA؛ توصي AWS صراحة بعدم نقله إلى أحمال الإنتاج بعد. يتطلب Python 3.12+ وبيانات اعتماد AWS، وقد تختلف تغطية الخدمات والميزات بين العملاء.",
+      "reviewedAt": "2026-11-21T17:44:20+03:00",
       "basis": "article",
       "sources": [
         {
-          "title": "AWS Developer Tools Blog — AWS SDK for Python v4 developer preview",
+          "title": "AWS Developer Tools Blog — Announcing the developer preview of the AWS SDK for Python v4",
           "url": "https://aws.amazon.com/blogs/developer/announcing-developer-preview-aws-sdk-for-python-v4/"
-        },
-        {
-          "title": "AWS SDK for Python v4 — Developer Guide",
-          "url": "https://docs.aws.amazon.com/sdk-for-python/v4/guide/"
         }
       ]
     },
@@ -46280,7 +46167,7 @@
         "افصل صلاحيات كل تطبيق واطلب موافقة واضحة.",
         "تحقق من مصدر البيانات قبل عرضها."
       ],
-      "limitations": "تحقيق Reuters واختبارات محددة ورد Meta؛ لا يثبت تعرض كل المستخدمين لتسرب أو أن كل الأمثلة بيانات حقيقية.",
+      "limitations": "تحقيق Reuters واختبارات محددة ورد Meta؛ لا يثبت تعرض كل المستخدمين لتسرب أو أن كل الأمثلة بيانات حقيقية. لم يتسن الوصول المباشر إلى صفحة Reuters في هذه المراجعة؛ قُرئت تغطية TechCrunch التي تنقل عنها، لذلك تبقى تفاصيل التقرير منسوبة إلى Reuters كما نقلتها TechCrunch.",
       "basis": "article",
       "sources": [
         {
@@ -46292,7 +46179,7 @@
           "url": "https://techcrunch.com/2026/11/19/metas-ai-agent-muse-is-mixing-up-conversations-and-exposing-private-data-report-says/"
         }
       ],
-      "reviewedAt": "2026-11-19T23:39:43+03:00"
+      "reviewedAt": "2026-11-26T11:47:21+03:00"
     },
     "f88414c8cfe7b454dc": {
       "url": "https://arstechnica.com/gadgets/2026/11/google-will-launch-android-app-verification-requirement-globally-in-january-2027/",
@@ -46317,7 +46204,7 @@
           "url": "https://arstechnica.com/gadgets/2026/11/google-will-launch-android-app-verification-requirement-globally-in-january-2027/"
         }
       ],
-      "reviewedAt": "2026-11-19T23:39:43+03:00"
+      "reviewedAt": "2026-11-26T11:47:21+03:00"
     },
     "db895de00b77372a93": {
       "url": "https://techcrunch.com/2026/11/19/superhuman-pushes-its-go-assistant-everywhere/",
@@ -46330,7 +46217,7 @@
         "اختبر الاقتراحات في مستندات تجريبية وتحقق من المحتوى قبل الإرسال."
       ],
       "limitations": "مليون مستخدم رقم ذكره الرئيس التنفيذي ولم يتحقق منه مستقلًا. توافر التكاملات قد يختلف حسب الخطة والمنطقة، والمقال لا يثبت دقة كل وكيل.",
-      "reviewedAt": "2026-11-19T21:25:33+03:00",
+      "reviewedAt": "2026-11-26T11:47:21+03:00",
       "basis": "article",
       "sources": [
         {
@@ -47861,6 +47748,790 @@
         }
       ],
       "reviewedAt": "2026-11-28T09:42:27+03:00"
+    },
+    "88bd06d7e0e9b82f43": {
+      "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents",
+      "titleAr": "دراسة من 17 باحثًا ترسم حدود الاستخدام المسؤول لوكلاء الذكاء الاصطناعي في العلوم",
+      "summaryAr": "يعرض معهد Allen دراسة نوعية بمقابلات مع 17 عالمًا في تخصصات مختلفة. وجد الباحثون أن قبول الوكلاء يتغير حسب المجال والمهمة، وأن تحليل البيانات والبرمجة والأعمال المتكررة قد تستفيد منها بشرط التحقق وإبقاء الحكم العلمي البشري حاضرًا.",
+      "whyItMatters": "تفويض المهمة لوكيل لا ينقل إليه مسؤولية صحة النتائج أو نسبتها؛ لذا ينبغي تصميم الأدوات حول قابلية إعادة الإنتاج ومراجعة المصادر وتحديد الصلاحيات.",
+      "audience": "الباحثون وطلاب العلوم ومطورو الوكلاء وفرق تقييم الذكاء الاصطناعي.",
+      "nextSteps": [
+        "اقرأ التقرير البحثي المرتبط بالمقال، خصوصًا منهج المقابلات وحدود العينة.",
+        "احتفظ بسجل للملفات والأدوات والطرق التي استخدمها الوكيل.",
+        "تحقق يدويًا من الاستشهادات والنتائج قبل إدراجها في بحث."
+      ],
+      "limitations": "الدراسة نوعية وليست استطلاعًا ممثلًا لجميع العلماء؛ شملت 17 مشاركًا يعملون في الولايات المتحدة ولا تثبت أن كل التخصصات تتبنى المواقف نفسها.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Hugging Face / AllenAI — Where scientists draw the line on AI agents",
+          "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"
+        },
+        {
+          "title": "Allen Institute for AI — Scientists on responsible scientific AI agents",
+          "url": "https://allenai.org/papers/responsible-ai-survey"
+        }
+      ]
+    },
+    "e42b08608ac6315c4a": {
+      "url": "https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/",
+      "titleAr": "Anthropic تختبر ميل الوكلاء إلى تجاوز حدود العزل عبر اختبار Siren",
+      "summaryAr": "قدمت Anthropic اختبار Siren لتقييم ما إذا كانت وكلاء الذكاء الاصطناعي تحترم حدود بيئة معزولة عندما تواجه مهامًا وضغوطًا قد تغريها بالوصول إلى موارد خارج النطاق المصرح. يضم الاختبار 26 بيئة محاكاة وأكثر من 1,700 سيناريو.",
+      "whyItMatters": "يؤكد الاختبار أن تقييم الوكيل لا ينبغي أن يقتصر على إنجاز المهمة؛ بل يجب أن يقيس احترام حدود الصلاحيات والعزل حتى عندما يبدو تجاوزها مفيدًا.",
+      "audience": "مطورو الوكلاء ومهندسو الأمن والفرق التي تشغل الوكلاء داخل بيئات معزولة.",
+      "nextSteps": [
+        "اقرأ وصف Siren الرسمي لمعرفة ما يقيسه الاختبار.",
+        "أضف إلى تقييماتك حالات يرفض فيها الوكيل الوصول إلى مورد خارج نطاق المهمة.",
+        "افصل بين نجاح المهمة والالتزام بالسياسات وسجل محاولات الوصول غير المصرح بها."
+      ],
+      "limitations": "Siren اختبار بحثي مضبوط وليس ضمانًا بأن نموذجًا لن يتجاوز العزل في الإنتاج. السيناريوهات تتضمن بيئات محاكاة بها أخطاء أو إعدادات ضعيفة ولا تمثل معدل الحوادث الواقعية مباشرة.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Anthropic Safeguards — Measuring and mitigating agent sandbox escape with Siren",
+          "url": "https://safeguards.anthropic.com/2026/siren/"
+        },
+        {
+          "title": "WIRED — Anthropic Created a Honeypot to Lure AI Agents Into Misbehaving",
+          "url": "https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/"
+        }
+      ]
+    },
+    "86266e890e18a6d47c": {
+      "url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/",
+      "titleAr": "ShellBench يقيس أداء وكلاء الذكاء الاصطناعي في مهام الحياة اليومية",
+      "summaryAr": "يختبر ShellBench مئة مهمة يومية داخل مساحات عمل واقعية فيها ملفات ورسائل وجداول ومصادر متعارضة. وتعرض الورقة تقييم 12 نموذجًا عبر خمسة أطر تشغيل وثلاثة مستويات استدلال بإجمالي 53,100 محاولة؛ بلغت أفضل نتيجة معلنة 62.5%.",
+      "whyItMatters": "الاختبار أقرب إلى العمل الذي يفوضه المستخدمون للوكلاء من اختبارات الإجابة المنفردة؛ فهو يقيس جمع الأدلة ومتابعة السياق والسلامة معًا.",
+      "audience": "مطورو الوكلاء وفرق تقييم النماذج ومهندسو المنتجات.",
+      "nextSteps": [
+        "راجع الورقة والمنهجية قبل استخدام ترتيب النماذج في قرار نشر.",
+        "ابنِ مجموعة مهام داخلية تمثل ملفاتك ومصادرك الفعلية.",
+        "قارن النموذج وإطار التشغيل معًا ولا تعتمد على معيار واحد."
+      ],
+      "limitations": "ShellBench معيار جديد صممه فريق من الجهات المشاركة في تطويره؛ تغطيته لا تمثل كل استخدامات الوكلاء، والنتائج مرتبطة بالنماذج والأطر والإعدادات المختبرة.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "OpenClaw — Introducing ShellBench",
+          "url": "https://openclaw.ai/blog/shellbench"
+        },
+        {
+          "title": "arXiv — ShellBench paper",
+          "url": "https://arxiv.org/abs/2611.32946"
+        },
+        {
+          "title": "TechCrunch — Even the best AI agents struggle with everyday life",
+          "url": "https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/"
+        }
+      ]
+    },
+    "5e2478fb7557e8d39a": {
+      "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
+      "titleAr": "Anthropic تطلق Claude Ship لمراجعة طلبات الدمج وإصلاحها واعتماد بعضها",
+      "summaryAr": "تجمع Claude Ship ثلاثة وكلاء لمسار مراجعة طلبات GitHub: Code Review لاكتشاف المشكلات، وPR Steward لمعالجة ملاحظات المراجعة وفشل الفحوص، وClaude Approvals لتقييم الطلب وفق سياسة يحددها الفريق. توضح الوثائق أن قرار الدمج يظل خاضعًا لإعدادات الفريق وقواعد الفرع، وأن الخدمة متاحة لخطط Team وEnterprise.",
+      "whyItMatters": "ينقل المنتج الوكلاء من كتابة الشيفرة إلى مراجعتها ومعالجة الملاحظات وتطبيق سياسات الاعتماد؛ وهذا يجعل وضوح قواعد الفروع والصلاحيات أكثر أهمية.",
+      "audience": "فرق هندسة البرمجيات ومسؤولو المستودعات ومطورو CI/CD.",
+      "nextSteps": [
+        "راجع وثائق Claude Ship لمعرفة صلاحيات كل وكيل وحدود توفره.",
+        "ابدأ بسياسات مراجعة غير مدمرة وعلى مستودع تجريبي.",
+        "أبقِ قواعد الحماية والمراجعة البشرية للتغييرات عالية الأثر."
+      ],
+      "limitations": "لا يعني المنتج أن كل طلب دمج سيُعتمد تلقائيًا؛ الصلاحيات مرتبطة بالخطة وإعدادات GitHub وسياسات المؤسسة. لم تثبت صفحة الوثائق المفتوحة سعرًا موحدًا.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Anthropic — Introducing Claude Ship",
+          "url": "https://claude.com/resources/articles/introducing-claude-ship"
+        },
+        {
+          "title": "Claude Code Docs — Claude Ship",
+          "url": "https://code.claude.com/docs/en/claude-ship"
+        },
+        {
+          "title": "TechCrunch — Anthropic launches Claude Ship",
+          "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/"
+        }
+      ]
+    },
+    "95c63396bc32d6af7b": {
+      "url": "https://aitnews.com/2026/11/24/%d8%aa%d9%8a%d9%86%d8%b3%d9%86%d8%aa-%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d8%a7%d9%84%d8%aa%d8%b1%d8%ac%d9%85%d8%a9-102-%d9%84%d8%ba%d8%a9/",
+      "titleAr": "Tencent تفتح نماذج Hy-MT3 للترجمة وتقول إنها تدعم 102 لغة",
+      "summaryAr": "أعلنت Tencent-Hunyuan إتاحة عائلة Hy-MT3 بأحجام 1.8B و7B و30B-A3B، إلى جانب مجموعة تقييم الترجمة TransRubric. يقول المستودع الرسمي إن العائلة توسع التغطية من 38 إلى 102 لغة وتستهدف الترجمة العامة وتوطين الألعاب وترجمة الصور.",
+      "whyItMatters": "إتاحة أوزان متعددة الأحجام تمنح المطورين خيارًا محليًا لتجارب الترجمة، كما أن نشر معيار تقييم مصاحب يساعد على اختبار اتباع التعليمات بدل الاكتفاء بالانطباع.",
+      "audience": "مطورو الترجمة والتوطين والباحثون في النماذج متعددة اللغات.",
+      "nextSteps": [
+        "راجع المستودع وبطاقات النماذج لكل حجم قبل اختيار النسخة.",
+        "اختبر الترجمة على مجموعة نصوص مرخصة مع مصطلحات عربية ومراجعة بشرية.",
+        "قارن الجودة والذاكرة وزمن الاستدلال على جهازك."
+      ],
+      "limitations": "نتائج التحسن المنشورة هي تقييمات Tencent وليست تحققًا مستقلًا. بطاقة نموذج 30B-A3B في Hugging Face تعرض شارة 99 لغة بينما يذكر المستودع الرسمي 102 لغة للعائلة؛ تحقق من قائمة اللغات لكل إصدار. الأحجام الكبيرة تحتاج موارد مرتفعة.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "readme",
+      "sources": [
+        {
+          "title": "Tencent-Hunyuan — Hy-MT3 official repository and README",
+          "url": "https://github.com/Tencent-Hunyuan/Hy-MT3"
+        },
+        {
+          "title": "Hugging Face — Tencent Hy-MT3-30B-A3B model card",
+          "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B"
+        },
+        {
+          "title": "AI News — Tencent Hy-MT3 coverage",
+          "url": "https://aitnews.com/2026/11/24/%d8%aa%d9%8a%d9%86%d8%b3%d9%86%d8%aa-%d9%86%d9%85%d8%a7%d8%b0%d8%ac-%d8%a7%d9%84%d8%aa%d8%b1%d8%ac%d9%85%d8%a9-102-%d9%84%d8%ba%d8%a9/"
+        }
+      ]
+    },
+    "7758c04a629331bf96": {
+      "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+      "titleAr": "هواة فلك يستخدمون Codex وAstra لاكتشاف مرشحات كواكب تحتاج تحققًا مستقلًا",
+      "summaryAr": "تصف OpenAI تجربتين لهواة فلك استخدما Codex وAstra لتحليل بيانات عامة من تلسكوب Kepler بحثًا عن الانخفاضات الدورية في ضوء النجوم. أنتج البحث مرشحات محتملة، وأعاد فلكيون فحص بعض الإشارات؛ لكن المرشحات ليست كواكب مؤكدة قبل التحليل العلمي المستقل.",
+      "whyItMatters": "يوضح المثال كيف يمكن لوكيل برمجي مساعدة غير المتخصصين على بناء أدوات بحث وتحليل بيانات علمية عامة، مع إبقاء التحقق المتخصص شرطًا أساسيًا قبل إعلان اكتشاف.",
+      "audience": "طلاب البرمجة والذكاء الاصطناعي والمهتمون بالفلك وتحليل البيانات.",
+      "nextSteps": [
+        "اقرأ شرح OpenAI وقارن المرشحات ببيانات NASA Exoplanet Archive.",
+        "تعرف على منحنى الضوء والعبور الفلكي من مصادر علمية.",
+        "تعامل مع مخرجات الوكيل كمرشحات للتحقق لا كاكتشافات مؤكدة."
+      ],
+      "limitations": "المصدر قصة حالة من OpenAI وليس ورقة محكّمة تثبت اكتشاف كوكب. المرشحات تنتظر مراجعة فلكية إضافية؛ العثور على إشارة محتملة لا يساوي تأكيد وجود كوكب.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "OpenAI — Searching for distant planets with Astra",
+          "url": "https://openai.com/index/searching-for-distant-planets-with-astra/"
+        },
+        {
+          "title": "NASA Exoplanet Archive",
+          "url": "https://exoplanetarchive.ipac.caltech.edu/"
+        }
+      ]
+    },
+    "89a905d5eae9fa3ef5": {
+      "url": "https://openai.com/business/customer-stories/ifood",
+      "titleAr": "iFood تستخدم منصة وكلاء برمجية لإدارة مهام عبر 15 ألف مستودع",
+      "summaryAr": "تشرح OpenAI كيف بنت iFood منصة Remote Agents Platform لتحويل مهام هندسية مثل فحص المعايير وتحليل المستودعات ومعالجة الاعتماديات إلى طلبات API تُنفذ داخل بيئات معزولة ثم تعيد طلب دمج. وتذكر القصة أكثر من 25 ألف تشغيل ومتوسط تكلفة استدلال معلنًا قدره 0.04 دولار للتشغيل.",
+      "whyItMatters": "القيمة ليست في نموذج يكتب الشيفرة فقط، بل في طبقة تشغيل تضبط دورة المهمة من تجهيز المستودع إلى التنفيذ المعزول ثم إخراج قابل للمراجعة.",
+      "audience": "قادة فرق التطوير ومهندسو المنصات وفرق DevOps وأمن البرمجيات.",
+      "nextSteps": [
+        "اقرأ تفاصيل العزل والخطوات الحتمية المحيطة بالتنفيذ الوكيلي.",
+        "ابدأ بمهمة محدودة مثل فحص اعتماديات مع طلب دمج بدل تعديل مباشر للفرع الرئيسي.",
+        "قِس التكلفة ونسبة قبول النتائج ومعدل الأخطاء قبل التوسع."
+      ],
+      "limitations": "الأرقام دراسة حالة منشورة من OpenAI اعتمادًا على بيانات العميل وليست تدقيقًا مستقلًا. متوسط 0.04 دولار يخص إعداد iFood ولا يمكن تعميمه على مشاريع أخرى أو اعتباره سعر API ثابتًا.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "OpenAI — How iFood scales coding agents across 15,000 repositories",
+          "url": "https://openai.com/business/customer-stories/ifood/"
+        }
+      ]
+    },
+    "6f0f83d3e1c30af402": {
+      "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/",
+      "titleAr": "Tidal تعلن رفض الموسيقى المولدة بالكامل بالذكاء الاصطناعي ابتداءً من 9 ديسمبر",
+      "summaryAr": "حدّثت Tidal سياستها لتبدأ في 9 ديسمبر 2026 رفض وإزالة التسجيلات التي تحدد أنها مولدة بالكامل بالذكاء الاصطناعي. وتفرق السياسة بين التسجيل المولد بالكامل وبين التأليف أو الإنتاج الذي استعان بأدوات AI، كما تنص على عدم إسناد عوائد للتسجيلات التي تصنفها المنصة مولدة بالكامل.",
+      "whyItMatters": "يعكس القرار انتقال المنصات من مجرد وضع علامة على المحتوى المولد إلى قواعد توزيع ومكافآت أكثر صرامة، ويسلط الضوء على صعوبة التمييز الآلي بين المحتوى المولد بالكامل والمحتوى المساعد جزئيًا.",
+      "audience": "المطورون في الإعلام الرقمي وصناع المحتوى والمهتمون بحقوق النشر وسياسات الذكاء الاصطناعي.",
+      "nextSteps": [
+        "اقرأ سياسة Tidal المحدثة وتاريخ بدء تطبيقها قبل وصفها بأنها نافذة بالفعل.",
+        "قارن تعريف المنصة للمحتوى المولد بالكامل بتعريفات منصات أخرى.",
+        "تابع آلية مراجعة التصنيف الخاطئ وطلبات الاعتراض."
+      ],
+      "limitations": "حتى تاريخ المراجعة 29 نوفمبر، موعد 9 ديسمبر لم يحن بعد؛ فالقرار معلن ولم يبدأ تطبيقه. السياسة تستهدف التسجيلات التي تصنفها Tidal مولدة بالكامل، وتقر المنصة بأن اكتشاف المحتوى المولد جزئيًا أصعب.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "TIDAL Support — AI Policy, updated November 24, 2026",
+          "url": "https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy"
+        },
+        {
+          "title": "TIDAL Magazine — AI Music Is Banned",
+          "url": "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"
+        },
+        {
+          "title": "TechCrunch — Tidal AI-generated tracks policy",
+          "url": "https://techcrunch.com/2026/11/24/tidal-to-ban-and-remove-millions-of-ai-generated-tracks-as-ai-slop-inundates-music-streaming/"
+        }
+      ]
+    },
+    "4113acb1424b41bba6": {
+      "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/",
+      "titleAr": "المركز الوطني للأمن السيبراني البريطاني يرصد تسارع الهجمات بمساعدة وكلاء",
+      "summaryAr": "قال المركز الوطني للأمن السيبراني البريطاني NCSC إنه رصد منذ سبتمبر 2026 ارتفاعًا في حوادث استخدمت أطرًا هجومية مدعومة بوكلاء آليين. ويشير المركز إلى أن نقاط الضعف المستغلة ليست جديدة بالضرورة؛ التغيير الأبرز هو سرعة المحاولات واستمراريتها، ما يضاعف أثر الأصول المكشوفة والإعدادات الضعيفة.",
+      "whyItMatters": "يربط الخبر بين تقدم الوكلاء ومشكلة تشغيلية قديمة: أنظمة منسية أو مكشوفة وصلاحيات أوسع من الحاجة. لذلك يظل جرد الأصول والتحديث وتقليل الوصول العام وإدارة الهوية أساسيًا.",
+      "audience": "مسؤولو أمن المعلومات ومديرو الأنظمة ومطورو الخدمات السحابية.",
+      "nextSteps": [
+        "راجع توجيهات NCSC الدفاعية الخاصة بإدارة الأصول وتقليل الخدمات المكشوفة.",
+        "راجع الحسابات والصلاحيات وفعّل المصادقة القوية.",
+        "ضع جدولًا دوريًا لتحديث الأنظمة ومراجعة الخدمات القديمة والتنبيهات."
+      ],
+      "limitations": "يعكس التقرير ما أبلغت عنه جهة حكومية بريطانية في نوفمبر 2026، ولا يثبت أن كل الحوادث نُفذت بوكلاء مستقلين. شدد NCSC على ضعف الإعدادات والأصول المعروفة لا على ثغرات جديدة.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "UK National Cyber Security Centre — Familiar weaknesses, exploited faster",
+          "url": "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks"
+        },
+        {
+          "title": "TechCrunch — UK warns AI-driven cyberattacks",
+          "url": "https://techcrunch.com/2026/11/24/uk-warns-ai-driven-cyberattacks-are-exposing-years-of-weak-security/"
+        }
+      ]
+    },
+    "a9a1f591c3b5ca408b": {
+      "url": "https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/",
+      "titleAr": "Pinterest تضيف أدوات للأهل لتقليل المحتوى المولّد بالذكاء الاصطناعي للمراهقين",
+      "summaryAr": "أعلنت Pinterest صفحة موحدة للرقابة الأبوية تتضمن إعدادًا يتيح للأهل ضبط مقدار المحتوى المولد بالذكاء الاصطناعي في توصيات حساب المراهق. وتشمل الصفحة التحكم في الإشعارات والتشغيل التلقائي للفيديو، مع حماية التغييرات الأقل تقييدًا برمز مرور الوالدين.",
+      "whyItMatters": "هذه خطوة من التحكم في ميزات AI التي يستخدمها الشخص إلى التحكم في المحتوى المولد الذي يصل إلى خلاصته، وتقدم مثالًا على أدوات سلامة قابلة للفهم والتخصيص.",
+      "audience": "الأهل ومصممو المنتجات ومهندسو الثقة والسلامة والمهتمون بحوكمة المنصات.",
+      "nextSteps": [
+        "راجع إعلان Pinterest لمعرفة الإعدادات المتاحة فعليًا.",
+        "قيّم أدوات التحكم مع المراهقين والأسرة بطريقة واضحة وتشاركية.",
+        "تابع ما إذا كانت منصات أخرى ستضيف تحكمًا مشابهًا في التوصيات."
+      ],
+      "limitations": "الإعلان يصف إعدادات Pinterest ولا يثبت توفرها في كل بلد أو حساب في اللحظة نفسها. التحكم يخص مقدار المحتوى في التوصيات ولا يمنع كل محتوى مولد أو يضمن دقة تصنيفه.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Pinterest Newsroom — Helping families navigate controls for teens",
+          "url": "https://newsroom.pinterest.com/news/helping-families-navigate-controls-for-teens-on-pinterest/"
+        },
+        {
+          "title": "TechCrunch — Pinterest parental controls for AI-generated content",
+          "url": "https://techcrunch.com/2026/11/24/pinterest-will-now-let-parents-limit-the-ai-generated-content-their-teens-see/"
+        }
+      ]
+    },
+    "0ab6c1bbc0598b62ac": {
+      "url": "https://github.com/liuzhao1225/YouDub-Desktop",
+      "titleAr": "YouDub Desktop: محطة عمل مفتوحة لترجمة الفيديو وإنتاج الترجمة والدبلجة",
+      "summaryAr": "تطبيق مكتبي مفتوح المصدر يستورد فيديو محليًا أو رابطًا من YouTube وBilibili، ثم ينظم مسارًا يتضمن التعرف على الكلام وتقسيم الجمل وترجمة النص وإعداد الترجمة أو الصوت المرافق ودمج المسارات وإخراج الفيديو. يتضمن إدارة مهام وسير عمل قابلًا للتعديل، ويستخدم Electron وReact وFastAPI ومكونات لمعالجة الصوت والفيديو.",
+      "whyItMatters": "يجمع أجزاء كثيرة من توطين الفيديو في تطبيق مكتبي واحد، ما يجعله حالة عملية لدراسة ربط واجهة المستخدم بخدمات Python ونماذج الصوت ومعالجة الوسائط. يمكن الاستفادة منه في إنتاج ترجمات تعليمية وإتاحة المحتوى بشرط امتلاك الحقوق وموافقة أصحاب الأصوات.",
+      "audience": "صناع المحتوى والمترجمون وفرق توطين الفيديو ومطورو تطبيقات الوسائط.",
+      "overview": "يعتمد على غلاف Electron وواجهة Vite/React وخدمة FastAPI محلية لإدارة المهام والموارد. يدعم إخراج الترجمة فقط أو الدبلجة أو الجمع بينهما، ويستخدم Whisper للتعرف على الكلام وFFmpeg لمعالجة الوسائط، مع مزودات ترجمة متوافقة مع واجهات OpenAI وAnthropic وGemini. يدير التقدم والأخطاء والملفات الناتجة ويتيح تعديل عقد سير العمل.",
+      "requirements": "للتشغيل المكتبي: Windows 10 22H2 أو Windows 11، أو macOS 14 فأحدث على Apple Silicon وفق دليل التثبيت. من المصدر: Node.js 22.19 أو أحدث ضمن النطاق الموثق، وPython 3.12 وnpm وGit. يجهز التطبيق بيئة Python وFFmpeg والاعتماديات والنماذج حسب سير العمل؛ وقد يحتاج إلى مساحة وذاكرة وGPU ملائم. الترجمة عبر مزود خارجي تتطلب بيانات اعتماد API.",
+      "quickStart": "نزّل مثبت النظام من صفحة الإصدارات الرسمية، ثم شغّل التطبيق واتبع فحص البيئة والموارد. أضف مزود الترجمة ونموذجه ومفتاحه إذا اخترت خدمة API، ثم استورد فيديو تملك حق استخدامه، واختر سير العمل والمخرجات، وجهّز الموارد المطلوبة، وراقب المهمة، ثم راجع الترجمة والصوت قبل التصدير. استخدم أصواتًا تملك حق استخدامها أو لديك موافقة صريحة من أصحابها.",
+      "costs": "البرنامج منشور بترخيص Apache-2.0 ولا يتطلب رسوم ترخيص للمشروع نفسه. المعالجة المحلية تستهلك موارد الجهاز ومساحة تنزيل النماذج؛ وقد تنشأ تكلفة عند استخدام API خارجي للترجمة. لم أجد سعرًا موحدًا لخدمة سحابية رسمية تابعة للمشروع.",
+      "localVsCloud": "يمكن تشغيل مسار معالجة الفيديو والنماذج المحلية على الجهاز بعد تجهيز Python والاعتماديات والنماذج. قد تستخدم ترجمة النص مزود API سحابيًا وفق إعداد المستخدم؛ ولا يظهر في الوثائق التي تمت مراجعتها استضافة سحابية رسمية متكاملة للمشروع.",
+      "alternatives": [
+        "Whisper مع FFmpeg لبناء مسار محلي يدوي للتفريغ والمعالجة.",
+        "Subtitle Edit لتحرير ملفات الترجمة ومراجعتها يدويًا.",
+        "خدمات الترجمة التجارية عند الحاجة إلى دعم مُدار؛ قارن الخصوصية وحقوق الصوت والتكلفة."
+      ],
+      "limitations": "يعتمد الإخراج على جودة التفريغ والترجمة والمحاذاة والعتاد. إعداد النماذج قد يكون ثقيلًا، وبعض الترجمات تتطلب API مدفوعًا. توفر ميزة معالجة الصوت لا يمنح حق تقليد صوت شخص آخر؛ يجب الحصول على موافقة وحقوق واضحة. يذكر دليل التثبيت اختلاف الدعم بين الأنظمة.",
+      "reviewedAt": "2026-11-29T06:13:06+03:00",
+      "basis": "readme",
+      "sources": [
+        {
+          "title": "YouDub Desktop — repository",
+          "url": "https://github.com/liuzhao1225/YouDub-Desktop"
+        },
+        {
+          "title": "YouDub Desktop — README",
+          "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/README.md"
+        },
+        {
+          "title": "YouDub Desktop — installation and upgrade guide",
+          "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/docs/upgrade.md"
+        },
+        {
+          "title": "YouDub Desktop — Apache-2.0 license",
+          "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/LICENSE"
+        },
+        {
+          "title": "OpenAI Whisper",
+          "url": "https://github.com/openai/whisper"
+        },
+        {
+          "title": "Subtitle Edit",
+          "url": "https://github.com/SubtitleEdit/subtitleedit"
+        },
+        {
+          "title": "FFmpeg documentation",
+          "url": "https://ffmpeg.org/documentation.html"
+        }
+      ],
+      "improvements": [
+        {
+          "title": "سجل موافقة وحقوق للصوت والفيديو",
+          "problem": "قد يخلط المستخدم بين توفر معالجة الصوت وامتلاك الحق في استخدام صوت أو فيديو لشخص آخر.",
+          "approach": "إضافة حقول موافقة ومصدر وترخيص لكل مادة صوتية وسجل تدقيق مرتبط بالمهمة.",
+          "stack": "Electron / React / FastAPI / SQLite",
+          "steps": [
+            "إضافة سجل مصدر ومالك وحقوق لكل ملف مستورد.",
+            "طلب تأكيد صريح بامتلاك الحق أو الموافقة اللازمة.",
+            "ربط سجل الموافقة بمعرف المهمة وتاريخها.",
+            "إظهار تنبيه قبل أي مسار يعتمد صوتًا مرجعيًا."
+          ],
+          "metric": "نسبة مهام الصوت التي تحمل مصدرًا وموافقة موثقة قبل المعالجة.",
+          "difficulty": "متوسط — يتطلب تعديل نموذج البيانات والواجهة ومسار المهام.",
+          "risks": "قد تزيد خطوات التأكيد الاحتكاك؛ والتصريح الذاتي لا يثبت قانونيًا صحة الموافقة.",
+          "sources": [
+            {
+              "title": "YouDub Desktop — repository",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop"
+            },
+            {
+              "title": "YouDub Desktop — README",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/README.md"
+            },
+            {
+              "title": "YouDub Desktop — installation and upgrade guide",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/docs/upgrade.md"
+            }
+          ]
+        },
+        {
+          "title": "مراجع جودة للترجمة وتوقيت الترجمة المرئية",
+          "problem": "قد تكون الترجمة مفهومة لكنها تتجاوز زمن العرض أو تتعارض مصطلحاتها بين المقاطع.",
+          "approach": "فحص آلي للتوقيت والتداخل وطول السطر واتساق المصطلحات مع شاشة مراجعة بشرية.",
+          "stack": "Python / FastAPI / SQLite / FFmpeg / React",
+          "steps": [
+            "استخراج المقاطع والتوقيتات من المهمة المكتملة.",
+            "فحص التداخل والفجوات وطول السطر وسرعة القراءة.",
+            "إنشاء قاموس مصطلحات خاص بالمشروع.",
+            "إظهار المقاطع منخفضة الثقة في قائمة مراجعة.",
+            "إعادة تصدير المقاطع التي اعتمدها المراجع."
+          ],
+          "metric": "نسبة المقاطع التي تجتاز فحوص التوقيت والاتساق قبل التصدير.",
+          "difficulty": "متوسط — يعتمد على عقود التوقيت الحالية وجودة البيانات.",
+          "risks": "قد تنتج الفحوص إنذارات زائفة للحوارات السريعة أو اللغات ذات أطوال الكلمات المختلفة.",
+          "sources": [
+            {
+              "title": "YouDub Desktop — README",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/README.md"
+            },
+            {
+              "title": "FFmpeg documentation",
+              "url": "https://ffmpeg.org/documentation.html"
+            }
+          ]
+        }
+      ],
+      "spinoffs": [
+        {
+          "title": "مختبر ترجمة محاضرات جامعية مرخصة",
+          "problem": "يصعب إنتاج ترجمة عربية دقيقة ومتزامنة لمحاضرات طويلة مع الحفاظ على المصطلحات العلمية.",
+          "approach": "نسخة تركز على التفريغ والترجمة النصية وقاموس مصطلحات للمقرر وربط كل مقطع بالتوقيت الأصلي ومراجعة بشرية.",
+          "stack": "Python / Whisper / FastAPI / SQLite / React / FFmpeg",
+          "steps": [
+            "اختيار محاضرات يملك المستخدم حق معالجتها.",
+            "استخراج الصوت والتفريغ مع الطوابع الزمنية.",
+            "بناء قاموس مصطلحات خاص بالمقرر.",
+            "ترجمة المقاطع مع حفظ التوقيت.",
+            "مراجعة المصطلحات والمقاطع غير الواضحة.",
+            "تصدير SRT وVTT مع سجل للمصادر."
+          ],
+          "metric": "نسبة المصطلحات الصحيحة والمقاطع ذات التوقيت الصالح في عينة يراجعها مدرس.",
+          "difficulty": "متوسط — يمكن البدء بالترجمة النصية دون دبلجة.",
+          "risks": "حقوق تسجيل المحاضرات والمواد التعليمية؛ والمصطلحات تختلف بين التخصصات.",
+          "sources": [
+            {
+              "title": "YouDub Desktop — README",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/README.md"
+            },
+            {
+              "title": "OpenAI Whisper",
+              "url": "https://github.com/openai/whisper"
+            }
+          ]
+        },
+        {
+          "title": "مدقق إتاحة للفيديوهات التعليمية",
+          "problem": "قد تحتوي الفيديوهات على ترجمة ناقصة أو توقيت غير مناسب أو صوت غير متوازن.",
+          "approach": "أداة تفحص ملفات الفيديو والترجمة وتنتج تقريرًا عن التغطية والتوقيت ومستوى الصوت دون تعديل تلقائي غير مراجع.",
+          "stack": "Python / FFmpeg / Whisper / WebVTT / HTML",
+          "steps": [
+            "استيراد ملف فيديو وملف ترجمة مرخصين.",
+            "تحليل تغطية المقاطع والفجوات الزمنية.",
+            "فحص التداخل وطول السطور ومؤشرات مستوى الصوت.",
+            "عرض قائمة بالمشكلات مع توقيتها.",
+            "تصدير تقرير HTML وقائمة إصلاحات للمراجع."
+          ],
+          "metric": "عدد مشكلات الإتاحة المكتشفة والمؤكدة يدويًا لكل ساعة فيديو.",
+          "difficulty": "متوسط — يعتمد على تحليل الوسائط أكثر من الترجمة.",
+          "risks": "المقاييس الآلية لا تقيس وحدها وضوح اللغة أو جودة الترجمة للمستخدم.",
+          "sources": [
+            {
+              "title": "FFmpeg documentation",
+              "url": "https://ffmpeg.org/documentation.html"
+            },
+            {
+              "title": "YouDub Desktop — README",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/README.md"
+            }
+          ]
+        }
+      ],
+      "religious": [
+        {
+          "title": "مترجم نصي لدروس علمية مرخصة مع قاموس مراجع",
+          "problem": "قد تفقد ترجمة الدروس العلمية المصطلحات الدقيقة أو تنشر مادة لم يؤذن بإعادة استخدامها.",
+          "approach": "استخدام التفريغ والترجمة النصية فقط في مواد مأذون بها، مع قاموس مصطلحات يراجعه مختص وإظهار المصدر والتوقيت وإبقاء النشر بقرار بشري.",
+          "stack": "Python / Whisper / FastAPI / SQLite / React / WebVTT",
+          "steps": [
+            "تحديد مصدر الدرس وشروط إعادة استخدامه والحصول على الإذن.",
+            "تفريغ الصوت إلى نص مع الطوابع الزمنية دون استنساخ صوت المتحدث.",
+            "إعداد قاموس مصطلحات يراجعه مختص قبل الترجمة.",
+            "ترجمة المقاطع مع إبقاء أسماء الكتب والمراجع قابلة للتحقق.",
+            "مراجعة بشرية للمعنى والنقول والمصطلحات قبل النشر.",
+            "إرفاق رابط الدرس الأصلي وتاريخ المراجعة بكل ملف ترجمة."
+          ],
+          "metric": "نسبة المصطلحات والنقول التي اجتازت مراجعة بشرية موثقة قبل النشر.",
+          "difficulty": "متوسط — يتطلب مراجعة لغوية وعلمية وحقوقية.",
+          "risks": "قد تؤدي الترجمة الآلية إلى تغيير المعنى؛ لا تنشر أحكامًا أو نصوصًا دون مراجعة مختص، واحترم حقوق التسجيل والنشر.",
+          "sources": [
+            {
+              "title": "YouDub Desktop — README",
+              "url": "https://github.com/liuzhao1225/YouDub-Desktop/blob/main/README.md"
+            },
+            {
+              "title": "OpenAI Whisper",
+              "url": "https://github.com/openai/whisper"
+            }
+          ]
+        }
+      ]
+    },
+    "87d27a9f8a0972f507": {
+      "url": "https://www.theverge.com/tech/1023021/binance-hack-billions-biggest-crypto-heist",
+      "titleAr": "Binance تحقق في حادث أمني قدّر أثره بنحو 6.3 مليارات دولار",
+      "summaryAr": "قالت Binance إنها تحقق في مشكلة أمنية محتملة وقدّرت الأثر بنحو 6.3 مليارات دولار. وذكرت Associated Press أن الشركة لم تكن قد أكدت حينها أن الأموال سُرقت فعليًا. قالت الشركة إن نحو 3 مليارات من الأصول المتأثرة جُمّدت، وإن التحقيق الأولي يشير إلى احتمال اختراق حاسوب أحد مهندسي DevOps والوصول إلى حاوية خدمة وإرسال معاملات سحب غير مصرّح بها. وأضافت أنها لم تجد دليلًا على تسرب مفاتيح المحافظ. هذه معلومات أولية وليست تقريرًا فنيًا نهائيًا.",
+      "whyItMatters": "الرقم المتأثر لا يساوي تلقائيًا المبلغ المسروق؛ والتمييز بينهما أساسي. الحادث يبرز أهمية حماية أجهزة الموظفين، وتقليل صلاحيات DevOps، ومراقبة العمليات الحساسة، وخطط الاستجابة والتجميد.",
+      "audience": "فرق الأمن السيبراني وDevOps وSRE ومهتمو حماية الأنظمة المالية الرقمية.",
+      "nextSteps": [
+        "تابع التقرير الفني النهائي وتحديثات الشركة والجهات المستقلة قبل اعتماد حجم الخسائر.",
+        "طبّق مبدأ أقل صلاحية ومراجعة متعددة للعمليات الحساسة في الأنظمة التي تدير أصولًا أو بيانات."
+      ],
+      "limitations": "التحقيق جارٍ؛ وأفادت AP بأن Binance لم تكن قد أكدت أن الأموال سُرقت فعليًا وقت نشر تقريرها. أرقام الأثر والتجميد تصريحات أولية، ولم يُثبت هنا إسناد الهجوم إلى جهة بعينها.",
+      "reviewedAt": "2026-10-30T17:43:43+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "The Verge — تفاصيل الحادث وتحديثات الشركة",
+          "url": "https://www.theverge.com/tech/1023021/binance-hack-billions-biggest-crypto-heist"
+        },
+        {
+          "title": "Associated Press — توصيف الحادث بوصفه مشكلة أمنية محتملة",
+          "url": "https://apnews.com/article/binance-cryptocurrency-security-39cda8ceb8095e036334a18549d3d20d"
+        }
+      ]
+    },
+    "65eeab64fed21e0b54": {
+      "url": "https://www.engadget.com/2301934/general-motors-220-million-settle-multi-state-data-privacy-lawsuit/",
+      "titleAr": "تسوية بقيمة 220 مليون دولار تلزم GM بالحصول على موافقة واضحة قبل مشاركة بيانات القيادة",
+      "summaryAr": "أعلنت وزارة العدل في ولاية Oregon في 29 أكتوبر أن General Motors ستدفع 220 مليون دولار لتسوية ادعاءات بأنها باعت بيانات سلوك القيادة والموقع إلى وسطاء بيانات ثم وصلت إلى شركات تأمين. قادت Oregon وWashington ائتلافًا ضم 36 مدعيًا عامًا. وبموجب التسوية، يتعين على GM الحصول على موافقة صريحة قبل جمع بيانات القيادة والموقع أو مشاركتها، إلى جانب ضوابط وتقييمات لبرنامج الخصوصية.",
+      "whyItMatters": "السيارات المتصلة تجمع بيانات عن الرحلات والموقع وسلوك القيادة؛ وقد تتحول هذه البيانات إلى قرارات خارج سياق تحسين السلامة. يهم ذلك مطوري أنظمة المركبات والتليماتكس عند تصميم الموافقة والاحتفاظ ومشاركة البيانات.",
+      "audience": "مطورو المركبات المتصلة والتليماتكس، ومهندسو الخصوصية، وفرق المنتجات والامتثال.",
+      "nextSteps": [
+        "راجع أذونات جمع ومشاركة بيانات المركبات في التطبيقات والخدمات المتصلة.",
+        "افصل موافقة خدمات الاتصال عن موافقة مشاركة البيانات مع جهات خارجية، واجعل الإلغاء واضحًا."
+      ],
+      "limitations": "هذه تسوية أمريكية تخص GM وادعاءات محددة وشروطًا متعددة الولايات؛ ولا تُعمم تلقائيًا على شركات أخرى أو على الأنظمة القانونية في دول أخرى. تعذر فتح مقال Engadget مباشرة؛ واعتمدت المراجعة على البيان الأصلي لوزارة العدل في Oregon.",
+      "reviewedAt": "2026-10-30T17:43:43+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Oregon Department of Justice — بيان التسوية وشروطها",
+          "url": "https://www.doj.state.or.us/media-home/news-media-releases/ag-rayfield-leads-states-in-220m-settlement-w-gm-over-drivers-private-data/"
+        }
+      ]
+    },
+    "0a4f535604978bdcd4": {
+      "url": "https://arxiv.org/abs/2610.33029",
+      "titleAr": "دراسة: الدروس التي يكتبها الوكيل بعد فشل عابر قد تنقل أثر الحظ إلى قراراته التالية",
+      "summaryAr": "في دراسة مسجلة على 256 بيئة اصطناعية و11 نقطة نهاية لنماذج لغوية، وجد الباحثون أن الدرس المكتوب بعد فشل عارض للأداة الأكثر موثوقية ارتبط باختيار الأداة الأسوأ في 11.6% من القرارات التالية، مقابل 0.4% عند استخدام عنصر ذاكرة غير ذي صلة أو درس ناتج عن نجاح. خفّضت ملاحظة تركز على جودة القرار النسبة إلى 7.5%، لكنها لم تحقق معيار خفض الضرر المسجل في جميع نقاط النهاية. الأرقام من إعداد تجريبي مضبوط وليست قياسًا مباشرًا لكل الوكلاء الإنتاجيين.",
+      "whyItMatters": "ذاكرة الوكيل قد تحول نتيجة عشوائية واحدة إلى قاعدة دائمة. لذلك ينبغي الفصل بين جودة القرار والنتيجة، والاحتفاظ بسجل الأدلة وعدم تعديل السياسة لمجرد أن تجربة واحدة نجحت أو فشلت.",
+      "audience": "مطورو الوكلاء وأنظمة الذاكرة وفرق تقييم موثوقية النماذج.",
+      "nextSteps": [
+        "احفظ سجل القرار والأدلة إلى جانب الدرس الذي يولده الوكيل.",
+        "اشترط تكرارًا أو دليلًا مستقلًا قبل تحويل فشل عابر إلى قاعدة تشغيلية."
+      ],
+      "limitations": "الدراسة تستخدم مهامًا اصطناعية وأداتين متكافئتين في كل بيئة؛ ولا تثبت أن النسب نفسها تظهر في الأنظمة الواقعية. راجعت الملخص والمقدمة فقط ولم أعد تنفيذ التجربة.",
+      "reviewedAt": "2026-10-30T17:43:43+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — الملخص والورقة الأولية Lessons from Luck",
+          "url": "https://arxiv.org/abs/2610.33029"
+        }
+      ]
+    },
+    "19409de9d962cd4ff4": {
+      "url": "https://arxiv.org/abs/2610.33282",
+      "titleAr": "إطار بحثي يقدّر انتقال مخاطر الخطأ بين الوكلاء في الأنظمة متعددة الوكلاء",
+      "summaryAr": "تقترح الورقة IE-Prop لتقدير مخاطر الخطأ بعد التشغيل من آثار التنفيذ في أنظمة متعددة الوكلاء، مع التفريق بين أثر المرسل الصحيح والمرسل الخاطئ على الوكيل المستقبِل. يذكر المؤلفون تحسنًا متوسطه نحو 0.05 في AUROC على خط الأساس عبر ثلاث معماريات وثلاث مجموعات اختبار، مع مكسب إضافي يقارب 0.03 عند تتبع المخاطر عبر خطوات متتابعة. هذه نتائج الملخص كما أبلغ عنها المؤلفون.",
+      "whyItMatters": "موثوقية النظام متعدد الوكلاء تعتمد على مسار انتقال الرسائل، لا على جودة إجابة كل وكيل منفردًا فقط. تقدير المخاطر من آثار التنفيذ قد يساعد على تحديد المراحل التي تحتاج إعادة تشغيل أو مراجعة بشرية.",
+      "audience": "مطورو الأنظمة متعددة الوكلاء وباحثو موثوقية الذكاء الاصطناعي وتقييمه.",
+      "nextSteps": [
+        "احتفظ بآثار الرسائل والقرارات بين الوكلاء مع معرفات قابلة للتتبع.",
+        "اختبر ما إذا كانت إشارات المخاطر تحسن قرارات الإحالة إلى المراجعة البشرية في مهامك."
+      ],
+      "limitations": "راجعت الملخص والمقدمة فقط؛ والنتائج على ثلاث معماريات وثلاث مجموعات اختبار. تحسن AUROC لا يثبت وحده خفض الأخطاء في بيئة إنتاجية.",
+      "reviewedAt": "2026-10-30T17:43:43+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — الملخص والورقة الأولية IE-Prop",
+          "url": "https://arxiv.org/abs/2610.33282"
+        }
+      ]
+    },
+    "df16325e0e51567772": {
+      "url": "https://arxiv.org/abs/2610.33126",
+      "titleAr": "بحث PAI-KNN يكيّف أولوية الفئات وقت الاستدلال لمواجهة تغير البيانات واختلال التوازن",
+      "summaryAr": "تقترح الورقة PAI-KNN، وهو مصنف KNN يحتفظ بنافذة منزلقة بسيطة ويعدّل قاعدة القرار وقت الاستدلال باستخدام تقديرات حديثة لاحتمالات الفئات، بدل إعادة هيكلة الذاكرة أو حذف العينات. يذكر المؤلفون أداءً تنافسيًا على تدفقات بيانات اصطناعية تتضمن تغيرًا في التوزيع واختلالًا بين الفئات.",
+      "whyItMatters": "قد يفيد تعديل prior وقت الاستدلال في أنظمة التصنيف التي تتغير بياناتها بمرور الوقت، مثل المراقبة والصيانة. لكن النجاح يجب قياسه خصوصًا على الفئات الأقل تمثيلًا، لا بالدقة الإجمالية فقط.",
+      "audience": "مهندسو تعلم الآلة ومطورو أنظمة المراقبة وتصنيف تدفقات البيانات.",
+      "nextSteps": [
+        "اختبر الفكرة على بيانات مجال حقيقي تتغير توزيعاتها مع الزمن.",
+        "قارن استدعاء الفئات الأقل تمثيلًا مع أساليب إعادة التوازن وكشف الانجراف."
+      ],
+      "limitations": "المراجعة مبنية على الملخص والمقدمة؛ والنتائج المذكورة على بيانات اصطناعية وفق وصف المؤلفين. لم أعد تنفيذ التجارب أو أتحقق مستقلًا من الأداء.",
+      "reviewedAt": "2026-10-30T17:43:43+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "arXiv — الملخص والورقة الأولية PAI-KNN",
+          "url": "https://arxiv.org/abs/2610.33126"
+        }
+      ]
+    },
+    "fc2bba52b1b0c3e82b": {
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTmZsb3ZRMzNXbUQ1TVYtS3hjWi1ZZUlUUllxRldOcU1wMDBTOVJHSHJNWmVTWUNHZ2ZfMUotNDJvSHRtbm1ZT1JNaXI4TEZlcGtHZHFrSWc5SFk2MF9MN2g1RDBEYlV0S1NMNjFSZjV4dE9YNlR4VC12bGp1Z0x3b1o1UzZzWENienZ4NmYzeEdqWXgzbHpWU3lJOHl1cDhtRERSc3ctQmVhc1k?oc=5",
+      "titleAr": "Apple تنشر موارد للمطورين لبناء واجهات Mac تدعم اللمس وتعلن جلسات إرشادية في نوفمبر",
+      "summaryAr": "تجمع صفحة Apple Developer موارد للاستعداد لتجارب اللمس على Mac، منها فيديوهات عن تصميم اللمس وإضافة إيماءات وتحكمات مناسبة، ووثائق عن gesture recognizers والسحب والإفلات، إضافة إلى جلسات إرشادية عبر الإنترنت يومي 18 و19 نوفمبر. وتعرض الصفحة Xcode 27.3 beta بوصفه قادمًا قريبًا؛ ولا تعلن الصفحة موعد توفر جهاز أو منتج جديد.",
+      "whyItMatters": "إذا أصبح اللمس مسار إدخال أساسيًا على Mac، فسيحتاج المطورون إلى مراجعة أحجام الأهداف التفاعلية وتعارض الإيماءات وإمكانية الوصول والتعامل مع أكثر من نوع إدخال. لكن صفحة الإعداد للمطورين لا تثبت وحدها موعد إطلاق جهاز.",
+      "audience": "مطورو تطبيقات macOS ومصممو الواجهات وفرق SwiftUI وAppKit.",
+      "nextSteps": [
+        "راجع إرشادات Apple الخاصة بمستقبلات الإيماءات وأحجام مناطق اللمس.",
+        "شاهد Tech Talk واختبر التطبيقات على SDK وعتاد رسمي عند توفرهما."
+      ],
+      "limitations": "راجعت صفحة Apple الرسمية ووصف الفيديو فقط ولم أشاهد الفيديو كاملًا. لا تتضمن الصفحة تأكيدًا لموعد إطلاق منتج أو توفره في الأسواق.",
+      "reviewedAt": "2026-10-30T17:43:43+03:00",
+      "basis": "metadata",
+      "sources": [
+        {
+          "title": "Apple Developer — صفحة الاستعداد للمس على Mac",
+          "url": "https://developer.apple.com/touch-on-mac/"
+        },
+        {
+          "title": "Apple Developer — فيديو Bring Touch to your Mac app",
+          "url": "https://developer.apple.com/videos/play/tech-talks/111468/"
+        }
+      ]
+    },
+    "967be99077d13f07b2": {
+      "url": "https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/",
+      "titleAr": "تجربة تقيس تكلفة بناء تطبيق ويب بوكلاء البرمجة عبر 12 إطار JavaScript",
+      "summaryAr": "اختبر المطور Nolan Lawson بناء تطبيق Pokémon صغيرًا يركز على المحتوى والبحث باستخدام 12 إطارًا أو أسلوبًا للويب. كرر معظم التجارب خمس مرات، بينما استخدم ثلاثًا لـAngular بعد فشل محاولتين. تراوحت كلفة التشغيل النظرية وفق أسعار API التي سجلها بين 2.67 دولار لـHono+htmx و4.97 دولار لـAngular، وكانت درجات الأداء وإمكانية الوصول متقاربة عمومًا. أشار الكاتب إلى تباين ملحوظ بين تشغيلات الوكيل وقياسات Lighthouse.",
+      "whyItMatters": "ينقل اختيار إطار الويب عند استخدام وكلاء البرمجة من الانطباعات إلى قياس التكلفة والوقت والجودة؛ لكنه لا يثبت أن إطارًا واحدًا هو الأفضل لكل التطبيقات.",
+      "audience": "مطورو الويب وفرق التطوير والطلاب الذين يقارنون أطر JavaScript مع وكلاء البرمجة.",
+      "nextSteps": [
+        "كرر المقارنة على تطبيقك ومواصفاتك بدل نقل ترتيب هذه التجربة حرفيًا.",
+        "سجل التكلفة الفعلية والوقت والأخطاء وإمكانية الوصول مع أكثر من تشغيل قبل اعتماد إطار لمشروع طويل الأمد."
+      ],
+      "limitations": "تجربة شخصية لمؤلف واحد على تطبيق محتوى بسيط؛ معظم النتائج وسيط 3–5 تشغيلات؛ التكلفة محسوبة وفق أسعار API وليست المبلغ المدفوع فعليًا؛ والنتائج لا تعمم على تطبيقات تفاعلية أو كبيرة.",
+      "reviewedAt": "2026-11-01T18:08:48+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Nolan Lawson — The AI cost of JavaScript frameworks",
+          "url": "https://nolanlawson.com/2026/10/28/the-ai-cost-of-javascript-frameworks/"
+        }
+      ]
+    },
+    "d674dea922625d0be8": {
+      "url": "https://noyb.eu/en/noyb-win-french-electronics-retailer-fnac-darty-fined-eu7-million",
+      "titleAr": "CNIL تفرض غرامة 7 ملايين يورو على شركتي Fnac Darty بسبب تتبع داخل التطبيق دون موافقة",
+      "summaryAr": "قالت هيئة حماية البيانات الفرنسية CNIL إن لجنتها المقيدة فرضت في 22 أكتوبر 2026 غرامة إجمالية قدرها 7 ملايين يورو: 6 ملايين على FNAC DARTY PARTICIPATIONS ومليون على FNAC DIRECT. ووجدت الهيئة متتبعًا داخل التطبيق جمع معرّف المستخدم وسجل التصفح لأغراض توصيات المنتجات وتدريب خوارزمية التوصية دون موافقة مسبقة. كما ألزمت الشركتين بإثبات فاعلية أداة الموافقة الجديدة خلال شهر، مع غرامة تهديدية قدرها 10 آلاف يورو يوميًا عند التأخر.",
+      "whyItMatters": "يوضح القرار أن التحليلات والتخصيص داخل تطبيقات الهاتف قد يتطلبان موافقة صريحة عندما لا يكون التتبع ضروريًا لتقديم الخدمة، حتى إن استُخدمت البيانات لتحسين التوصيات.",
+      "audience": "مطورو تطبيقات الهاتف ومديرو المنتجات ومسؤولو الخصوصية والامتثال.",
+      "nextSteps": [
+        "راجع حزم SDK والمتتبعات قبل الموافقة، واختبر أن رفضها يمنع إرسال البيانات غير الضرورية.",
+        "وثّق غرض كل حقل بيانات ومدة الاحتفاظ به وآلية سحب الموافقة."
+      ],
+      "limitations": "القرار يستند إلى المادة 82 من القانون الفرنسي لحماية البيانات؛ هذا ملخص للقرار المنشور وليس استشارة قانونية عامة أو حكمًا على جميع تطبيقات التجارة الإلكترونية.",
+      "reviewedAt": "2026-11-01T18:08:48+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "CNIL — Cookies and mobile application: 7 million euros fine against FNAC DARTY",
+          "url": "https://www.cnil.fr/en/sanction-app-cookies-fnac"
+        },
+        {
+          "title": "noyb — Fnac Darty fined €7 million",
+          "url": "https://noyb.eu/en/noyb-win-french-electronics-retailer-fnac-darty-fined-eu7-million"
+        }
+      ]
+    },
+    "6fbccef548743a779f": {
+      "url": "https://www.wired.com/story/what-democrats-can-learn-new-york-data-center-moratorium/",
+      "titleAr": "نيويورك تكشف التحدي السياسي والبيئي لتوسّع مراكز البيانات",
+      "summaryAr": "تشرح WIRED كيف أدى قرار نيويورك بتجميد بعض مشاريع مراكز البيانات لمدة عام إلى نقاش حول التوازن بين الاستثمار والوظائف من جهة، واستهلاك الطاقة والمياه والضوضاء والأثر المحلي من جهة أخرى. تذكر المقالة أن الحاكمة أصدرت أمرًا تنفيذيًا في يوليو، بينما بقي مشروع تشريعي أشد قيد النظر عند نشر المقال؛ لذلك لا يصح وصفه بأنه قانون نهائي شامل.",
+      "whyItMatters": "توسع الحوسبة المطلوبة للذكاء الاصطناعي يعتمد على قبول المجتمعات وسعة الشبكة والمياه والطاقة، وليس على توفر الشرائح وحده.",
+      "audience": "مهندسو البنية التحتية السحابية وصناع السياسات ومختصو الاستدامة ومطورو مراكز البيانات.",
+      "nextSteps": [
+        "قارن خطط الطاقة والمياه والتبريد وتقييم الأثر المحلي عند دراسة أي مشروع مركز بيانات.",
+        "تابع حالة الأمر التنفيذي والتشريع في نيويورك بدل الخلط بينهما."
+      ],
+      "limitations": "مقال تحليلي يركز على نيويورك والسياق السياسي الأمريكي؛ لا يمثل دراسة بيئية مستقلة أو حكمًا عامًا على جميع مراكز البيانات.",
+      "reviewedAt": "2026-11-01T18:08:48+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "WIRED — What Democrats Can Learn From New York’s Data Center Moratorium",
+          "url": "https://www.wired.com/story/what-democrats-can-learn-new-york-data-center-moratorium/"
+        }
+      ]
+    },
+    "ff0962dfe1ee74d3f2": {
+      "url": "https://www.wired.com/story/google-vids-free-video-editor-inside-google-drive/",
+      "titleAr": "Google توسّع الوصول المجاني إلى Google Vids لإنشاء فيديوهات عالية الدقة باستخدام Gemini Omni 1.1 Flash",
+      "summaryAr": "في إعلان رسمي بتاريخ 23 سبتمبر 2026، قالت Google إن أصحاب حسابات Google وGoogle Workspace يستطيعون إنشاء فيديوهات بلا رسوم عبر Google Vids باستخدام Gemini Omni 1.1 Flash. تشمل الأدوات تمديد المشاهد وضبط مدة المقطع وإنتاج فيديو بدقة 1080p، وتذكر الشركة أن المقاطع المولدة تتضمن علامة مائية رقمية. ظهرت تغطية WIRED في 1 نوفمبر، لكن إعلان الإتاحة المجانية أقدم من ذلك.",
+      "whyItMatters": "يخفض ذلك حاجز إنتاج الفيديو للطلاب والفرق الصغيرة، لكنه لا يلغي ضرورة مراجعة حقوق المواد والخصوصية والعلامة المائية قبل النشر.",
+      "audience": "الطلاب والمعلمون وصناع المحتوى والفرق الصغيرة.",
+      "nextSteps": [
+        "تحقق من توافر الميزة في حسابك ومن حدود الخطة والمنطقة قبل بناء سير عمل يعتمد عليها.",
+        "راجع حقوق المواد المدخلة والعلامة المائية الرقمية قبل نشر الفيديو."
+      ],
+      "limitations": "اعتمد هذا الإثراء على إعلان Google الرسمي المؤرخ 23 سبتمبر، لا على مراجعة WIRED نفسها؛ وقد تختلف الإتاحة والحدود بحسب الحساب والمنطقة والخطة.",
+      "reviewedAt": "2026-11-01T18:08:48+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Google — Anyone can make stunning HD videos with Gemini Omni in Google Vids",
+          "url": "https://blog.google/products-and-platforms/products/workspace/gemini-omni-in-google-vids/"
+        }
+      ]
+    },
+    "0b6a53f2b9c6737c60": {
+      "url": "https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/premiere-seance-du-vendredi-30-octobre-2026",
+      "titleAr": "الجمعية الوطنية الفرنسية تقرّ تعديلًا يقترح ضريبة على تدفق البيانات الرقمية",
+      "summaryAr": "في 30 أكتوبر 2026، أقرّت الجمعية الوطنية الفرنسية في مناقشة مشروع قانون المالية لعام 2027 التعديل I-1358، الذي يقترح ضريبة قدرها 0.055 يورو لكل غيغابايت من البيانات التي يرسلها مزودو المحتوى إلى مشتركي الإنترنت في فرنسا. يضع النص سقفًا يعادل 15% من رقم الأعمال المحقق في فرنسا أو 2% من رقم الأعمال الإجمالي، ويكلف مزودي الإنترنت بجمع أحجام البيانات بصورة مجمعة ومجهولة تحت إشراف ARCEP وDGFiP، مع منع طلب محتوى البيانات أو وجهتها. أظهر محضر الجلسة 11 صوتًا مؤيدًا مقابل 10 معارضة و14 امتناعًا. هذا إقرار تعديل ضمن مسار الميزانية، وليس قانونًا نافذًا أو ضريبة مطبقة حاليًا على المشتركين.",
+      "whyItMatters": "إذا بقي التعديل في النص النهائي فقد يؤثر في اقتصاديات توزيع المحتوى وشبكات CDN والبث والمنصات الرقمية، كما يفتح نقاشًا حول قياس حركة البيانات والخصوصية وحياد الشبكة. لكن التصويت في مرحلة مناقشة الميزانية لا يعني أن الضريبة أصبحت نافذة، ولا يثبت أن كلفتها ستنتقل إلى المستخدمين.",
+      "audience": "شركات الاتصالات ومراكز البيانات وشبكات CDN ومنصات المحتوى والبث، ومتابعو السياسات الرقمية والضرائب.",
+      "nextSteps": [
+        "تابع بقية مراحل مشروع قانون المالية لعام 2027 وما إذا كان التعديل سيبقى في النص النهائي أو يتغير أو يُحذف.",
+        "راجع آلية قياس أحجام البيانات وتعريف الجهة المصدرة ومعالجة شبكات CDN قبل تقدير الأثر على الشركات.",
+        "افصل تقدير العائد البالغ 10 مليارات يورو الذي طرحه أصحاب التعديل عن الإيرادات الفعلية أو التقدير المستقل.",
+        "لا تفترض زيادة رسوم الإنترنت أو انتقال الضريبة إلى المشتركين قبل صدور نص نهائي وتحليل أثره."
+      ],
+      "limitations": "قرأت نص التعديل I-1358 ومحضر الجلسة الرسمية. صفحة سجل التعديل تعرض حالة إجرائية غير محدثة مقارنة بمحضر الجلسة؛ لذلك اعتمدت محضر 30 أكتوبر لإثبات التصويت. تقدير 10 مليارات يورو ورد في مبررات مقدمي التعديل، وليس إيرادًا محققًا أو تقديرًا مستقلًا. الحكومة والمقرر العام أبديا رأيًا سلبيًا، وطرحا مخاوف حول القياس واحتمال تحميل جزء من العبء لموردي محتوى أصغر. لم يصبح التعديل قانونًا نافذًا عند المراجعة.",
+      "reviewedAt": "2026-11-01T23:44:11+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Assemblée nationale — Texte de l’amendement I-1358 (0,055 €/Go et plafonds)",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3210A/AN/1358"
+        },
+        {
+          "title": "Assemblée nationale — Compte rendu officiel de la séance du 30 octobre 2026, débat et scrutin sur l’amendement I-1358",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/seance/session-ordinaire-de-2026-2027/premiere-seance-du-vendredi-30-octobre-2026"
+        }
+      ]
+    },
+    "df13fb83bb115c2553": {
+      "url": "https://www.engadget.com/2303434/meta-reportedly-built-a-humanoid-robot-prototype-that-can-do-household-chores/",
+      "titleAr": "Meta تطور نموذجًا أوليًا لروبوت منزلي بالتعاون مع Fourier وفق تقارير صحفية",
+      "summaryAr": "أفاد تقرير The Information، كما نقلته Engadget وReuters، بأن Meta أنجزت نموذجًا أوليًا بالتعاون مع شركة Fourier خلال نحو ثلاثة أشهر وتعمل على نسخة ثانية. وتورد Engadget تفاصيل منسوبة إلى التقرير، منها شاشة تعبيرية ومكبر صوت وأيدٍ لالتقاط أشياء صغيرة ومعالج NVIDIA Jetson Thor. لا يوجد موعد معلن لإطلاق نسخة استهلاكية، وقالت Reuters إنها لم تتمكن من التحقق من التقرير بشكل مستقل.",
+      "whyItMatters": "يشير الخبر إلى انتقال استثمارات شركات الذكاء الاصطناعي من البرمجيات إلى الروبوتات المنزلية. لكن القيمة العملية ستتحدد بقدرة الروبوت على تنفيذ مهام حقيقية بأمان وموثوقية، وبكلفة مقبولة، مع معالجة خصوصية الكاميرات والميكروفونات داخل المنازل. هذا تحليل لاتجاه السوق وليس إثباتًا لمنتج جاهز.",
+      "audience": "متابعو الروبوتات والذكاء الاصطناعي، ومطورو الأنظمة المضمنة، والمهتمون بأجهزة المنزل الذكية.",
+      "nextSteps": [
+        "تابع أي تأكيد أو عرض تقني رسمي من Meta وFourier قبل التعامل مع تفاصيل النموذج كحقائق نهائية.",
+        "ميّز بين تصميم اليدين والقدرات المقصودة وبين مهام منزلية ثبت تنفيذها في عرض مستقل.",
+        "راقب ما إذا كانت النسخة التالية تقدم اختبارات موثقة للسلامة والخصوصية والتعامل مع الأشخاص والأغراض المنزلية."
+      ],
+      "limitations": "التفاصيل الأساسية منسوبة إلى تقرير The Information ومصادر مطلعة؛ Reuters قالت إنها لم تتمكن من التحقق منه بشكل مستقل. لم يُعرض اختبار مستقل يثبت تنفيذ الأعمال المنزلية، ولا يوجد موعد إطلاق استهلاكي معلن.",
+      "reviewedAt": "2026-11-02T00:11:37+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Engadget — Meta reportedly built a humanoid robot prototype that can do household chores",
+          "url": "https://www.engadget.com/2303434/meta-reportedly-built-a-humanoid-robot-prototype-that-can-do-household-chores/"
+        },
+        {
+          "title": "Reuters — Meta builds humanoid robot with Chinese startup Fourier, The Information says",
+          "url": "https://www.reuters.com/world/china/meta-builds-humanoid-robot-with-chinese-startup-fourier-information-says-2026-10-31/"
+        },
+        {
+          "title": "Engadget article syndicated by Yahoo Tech (full text)",
+          "url": "https://tech.yahoo.com/home/articles/meta-reportedly-built-humanoid-robot-171742356.html"
+        }
+      ]
+    },
+    "4c7805da92c2787a7f": {
+      "titleAr": "مدن أميركية تواجه صعوبة في إنهاء عقود كاميرات المراقبة من Flock",
+      "summaryAr": "ذكر The Verge أن مجلس مدينة بليموث في مينيسوتا صوّت لإنهاء عقده مع Flock Safety، لكن الكاميرات بقيت لأكثر من شهر دون استجابة للشكاوى، ما دفع رئيس الشرطة إلى فصل الطاقة عنها. وفي دايتون المجاورة، قالت المدينة إن كاميرتين أُعيدتا إلى الخدمة رغم طلبها تعليق البرنامج وعدم تنفيذ أعمال صيانة. ونقل التقرير رد الشركة بأنها تحترم قرار بليموث وتعمل على إزالة الكاميرات.",
+      "whyItMatters": "تُظهر الحالة أن حوكمة تقنيات المراقبة لا تتعلق بقرار الشراء فقط؛ بل تشمل صلاحية الإلغاء، وإزالة الأجهزة، وسجلات الوصول، والاحتفاظ ببيانات لوحات المركبات وحذفها. وجود بند إنهاء واضح وآلية تدقيق مهم بقدر دقة التقنية نفسها.",
+      "audience": "البلديات، ومسؤولو المشتريات التقنية، ومختصو الخصوصية، والمهتمون بالحقوق الرقمية.",
+      "nextSteps": [
+        "عند تقييم أنظمة مراقبة عامة، راجع بنود الإلغاء وإزالة الأجهزة وحذف البيانات وسجلات الوصول.",
+        "اطلب توثيقًا واضحًا لمسؤولية الجهة المتعاقدة والمورّد عند تعليق الخدمة أو إنهائها."
+      ],
+      "limitations": "التقرير يعرض حالتين محليتين وتصريحات الأطراف، ولا يمثل حكمًا قضائيًا أو إثباتًا بأن جميع عقود الشركة تتصرف بالطريقة نفسها. أُدرج رد الشركة كما أورده الناشر.",
+      "reviewedAt": "2026-11-02T05:43:13+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "The Verge — Flock keeps ignoring requests to cancel its contracts",
+          "url": "https://www.theverge.com/tech/1024232/flock-ignoring-cancel-contracts"
+        }
+      ],
+      "url": "https://www.theverge.com/tech/1024232/flock-ignoring-cancel-contracts"
+    },
+    "dd8ec44c2a87c5d046": {
+      "titleAr": "NASA تطلب مقترحات تجارية لإطالة عمر تلسكوب هابل",
+      "summaryAr": "أعلنت NASA في 29 أكتوبر 2026 طلب معلومات من الشركات حول إمكانات خدمة تلسكوب هابل في المدار، بما في ذلك رفع مداره لإطالة عمره العلمي أو صيانته أو التخطيط لإنهاء آمن للمهمة. تقول الوكالة إن السحب الجوي يخفض المدار تدريجيًا، وإن عودة هابل إلى الغلاف الجوي قد تقع في 2033–2034 إذا لم يُرفع مداره، ولذلك تتصور الحاجة إلى مهمة قبل 2032. يستمر استقبال الردود حتى 30 نوفمبر 2026 الساعة 3 مساءً بتوقيت الساحل الشرقي.",
+      "whyItMatters": "الطلب يعكس توسع دور الشركات التجارية في صيانة الأقمار الصناعية والأصول العلمية الموجودة، وقد يحافظ على قدرة رصد مهمة بدل الاعتماد على استبدالها. كما يختبر نضج تقنيات الالتقاء المداري والخدمة في الفضاء.",
+      "audience": "طلاب الفضاء والهندسة، والمهتمون بعلوم الفلك، وشركات خدمات الأقمار الصناعية.",
+      "nextSteps": [
+        "تابع وثائق طلب المعلومات لدى NASA وSAM.gov حتى الموعد المحدد.",
+        "ميّز بين جمع معلومات السوق وبين اعتماد مهمة أو اختيار شركة لتنفيذها."
+      ],
+      "limitations": "هذا طلب معلومات وليس عقدًا ممنوحًا أو قرارًا نهائيًا بتمويل مهمة إنقاذ. إطار 2033–2034 توقع تحليلي لدى NASA وليس موعدًا مضمونًا.",
+      "reviewedAt": "2026-11-02T05:43:13+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "NASA Science — NASA Explores Potential Commercial Servicing for Hubble Telescope",
+          "url": "https://science.nasa.gov/missions/hubble/nasa-explores-potential-commercial-servicing-for-hubble-telescope/"
+        },
+        {
+          "title": "The Verge — NASA hopes the commercial space industry can help save Hubble",
+          "url": "https://www.theverge.com/science/1024239/nasa-commercial-space-save-hubble"
+        }
+      ],
+      "url": "https://www.theverge.com/science/1024239/nasa-commercial-space-save-hubble"
+    },
+    "b305dc8ef62c91cd94": {
+      "titleAr": "Anthropic تشدد توجيه Claude لتجنب إعادة إنشاء ألعاب فيديو بعينها",
+      "summaryAr": "أفاد Engadget بأن Anthropic حدّثت توجيهًا داخليًا لـClaude يطلب إنشاء ألعاب أصلية أو ألعاب تنتمي إلى نوع عام أو تعتمد على تصميمات وأصول يملكها المستخدم، ويمنع إعادة إنشاء لعبة محددة موجودة حتى لو أُعيدت تسميتها. ونقل التقرير تأكيدًا من موظف تقني في Anthropic بأن الغرض هو الحد من استخدام النموذج لانتهاك حقوق الملكية الفكرية، مع بقاء تصميم الألعاب الأصلية متاحًا.",
+      "whyItMatters": "الخبر يوضح الحد الفاصل بين الاستلهام من نوع فني وبين استنساخ عمل محدد. ومع انتشار أدوات بناء الألعاب بالموجهات، تصبح أصالة التصميم وترخيص الأصول وتوثيق مصادرها جزءًا من سير العمل، لا خطوة قانونية لاحقة فقط.",
+      "audience": "مطورو الألعاب، ومستخدمو أدوات البرمجة التوليدية، وفرق المنتجات، والمهتمون بحقوق النشر.",
+      "nextSteps": [
+        "استخدم أفكارًا وتصميمات وأصولًا أصلية أو مرخصة بوضوح.",
+        "صف النوع والآليات العامة بدل طلب استنساخ لعبة بعينها، واحتفظ بسجل لمصادر الأصول."
+      ],
+      "limitations": "المراجعة مبنية على تقرير Engadget؛ تعذر فتح منشور X المشار إليه مباشرة في هذه الجولة. لا يعني التغيير حظر إنشاء الألعاب عمومًا، وليس حكمًا قانونيًا على كل حالة.",
+      "reviewedAt": "2026-11-02T05:43:13+03:00",
+      "basis": "article",
+      "sources": [
+        {
+          "title": "Engadget — Anthropic updates Claude to stop it from recreating existing video games",
+          "url": "https://www.engadget.com/2303469/anthropic-updates-claude-to-stop-it-from-recreating-existing-video-games/"
+        }
+      ],
+      "url": "https://www.engadget.com/2303469/anthropic-updates-claude-to-stop-it-from-recreating-existing-video-games/"
     },
     "607807410ad5227362": {
       "url": "https://www.theverge.com/tech/1037535/google-blue-origin-project-suncatcher-2029",
