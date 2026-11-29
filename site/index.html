@@ -9,8 +9,10 @@
   <meta name="description" content="تابع أخبار التقنية والذكاء الاصطناعي بمصادرها، واستكشف مشاريع مفتوحة المصدر وأفكارًا للبناء عليها.">
   <title>نَبض — أخبار التقنية والمصدر المفتوح</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
   <link rel="preload" as="image" href="./assets/pulse-wave.webp">
+  <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-400-arabic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-700-arabic.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="stylesheet" href="./assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="./assets/theme.js"></script>
@@ -99,19 +101,23 @@
             <h2 id="saved-opportunities-title">الفرص المحفوظة</h2><div id="saved-opportunities-list"></div>
             <a class="text-button" href="./opportunities/?view=saved">جميع الفرص المحفوظة</a>
           </section>
-          <div id="opportunity-brief" hidden></div>
+          <div id="opportunity-brief">
+            <section class="opportunity-pulse" aria-label="الفرص السعودية">
+              <strong>الفرص السعودية</strong><a href="./opportunities/?view=calendar" class="pulse-link">تقويم الفرص</a>
+            </section>
+          </div>
+          <nav class="rail-nav" aria-label="أقسام إضافية"><a href="./opportunities/">الهاكثونات والبرامج السعودية</a></nav>
+          <section class="content-health" aria-labelledby="healthTitle">
+            <h2 id="healthTitle">حالة المحتوى</h2>
+            <p id="freshnessMessage" role="status">جارٍ فحص المحتوى…</p>
+            <details><summary>المصادر وآخر محاولة</summary><div id="sourceHealth">جارٍ تحميل حالة المصادر…</div></details>
+          </section>
           <section class="brief" id="dailyBrief" aria-labelledby="briefTitle" hidden>
             <h2 id="briefTitle">موجز الأسبوع</h2><div id="briefItems"></div>
           </section>
           <section class="project-shelf" id="projectShelf" aria-labelledby="projectsTitle" hidden>
             <h2 id="projectsTitle">مشاريع للاستكشاف</h2><div id="shelfItems"></div>
             <button class="text-button" id="exploreProjects" type="button">جميع المشاريع</button>
-          </section>
-          <nav class="rail-nav" aria-label="أقسام إضافية"><a href="./opportunities/">الهاكثونات والبرامج السعودية</a></nav>
-          <section class="content-health" aria-labelledby="healthTitle">
-            <h2 id="healthTitle">حالة المحتوى</h2>
-            <p id="freshnessMessage" role="status">جارٍ فحص المحتوى…</p>
-            <details><summary>المصادر وآخر محاولة</summary><div id="sourceHealth">جارٍ تحميل حالة المصادر…</div></details>
           </section>
         </aside>
       </div>

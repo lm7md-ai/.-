@@ -249,3 +249,17 @@ button,.article-card,.search-result { transition:background-color var(--nabd-mot
   .edition-cover h2{font-size:clamp(2.35rem,4.65vw,4.25rem)}
 }
 input::placeholder{color:var(--nabd-muted);opacity:.92}
+/* Keep visible content in place when the delayed feed or image response arrives. */
+.opportunity-pulse{min-block-size:9.5rem}
+.edition-cover>p:not(.edition-kicker){min-block-size:3.2rem}
+.card-image:has(img[hidden]){
+  display:block;
+  background:linear-gradient(135deg,var(--tint),var(--surface));
+}
+.reading-list .article-card:has(.card-image img){
+  grid-template-columns:minmax(0,1fr) minmax(5rem,22%);
+  align-items:center;
+}
+@media(min-width:49rem){
+  #refreshButton{min-inline-size:8.75rem}
+}
