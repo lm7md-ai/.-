@@ -27,7 +27,14 @@ const amountText = v => [displayAmount(v),v?.text].filter(Boolean).join(' · ');
 const find = id => state.items.find(x=>x.id===id || x.aliases?.includes(id));
 const stateOf = (item,now) => registrationState(item,now);
 const buttons = selector => [...document.querySelectorAll(selector)];
-const announce = message => { $('announcement').textContent=message; };
+function announce(message,type){
+  if(window.NabdMotion?.notice){window.NabdMotion.notice(message,type);return;}
+  $('announcement').textContent=message;
+}
+function counter(id,value){
+  if(window.NabdMotion?.counter)window.NabdMotion.counter($(id),value);
+  else $(id).textContent=value;
+}
 const distinct = values => [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
 const list = values => `<ul>${values.map(value=>`<li>${esc(value)}</li>`).join('')}</ul>`;
 const dateRows = [['registrationStart','بداية التسجيل'],['registrationDeadline','آخر موعد للتسجيل'],['startDate','بداية البرنامج'],['endDate','نهاية البرنامج']];
@@ -91,7 +98,7 @@ function image(item) {
 }
 function card(item,now) {
   const saved=state.saved.has(item.id);
-  return `<article class="card">${image(item)}<div class="badges">${statusBadge(item,now)} <span class="badge">${categories[item.category]??''}</span></div>
+  return `<article class="card" data-motion-card="${esc(item.id)}">${image(item)}<div class="badges">${statusBadge(item,now)} <span class="badge">${categories[item.category]??''}</span></div>
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div>
     <h3 dir="auto"><button type="button" data-open="${esc(item.id)}">${esc(item.titleAr)}</button></h3>
     <div><p>${esc(item.summaryAr||'تفاصيل الفرصة في إعلان الجهة المنظّمة.')}</p>
@@ -131,6 +138,7 @@ function renderList(now) {
   $('sort').value=view==='closing'?'nearest':state.sort;
   $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
   $('cards').classList.toggle('list',state.layout==='list');
+  $('cards').setAttribute('aria-busy',String(!state.loaded&&!state.error));
   $('cards').innerHTML=result.length?result.map(item=>card(item,now)).join(''):
     state.error?'<p class="empty">تعذّر تحميل الفرص. <button type="button" data-retry>إعادة المحاولة</button></p>':
     state.loaded?`<p class="empty">${view==='saved'&&!all.length?'احفظ فرصة للرجوع إليها هنا.':view==='following'&&!all.length?'تابع جهة أو مجالًا لتظهر فرصها هنا.':view==='closing'&&!all.length?'لا توجد مواعيد معلنة للتسجيل المفتوح حاليًا.':'لا توجد فرص مطابقة. جرّب تغيير المرشحات.'}</p>`:'';
@@ -199,7 +207,7 @@ function selectedComparison(){
 function renderComparison(){
   const list=selectedComparison();
   $('comparison-bar').hidden=list.length===0;
-  $('comparison-summary').textContent=`المقارنة · ${number.format(list.length)} من ٣`;
+  counter('comparison-count',number.format(list.length));
   $('open-comparison').disabled=list.length<2;
   for(const control of buttons('[data-compare]')){
     control.setAttribute('aria-pressed',String(comparison.has(control.dataset.compare)));
@@ -211,6 +219,7 @@ function changeComparison(id){
   else{announce('يمكن مقارنة ثلاث فرص في الوقت نفسه.');return}
   storage.set('comparison',[...comparison]);
   renderComparison();
+  return comparison.has(id);
 }
 function openComparison(){
   const list=selectedComparison();
@@ -233,7 +242,8 @@ function openComparison(){
 }
 let animatedView;
 function render(now=Date.now()) {
-  $('open-count').textContent=state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—';
+  counter('open-count',state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—');
+  counter('saved-count',number.format(state.saved.size));
   const discovery=!['stats','calendar','preparation'].includes(state.view);
   $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';$('preparation').hidden=state.view!=='preparation';
   for(const b of buttons('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
@@ -244,13 +254,13 @@ function render(now=Date.now()) {
   if(state.view==='preparation')renderPreparation();
   renderComparison();
   const viewKey=discovery?state.view+'/'+state.layout:state.view;
+  if(state.loaded&&discovery)window.NabdMotion?.watchCards?.($('cards'),viewKey);
   if(state.loaded&&viewKey!==animatedView){
     animatedView=viewKey;
-    const parts=discovery?$('cards').children:
-      state.view==='calendar'?$('calendar').children:
+    const parts=state.view==='calendar'?$('calendar').children:
       state.view==='preparation'?$('preparation').querySelectorAll('.prep-grid > *'):
       $('dashboard').querySelectorAll('.mini');
-    window.NabdMotion?.reveal(parts);
+    if(!discovery)window.NabdMotion?.reveal(parts);
   }
 }
 const analysisLabels={goals:'الأهداف',tracks:'المسارات والتحديات',skills:'المهارات',technologies:'التقنيات المقترحة',team:'تكوين الفريق',
@@ -313,20 +323,29 @@ function deepLink() {
 function toggleSaved(id) {
   const saved=state.saved.has(id);
   if(saved)state.saved.delete(id);else state.saved.add(id);
-  storage.set('saved',[...state.saved]);announce(saved?'أُزيلت الفرصة من المحفوظات':'أضيفت الفرصة إلى المحفوظات');
+  storage.set('saved',[...state.saved]);
+  announce(saved?'أُزيلت الفرصة من المحفوظات':'أضيفت الفرصة إلى المحفوظات',saved?'info':'success');
+  counter('saved-count',number.format(state.saved.size));
+  let control;
   if($('dialog').open){
-    const control=$('details').querySelector('[data-save]');
+    control=$('details').querySelector('[data-save]');
     if(control){control.setAttribute('aria-pressed',String(!saved));control.textContent=saved?'حفظ الفرصة':'محفوظة';}
     const card=$('cards').querySelector(`[data-save="${CSS.escape(id)}"]`);
     if(card){card.setAttribute('aria-pressed',String(!saved));card.textContent=saved?'حفظ':'محفوظة';}
   }else{
     render();
-    ($('cards').querySelector(`[data-save="${CSS.escape(id)}"]`)||$('results')).focus({preventScroll:true});
+    control=$('cards').querySelector(`[data-save="${CSS.escape(id)}"]`);
+    (control||$('results')).focus({preventScroll:true});
   }
+  if(!saved)window.NabdMotion?.confirm?.(control);
 }
-async function share(id) {
+async function share(id,control) {
   const link=new URL(location.href);link.hash='op='+encodeURIComponent(id);
-  try{await navigator.clipboard.writeText(link.href);announce('نُسخ رابط الفرصة');}
+  try{
+    await navigator.clipboard.writeText(link.href);
+    window.NabdMotion?.copied?.(control);
+    announce('نُسخ رابط الفرصة','success');
+  }
   catch{announce('يمكنك نسخ رابط الفرصة من شريط العنوان.');}
 }
 function download(type) {
@@ -512,9 +531,9 @@ function bind() {
         if(Object.hasOwn(d,'analysis'))$('analysis-section')?.focus();
       }
     }
-    if(d.compare)changeComparison(d.compare);
+    if(d.compare&&changeComparison(d.compare))window.NabdMotion?.confirm?.(b);
     if(d.save)toggleSaved(d.save);
-    if(d.share)share(d.share);
+    if(d.share)share(d.share,b);
     if(d.ics)download(d.ics);
     if(Object.hasOwn(d,'retry'))update();
     if(d.month){
@@ -535,7 +554,10 @@ function bind() {
       state.prefs[key]=selected?state.prefs[key].filter(x=>x!==d.value):[...state.prefs[key],d.value];
       storage.set('prefs',state.prefs);
       renderFollows();notify(true);
-      if(d.follow)b.setAttribute('aria-pressed',String(!selected));
+      if(d.follow){
+        b.setAttribute('aria-pressed',String(!selected));
+        if(!selected)window.NabdMotion?.confirm?.(b);
+      }
       else {$('follow-organizer').focus();if(state.view==='following')render();}
     }
   });

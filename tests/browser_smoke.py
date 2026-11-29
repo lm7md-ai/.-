@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import re
 import threading
 from urllib.parse import urlsplit
 
@@ -108,10 +109,32 @@ def check_motion(browser, base):
           return [style.backgroundImage,style.animationName];
         }""")
         assert "conic-gradient" in band[0] and band[1]=="nabd-draw-band",band
-        assert page.evaluate("""() => {
-          document.querySelector('[data-nav="مفتوح المصدر"]').click();
-          return document.querySelector('#feedGrid .article-card')?.getAnimations().length > 0;
+        expect(page.locator("#edition")).to_have_attribute("data-signal-visible","")
+        assert page.locator(".lead-media .motion-signal i").last.evaluate("(el)=>getComputedStyle(el).animationName")=="nabd-beat"
+        page.locator('[data-nav="مفتوح المصدر"]').click()
+        project=page.locator("#feedGrid .article-card").first
+        assert project.evaluate("""el => new Promise(resolve=>{
+          let attempts=0;
+          el.scrollIntoView({block:'center'});
+          function check(){
+            if(el.getAnimations().length>0){resolve(true);return;}
+            if(++attempts===30){resolve(false);return;}
+            requestAnimationFrame(check);
+          }
+          requestAnimationFrame(check);
+        })""")
+        expect(page.locator(".motion-progress")).to_have_attribute("style",re.compile("scaleX"))
+        project.locator(".card-content").evaluate("""element=>{
+          for(const [type,x] of [['pointerdown',50],['pointermove',115],['pointerup',115]]){
+            element.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerType:'touch',isPrimary:true,pointerId:7,clientX:x,clientY:200}));
+          }
         }""")
+        expect(project.locator(".swipe-actions")).to_be_visible()
+        project.locator(".swipe-actions").get_by_role("button",name="حفظ",exact=True).click()
+        expect(page.locator("#saved-count")).to_have_text("١")
+        expect(page.locator(".motion-notice")).to_contain_text("تمت الإضافة إلى المحفوظات")
+        expect(project.locator("[data-save]")).to_have_attribute("aria-pressed","true")
+        expect(project.locator(".motion-burst")).to_be_visible()
         page.locator("#global-search").click()
         expect(page.locator("#search-dialog")).to_be_visible()
         assert page.locator("#search-dialog").evaluate("(el)=>getComputedStyle(el).animationName")=="nabd-enter-panel"
@@ -119,6 +142,9 @@ def check_motion(browser, base):
 
         page.goto(base+"opportunities/",wait_until="domcontentloaded")
         expect(page.locator("#cards .card").first).to_be_visible()
+        page.locator("#cards [data-compare]").first.click()
+        expect(page.locator("#comparison-count")).to_have_text("١")
+        page.locator("#clear-comparison").click()
         assert page.evaluate("""() => {
           document.querySelector('.views [data-view="calendar"]').click();
           return document.querySelector('.calendar-grid').getAnimations().length > 0;
@@ -126,7 +152,7 @@ def check_motion(browser, base):
         assert page.evaluate("""() => {
           document.querySelector('[data-month="-1"]').click();
           const animation=document.querySelector('.calendar-grid').getAnimations()[0];
-          return animation.effect.getKeyframes()[0].transform.includes('-10px');
+          return animation.effect.getKeyframes()[0].transform.includes('-16px');
         }""")
         assert page.evaluate("""() => {
           document.querySelector('.views [data-view="stats"]').click();
@@ -146,6 +172,7 @@ def check_motion(browser, base):
         expect(page.locator("html")).to_have_attribute("data-motion","off")
         assert page.locator(".masthead").evaluate("(el)=>getComputedStyle(el,'::after').animationName")=="none"
         assert not page.locator("#preferences-dialog").evaluate("(el)=>el.getAnimations().length")
+        expect(page.locator(".motion-progress")).to_be_hidden()
     finally:
         context.close()
 

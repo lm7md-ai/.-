@@ -11,6 +11,7 @@ css='\n'.join((ROOT/path).read_text(encoding='utf8') for path in
 art = base64.b64encode((ROOT/'site/assets/riyadh-guide.webp').read_bytes()).decode('ascii')
 css = css.replace('./assets/riyadh-guide.webp', 'data:image/webp;base64,'+art)
 theme=(ROOT/'site/assets/theme.js').read_text(encoding='utf8')
+interactions=(ROOT/'site/assets/interactions.js').read_text(encoding='utf8')
 ideas=(ROOT/'site/ideas.js').read_text(encoding='utf8')
 app=(ROOT/'site/app.js').read_text(encoding='utf8')
 feed=(ROOT/'site/data/feed.json').read_text(encoding='utf8')
@@ -20,7 +21,7 @@ def csp_hash(text):
 
 
 # Authorize only the exact embedded scripts and stylesheet in the offline export.
-html = html.replace("script-src 'self';", "script-src " + " ".join(map(csp_hash, (theme, ideas, app))) + ";")
+html = html.replace("script-src 'self';", "script-src " + " ".join(map(csp_hash, (theme, interactions, ideas, app))) + ";")
 html = html.replace("style-src 'self' ", "style-src " + csp_hash(css) + " ")
 html = html.replace("img-src 'self' https:;", "img-src data: https:;")
 html = re.sub(r'  <link rel="stylesheet" href="https://fonts.googleapis.com/[^"]+">\n', "", html)
@@ -30,6 +31,7 @@ html = html.replace('<link rel="stylesheet" href="./assets/theme.css">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/motion.css">', '')
 html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>'+css+'</style>')
 html = html.replace('<script src="./assets/theme.js"></script>', '<script>'+theme+'</script>')
+html = html.replace('<script defer src="./assets/interactions.js"></script>', '')
 html = html.replace('<script type="module" src="./site-search.mjs"></script>', '')
 html = re.sub(r'<button id="global-search"[^>]*>.*?</button>', '', html)
 html = re.sub(r'<p id="edition-availability">.*?</p>', '', html)
@@ -44,7 +46,7 @@ for filename, tag in [('research','bootstrapResearch'),('editorial','bootstrapEd
         data=path.read_text(encoding='utf8').replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
         extras += f'<script id="{tag}" type="application/json">{data}</script>\n'
 inline = feed.replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-html=html.replace('</body>',f'{extras}<script id="bootstrapData" type="application/json">{inline}</script>\n<script>{ideas}</script>\n<script>{app}</script>\n</body>')
+html=html.replace('</body>',f'{extras}<script id="bootstrapData" type="application/json">{inline}</script>\n<script>{interactions}</script>\n<script>{ideas}</script>\n<script>{app}</script>\n</body>')
 output=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'nabdh-offline-preview.html'
 output.write_text(html,encoding='utf8')
 print(output,len(html),'bytes')
