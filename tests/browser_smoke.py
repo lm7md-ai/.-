@@ -262,6 +262,16 @@ def run():
             page.goto(base+"opportunities/")
             expect(page.locator("#alert-summary")).to_contain_text("ينتهي التسجيل خلال 24 ساعة")
             expect(page.locator("#alert-summary")).to_contain_text("يبدأ البرنامج خلال 24 ساعة")
+
+            stories=[
+                {"id":"recent-english","kind":"news","category":"تقنيات","title":"Latest product deals",
+                 "publishedAt":now.isoformat(),"url":"https://example.com/deals","image":"https://example.com/deals.webp"},
+                {"id":"recent-arabic","kind":"news","category":"برمجة","title":"إصدار جديد لأداة برمجية",
+                 "publishedAt":(now-timedelta(minutes=5)).isoformat(),"url":"https://example.com/release"},
+            ]
+            page.route("**/data/feed.json",lambda route:route.fulfill(json={"items":stories}))
+            page.goto(base)
+            expect(page.locator("#edition-lead h2")).to_have_text("إصدار جديد لأداة برمجية")
         assert not errors,errors
         print(json.dumps(results,ensure_ascii=False))
         browser.close()
