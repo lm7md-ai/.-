@@ -369,12 +369,12 @@ def merge_records(old, discovered, editorial):
             tracked_aliases=set(previous.get("aliases",[])) | {previous_id,item["id"]}
             prefer_previous = (
                 previous.get("verification")!="organizer-structured" and item.get("verification")=="organizer-structured"
-                or previous.get("verification")==item.get("verification") and date_value(previous["updatedAt"])>date_value(item["updatedAt"])
+                or previous.get("verification","editor-reviewed")==item.get("verification","editor-reviewed") and date_value(previous["updatedAt"])>date_value(item["updatedAt"])
             )
             if prefer_previous:
                 incoming=dict(previous)
             else:
-                incoming["id"]=previous_id
+                incoming.update({**previous, **item, "id":previous_id})
                 if item.get("verification")=="organizer-structured" and all(previous.get(k)==v for k,v in item.items() if k not in {"updatedAt","reviewedAt","id"}):
                     incoming=dict(previous)
             alias_names=tracked_aliases-{incoming["id"]}

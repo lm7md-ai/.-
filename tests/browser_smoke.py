@@ -3,6 +3,7 @@
 Run with Playwright and Chromium. Set NABD_BROWSER_URL for a deployed target,
 NABD_CHROMIUM for an installed binary, and NABD_SCREENSHOTS to capture evidence.
 """
+from datetime import datetime, timedelta, timezone
 import functools
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -11,7 +12,7 @@ from pathlib import Path
 import threading
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,12 +39,21 @@ def metrics(page):
     return page.evaluate("""() => {
       const timing = performance.getEntriesByType('navigation')[0];
       const assets = performance.getEntriesByType('resource').filter(entry => entry.name.startsWith(location.origin));
-      const lcp = performance.getEntriesByType('largest-contentful-paint').at(-1);
+      const lcp = window.nabdLcp;
       return {dcl: Math.round(timing.domContentLoadedEventEnd), response: Math.round(timing.responseEnd),
-        lcp: lcp ? Math.round(lcp.startTime) : null, cls: window.nabdCls || 0,
+        lcp: lcp ? Math.round(lcp) : null, cls: window.nabdCls || 0,
         localRequests: assets.length, localEncodedKB: Math.round(assets.reduce((sum,x)=>sum+x.encodedBodySize,0)/1024)};
     }""")
 
+
+def audit(page,name,results):
+    axe=os.getenv("NABD_AXE")
+    if axe:
+        page.add_script_tag(path=axe)
+        results[name+"_axe"]=page.evaluate("""async () => {
+          const result=await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}});
+          return {passes:result.passes.length,violations:result.violations.map(x=>({id:x.id,targets:x.nodes.map(n=>n.target)}))};
+        }""")
 
 def run():
     base=os.getenv("NABD_BROWSER_URL")
@@ -56,25 +66,31 @@ def run():
     origin=urlsplit(base).netloc
     with sync_playwright() as p:
         executable=os.getenv("NABD_CHROMIUM")
-        browser=p.chromium.launch(headless=True,args=["--no-sandbox"],**({"executable_path":executable} if executable else {}))
-        context=browser.new_context(viewport={"width":1440,"height":1000}, reduced_motion="reduce",color_scheme="light")
+        engine=os.getenv("NABD_BROWSER_ENGINE","chromium")
+        browser=getattr(p,engine).launch(headless=True,args=["--no-sandbox"] if engine=="chromium" else [],
+                                         **({"executable_path":executable} if executable else {}))
+        context=browser.new_context(viewport={"width":1440,"height":1000}, reduced_motion="reduce",color_scheme="light",bypass_csp=bool(os.getenv("NABD_AXE")))
         page=context.new_page()
-        context.grant_permissions(["clipboard-read","clipboard-write"])
+        if engine=="chromium":
+            context.grant_permissions(["clipboard-read","clipboard-write"])
         if server:
             page.route("**/*",lambda route:route.continue_() if urlsplit(route.request.url).netloc==origin else route.abort())
         page.add_init_script("""window.nabdCls=0; new PerformanceObserver(list=>{
           for(const entry of list.getEntries()) if(!entry.hadRecentInput) window.nabdCls+=entry.value;
-        }).observe({type:'layout-shift',buffered:true});""")
+        }).observe({type:'layout-shift',buffered:true});
+        if(PerformanceObserver.supportedEntryTypes.includes('largest-contentful-paint')) new PerformanceObserver(list=>{window.nabdLcp=list.getEntries().at(-1)?.startTime;}).observe({type:'largest-contentful-paint',buffered:true});""")
         errors=[]
         page.on("pageerror",lambda error:errors.append(str(error)))
         page.goto(base,wait_until="domcontentloaded")
         page.wait_for_selector(".article-card")
         no_overflow(page)
+        page.wait_for_timeout(300)
         capture(page,"after-home-desktop")
         results={"home":metrics(page)}
+        audit(page,'home',results)
         for section in ["مفتوح المصدر","library","ideas","religious","saved","all"]:
             page.locator(f'[data-nav="{section}"]').click()
-            assert page.locator(f'[data-nav="{section}"]').get_attribute("aria-current")=="page"
+            expect(page.locator(f'[data-nav="{section}"]')).to_have_attribute('aria-current','page')
             if section!="saved":
                 assert page.locator(".article-card").count()>0, section
         first=page.locator(".title-open").first
@@ -109,15 +125,23 @@ def run():
         assert page.locator("#details").get_by_text("مرشد باقات قابل للتفسير").count()==1
         capture(page,"opportunity-detail-mobile")
         page.locator('[data-share]').click()
-        assert "#op=telethon-2026" in page.evaluate("navigator.clipboard.readText()")
+        if engine=="chromium":
+            assert "#op=telethon-2026" in page.evaluate("navigator.clipboard.readText()")
+        else:
+            assert "#op=telethon-2026" in page.url
         with page.expect_download() as download:
             page.locator('[data-ics="deadline"]').click()
         assert "BEGIN:VCALENDAR" in Path(download.value.path()).read_text()
         page.keyboard.press("Escape")
         page.wait_for_selector("#dialog",state="hidden")
         no_overflow(page)
+        page.goto(base+"opportunities/",wait_until="domcontentloaded")
+        page.wait_for_selector('.card')
+        page.wait_for_timeout(300)
+        no_overflow(page)
         capture(page,"opportunities-mobile")
         results["opportunities_mobile"]=metrics(page)
+        audit(page,"opportunities_light",results)
         page.locator("#query").fill("تيليثون")
         assert page.locator(".card").count()==1
         page.locator("#reset").click()
@@ -147,15 +171,35 @@ def run():
         no_overflow(page)
         page.locator('[data-view="all"]').click()
         capture(page,"opportunities-dark-mobile")
+        audit(page,"opportunities_dark",results)
         page.set_viewport_size({"width":1440,"height":1000})
         page.locator("#theme").click()
         page.locator('[data-layout="grid"]').click()
+        page.locator("#refine").evaluate("x=>x.open=false")
         no_overflow(page)
         capture(page,"opportunities-desktop")
         page.locator('[data-view="calendar"]').click()
         capture(page,"opportunity-calendar")
         page.locator('[data-view="stats"]').click()
         capture(page,"opportunity-analytics")
+        if server and engine=="chromium":
+            context.grant_permissions(["clipboard-read","clipboard-write","notifications"])
+            page.locator("#notifications").click()
+            expect(page.locator("#notification-status")).to_contain_text("الإشعارات مفعّلة")
+            assert page.evaluate("(async()=>Boolean((await navigator.serviceWorker.ready).active))()")
+        if server:
+            snapshot=json.loads((ROOT/"site/data/opportunities.json").read_text(encoding="utf8"))
+            sample=next(item for item in snapshot["items"] if item["id"]=="telethon-2026")
+            now=datetime.now(timezone.utc)
+            sample.update(registrationStart=(now-timedelta(hours=1)).isoformat(),
+                          registrationDeadline=(now+timedelta(hours=2)).isoformat(),
+                          startDate=(now+timedelta(hours=15)).isoformat())
+            page.add_init_script("""localStorage.setItem('nabd-op-saved','["telethon-2026"]');
+              localStorage.removeItem('nabd-op-seen');""")
+            page.route("**/data/opportunities.json",lambda route:route.fulfill(json=snapshot))
+            page.goto(base+"opportunities/")
+            expect(page.locator("#alert-summary")).to_contain_text("ينتهي التسجيل خلال 24 ساعة")
+            expect(page.locator("#alert-summary")).to_contain_text("يبدأ البرنامج خلال 24 ساعة")
         assert not errors,errors
         print(json.dumps(results,ensure_ascii=False))
         browser.close()

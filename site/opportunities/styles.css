@@ -96,7 +96,7 @@ summary{min-height:44px;padding-block:.55rem;color:var(--accent);font-weight:600
 footer{display:flex;justify-content:space-between;gap:.65rem;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:.8rem 1.4rem;margin-top:1rem;color:var(--muted)}
 .skip:not(:focus),.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .skip:focus{position:fixed;inset:1rem 1rem auto auto;z-index:2;background:var(--surface);padding:.5rem}
-dialog{inset:auto;width:min(100% - 1rem,56rem);max-height:calc(100dvh - 1rem);margin:auto;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);color:var(--ink);padding:0;overscroll-behavior:contain;scroll-padding-top:4.2rem}
+dialog{position:fixed;inset:0;width:min(100% - 1rem,56rem);height:fit-content;max-height:calc(100dvh - 1rem);margin:auto;overflow:auto;border:1px solid var(--line);border-radius:.8rem;background:var(--surface);color:var(--ink);padding:0;overscroll-behavior:contain;scroll-padding-top:4.2rem}
 dialog::backdrop{background:#07160ebb}
 .dialog-head{background:var(--surface);position:sticky;top:0;border-bottom:1px solid var(--line);padding:.5rem 1rem;z-index:1}
 #details{padding:1rem}
@@ -141,3 +141,5 @@ button,.primary,.card{transition:background-color var(--nabd-motion),border-colo
   .controls .grow{flex-basis:100%}
   .highlight button{min-height:44px}
 }
+
+.cards { min-block-size: min(34rem, 55vh); }

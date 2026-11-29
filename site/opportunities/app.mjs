@@ -160,7 +160,7 @@ function render(now=Date.now()) {
   $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';
   for(const b of buttons('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
   for(const b of buttons('[data-layout]'))b.setAttribute('aria-pressed',String(b.dataset.layout===state.layout));
-  if(discovery)renderList(now);
+  if(discovery)renderList(now);else $('highlights').replaceChildren();
   if(state.view==='calendar')renderCalendar();
   if(state.view==='stats')renderStats(now);
 }
@@ -177,9 +177,9 @@ function fields(record,keys) {
 function linkedTools(item) {
   return (item.tools??[]).map(entry=>{
     const library=state.library.get(entry.repository?.toLowerCase());
-    const url=library?.url||entry.url;
     const title=library?entry.title+' · مكتبة نبض':entry.title;
-    return `<li>${external(url,title)||esc(title)} <span class="muted">${esc(entry.kind)}</span> — ${esc(entry.use)}</li>`;
+    const link=library?`<a href="../#item=${encodeURIComponent('library:'+library.repository.toLowerCase())}">${esc(title)}</a>`:external(entry.url,title)||esc(title);
+    return `<li>${link} <span class="muted">${esc(entry.kind)}</span> — ${esc(entry.use)}</li>`;
   }).join('');
 }
 function detail(item,now=Date.now(),replaceUrl=true) {
@@ -283,7 +283,10 @@ async function browserNotifications() {
       $('notification-status').textContent='لم يمنح المتصفح إذن الإشعارات.';
       return;
     }
-    if('serviceWorker' in navigator)worker=await navigator.serviceWorker.register('./notifications.js');
+    if('serviceWorker' in navigator){
+      await navigator.serviceWorker.register('./notifications.js');
+      worker=await navigator.serviceWorker.ready;
+    }
     $('notification-status').textContent='الإشعارات مفعّلة أثناء فتح القسم.';
     notify(true);
   }catch{

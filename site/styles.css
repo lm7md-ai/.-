@@ -169,3 +169,5 @@ button,.article-card,.search-result { transition:background-color var(--nabd-mot
 .article-card { grid-template-rows: auto 1fr; }
 .article-card:not(:has(.card-image)) { grid-template-rows: 1fr; }
 .reading-list .article-card { grid-template-rows: 1fr; }
+
+.feed-grid { min-block-size: min(34rem, 55vh); }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تجارب تصميم نَبض</title>
+<style>
+  :root{font:16px/1.65 system-ui,sans-serif;color:#1a2e24;background:#eff3ee}
+  body{margin:1.4rem auto;width:min(92%,68rem)} h1,h2,h3,p{margin:.25rem 0}
+  .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem}
+  section{padding:1rem;background:#fff;border:1px solid #9bad9f;border-radius:.8rem}
+  .surface{border:1px solid #9bad9f;border-radius:.55rem;padding:.7rem;margin-block:.65rem}
+  .editor{display:grid;grid-template-columns:1fr auto;gap:.65rem;border-top:4px solid #184d3d}
+  .editor aside{border-inline-start:1px solid #9bad9f;padding-inline-start:.6rem}
+  .cover{background:#10382d;color:#fff;padding:1.2rem;border-radius:.35rem}
+  .magazine{display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem;text-align:center}
+  .magazine .cover{grid-column:1/-1;text-align:start}
+  .command input{width:100%;box-sizing:border-box;padding:.55rem;font:inherit}
+  .command a,.command p{display:block;padding:.3rem;border-bottom:1px solid #9bad9f}
+  .month{display:grid;grid-template-columns:repeat(7,1fr);gap:.2rem}
+  .month button{min-height:36px;font:inherit;background:#f0f4f0;border:0;border-radius:.3rem}
+  .month .active{background:#175642;color:white}
+  .knowledge details{border-inline-start:.28rem solid #175642;background:#e4efe6;margin:.45rem 0;padding:.45rem .6rem}
+  summary{cursor:pointer}
+</style>
+<h1>خمسة اتجاهات لتصميم نَبض</h1>
+<p>تجارب مستقلة بمحتوى من المرصد ودليل الفرص.</p>
+<div class="panels">
+  <section><h2>دفتر التحرير</h2><div class="editor surface">
+    <div><h3>أخبار التقنية</h3><p>Transformers وأدوات الذكاء الاصطناعي</p><p>مكتبة المشاريع مفتوحة المصدر</p></div>
+    <aside><b>على الموعد</b><p>تيليثون</p><p>برامج كاوست</p></aside>
+  </div><p>أخبار تبدأ بالعناوين، مع عمود مستقل للمواعيد.</p></section>
+  <section><h2>المجلة البصرية</h2><div class="magazine surface">
+    <div class="cover"><b>ابتكار سعودي</b><h3>مسابقة الأحساء للابتكارات</h3></div><div>ليب ٢٠٢٧</div><div>تيليثون</div>
+  </div><p>غلاف كبير ومربعات تالية، مناسب لقصص ذات صور متسقة.</p></section>
+  <section><h2>محطة البحث</h2><div class="command surface">
+    <label for="sample-query">بحث سريع في المسارات</label><input id="sample-query" type="search" placeholder="جرّب: كاوست">
+    <p data-sample>فرصة · برنامج العلوم والتقنية في كاوست</p>
+    <p data-sample>مكتبة · PostgreSQL</p><p data-sample>فعالية · تيليثون</p>
+  </div><p>الحقل يقود إلى الخبر أو المكتبة أو الموعد.</p></section>
+  <section><h2>روزنامة الاستكشاف</h2><div class="surface">
+    <b>ديسمبر ٢٠٢٦</b><div class="month">
+    <button type="button" disabled>١</button><button type="button" disabled>٢</button>
+    <button type="button" class="active" data-event="آخر موعد للتسجيل في تيليثون">٣</button>
+    <button type="button" disabled>٤</button><button type="button" disabled>٥</button>
+    <button type="button" class="active" data-event="بداية تدريب مسك وهيوماين">٦</button><button type="button" disabled>٧</button></div>
+    <p id="picked" role="status">اختر يومًا عليه موعد.</p></div><p>الاستكشاف بحسب اليوم وإمكانية الانتقال من المهلة إلى الفرصة.</p>
+  </section>
+  <section><h2>خريطة المعرفة</h2><div class="knowledge surface">
+    <b>تيليثون · خدمة العملاء</b>
+    <details open><summary>بناء واجهة البلاغ</summary><p>FastAPI · ربط واجهة الاستخدام بنموذج أولي.</p></details>
+    <details><summary>اختبار المعالجة</summary><p>Transformers · مقارنة التصنيف ببيانات اصطناعية.</p></details>
+  </div><p>العلاقات بين الفرصة والفكرة والأداة هي نقطة البداية.</p></section>
+</div>
+<script>
+  document.querySelector('#sample-query').addEventListener('input', event => {
+    for(const item of document.querySelectorAll('[data-sample]'))
+      item.hidden = !item.textContent.toLowerCase().includes(event.target.value.trim().toLowerCase());
+  });
+  for(const day of document.querySelectorAll('[data-event]'))
+    day.addEventListener('click', () => document.querySelector('#picked').textContent = day.dataset.event);
+</script>
+</html>

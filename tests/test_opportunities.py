@@ -59,4 +59,4 @@ class TestOpportunities(unittest.TestCase):
         hosts={host for item in mod.load_catalog() for host in item["hosts"]}
         records=mod.load_submissions(hosts)
         self.assertGreaterEqual(len(records),10)
-        self.assertTrue(any(x.get("analysis",{}).get("ideas") for x in records))
+        self.assertTrue(any((x.get("analysis") or {}).get("ideas") for x in records))
