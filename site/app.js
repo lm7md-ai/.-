@@ -72,6 +72,7 @@
       $('edition-lead').innerHTML=`<article class="edition-lead">
         <figure class="lead-media">
           ${image?`<img src="${esc(image)}" alt="" referrerpolicy="no-referrer" fetchpriority="high">`:''}
+          <span class="motion-signal" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="lead-fallback" aria-hidden="true">${esc(label(lead))}</span>
         </figure>
         <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
@@ -148,7 +149,10 @@
       parentName:project.title,parentId:project.id,parentUrl:project.url,proposalIndex:i,proposalType:'religious',url:project.url,ideaDomain:project.ideaDomain}));}
     return out;
   }
-  function toast(text){document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.setAttribute('aria-hidden','true');el.textContent=text;$('announcement').textContent=text;document.body.appendChild(el);setTimeout(()=>el.remove(),2700)}
+  function toast(text,type){
+    if(window.NabdMotion?.notice){window.NabdMotion.notice(text,type);return;}
+    $('announcement').textContent=text;
+  }
 
   function makeIdeas(projects){
     const ideas=[];
@@ -180,7 +184,7 @@
     const quality=parent?(studyFor(parent).reviewed?'مقترح مخصص':'قالب استكشافي'):editorialFor(item)?'شرح عربي':'';
     const saved=favoriteExists(item.id);
     const date=Number.isFinite(Date.parse(item.publishedAt))?`<time datetime="${esc(item.publishedAt)}">${esc(dateTime(item.publishedAt))}</time>`:'';
-    return `<article class="article-card">${getCover(item)}
+    return `<article class="article-card" data-motion-card="${esc(item.id)}">${getCover(item)}
       <div class="card-content">
         <div class="card-meta"><span class="tag">${esc(label(item))}</span><bdi>${esc(item.source)}</bdi>${date}${quality?`<span>${quality}</span>`:''}</div>
         <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${esc(item.title)}</button></h3>
@@ -246,7 +250,7 @@
     setOptions('languageFilter',items.map(x=>x.language||projectById(x.parentId)?.language),'كل اللغات','language');
     $('languageField').hidden=$('languageFilter').options.length<2;
   }
-  let animatedFeed;
+  const savedNumber=new Intl.NumberFormat('ar-SA');
   function render(){
     const active=document.activeElement;
     const key=active?.dataset.save?'save':active?.dataset.open?'open':null;
@@ -279,11 +283,8 @@
       $('feedGrid').innerHTML=`<p class="empty">${message}</p>`;
     }
     $('loadMore').hidden=!canRender||state.filtered.length<=list.length;
-    const feedView=[state.view,state.topic,state.layout].join('/');
-    if(canRender&&!waiting&&feedView!==animatedFeed){
-      animatedFeed=feedView;
-      window.NabdMotion?.reveal($('feedGrid').children);
-    }
+    window.NabdMotion?.counter?.($('saved-count'),savedNumber.format(state.saved.size));
+    if(canRender&&!waiting)window.NabdMotion?.watchCards?.($('feedGrid'),[state.view,state.topic,state.layout].join('/'));
     renderBrief();
     renderEdition();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
@@ -293,11 +294,12 @@
   }
   function toggleSaved(id){
     if(state.saved.has(id)){state.saved.delete(id);toast('أُزيل من المحفوظات')}
-    else if(state.saved.size<700){state.saved.add(id);toast('تمت الإضافة إلى المحفوظات')}
+    else if(state.saved.size<700){state.saved.add(id);toast('تمت الإضافة إلى المحفوظات','success')}
     else{toast('وصلت المحفوظات إلى الحد الأقصى');return}
     persistSaved();
     if(state.view==='saved')updateFilterOptions();
     render();
+    return state.saved.has(id);
   }
   function openDetail(id){
     let item=state.items.find(x=>x.id===id) || state.library.find(x=>x.id===id);
@@ -318,12 +320,22 @@
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const img=$('detailContent').querySelector('.detail-picture img');if(img){img.hidden=false;img.src=safeUrl(item.gallery[+b.dataset.gallery]);const caption=$('detailContent').querySelector('.picture-caption');if(caption)caption.textContent='صورة '+(+b.dataset.gallery+1)+' من README المشروع';}}));
     $('shareItem').addEventListener('click',copyDetailLink);
-    $('saveInside').addEventListener('click',()=>{toggleSaved(item.id);$('saveInside').textContent=favoriteExists(item.id)?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا';$('saveInside').setAttribute('aria-pressed',String(favoriteExists(item.id)))});
+    $('saveInside').addEventListener('click',event=>{
+      const control=event.currentTarget,saved=toggleSaved(item.id);
+      control.textContent=saved?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا';
+      control.setAttribute('aria-pressed',String(!!saved));
+      if(saved)window.NabdMotion?.confirm?.(control);
+    });
     $('detailContent').querySelectorAll('[data-proposal-type]').forEach(b=>b.addEventListener('click',()=>showProposal(item,b.dataset.proposalType,+b.dataset.proposalIndex)));
     return true;
   }
-  async function copyDetailLink(){
-    try{await navigator.clipboard.writeText(location.href);toast('نُسخ رابط التفاصيل')}
+  async function copyDetailLink(event){
+    const control=event.currentTarget;
+    try{
+      await navigator.clipboard.writeText(location.href);
+      window.NabdMotion?.copied?.(control);
+      toast('نُسخ رابط التفاصيل','success');
+    }
     catch{toast('يمكنك نسخ الرابط من شريط العنوان')}
   }
   function showProposal(project,type,index){
@@ -347,7 +359,12 @@
     document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('backToProject').addEventListener('click',()=>{openDetail(project.id);const button=$(`study-${type}`)?.querySelector(`[data-proposal-index="${index}"]`);if(button)button.focus();});
     $('shareProposal').addEventListener('click',copyDetailLink);
-    $('saveProposal').addEventListener('click',()=>{toggleSaved(proposalId);$('saveProposal').textContent=favoriteExists(proposalId)?'♥ الفكرة محفوظة':'♡ حفظ هذه الفكرة';$('saveProposal').setAttribute('aria-pressed',String(favoriteExists(proposalId)))});
+    $('saveProposal').addEventListener('click',event=>{
+      const control=event.currentTarget,saved=toggleSaved(proposalId);
+      control.textContent=saved?'♥ الفكرة محفوظة':'♡ حفظ هذه الفكرة';
+      control.setAttribute('aria-pressed',String(!!saved));
+      if(saved)window.NabdMotion?.confirm?.(control);
+    });
   }
   function closeDetail(){
     detailRequest++;
@@ -564,7 +581,6 @@
       const firstNew=state.shown;
       state.shown+=9;
       render();
-      window.NabdMotion?.reveal([...$('feedGrid').children].slice(firstNew,firstNew+6));
       $('feedGrid').querySelectorAll('[data-open]')[firstNew]?.focus();
     });
     $('exploreProjects').addEventListener('click',()=>setView('مفتوح المصدر'));
@@ -574,7 +590,10 @@
     document.addEventListener('click',e=>{
       const button=e.target.closest('[data-open],[data-save]');
       if(button?.dataset.open)requestDetail(button.dataset.open);
-      if(button?.dataset.save)toggleSaved(button.dataset.save);
+      if(button?.dataset.save&&toggleSaved(button.dataset.save)){
+        const saved=$('feedGrid').querySelector(`[data-save="${CSS.escape(button.dataset.save)}"]`);
+        window.NabdMotion?.confirm?.(saved);
+      }
     });
     document.addEventListener('error',e=>{
       const image=e.target;

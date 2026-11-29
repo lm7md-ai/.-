@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/motion.css">
   <script src="./assets/theme.js"></script>
+  <script defer src="./assets/interactions.js"></script>
   <script defer src="./ideas.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -32,7 +33,7 @@
           <button class="nav-link" data-nav="ideas" type="button">الأفكار</button>
           <button class="nav-link" data-nav="religious" type="button">استخدامات دينية</button>
           <a href="./opportunities/" class="nav-link opportunities-nav">الفرص السعودية</a>
-          <button class="nav-link" data-nav="saved" type="button">المحفوظات</button>
+          <button class="nav-link" data-nav="saved" type="button">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></button>
         </nav>
         <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" disabled>ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
       </div>
@@ -96,6 +97,7 @@
               <button type="button" data-layout="grid" aria-pressed="false">بطاقات</button>
             </div>
           </div>
+          <p class="swipe-hint">اسحب البطاقة يمينًا لإظهار إجراءاتها</p>
           <div class="feed-grid reading-list" id="feedGrid" aria-busy="true"><p class="empty">جارٍ تحميل المحتوى…</p></div>
           <div class="load-row"><button id="loadMore" class="secondary" type="button" hidden>عرض المزيد</button></div>
         </section>

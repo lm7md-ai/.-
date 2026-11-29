@@ -43,20 +43,25 @@
       running.clear();
     }
   }
+  function animate(element,frames,options){
+    if(document.documentElement.dataset.motion==='off'||!element?.animate||!element.isConnected)return;
+    running.get(element)?.cancel();
+    const animation=element.animate(frames,options);
+    running.set(element,animation);
+    const release=()=>{if(running.get(element)===animation)running.delete(element);};
+    animation.addEventListener('finish',release,{once:true});
+    animation.addEventListener('cancel',release,{once:true});
+    return animation;
+  }
   window.NabdMotion={
+    animate,
     reveal(elements, direction=1){
-      if(document.documentElement.dataset.motion==='off')return;
       for(const [index,element] of Array.from(elements).slice(0,6).entries()){
-        if(!element?.animate||!element.isConnected)continue;
-        running.get(element)?.cancel();
-        const animation=element.animate([
-          {opacity:.7,transform:`translate(${direction*10}px, 5px)`},
-          {opacity:1,transform:'translate(0, 0)'}
-        ],{duration:320,delay:index*34,easing:'cubic-bezier(.2,.72,.25,1)',fill:'backwards'});
-        running.set(element,animation);
-        const release=()=>{if(running.get(element)===animation)running.delete(element);};
-        animation.addEventListener('finish',release,{once:true});
-        animation.addEventListener('cancel',release,{once:true});
+        animate(element,[
+          {opacity:.38,transform:`translate(${direction*16}px, 11px) scale(.985)`},
+          {opacity:1,transform:'translate(0, -1px) scale(1.004)',offset:.76},
+          {opacity:1,transform:'translate(0, 0) scale(1)'}
+        ],{duration:410,delay:index*40,easing:'cubic-bezier(.2,.72,.25,1)',fill:'backwards'});
       }
     }
   };

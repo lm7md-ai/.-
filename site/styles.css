@@ -123,7 +123,6 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
 .study-entry-copy { display: grid; }
 .proposal-steps ol { padding-inline-start: 1.4rem; }
 .proposal-steps li { margin-block: .4rem; }
-.toast { position: fixed; z-index: 4; inset: auto 1rem 1rem; width: fit-content; max-width: calc(100% - 2rem); padding: .55rem 1rem; border-radius: .5rem; color: white; background: var(--strong); }
 @media (max-width: 60rem) {
   .workspace { grid-template-columns: minmax(0, 1fr); }
   .rail { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }

@@ -52,10 +52,12 @@ async function render() {
   const result=$('site-search-results');
   const message=$('site-search-status');
   result.replaceChildren();
-  if(raw.length<2){animatedSearchType=undefined;message.textContent='اكتب حرفين أو أكثر للبحث.';return;}
+  if(raw.length<2){animatedSearchType=undefined;message.removeAttribute('aria-busy');message.textContent='اكتب حرفين أو أكثر للبحث.';return;}
   message.textContent='جارٍ البحث…';
+  message.setAttribute('aria-busy','true');
   const entries=await index(searchType);
   if(version!==renderVersion||!dialog.open)return;
+  message.removeAttribute('aria-busy');
   if(!entries.length){message.textContent='تعذّر تحميل فهرس البحث حاليًا.';return;}
   const words=raw.split(/\s+/);
   const matches=entries.filter(entry=>(searchType==='all'||entry.type===searchType)&&words.every(word=>entry.search.includes(word)))

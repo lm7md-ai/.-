@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="../assets/motion.css">
   <script src="../assets/theme.js"></script>
+  <script defer src="../assets/interactions.js"></script>
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
@@ -34,6 +35,7 @@
         <div class="intro-actions"><button type="button" data-view="closing">أقرب مواعيد التسجيل</button><a href="#following">إدارة المتابعة</a></div>
       </div>
       <div class="intro-stat"><strong id="open-count">—</strong><span>مفتوحة للتسجيل</span></div>
+      <div class="motion-signal" aria-hidden="true"><i></i><i></i><i></i></div>
     </section>
     <nav class="views" aria-label="طرق استعراض الفرص">
       <button type="button" data-view="all" aria-pressed="true">الفرص</button>
@@ -42,7 +44,7 @@
       <button type="button" data-view="preparation" aria-pressed="false">دليل المشاركة</button>
       <button type="button" data-view="stats" aria-pressed="false">الإحصائيات</button>
       <button type="button" data-view="following" aria-pressed="false">أتابعها</button>
-      <button type="button" data-view="saved" aria-pressed="false">المحفوظات</button>
+      <button type="button" data-view="saved" aria-pressed="false">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></button>
       <button type="button" data-view="archive" aria-pressed="false">الأرشيف</button>
     </nav>
     <div id="alert-summary" class="notice" role="status" hidden></div>
@@ -60,7 +62,8 @@
             <div class="seg" role="group" aria-label="عرض النتائج"><button type="button" data-layout="grid" aria-pressed="true">بطاقات</button><button type="button" data-layout="list" aria-pressed="false">قائمة</button></div>
           </div>
           <h2 id="result-title">أحدث الفرص</h2>
-          <div id="cards" class="cards"></div>
+          <p class="swipe-hint">اسحب البطاقة يمينًا لإظهار إجراءاتها</p>
+          <div id="cards" class="cards" aria-busy="true"></div>
         </div>
         <section id="calendar" aria-label="تقويم الفرص" hidden></section>
         <section id="preparation" aria-label="دليل المشاركة" hidden></section>
@@ -89,7 +92,7 @@
     <footer data-reveal-on-scroll><a href="../">نَبض</a><span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span></footer>
   </main>
   <div id="comparison-bar" class="comparison-bar" hidden>
-    <p id="comparison-summary" role="status"></p>
+    <p id="comparison-summary" role="status">المقارنة · <b id="comparison-count">٠</b> من ٣</p>
     <button type="button" id="open-comparison" class="primary">اعرض المقارنة</button>
     <button type="button" id="clear-comparison">مسح</button>
   </div>
