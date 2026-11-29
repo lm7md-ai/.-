@@ -246,6 +246,7 @@
     setOptions('languageFilter',items.map(x=>x.language||projectById(x.parentId)?.language),'كل اللغات','language');
     $('languageField').hidden=$('languageFilter').options.length<2;
   }
+  let animatedFeed;
   function render(){
     const active=document.activeElement;
     const key=active?.dataset.save?'save':active?.dataset.open?'open':null;
@@ -278,6 +279,11 @@
       $('feedGrid').innerHTML=`<p class="empty">${message}</p>`;
     }
     $('loadMore').hidden=!canRender||state.filtered.length<=list.length;
+    const feedView=[state.view,state.topic,state.layout].join('/');
+    if(canRender&&!waiting&&feedView!==animatedFeed){
+      animatedFeed=feedView;
+      window.NabdMotion?.reveal($('feedGrid').children);
+    }
     renderBrief();
     renderEdition();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
@@ -558,6 +564,7 @@
       const firstNew=state.shown;
       state.shown+=9;
       render();
+      window.NabdMotion?.reveal([...$('feedGrid').children].slice(firstNew,firstNew+6));
       $('feedGrid').querySelectorAll('[data-open]')[firstNew]?.focus();
     });
     $('exploreProjects').addEventListener('click',()=>setView('مفتوح المصدر'));
