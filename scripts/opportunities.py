@@ -396,6 +396,19 @@ def complete(item):
             "verification":"editor-reviewed","tools":[],"analysis":None,"featured":False,**item}
 
 
+def capture_history(previous, records, stamp):
+    now = date_value(stamp)
+    current_day = now.astimezone(RIYADH).date().isoformat()
+    active = sum(
+        item.get("status") not in {"cancelled", "postponed"} and
+        (not item.get("endDate") or date_value(item["endDate"], True) >= now)
+        for item in records
+    )
+    by_day = {row["date"]: row for row in previous}
+    by_day[current_day] = {"date":current_day, "active":active, "total":len(records)}
+    return [by_day[day] for day in sorted(by_day)[-365:]]
+
+
 def write_data(path, data):
     content=json.dumps(data,ensure_ascii=False,indent=2)+"\n"
     if path.exists() and path.read_text(encoding="utf8")==content:
@@ -431,7 +444,10 @@ def main():
     for x in records:
         validate(x,hosts)
     refreshed = stamp if args.command=="refresh" or records!=old or not previous.get("generatedAt") else previous["generatedAt"]
-    write_data(OUTPUT,{"schemaVersion":1,"generatedAt":refreshed,"timeZone":"Asia/Riyadh","items":records,"sources":health})
+    history = previous.get("history", [])
+    if refreshed != previous.get("generatedAt") or not history:
+        history = capture_history(history, records, refreshed)
+    write_data(OUTPUT,{"schemaVersion":1,"generatedAt":refreshed,"timeZone":"Asia/Riyadh","items":records,"sources":health,"history":history})
     print(f"{len(records)} published opportunities, {len(discovered)} extracted, {len(health)} sources checked")
 
 

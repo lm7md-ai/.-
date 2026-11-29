@@ -1,32 +1,32 @@
-/* NABD typography, color and motion tokens shared by the editorial and opportunity surfaces. */
+/* Shared editorial palette with high-contrast light and dark reading surfaces. */
 :root {
   color-scheme: light;
-  --nabd-paper:#f2f5ef;
+  --nabd-paper:#f5f4fa;
   --nabd-surface:#fff;
-  --nabd-ink:#152620;
-  --nabd-muted:#43574e;
-  --nabd-line:#a6b6aa;
-  --nabd-tint:#e3ede4;
-  --nabd-accent:#175642;
+  --nabd-ink:#18162c;
+  --nabd-muted:#56536b;
+  --nabd-line:#dedbea;
+  --nabd-tint:#efebfb;
+  --nabd-accent:#4936a4;
   --nabd-on-accent:#fff;
-  --nabd-mast:#10382d;
-  --nabd-on-mast:#fff;
-  --nabd-lime:#d9f99d;
-  --nabd-radius:.85rem;
+  --nabd-mast:#111025;
+  --nabd-on-mast:#faf9ff;
+  --nabd-lime:#d7cdff;
+  --nabd-radius:1rem;
   --nabd-font:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --nabd-motion:160ms cubic-bezier(.2,.7,.3,1);
+  --nabd-motion:180ms cubic-bezier(.2,.7,.3,1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --nabd-paper:#111b16;
-  --nabd-surface:#1b2a22;
-  --nabd-ink:#f1f6ef;
-  --nabd-muted:#bbcabd;
-  --nabd-line:#637b6a;
-  --nabd-tint:#273b2e;
-  --nabd-accent:#b0e3bc;
-  --nabd-on-accent:#10271c;
-  --nabd-mast:#0c2119;
+  --nabd-paper:#121122;
+  --nabd-surface:#1c1a31;
+  --nabd-ink:#f5f1ff;
+  --nabd-muted:#c2bbd8;
+  --nabd-line:#403852;
+  --nabd-tint:#2b2544;
+  --nabd-accent:#c9baff;
+  --nabd-on-accent:#1a1236;
+  --nabd-mast:#111025;
 }
 @media (prefers-reduced-motion:reduce) {
   :root { --nabd-motion:0ms linear; }

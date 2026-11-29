@@ -85,6 +85,32 @@ opportunities.then(items=>{
     link.href=opportunity(upcoming.id);link.textContent=upcoming.titleAr;pulse.append(link);
   }
   const link=document.createElement('a');
-  link.href='./opportunities/';link.className='pulse-link';link.textContent='عرض الفرص والتقويم';pulse.append(link);
+  link.href='./opportunities/?view=calendar';link.className='pulse-link';link.textContent='تقويم الفرص';pulse.append(link);
   $('opportunity-brief').replaceChildren(pulse);$('opportunity-brief').hidden=false;
 });
+
+const savedSection=$('saved-opportunities');
+let visibleView='all';
+async function showSavedOpportunities(){
+  const rows=await opportunities;
+  let selected=[];
+  try{
+    const ids=JSON.parse(localStorage.getItem('nabd-op-saved')||'[]');
+    if(Array.isArray(ids))selected=rows.filter(item=>ids.includes(item.id));
+  }catch{}
+  savedSection.hidden=visibleView!=='saved';
+  const list=$('saved-opportunities-list');
+  list.replaceChildren();
+  if(!selected.length){
+    const clean=document.createElement('p');
+    clean.textContent='لا توجد فرص سعودية محفوظة بعد.';
+    list.append(clean);
+  }
+  for(const item of selected.slice(0,6)){
+    const link=document.createElement('a');
+    link.className='saved-opportunity-link';link.href=opportunity(item.id);link.textContent=item.titleAr;
+    list.append(link);
+  }
+}
+window.addEventListener('nabdh:view',event=>{visibleView=event.detail;showSavedOpportunities();});
+window.addEventListener('storage',event=>{if(event.key==='nabd-op-saved')showSavedOpportunities();});

@@ -84,6 +84,8 @@ def run():
         page.goto(base,wait_until="domcontentloaded")
         page.wait_for_selector(".article-card")
         no_overflow(page)
+        expect(page.locator("#edition-stories button").first).to_be_visible()
+        assert page.evaluate("fetch('./assets/pulse-wave.webp').then(response=>response.ok)")
         page.wait_for_timeout(300)
         capture(page,"after-home-desktop")
         results={"home":metrics(page)}
@@ -115,6 +117,9 @@ def run():
         assert page.locator(".article-card").count()==1
         page.locator('[data-nav="all"]').click()
         page.set_viewport_size({"width":390,"height":844})
+        page.reload()
+        expect(page.locator("#edition")).to_be_visible()
+        page.evaluate("window.scrollTo(0,0)")
         no_overflow(page)
         capture(page,"after-home-mobile")
         page.keyboard.press("Control+k")
@@ -124,6 +129,9 @@ def run():
         assert "تيليثون" in page.locator("#detail-title").inner_text()
         assert page.locator("#details").get_by_text("مرشد باقات قابل للتفسير").count()==1
         capture(page,"opportunity-detail-mobile")
+        follow=page.locator('#details [data-follow="organizers"]')
+        follow.click()
+        expect(follow).to_have_attribute("aria-pressed","true")
         page.locator('[data-share]').click()
         if engine=="chromium":
             assert "#op=telethon-2026" in page.evaluate("navigator.clipboard.readText()")
@@ -142,6 +150,14 @@ def run():
         capture(page,"opportunities-mobile")
         results["opportunities_mobile"]=metrics(page)
         audit(page,"opportunities_light",results)
+        page.locator('.intro [data-view="closing"]').click()
+        expect(page.locator("#result-title")).to_contain_text("أقرب مهلة")
+        expect(page.locator(".card").first).to_be_visible()
+        assert "view=closing" in page.url
+        page.locator('.views [data-view="following"]').click()
+        expect(page.locator(".card")).to_have_count(1)
+        expect(page.locator(".card").first).to_contain_text("تيليثون")
+        page.locator('.views [data-view="all"]').click()
         page.locator("#query").fill("تيليثون")
         expect(page.locator(".card")).to_have_count(1)
         page.locator("#reset").click()
@@ -156,13 +172,21 @@ def run():
         page.reload()
         page.locator('[data-view="saved"]').click()
         expect(page.locator(".card")).to_have_count(1)
+        page.goto(base)
+        page.locator('[data-nav="saved"]').click()
+        expect(page.locator("#saved-opportunities")).to_contain_text("تيليثون")
+        page.locator("#saved-opportunities a").last.click()
+        expect(page.locator("#result-title")).to_contain_text("الفرص المحفوظة")
+        expect(page.locator(".card")).to_have_count(1)
         page.locator('[data-view="archive"]').click()
         assert page.locator(".card").count()>0
         page.locator('[data-view="calendar"]').click()
         assert page.locator("[data-day]").count()>=28
+        expect(page.locator("#month-agenda")).to_contain_text("جدول الشهر")
         no_overflow(page)
         page.locator('[data-view="stats"]').click()
         assert page.locator("meter").count()>0
+        expect(page.locator(".trend")).to_contain_text("تطوّر الفرص مع الوقت")
         no_overflow(page)
         page.locator('.bar-row[data-chart="city"]').first.click()
         assert page.locator("#filter-city").input_value()
@@ -170,6 +194,8 @@ def run():
         assert page.locator("html").get_attribute("data-theme")=="dark"
         no_overflow(page)
         page.locator('[data-view="all"]').click()
+        page.locator("#refine").evaluate("element=>element.open=false")
+        page.evaluate("window.scrollTo(0,0)")
         capture(page,"opportunities-dark-mobile")
         audit(page,"opportunities_dark",results)
         page.set_viewport_size({"width":1440,"height":1000})

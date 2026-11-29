@@ -6,13 +6,15 @@ const number = new Intl.NumberFormat('ar-SA');
 const monthLabel = new Intl.DateTimeFormat('ar-SA',{year:'numeric',month:'long',calendar:'gregory',timeZone:'UTC'});
 const clockFields = [['registrationDeadline','باقٍ للتسجيل',true],['startDate','باقٍ للبداية',false]];
 const openStatuses = new Set(['open','today','soon']);
+const views = new Set(['all','closing','calendar','stats','following','saved','archive']);
+const urlView = new URLSearchParams(location.search).get('view');
 const storage = {
   get(key,fallback) { try { return JSON.parse(localStorage.getItem('nabd-op-'+key)) ?? fallback; } catch { return fallback; } },
   set(key,value) { try { localStorage.setItem('nabd-op-'+key,JSON.stringify(value)); } catch {} }
 };
 const today = dayKey(Date.now());
 const state = {items:[], library:new Map(), feeds:null, error:false, loaded:false, filters:{}, sort:'newest',
-  view:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
+  view:views.has(urlView)?urlView:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
   saved:new Set(storage.get('saved',[])), prefs:storage.get('prefs',{organizers:[],fields:[]}), detail:null};
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const safe = value => { try { const u=new URL(value); return u.protocol==='https:'&&!u.username&&!u.password?u.href:''; } catch { return ''; } };
@@ -91,7 +93,7 @@ function card(item,now) {
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div>
     <h3 dir="auto"><button type="button" data-open="${esc(item.id)}">${esc(item.titleAr)}</button></h3>
     <div><p>${esc(item.summaryAr||'تفاصيل الفرصة في إعلان الجهة المنظّمة.')}</p>
-    <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
+    <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),item.registrationDeadline&&openStatuses.has(stateOf(item,now))&&'آخر التسجيل '+readableDate(item.registrationDeadline),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
     <div class="meta">${clocks(item,now)}</div></div>
     <div class="actions">${register(item,now)}<button type="button" data-open="${esc(item.id)}">عرض التفاصيل</button>
       <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button></div></article>`;
@@ -102,30 +104,48 @@ function highlighted(items,now) {
   const block=(title,entries)=>entries.length?`<section class="highlight"><h3>${title}</h3>${entries.map(x=>`<button type="button" data-open="${esc(x.id)}">${esc(x.titleAr)}</button>`).join('')}</section>`:'';
   return feature.length||soon.length?`<div class="highlights">${block('فرص مميزة',feature)}${block('ينتهي تسجيلها قريبًا',soon)}</div>`:'';
 }
+function follows(item) {
+  return state.prefs.organizers.includes(item.organizer)||item.technicalFields.some(field=>state.prefs.fields.includes(field));
+}
 function renderList(now) {
   const {view,filters}=state;
-  const all=state.items.filter(item=>view==='archive'?isArchive(item,now):view==='saved'?state.saved.has(item.id):!isArchive(item,now));
-  const result=order(all.filter(item=>match(item,filters,now)),state.sort,now,state.prefs);
+  const all=state.items.filter(item=>{
+    if(view==='archive')return isArchive(item,now);
+    if(view==='saved')return state.saved.has(item.id);
+    if(isArchive(item,now))return false;
+    if(view==='following')return follows(item);
+    if(view==='closing')return openStatuses.has(stateOf(item,now))&&timestamp(item.registrationDeadline,true)>now;
+    return true;
+  });
+  const result=order(all.filter(item=>match(item,filters,now)),view==='closing'?'nearest':state.sort,now,state.prefs);
+  if(view==='closing')result.sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true));
   const active=Object.values(filters).filter(Boolean).length;
   $('filter-count').textContent=active?`(${number.format(active)})`:'';
   $('reset').hidden=active===0;
   $('highlights').innerHTML=view==='all'&&!active?highlighted(all,now):'';
-  $('result-title').textContent=view==='saved'?'الفرص المحفوظة':view==='archive'?'أرشيف الفرص':state.sort==='newest'&&!active?'أحدث الفرص':'نتائج الفرص';
+  const titles={saved:'الفرص المحفوظة',archive:'أرشيف الفرص',closing:'التسجيل حسب أقرب مهلة',following:'فرص الجهات والمجالات التي تتابعها'};
+  $('result-title').textContent=titles[view]||(state.sort==='newest'&&!active?'أحدث الفرص':'نتائج الفرص');
+  $('sort').disabled=view==='closing';
+  $('sort').value=view==='closing'?'nearest':state.sort;
   $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
   $('cards').classList.toggle('list',state.layout==='list');
   $('cards').innerHTML=result.length?result.map(item=>card(item,now)).join(''):
     state.error?'<p class="empty">تعذّر تحميل الفرص. <button type="button" data-retry>إعادة المحاولة</button></p>':
-    state.loaded?`<p class="empty">${view==='saved'&&!all.length?'احفظ فرصة للرجوع إليها هنا.':'لا توجد فرص مطابقة. جرّب تغيير المرشحات.'}</p>`:'';
+    state.loaded?`<p class="empty">${view==='saved'&&!all.length?'احفظ فرصة للرجوع إليها هنا.':view==='following'&&!all.length?'تابع جهة أو مجالًا لتظهر فرصها هنا.':view==='closing'&&!all.length?'لا توجد مواعيد معلنة للتسجيل المفتوح حاليًا.':'لا توجد فرص مطابقة. جرّب تغيير المرشحات.'}</p>`:'';
 }
 function renderCalendar() {
   const year=state.month.getUTCFullYear(),month=state.month.getUTCMonth();
   const slots=monthItems(state.items,year,month);
   $('calendar').innerHTML=`<div class="between month-head"><h2>${monthLabel.format(state.month)}</h2><div class="seg"><button type="button" data-month="-1">السابق</button><button type="button" data-month="1">التالي</button></div></div>
     <div class="calendar-grid">${['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<span class="weekday">${x}</span>`).join('')}
-    ${slots.map(slot=>slot?`<div class="month-cell"><button type="button" data-day="${slot.date}" aria-pressed="${state.selectedDay===slot.date}" aria-label="${esc(readableDate(slot.date))}، ${number.format(slot.events.length)} مواعيد">${number.format(slot.day)}${slot.events.length?`<span>${number.format(slot.events.length)}</span>`:''}</button></div>`:'<span></span>').join('')}</div><div id="day-events"></div>`;
+    ${slots.map(slot=>slot?`<div class="month-cell"><button type="button" data-day="${slot.date}" aria-pressed="${state.selectedDay===slot.date}" aria-label="${esc(readableDate(slot.date))}، ${number.format(slot.events.length)} مواعيد">${number.format(slot.day)}${slot.events.length?`<span>${number.format(slot.events.length)}</span>`:''}</button></div>`:'<span></span>').join('')}</div><div id="day-events"></div><div id="month-agenda" class="agenda"></div>`;
   const selected=slots.find(x=>x?.date===state.selectedDay);
   const entries=selected?.events??[];
   $('day-events').innerHTML=`<h3>${esc(selected?readableDate(selected.date):'اختر يومًا')}</h3>${entries.length?`<ul>${entries.map(({item,type})=>`<li><button type="button" class="text-btn" data-open="${esc(item.id)}">${esc(item.titleAr)}</button> <span class="muted">${type==='start'?'بداية البرنامج':'آخر موعد للتسجيل'}</span></li>`).join('')}</ul>`:'<p class="muted">لا مواعيد معلنة لهذا اليوم.</p>'}`;
+  const agenda=slots.filter(slot=>slot?.events.length);
+  $('month-agenda').innerHTML=`<h3>جدول الشهر</h3>${agenda.length?`<ul>${agenda.map(slot=>
+    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}">${esc(readableDate(slot.date))} · ${number.format(slot.events.length)} موعد</button></li>`).join('')}</ul>`:
+    '<p class="muted">لا توجد مواعيد معلنة لهذا الشهر.</p>'}`;
 }
 function grouped(items,get) {
   const counts=new Map();
@@ -143,16 +163,24 @@ function renderStats(now) {
     const start=timestamp(x.startDate);
     return start>=now&&start<=now+within*day;
   }).length;
-  const sum=all.reduce((total,item)=>total+(item.prizes?.currency==='SAR'?item.prizes.amount??0:0),0);
+  const announced=all.filter(item=>item.prizes?.currency==='SAR'&&Number.isFinite(item.prizes.amount));
+  const sum=announced.reduce((total,item)=>total+item.prizes.amount,0);
+  const history=state.feeds?.history??[];
+  const historyMax=Math.max(1,...history.map(row=>row.total));
+  const trend=`<section class="box trend"><h3>تطوّر الفرص مع الوقت</h3>
+    <p class="muted">لقطات يومية يسجّلها المجمع بتوقيت الرياض.</p>
+    ${history.length?`<ol>${history.slice(-14).reverse().map(row=>`<li class="bar-row"><span>${esc(readableDate(row.date))}</span>
+      <meter min="0" max="${historyMax}" value="${row.active}" aria-label="الفرص النشطة"></meter><b>${number.format(row.active)} نشطة من ${number.format(row.total)}</b></li>`).join('')}</ol>`:'<p>لا توجد لقطات يومية بعد.</p>'}
+    ${history.length===1?'<p>سيظهر التغير عند تسجيل لقطات في أيام أخرى.</p>':''}</section>`;
   const metrics=[['هاكثونات نشطة',active.filter(x=>x.category==='hackathon').length],['مفتوحة للتسجيل',active.filter(x=>openStatuses.has(stateOf(x,now))).length],
-    ['فرص مجانية نشطة',active.filter(x=>x.cost?.type==='free').length],['جوائز معلنة بالريال',currency.format(sum)],
+    ['فرص مجانية نشطة',active.filter(x=>x.cost?.type==='free').length],['جوائز معلنة بالريال',announced.length?currency.format(sum):'غير معلن'],
     ['تبدأ خلال 7 أيام',pending(7)],['تبدأ خلال 30 يومًا',pending(30)],['حضوري',active.filter(x=>x.attendanceMode==='onsite').length],
     ['عن بعد',active.filter(x=>x.attendanceMode==='online').length],['هجين',active.filter(x=>x.attendanceMode==='hybrid').length]];
   const top=rows=>rows.sort((a,b)=>b[1]-a[1]).slice(0,8);
   $('dashboard').innerHTML=`<h2>إحصائيات الفرص السعودية</h2><p class="muted">تستند المؤشرات إلى سجل نبض. توزيع الشهور يعتمد تاريخ بدء البرنامج، والجوائز تشمل المبالغ المعروفة في الأرشيف.</p>
     <div class="metrics">${metrics.map(([label,v])=>`<div class="mini"><strong>${typeof v==='number'?number.format(v):esc(v)}</strong><span>${label}</span></div>`).join('')}</div>
     <div class="charts">${chart('توزيع المدن',top(grouped(all,x=>[x.city])),'city')}${chart('نشاط الجهات',top(grouped(all,x=>[x.organizer])),'organizer')}
-    ${chart('نشاط المجالات',top(grouped(all,x=>x.technicalFields)),'technicalField')}${chart('برامج حسب شهر البداية',grouped(all,x=>[dayKey(x.startDate).slice(0,7)]).sort().slice(-12),'startMonth')}</div>`;
+    ${chart('نشاط المجالات',top(grouped(all,x=>x.technicalFields)),'technicalField')}${chart('برامج حسب شهر البداية',grouped(all,x=>[dayKey(x.startDate).slice(0,7)]) .sort().slice(-12),'startMonth')}${trend}</div>`;
 }
 function render(now=Date.now()) {
   $('open-count').textContent=state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—';
@@ -198,6 +226,8 @@ function detail(item,now=Date.now(),replaceUrl=true) {
       ${item.startDate&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="start">موعد البرنامج · ICS</button>`:''}
       ${item.registrationDeadline&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="deadline">مهلة التسجيل · ICS</button>`:''}</div>
     <div class="meta">${clocks(item,now)}</div>
+    <div class="follow-actions">${[['organizers',item.organizer],...item.technicalFields.map(field=>['fields',field])].map(([key,value])=>
+      `<button type="button" data-follow="${key}" data-value="${esc(value)}" aria-pressed="${state.prefs[key].includes(value)}">تابع ${esc(value)}</button>`).join('')}</div>
     <section><h3>حول الفرصة ومواعيدها</h3><dl class="facts">${dateRows.map(([key,label])=>`<div><dt>${label}</dt><dd>${esc(readableDate(item[key]))}</dd></div>`).join('')}
     ${fields({...item,attendanceMode:modes[item.attendanceMode],experienceLevel:levels[item.experienceLevel],cost:[costs[item.cost?.type],amountText(item.cost)].filter(Boolean).join(' · '),prizes:amountText(item.prizes)},
       {city:'المدينة',region:'المنطقة',attendanceMode:'طريقة الحضور',experienceLevel:'مستوى الخبرة',cost:'التكلفة',prizes:'الجوائز'})}</dl>${item.notes?`<p class="notice">${esc(item.notes)}</p>`:''}</section>
@@ -252,8 +282,14 @@ function resetFilters() {
   state.filters={};$('query').value='';$('category').value='';
   for(const x of buttons('[data-filter]'))x.value='';
 }
+function updateViewUrl(){
+  const url=new URL(location.href);
+  if(state.view==='all')url.searchParams.delete('view');else url.searchParams.set('view',state.view);
+  history.replaceState(null,'',url);
+}
 function setView(view,focus=false) {
-  state.view=view;resetFilters();render();
+  if(!views.has(view))return;
+  state.view=view;resetFilters();updateViewUrl();render();
   if(focus)$('results').focus();
 }
 function selectChart(key,value) {
@@ -266,7 +302,7 @@ function selectChart(key,value) {
     $('filter-'+key).value=value;
     $('refine').open=true;
   }
-  render();$('results').focus();
+  updateViewUrl();render();$('results').focus();
 }
 function renderFollows() {
   $('followed').innerHTML=['organizers','fields'].flatMap(key=>state.prefs[key].map(value=>`<button type="button" data-unfollow="${key}" data-value="${esc(value)}" aria-label="إلغاء متابعة ${esc(value)}">${esc(value)} ×</button>`)).join('');
@@ -299,9 +335,9 @@ function notify(showBrowser=false, now=Date.now()) {
   const known=storage.get('known',null);
   const events=[];
   for(const item of state.items){
-    const follows=state.prefs.organizers.includes(item.organizer)||item.technicalFields.some(field=>state.prefs.fields.includes(field));
-    if(isArchive(item,now)||stateOf(item,now)==='postponed'||!follows&&!state.saved.has(item.id))continue;
-    if(follows&&known&&!known.includes(item.id))events.push([item,'new','فرصة جديدة',item.id]);
+    const isFollowed=follows(item);
+    if(isArchive(item,now)||stateOf(item,now)==='postponed'||!isFollowed&&!state.saved.has(item.id))continue;
+    if(isFollowed&&known&&!known.includes(item.id))events.push([item,'new','فرصة جديدة',item.id]);
     for(const [field,type,label,isEnd] of [['registrationDeadline','deadline','ينتهي التسجيل خلال 24 ساعة',true],['startDate','start','يبدأ البرنامج خلال 24 ساعة',false]]){
       const remaining=timestamp(item[field],isEnd)-now;
       if(remaining>0&&remaining<=day&&(!isEnd||openStatuses.has(stateOf(item,now))))events.push([item,type,label,item[field]]);
@@ -391,7 +427,7 @@ function bind() {
     const b=e.target.closest('button');
     if(!b)return;
     const d=b.dataset;
-    if(d.view)setView(d.view);
+    if(d.view)setView(d.view,b.closest('.intro')!==null);
     if(d.layout){state.layout=d.layout;storage.set('layout',d.layout);render();}
     if(d.open){const item=find(d.open);if(item)detail(item);}
     if(d.save)toggleSaved(d.save);
@@ -402,17 +438,25 @@ function bind() {
       state.month=new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+Number(d.month),1));
       state.selectedDay='';renderCalendar();$('calendar').querySelector(`[data-month="${d.month}"]`).focus();
     }
-    if(d.day){state.selectedDay=d.day;renderCalendar();$('calendar').querySelector(`[data-day="${d.day}"]`).focus();}
+    if(d.day||d.agendaDay){
+      state.selectedDay=d.day||d.agendaDay;renderCalendar();
+      $('calendar').querySelector(`[data-day="${state.selectedDay}"]`).focus();
+    }
     if(d.chart)selectChart(d.chart,d.value);
-    if(d.unfollow){
-      state.prefs[d.unfollow]=state.prefs[d.unfollow].filter(x=>x!==d.value);
-      storage.set('prefs',state.prefs);renderFollows();$('follow-organizer').focus();
+    if(d.follow||d.unfollow){
+      const key=d.follow||d.unfollow;
+      const selected=state.prefs[key].includes(d.value);
+      state.prefs[key]=selected?state.prefs[key].filter(x=>x!==d.value):[...state.prefs[key],d.value];
+      storage.set('prefs',state.prefs);
+      renderFollows();notify(true);
+      if(d.follow)b.setAttribute('aria-pressed',String(!selected));
+      else {$('follow-organizer').focus();if(state.view==='following')render();}
     }
   });
   $('dialog').addEventListener('close',()=>{
     state.detail=null;
     if(location.hash.startsWith('#op='))history.replaceState(null,'',location.pathname+location.search);
-    if(state.view==='saved')render();
+    if(['saved','following'].includes(state.view))render();
   });
   $('dialog').querySelector('.dialog-head button').addEventListener('click',e=>{e.preventDefault();$('dialog').close();});
   document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true;},true);

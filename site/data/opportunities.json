@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T07:21:45+00:00",
+  "generatedAt": "2026-11-29T08:58:58+00:00",
   "timeZone": "Asia/Riyadh",
   "items": [
     {
@@ -66,6 +66,279 @@
       ],
       "reviewedAt": "2026-11-29T05:20:00+03:00",
       "updatedAt": "2026-11-29T05:20:00+03:00"
+    },
+    {
+      "titleEn": "Innovation Pulse Hackathon",
+      "summaryAr": "مسابقة جامعية لبناء نماذج تقنية في الصحة الرقمية والتأهيل والرفاه. تسبق اللقاء الحضوري ورشة افتراضية.",
+      "city": "الدرعية",
+      "region": "الرياض",
+      "attendanceMode": "hybrid",
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-10",
+      "registrationStart": "2026-11-01",
+      "registrationDeadline": "2026-11-26",
+      "experienceLevel": null,
+      "notes": "تُقام الورشة التمهيدية عن بُعد في ٢ ديسمبر، ويقام الهاكاثون نفسه حضوريًا في ٩ و١٠ ديسمبر.",
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "طلاب الجامعات",
+        "الخريجون",
+        "المبتكرون"
+      ],
+      "requirements": [],
+      "benefits": [],
+      "skills": [],
+      "technicalFields": [
+        "الصحة الرقمية",
+        "الذكاء الاصطناعي",
+        "جودة الحياة"
+      ],
+      "cost": null,
+      "prizes": {
+        "amount": 24000,
+        "currency": "SAR",
+        "text": "١٢ ألفًا للمركز الأول، و٧ آلاف للثاني، و٥ آلاف للثالث."
+      },
+      "status": "closed",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "fastapi/fastapi",
+          "title": "FastAPI",
+          "kind": "واجهة API",
+          "use": "فصل ملفات بيانات المحاكاة عن واجهة النموذج."
+        },
+        {
+          "repository": "vuejs/core",
+          "title": "Vue",
+          "kind": "واجهة تفاعلية",
+          "use": "بناء خطوات مرتبطة بحالة الاستخدام والتفضيلات."
+        },
+        {
+          "repository": "obsproject/obs-studio",
+          "title": "OBS Studio",
+          "kind": "تسجيل",
+          "use": "تسجيل سيناريو عرض يعمل عند تعطل الإنترنت."
+        }
+      ],
+      "analysis": {
+        "goals": "تمكين المشاركين من تحويل تحديات الرعاية والتأهيل والرفاه إلى نماذج مُختبرة يمكن عرضها وشرح حدودها.",
+        "tracks": [
+          "الصحة الرقمية والتشخيص",
+          "التقنية الطبية والعلاج والتأهيل",
+          "الرفاه وجودة الحياة"
+        ],
+        "skills": [
+          "بحث المستخدم",
+          "تصميم عربي ميسّر",
+          "نمذجة البيانات واختبارها"
+        ],
+        "technologies": [
+          "واجهة ويب قابلة للوصول بلوحة المفاتيح",
+          "ملفات بيانات اصطناعية",
+          "Python أو FastAPI عند الحاجة"
+        ],
+        "team": "ضمّ مطورًا ومصمم تجربة وباحث مستخدم، واستعن بخبير مجال لمراجعة الافتراضات وحدود النموذج.",
+        "preparation": [
+          "اختر مشكلة قابلة للقياس في مسار واحد.",
+          "جهّز بيانات اصطناعية واختبر إمكانية الاستخدام قبل يوم العرض."
+        ],
+        "mvp": [
+          "صمّم مسار استخدام واحد من المشكلة إلى النتيجة.",
+          "قارن إتمام المهمة قبل النموذج وبعده في محاكاة قصيرة."
+        ],
+        "pitch": "ابدأ بموقف مستخدم محدد، ثم شغّل سيناريو كاملًا واعرض نتيجة الاختبار وحدود النموذج.",
+        "judging": [
+          "ينشر الموقع الابتكار والأصالة ٢٥٪، وأثر الفكرة على الصحة والرفاه ٢٥٪، وقابلية التطبيق ٢٠٪، وملاءمة المسار ١٥٪.",
+          "الأوزان المنشورة لهذه البنود مجموعها ٨٥٪. لم يظهر توزيع بقية الدرجة في الإعلان الذي راجعناه."
+        ],
+        "competitionTips": "أظهر التوافق مع المسار بقياس واضح، واستخدم بيانات اصطناعية ولا تقدّم النموذج باعتباره أداة طبية معتمدة.",
+        "ideas": [
+          {
+            "name": "خريطة الوصول إلى الموعد",
+            "problem": "قد يصعب على زائر العيادة العثور على القسم في مبنى كبير.",
+            "solution": "دليل عربي يصف مسارًا ميسّرًا من مدخل المبنى إلى القسم.",
+            "audience": "زوار العيادات ومرافقوهم.",
+            "technologies": [
+              "HTML",
+              "CSS",
+              "JSON"
+            ],
+            "architecture": "مخطط مبنًى تجريبي على شكل نقاط ومسارات مع تفضيلات وصول.",
+            "steps": [
+              "ارسم نقاط الدخول والأقسام.",
+              "أضف مسارات بديلة ومعلومات المصاعد.",
+              "اختبر التوجيه بواجهة لوحة مفاتيح."
+            ],
+            "estimatedCost": "٠–٨٠ ريالًا",
+            "difficulty": "مبتدئ إلى متوسط",
+            "duration": "يومان",
+            "advantages": "مسارات نصية تعمل مع قارئ الشاشة.",
+            "risks": "لا تستخدم خريطة غير معتمدة في مبنى فعلي.",
+            "successCriteria": "إتمام المهمة في أربع من خمس محاولات تجريبية دون مساعدة."
+          },
+          {
+            "name": "بطاقة تعليمات بعد الزيارة",
+            "problem": "قد تتشتت تعليمات المواعيد والمتابعة بين أوراق متعددة.",
+            "solution": "بطاقة توحّد المعلومات اللوجستية التي يقرّها مقدم الخدمة، مع تذكير يختاره المستخدم.",
+            "audience": "زوار العيادات ومرافقوهم.",
+            "technologies": [
+              "JavaScript",
+              "ICS",
+              "FastAPI (اختياري)"
+            ],
+            "architecture": "واجهة محلية تولّد بطاقة من نموذج بيانات اصطناعي وتصدّر مواعيد فقط.",
+            "steps": [
+              "حدد الحقول اللوجستية.",
+              "أضف طباعة وتصدير موعد.",
+              "اختبر اكتمال البطاقة ووضوح المصطلحات."
+            ],
+            "estimatedCost": "٠–١٠٠ ريال",
+            "difficulty": "متوسط",
+            "duration": "يومان",
+            "advantages": "بطاقة واضحة دون الحاجة إلى حساب.",
+            "risks": "تجنّب الملاحظات الطبية الحساسة وإرسالها إلى أدوات خارجية.",
+            "successCriteria": "قدرة خمسة مستخدمين تجريبيين على إيجاد الموعد وإضافته خلال دقيقة."
+          }
+        ]
+      },
+      "featured": true,
+      "id": "almaarefa-innovation-pulse-2026",
+      "titleAr": "هاكاثون نبض الابتكار",
+      "organizer": "جامعة المعرفة",
+      "category": "hackathon",
+      "officialUrl": "https://maarefathon.um.edu.sa/",
+      "reviewedAt": "2026-11-29T08:54:00+00:00",
+      "updatedAt": "2026-11-29T08:54:00+00:00",
+      "sources": [
+        {
+          "title": "المسارات والمواعيد والجوائز",
+          "url": "https://maarefathon.um.edu.sa/"
+        },
+        {
+          "title": "الإعلان الإنجليزي",
+          "url": "https://maarefathon.um.edu.sa/en"
+        }
+      ]
+    },
+    {
+      "titleEn": null,
+      "summaryAr": "لقاء عبر الإنترنت عن الوعي بالذكاء الاصطناعي والتقنيات الناشئة واستخداماتها.",
+      "city": null,
+      "region": null,
+      "attendanceMode": "online",
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": "https://attaawebinar.mcit.gov.sa/view/1478",
+      "startDate": "2026-12-01T09:00:00+03:00",
+      "endDate": null,
+      "registrationStart": null,
+      "registrationDeadline": null,
+      "experienceLevel": null,
+      "notes": null,
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "المهتمون بالتقنية"
+      ],
+      "requirements": [],
+      "benefits": [],
+      "skills": [],
+      "technicalFields": [
+        "الذكاء الاصطناعي",
+        "الوعي الرقمي"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "python/cpython",
+          "title": "Python",
+          "kind": "لغة برمجة",
+          "use": "تجربة مبادئ البيانات باستخدام تمارين محلية بسيطة."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "attaa-digital-ai-awareness-2026",
+      "titleAr": "التوعية الرقمية بالذكاء الاصطناعي والتقنيات الناشئة",
+      "organizer": "مبادرة العطاء الرقمي",
+      "category": "workshop",
+      "officialUrl": "https://attaawebinar.mcit.gov.sa/view/1478",
+      "reviewedAt": "2026-11-29T08:54:00+00:00",
+      "updatedAt": "2026-11-29T08:54:00+00:00",
+      "sources": [
+        {
+          "title": "إعلان الجهة",
+          "url": "https://attaawebinar.mcit.gov.sa/view/1478"
+        }
+      ]
+    },
+    {
+      "titleEn": null,
+      "summaryAr": "ورشة عن نقل الفكرة التقنية إلى نموذج أولي قابل للتجربة، مع مقدمة في مسارات تأسيس المشاريع.",
+      "city": null,
+      "region": null,
+      "attendanceMode": "online",
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": "2026-10-05",
+      "endDate": "2026-10-05",
+      "registrationStart": null,
+      "registrationDeadline": null,
+      "experienceLevel": null,
+      "notes": null,
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "رواد الأعمال",
+        "المبتكرون"
+      ],
+      "requirements": [],
+      "benefits": [],
+      "skills": [],
+      "technicalFields": [
+        "ريادة الأعمال",
+        "تطوير المنتجات"
+      ],
+      "cost": {
+        "type": "free",
+        "amount": 0,
+        "currency": "SAR"
+      },
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "obsproject/obs-studio",
+          "title": "OBS Studio",
+          "kind": "تسجيل",
+          "use": "توثيق خطوات استخدام النموذج عند مراجعة الفكرة."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "attaa-digital-entrepreneurship-oct-2026",
+      "titleAr": "مختبر ريادة الأعمال الرقمية",
+      "organizer": "مبادرة العطاء الرقمي",
+      "category": "workshop",
+      "officialUrl": "https://attaawebinar.mcit.gov.sa/view/1470",
+      "reviewedAt": "2026-11-29T08:54:00+00:00",
+      "updatedAt": "2026-11-29T08:54:00+00:00",
+      "sources": [
+        {
+          "title": "إعلان الجهة",
+          "url": "https://attaawebinar.mcit.gov.sa/view/1470"
+        }
+      ]
     },
     {
       "titleEn": "Black Hat MEA 2027",
@@ -181,6 +454,68 @@
       ],
       "reviewedAt": "2026-11-29T05:20:00+03:00",
       "updatedAt": "2026-11-29T05:20:00+03:00"
+    },
+    {
+      "titleEn": "KAUST Gifted Student Program",
+      "summaryAr": "منحة لطلاب المدارس السعوديين المتميزين لدراسة البكالوريوس في مجالات العلوم والتقنية والهندسة والرياضيات.",
+      "city": null,
+      "region": null,
+      "attendanceMode": null,
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": null,
+      "endDate": null,
+      "registrationStart": null,
+      "registrationDeadline": null,
+      "experienceLevel": null,
+      "notes": "أُدرجت صفحة تعريف المنحة. موعد الدورة القادمة غير مؤكد في المصادر التي روجعت.",
+      "objectives": [],
+      "eligibility": [
+        "يشترط البرنامج الجنسية السعودية والوفاء بشروط الدرجات والمقابلة الموضحة في صفحة الأكاديمية."
+      ],
+      "targetAudience": [
+        "طلاب المدارس"
+      ],
+      "requirements": [],
+      "benefits": [
+        "دراسة جامعية في مسارات STEM",
+        "فرص بحث وتدريب بحسب البرنامج"
+      ],
+      "skills": [],
+      "technicalFields": [
+        "العلوم",
+        "التقنية",
+        "الهندسة",
+        "الرياضيات"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "python/cpython",
+          "title": "Python",
+          "kind": "برمجة علمية",
+          "use": "إنجاز تجربة بحثية صغيرة وتوثيق طريقة القياس والنتائج."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "kaust-kgsp",
+      "titleAr": "برنامج كاوست للطلبة الموهوبين",
+      "organizer": "أكاديمية كاوست",
+      "category": "grant",
+      "officialUrl": "https://academy.kaust.edu.sa/programs/kgsp/",
+      "reviewedAt": "2026-11-29T08:57:30Z",
+      "updatedAt": "2026-11-29T08:57:30Z",
+      "sources": [
+        {
+          "title": "الإعلان الرسمي",
+          "url": "https://academy.kaust.edu.sa/programs/kgsp/"
+        }
+      ]
     },
     {
       "titleEn": "KAUST Mathematics Competition",
@@ -486,6 +821,153 @@
       ]
     },
     {
+      "titleEn": "Al Madinah-thon 2026",
+      "summaryAr": "هاكاثون جادة 30 لتطوير حلول للزوار والاقتصاد الإبداعي والإعلام الرقمي، مع إمكانية تأهل الفرق للاحتضان.",
+      "city": "المدينة المنورة",
+      "region": "المدينة المنورة",
+      "attendanceMode": "onsite",
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": "https://sdb.datalexing.sa/en/public/form/9gYiDWAcJTunPQSxTR0483VpJ5-bKDvuSKhOKxMMVfc?view=form",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-17",
+      "registrationStart": null,
+      "registrationDeadline": null,
+      "experienceLevel": null,
+      "notes": null,
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "رواد الأعمال",
+        "المبتكرون"
+      ],
+      "requirements": [],
+      "benefits": [
+        "إرشاد المختصين",
+        "فرصة التأهل للاحتضان في جادة 30"
+      ],
+      "skills": [],
+      "technicalFields": [
+        "تجربة الزائر",
+        "الإعلام الرقمي",
+        "الابتكار"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "open",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "vuejs/core",
+          "title": "Vue",
+          "kind": "واجهة تفاعلية",
+          "use": "عرض لغة ونتيجة مختلفة مع مسار نصّي قابل للاستخدام."
+        },
+        {
+          "repository": "postgres/postgres",
+          "title": "PostgreSQL",
+          "kind": "قاعدة بيانات",
+          "use": "حفظ منشأ المورد وتاريخ التحديث عند توسيع الدليل."
+        }
+      ],
+      "analysis": {
+        "goals": "تطوير نموذج يعالج تحديًا ملموسًا للزائر أو في الإعلام الرقمي والاقتصاد الإبداعي بالمدينة المنورة.",
+        "tracks": [
+          "تجربة الزائر الذكية",
+          "الاقتصاد الإبداعي والإعلام الرقمي",
+          "الابتكار في صحة الزوار"
+        ],
+        "skills": [
+          "مقابلات قصيرة مع أصحاب المصلحة",
+          "تصميم عربي متعدد اللغات",
+          "تجربة استخدام قابلة للقياس"
+        ],
+        "technologies": [
+          "واجهات ويب خفيفة",
+          "خرائط مرخصة ومصادر رسمية",
+          "بيانات اصطناعية للمحاكاة"
+        ],
+        "team": "اجمع مطورًا ومصممًا وباحثًا ملمًا بالسياق المحلي، وعيّن مسؤولًا واحدًا للتحقق من مصادر المعلومات.",
+        "preparation": [
+          "اختر جمهورًا واحدًا وتحديًا واحدًا.",
+          "جهّز سيناريو للاختبار في اتصال بطيء مع بديل نصّي."
+        ],
+        "mvp": [
+          "استخدم ثلاثة أماكن أو مسارات مختبرة.",
+          "اعرض مسارًا عربيًا واضحًا وأضف طريقة للتحقق من المصدر."
+        ],
+        "pitch": "وضّح عثرة الزائر، واعرض مسارًا واحدًا من البحث إلى النتيجة، ثم بيّن كيف تحافظ على دقة المعلومات.",
+        "judging": "لم تتضمن المصادر التي راجعناها أوزان التحكيم الرسمية.",
+        "competitionTips": "اختبر النموذج ببيانات عامة ومع مسار بديل يعمل بغير الخريطة وباتصال محدود.",
+        "ideas": [
+          {
+            "name": "دليل زائر يعمل دون اتصال",
+            "problem": "قد ينقطع الاتصال عند محاولة الوصول إلى خدمة مهمة.",
+            "solution": "صفحة خفيفة تحفظ نقاط الخدمات التي نُشرت رسميًا وتظهر تاريخ تحديثها.",
+            "audience": "زوار المدينة ومرافقوهم.",
+            "technologies": [
+              "Service Worker",
+              "HTML",
+              "JSON"
+            ],
+            "architecture": "دليل ثابت مع ذاكرة تخزين محلية لنقاط مختارة، وروابط للمصادر.",
+            "steps": [
+              "حدّد ثلاث خدمات عامة.",
+              "صمّم بديلًا نصيًا عن الخريطة.",
+              "اختبر فتح الدليل بعد قطع الاتصال."
+            ],
+            "estimatedCost": "٠–٨٠ ريالًا",
+            "difficulty": "متوسط",
+            "duration": "يومان إلى ثلاثة أيام",
+            "advantages": "يُظهر تاريخ المراجعة ويبقى متاحًا في الشبكات الضعيفة.",
+            "risks": "تقادم المواعيد أو نقاط الخدمة. أظهر تاريخ التحقق بوضوح.",
+            "successCriteria": "فتح الدليل والبحث عن وصول نصّي في أربع من خمس تجارب دون اتصال."
+          },
+          {
+            "name": "أرشيف قصص مرخّص للزوار",
+            "problem": "يصعب اكتشاف مواد ثقافية رقمية يمكن إعادة استخدامها بحقوق واضحة.",
+            "solution": "فهرس قصص قصيرة يوضح أصل المادة وترخيصها ويعرض نصًا بديلًا للصوت.",
+            "audience": "الزوار وصنّاع المحتوى الثقافي.",
+            "technologies": [
+              "Vue",
+              "JSON",
+              "مشغّل صوت HTML"
+            ],
+            "architecture": "فهرس موارد عامة مع مرشحات للاستخدام المسموح واللغة.",
+            "steps": [
+              "اختر مواد لها تراخيص منشورة.",
+              "صمّم بطاقة تعرض المصدر والترخيص.",
+              "اختبر التنقل وطريقة البحث على الهاتف."
+            ],
+            "estimatedCost": "٠–١٥٠ ريالًا",
+            "difficulty": "متوسط",
+            "duration": "ثلاثة أيام",
+            "advantages": "وضوح الترخيص وتوافر نص بديل.",
+            "risks": "حقوق الاستخدام قد تختلف حتى بين مواد الناشر الواحد.",
+            "successCriteria": "عرض رابط واضح وترخيص موثّق لكل مادة ضمن العينة."
+          }
+        ]
+      },
+      "featured": true,
+      "id": "madinah-thon-2026",
+      "titleAr": "المدينة ثون",
+      "organizer": "بنك التنمية الاجتماعية",
+      "category": "hackathon",
+      "officialUrl": "https://spa.gov.sa/ar/N2737306?type=news&uuid=N2737306",
+      "reviewedAt": "2026-11-29T08:54:00+00:00",
+      "updatedAt": "2026-11-29T08:54:00+00:00",
+      "sources": [
+        {
+          "title": "إعلان البنك عبر وكالة الأنباء السعودية",
+          "url": "https://spa.gov.sa/ar/N2737306?type=news&uuid=N2737306"
+        },
+        {
+          "title": "نموذج التسجيل المرتبط بالإعلان",
+          "url": "https://sdb.datalexing.sa/en/public/form/9gYiDWAcJTunPQSxTR0483VpJ5-bKDvuSKhOKxMMVfc?view=form"
+        }
+      ]
+    },
+    {
       "titleEn": "Misk × HUMAIN Future AI Builders",
       "summaryAr": "تدريب حضوري تطبيقي لخريجي تخصصات الحوسبة والذكاء الاصطناعي، يعمل فيه المشاركون على مسائل مهنية.",
       "city": "الرياض",
@@ -549,6 +1031,117 @@
       ],
       "reviewedAt": "2026-11-29T05:20:00+03:00",
       "updatedAt": "2026-11-29T05:20:00+03:00"
+    },
+    {
+      "titleEn": "The Innovation Diwan",
+      "summaryAr": "رحلة تدريب وإرشاد لتطوير حلول ابتكارية لتحديات مجتمعية وتجربتها في نماذج أولية.",
+      "city": null,
+      "region": null,
+      "attendanceMode": "hybrid",
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": "2026-10-04",
+      "endDate": "2027-01-31",
+      "registrationStart": "2026-07-19",
+      "registrationDeadline": "2026-09-16",
+      "experienceLevel": null,
+      "notes": "تاريخ البداية هو أول معسكر افتراضي في الجدول التفصيلي. تمتد مرحلة تطوير النماذج من نوفمبر إلى يناير.",
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "الشباب السعوديون",
+        "المبتكرون"
+      ],
+      "requirements": [],
+      "benefits": [],
+      "skills": [],
+      "technicalFields": [
+        "الابتكار",
+        "تطوير المنتجات"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "sveltejs/svelte",
+          "title": "Svelte",
+          "kind": "واجهة ويب",
+          "use": "بناء نموذج صغير لتجربة الحل مع مستخدمين وقياس ردود فعلهم."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "misk-innovation-diwan-2026",
+      "titleAr": "ديوان الابتكار",
+      "organizer": "مؤسسة مسك",
+      "category": "innovation",
+      "officialUrl": "https://hub.misk.org.sa/programs/community/the-innovation-diwan/",
+      "reviewedAt": "2026-11-29T08:57:30Z",
+      "updatedAt": "2026-11-29T08:57:30Z",
+      "sources": [
+        {
+          "title": "الإعلان الرسمي",
+          "url": "https://hub.misk.org.sa/programs/community/the-innovation-diwan/"
+        }
+      ]
+    },
+    {
+      "titleEn": "Misk Local Traineeship Program",
+      "summaryAr": "فرص تدريب لدى جهات محلية للطلاب والخريجين وفق المسارات وشروط كل فرصة.",
+      "city": null,
+      "region": null,
+      "attendanceMode": null,
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": null,
+      "endDate": "2026-12-31",
+      "registrationStart": "2026-06-11",
+      "registrationDeadline": "2026-11-23",
+      "experienceLevel": null,
+      "notes": "تاريخ إغلاق التسجيل من صفحة البرنامج. تحقّق من إعلان مسك لأي دورة جديدة أو تغيير.",
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "طلاب الجامعات",
+        "حديثو التخرج"
+      ],
+      "requirements": [],
+      "benefits": [],
+      "skills": [],
+      "technicalFields": [
+        "التطوير المهني"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "microsoft/vscode",
+          "title": "VS Code",
+          "kind": "بيئة تطوير",
+          "use": "توثيق مشاريع تدريبية بسيطة وإعداد ملف أعمال للمهام التقنية."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "misk-local-traineeship-2026",
+      "titleAr": "برنامج مسك للتدريب المحلي",
+      "organizer": "مؤسسة مسك",
+      "category": "training",
+      "officialUrl": "https://hub.misk.org.sa/programs/skills/misk-local-traineeship-program/",
+      "reviewedAt": "2026-11-29T08:57:30Z",
+      "updatedAt": "2026-11-29T08:57:30Z",
+      "sources": [
+        {
+          "title": "الإعلان الرسمي",
+          "url": "https://hub.misk.org.sa/programs/skills/misk-local-traineeship-program/"
+        }
+      ]
     },
     {
       "titleEn": "Samsung Innovation Campus AI Program",
@@ -868,6 +1461,65 @@
     },
     {
       "titleEn": null,
+      "summaryAr": "حاضنة للشركات التقنية في مراحلها الأولى، تساعدها على بناء نموذج عمل وتجربة منتج أولي مع السوق.",
+      "city": null,
+      "region": null,
+      "attendanceMode": null,
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": null,
+      "endDate": null,
+      "registrationStart": null,
+      "registrationDeadline": null,
+      "experienceLevel": null,
+      "notes": "موعد الدورة القادمة وحالة التسجيل غير مؤكّدين في صفحة التعريف.",
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "رواد الأعمال",
+        "الشركات التقنية الناشئة"
+      ],
+      "requirements": [],
+      "benefits": [
+        "توجيه لتطوير النموذج الأولي واختبار ملاءمته للسوق"
+      ],
+      "skills": [],
+      "technicalFields": [
+        "الابتكار",
+        "تطوير المنتجات",
+        "ريادة الأعمال"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "fastapi/fastapi",
+          "title": "FastAPI",
+          "kind": "واجهة API",
+          "use": "بناء واجهة بسيطة بعد اختيار الفرضية المراد اختبارها مع أول مستخدمين."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "the-garage-incubator",
+      "titleAr": "حاضنة الكراج",
+      "organizer": "الكراج",
+      "category": "incubator",
+      "officialUrl": "https://thegarage.sa/programs/incubator",
+      "reviewedAt": "2026-11-29T08:57:30Z",
+      "updatedAt": "2026-11-29T08:57:30Z",
+      "sources": [
+        {
+          "title": "الإعلان الرسمي",
+          "url": "https://thegarage.sa/programs/incubator"
+        }
+      ]
+    },
+    {
+      "titleEn": null,
       "summaryAr": "معسكر تطوير سحابي أعلنت عنه أكاديمية طويق بمدة أربعة أسابيع.",
       "city": "الرياض",
       "region": "الرياض",
@@ -920,6 +1572,61 @@
       ],
       "reviewedAt": "2026-11-29T05:20:00+03:00",
       "updatedAt": "2026-11-29T05:20:00+03:00"
+    },
+    {
+      "titleEn": null,
+      "summaryAr": "تدريب على إدارة المخاطر الأمنية في المؤسسات، وترتيب أولويات المعالجة وإعداد التقارير.",
+      "city": "الرياض",
+      "region": "الرياض",
+      "attendanceMode": null,
+      "imageUrl": null,
+      "organizerLogo": null,
+      "registrationUrl": null,
+      "startDate": "2026-11-29",
+      "endDate": null,
+      "registrationStart": null,
+      "registrationDeadline": null,
+      "experienceLevel": "beginner",
+      "notes": "معرفة سابقة بإدارة الثغرات ليست شرطًا بحسب الإعلان. راجع الأكاديمية لحالة التسجيل.",
+      "objectives": [],
+      "eligibility": [],
+      "targetAudience": [
+        "المهتمون بالأمن السيبراني"
+      ],
+      "requirements": [],
+      "benefits": [],
+      "skills": [],
+      "technicalFields": [
+        "الأمن السيبراني",
+        "إدارة المخاطر"
+      ],
+      "cost": null,
+      "prizes": null,
+      "status": "unknown",
+      "verification": "editor-reviewed",
+      "tools": [
+        {
+          "repository": "grafana/grafana",
+          "title": "Grafana",
+          "kind": "لوحة مراقبة دفاعية",
+          "use": "تصوير تقدّم معالجة مشكلات الأمان باستخدام بيانات تدريبية فقط."
+        }
+      ],
+      "analysis": null,
+      "featured": false,
+      "id": "tuwaiq-vulnerability-management-2026",
+      "titleAr": "برنامج إدارة الثغرات الأمنية وتقييمها",
+      "organizer": "أكاديمية طويق",
+      "category": "cyber",
+      "officialUrl": "https://tuwaiq.edu.sa/bootcamp/LR97B8OV/view",
+      "reviewedAt": "2026-11-29T08:57:30Z",
+      "updatedAt": "2026-11-29T08:57:30Z",
+      "sources": [
+        {
+          "title": "الإعلان الرسمي",
+          "url": "https://tuwaiq.edu.sa/bootcamp/LR97B8OV/view"
+        }
+      ]
     }
   ],
   "sources": [
@@ -1075,6 +1782,13 @@
       "items": 0,
       "errors": 0,
       "checkedAt": "2026-11-29T07:21:45+00:00"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-11-29",
+      "active": 20,
+      "total": 22
     }
   ]
 }
