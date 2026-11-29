@@ -3,21 +3,35 @@ import {normalize,registrationState,timestamp} from './opportunities/model.mjs';
 const $ = id => document.getElementById(id);
 const dialog = $('search-dialog');
 const query = $('site-query');
-async function json(name) {
-  const response=await fetch('./data/'+name+'.json',{cache:'no-cache'});
-  if(!response.ok)throw Error(name);
-  return response.json();
+const requests=new Map();
+function json(name) {
+  if(!requests.has(name)){
+    const request=fetch('./data/'+name+'.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)})
+      .then(response=>{
+        if(!response.ok)throw Error(name);
+        return response.json();
+      });
+    requests.set(name,request);
+    request.catch(()=>requests.delete(name));
+  }
+  return requests.get(name);
 }
-const opportunities = json('opportunities').then(data=>data.items).catch(()=>[]);
-let indexPromise;
+const opportunityItems=()=>json('opportunities').then(data=>data.items??[]);
+const opportunities=opportunityItems().catch(()=>[]);
 let renderVersion=0;
 let searchType='all';
 const details=id=>'#item='+encodeURIComponent(id);
 const opportunity=id=>'./opportunities/#op='+encodeURIComponent(id);
 const deadlineDay=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric',month:'short'});
 
-function index() {
-  indexPromise??=Promise.allSettled([json('feed'),json('library'),opportunities,json('editorial-index')]).then(([feed,library,openings,editorial])=>{
+function index(type) {
+  const feeds=['all','مشروع','خبر'].includes(type);
+  return Promise.allSettled([
+    feeds?json('feed'):null,
+    ['all','المكتبة'].includes(type)?json('library'):null,
+    ['all','فرصة سعودية'].includes(type)?opportunityItems():null,
+    feeds?json('editorial-index'):null
+  ]).then(([feed,library,openings,editorial])=>{
     const enriched=editorial.value?.items??{};
     return [
       ...(feed.value?.items??[]).map(item=>{
@@ -30,7 +44,6 @@ function index() {
       ...(openings.value??[]).map(item=>({title:item.titleAr,detail:[item.titleEn,item.organizer,item.summaryAr,...item.technicalFields].filter(Boolean).join(' '),type:'فرصة سعودية',href:opportunity(item.id)})),
     ].filter(x=>x.title).map(x=>({...x,search:normalize([x.title,x.type,x.detail].join(' ')),primary:normalize(x.title)}));
   });
-  return indexPromise;
 }
 async function render() {
   const version=++renderVersion;
@@ -40,9 +53,9 @@ async function render() {
   result.replaceChildren();
   if(raw.length<2){message.textContent='اكتب حرفين أو أكثر للبحث.';return;}
   message.textContent='جارٍ البحث…';
-  const entries=await index();
+  const entries=await index(searchType);
   if(version!==renderVersion||!dialog.open)return;
-  if(!entries.length){message.textContent='تعذّر تحميل فهرس البحث حاليًا.';indexPromise=null;return;}
+  if(!entries.length){message.textContent='تعذّر تحميل فهرس البحث حاليًا.';return;}
   const words=raw.split(/\s+/);
   const matches=entries.filter(entry=>(searchType==='all'||entry.type===searchType)&&words.every(word=>entry.search.includes(word)))
     .sort((a,b)=>Number(b.primary.includes(raw))-Number(a.primary.includes(raw)));
