@@ -11,8 +11,10 @@ async function json(name) {
 const opportunities = json('opportunities').then(data=>data.items).catch(()=>[]);
 let indexPromise;
 let renderVersion=0;
+let searchType='all';
 const details=id=>'#item='+encodeURIComponent(id);
 const opportunity=id=>'./opportunities/#op='+encodeURIComponent(id);
+const deadlineDay=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric',month:'short'});
 
 function index() {
   indexPromise??=Promise.allSettled([json('feed'),json('library'),opportunities,json('editorial-index')]).then(([feed,library,openings,editorial])=>{
@@ -42,7 +44,7 @@ async function render() {
   if(version!==renderVersion||!dialog.open)return;
   if(!entries.length){message.textContent='تعذّر تحميل فهرس البحث حاليًا.';indexPromise=null;return;}
   const words=raw.split(/\s+/);
-  const matches=entries.filter(entry=>words.every(word=>entry.search.includes(word)))
+  const matches=entries.filter(entry=>(searchType==='all'||entry.type===searchType)&&words.every(word=>entry.search.includes(word)))
     .sort((a,b)=>Number(b.primary.includes(raw))-Number(a.primary.includes(raw)));
   message.textContent=matches.length?`${matches.length} نتيجة · عرض ${Math.min(12,matches.length)}`:'لا توجد نتائج مطابقة.';
   for(const item of matches.slice(0,12)){
@@ -59,10 +61,28 @@ function openSearch() {
   query.focus();
   render();
 }
-$('global-search').hidden=false;
+$('global-search').disabled=false;
 $('global-search').addEventListener('click',openSearch);
 $('close-search').addEventListener('click',()=>dialog.close());
 query.addEventListener('input',render);
+for(const control of dialog.querySelectorAll('[data-search-type]')){
+  control.addEventListener('click',()=>{
+    searchType=control.dataset.searchType;
+    dialog.querySelectorAll('[data-search-type]').forEach(button=>button.setAttribute('aria-pressed',String(button===control)));
+    render();
+  });
+}
+dialog.addEventListener('keydown',event=>{
+  if(!['ArrowDown','ArrowUp'].includes(event.key))return;
+  const links=[...$('site-search-results').querySelectorAll('a')];
+  if(!links.length)return;
+  const current=links.indexOf(document.activeElement);
+  if(current<0&&document.activeElement!==query)return;
+  event.preventDefault();
+  const step=event.key==='ArrowDown'?1:-1;
+  const next=current<0&&step<0?links.length-1:current+step;
+  (links[next]||query).focus();
+});
 document.addEventListener('keydown',event=>{
   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&$('detailWrap').hidden){
     event.preventDefault();openSearch();
@@ -71,22 +91,24 @@ document.addEventListener('keydown',event=>{
 opportunities.then(items=>{
   const now=Date.now();
   const available=items.filter(item=>['today','soon','open'].includes(registrationState(item,now)));
-  if(!available.length)return;
   const upcoming=available.filter(item=>item.registrationDeadline)
-    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true))[0];
-  const pulse=document.createElement('section');
-  pulse.className='opportunity-pulse';
-  pulse.setAttribute('aria-label','التسجيل في الفرص السعودية');
-  const count=document.createElement('strong');
-  count.textContent=`${available.length} فرص سعودية مفتوحة للتسجيل`;
-  pulse.append(count);
-  if(upcoming){
-    const link=document.createElement('a');
-    link.href=opportunity(upcoming.id);link.textContent=upcoming.titleAr;pulse.append(link);
+    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true)).slice(0,3);
+  const count=$('edition-availability');
+  if(!items.length)count.textContent='مواعيد التسجيل غير متاحة حاليًا.';
+  else if(!available.length)count.textContent='لا توجد فرص مفتوحة حاليًا.';
+  else count.textContent=`مفتوحة للتسجيل · ${new Intl.NumberFormat('ar-SA').format(available.length)}`;
+  for(const item of upcoming.reverse()){
+    const row=document.createElement('a');
+    const date=document.createElement('time');
+    const title=document.createElement('span');
+    row.className='edition-date-link';
+    row.href=opportunity(item.id);
+    date.dateTime=item.registrationDeadline;
+    date.textContent=deadlineDay.format(timestamp(item.registrationDeadline,true));
+    title.textContent=item.titleAr;
+    row.append(date,title);
+    count.after(row);
   }
-  const link=document.createElement('a');
-  link.href='./opportunities/?view=calendar';link.className='pulse-link';link.textContent='تقويم الفرص';pulse.append(link);
-  $('opportunity-brief').replaceChildren(pulse);$('opportunity-brief').hidden=false;
 });
 
 const savedSection=$('saved-opportunities');

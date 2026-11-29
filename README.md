@@ -106,4 +106,4 @@ node --check site/ideas.js
 
 البيانات معروضة بحسب آخر مراجعة من مصادر الجهات. جرّب `python scripts/opportunities.py validate` ثم `node --test tests/opportunities.test.mjs`. لتشغيل اختبار المتصفح مع Chromium المتاح محليًا استخدم `NABD_CHROMIUM=/usr/bin/chromium python tests/browser_smoke.py`.
 
-تفاصيل الجولة التالية من إعادة تصميم المرصد ودليل الفرص موثقة في [مراجعة إعادة التصميم](docs/REDESIGN.md).
+[تقرير التصميم الحالي وصور المقارنة](docs/CONTENT_FIRST.md)

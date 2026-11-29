@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#101024">
-  <meta name="description" content="تابع أخبار التقنية والذكاء الاصطناعي بمصادرها، واستكشف مشاريع مفتوحة المصدر وأفكارًا للبناء عليها.">
+  <meta name="theme-color" content="#101c32">
+  <meta name="description" content="تابع أخبار التقنية والذكاء الاصطناعي، واستكشف المشاريع مفتوحة المصدر والهاكثونات والبرامج السعودية.">
   <title>نَبض — أخبار التقنية والمصدر المفتوح</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <link rel="preload" as="image" href="./assets/pulse-wave.webp">
   <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-400-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-700-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/fonts.css">
@@ -34,29 +33,32 @@
           <a href="./opportunities/" class="nav-link opportunities-nav">الفرص السعودية</a>
           <button class="nav-link" data-nav="saved" type="button">المحفوظات</button>
         </nav>
-        <div class="mast-tools"><button id="global-search" type="button" class="nav-link" hidden>بحث شامل</button><button id="theme" type="button" class="nav-link">المظهر الداكن</button></div>
+        <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" disabled>ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
       </div>
     </header>
     <main class="container">
-      <section class="edition" id="edition" aria-label="الرئيسية">
-        <div class="edition-cover">
-          <p class="edition-kicker"><span></span> المرصد التقني العربي</p>
-          <h2>ما الذي يتغيّر<br>في التقنية؟</h2>
-          <p>تابع الأخبار والأبحاث، واكتشف المشاريع والفرص التي يمكنك العمل عليها.</p>
-          <div class="edition-actions">
-            <a href="#newsSection" class="edition-primary">أحدث الأخبار</a>
-            <a href="./opportunities/" class="edition-secondary">الفرص السعودية</a>
+      <section class="edition" id="edition" aria-labelledby="edition-title">
+        <header class="edition-heading">
+          <div><h1 id="edition-title">اليوم في نَبض</h1><p id="edition-date"></p></div>
+          <a href="#newsSection">أحدث الأخبار</a>
+        </header>
+        <div class="edition-grid">
+          <div class="edition-lead-wrap" id="edition-lead"><div class="lead-placeholder" role="status"><p>جارٍ تحميل الخبر الرئيسي…</p></div></div>
+          <div id="opportunity-brief" class="edition-opportunity" aria-label="الفرص السعودية">
+            <div class="opportunity-cover"><strong>الفرص السعودية</strong><a href="./opportunities/">تصفّح الدليل</a></div>
+            <div id="edition-deadlines"><p id="edition-availability">جارٍ تحميل المواعيد…</p><a href="./opportunities/?view=calendar">تقويم الفرص</a></div>
           </div>
+          <section id="edition-digest" class="edition-digest" aria-label="مختارات الأخبار">
+            <h2>أخبار تستحق المتابعة</h2>
+            <button id="edition-digest-toggle" type="button" aria-expanded="false" aria-controls="edition-stories">أخبار تستحق المتابعة</button>
+            <div id="edition-stories"></div>
+          </section>
         </div>
-        <aside id="edition-digest" class="edition-digest" aria-label="مختارات الأخبار">
-          <h2>في موجز اليوم</h2><div id="edition-stories"></div>
-          <a href="#newsSection">تصفّح المرصد</a>
-        </aside>
       </section>
       <div class="workspace">
         <section class="news-section" id="newsSection" tabindex="-1" aria-labelledby="sectionTitle">
           <header class="feed-header">
-            <div><h1 id="sectionTitle">أخبار التقنية</h1><p id="sectionDescription">أخبار التقنية والذكاء الاصطناعي من مصادرها.</p></div>
+            <div><h2 id="sectionTitle">أخبار التقنية</h2><p id="sectionDescription">أخبار التقنية والذكاء الاصطناعي من مصادرها.</p></div>
             <button class="secondary" id="refreshButton" type="button">فحص التحديثات</button>
           </header>
           <nav class="topics" id="topics" aria-label="موضوعات الأخبار">
@@ -101,11 +103,6 @@
             <h2 id="saved-opportunities-title">الفرص المحفوظة</h2><div id="saved-opportunities-list"></div>
             <a class="text-button" href="./opportunities/?view=saved">جميع الفرص المحفوظة</a>
           </section>
-          <div id="opportunity-brief">
-            <section class="opportunity-pulse" aria-label="الفرص السعودية">
-              <strong>الفرص السعودية</strong><a href="./opportunities/?view=calendar" class="pulse-link">تقويم الفرص</a>
-            </section>
-          </div>
           <nav class="rail-nav" aria-label="أقسام إضافية"><a href="./opportunities/">الهاكثونات والبرامج السعودية</a></nav>
           <section class="content-health" aria-labelledby="healthTitle">
             <h2 id="healthTitle">حالة المحتوى</h2>
@@ -136,8 +133,19 @@
     <div class="search-dialog-head"><h2 id="search-title">ابحث في نَبض</h2><button type="button" id="close-search" class="secondary">إغلاق</button></div>
     <label for="site-query" class="visually-hidden">بحث في الأخبار والمشاريع والفرص</label>
     <input id="site-query" type="search" placeholder="عنوان خبر، مستودع، أو فرصة سعودية" autocomplete="off">
+    <div class="search-scopes" role="group" aria-label="نوع نتيجة البحث">
+      <button type="button" data-search-type="all" aria-pressed="true">الكل</button>
+      <button type="button" data-search-type="خبر" aria-pressed="false">الأخبار</button>
+      <button type="button" data-search-type="مشروع" aria-pressed="false">المشاريع</button>
+      <button type="button" data-search-type="المكتبة" aria-pressed="false">المكتبة</button>
+      <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
+    </div>
     <p id="site-search-status" role="status"></p>
     <div id="site-search-results"></div>
+  </dialog>
+  <dialog class="preferences-dialog" id="preferences-dialog" aria-labelledby="preferences-title">
+    <div class="preferences-head"><h2 id="preferences-title">إعدادات القراءة</h2><button type="button" data-close-preferences>إغلاق</button></div>
+    <label>حجم النص <select id="reading-size"><option value="standard">قياسي</option><option value="large">كبير</option></select></label>
   </dialog>
   <script type="module" src="./site-search.mjs"></script>
   <div id="announcement" class="visually-hidden" role="status"></div>

@@ -6,12 +6,14 @@ const number = new Intl.NumberFormat('ar-SA');
 const monthLabel = new Intl.DateTimeFormat('ar-SA',{year:'numeric',month:'long',calendar:'gregory',timeZone:'UTC'});
 const clockFields = [['registrationDeadline','باقٍ للتسجيل',true],['startDate','باقٍ للبداية',false]];
 const openStatuses = new Set(['open','today','soon']);
-const views = new Set(['all','closing','calendar','stats','following','saved','archive']);
+const views = new Set(['all','closing','calendar','preparation','stats','following','saved','archive']);
 const urlView = new URLSearchParams(location.search).get('view');
 const storage = {
   get(key,fallback) { try { return JSON.parse(localStorage.getItem('nabd-op-'+key)) ?? fallback; } catch { return fallback; } },
   set(key,value) { try { localStorage.setItem('nabd-op-'+key,JSON.stringify(value)); } catch {} }
 };
+const rememberedComparison=storage.get('comparison',[]);
+const comparison=new Set(Array.isArray(rememberedComparison)?rememberedComparison.filter(id=>typeof id==='string').slice(0,3):[]);
 const today = dayKey(Date.now());
 const state = {items:[], library:new Map(), feeds:null, error:false, loaded:false, filters:{}, sort:'newest',
   view:views.has(urlView)?urlView:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
@@ -96,7 +98,7 @@ function card(item,now) {
     <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),item.registrationDeadline&&openStatuses.has(stateOf(item,now))&&'آخر التسجيل '+readableDate(item.registrationDeadline),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
     <div class="meta">${clocks(item,now)}</div></div>
     <div class="actions">${register(item,now)}<button type="button" data-open="${esc(item.id)}">عرض التفاصيل</button>
-      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button></div></article>`;
+      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
 }
 function highlighted(items,now) {
   const feature=items.filter(x=>x.featured&&!isArchive(x,now)).slice(0,3);
@@ -182,15 +184,64 @@ function renderStats(now) {
     <div class="charts">${chart('توزيع المدن',top(grouped(all,x=>[x.city])),'city')}${chart('نشاط الجهات',top(grouped(all,x=>[x.organizer])),'organizer')}
     ${chart('نشاط المجالات',top(grouped(all,x=>x.technicalFields)),'technicalField')}${chart('برامج حسب شهر البداية',grouped(all,x=>[dayKey(x.startDate).slice(0,7)]) .sort().slice(-12),'startMonth')}${trend}</div>`;
 }
+function renderPreparation() {
+  const studies=state.items.filter(item=>item.analysis?.ideas?.length);
+  $('preparation').innerHTML=`<h2>دليل المشاركة</h2><p class="muted">حلّل المسارات واطّلع على أفكار المشاريع وخطوات بناء النموذج الأولي.</p>
+    <div class="prep-grid">${studies.length?studies.map(item=>`<article class="box">
+      <h3>${esc(item.titleAr)}</h3><p class="muted">${esc(item.organizer)}</p>
+      <ul>${item.analysis.ideas.slice(0,3).map(idea=>`<li>${esc(idea.name)}</li>`).join('')}</ul>
+      <button type="button" data-open="${esc(item.id)}" data-analysis>عرض التحليل والأفكار</button>
+    </article>`).join(''):`<p class="empty">${state.loaded?'لا توجد تحليلات منشورة بعد.':'جارٍ تحميل التحليلات…'}</p>`}</div>`;
+}
+function selectedComparison(){
+  return [...comparison].map(find).filter(Boolean);
+}
+function renderComparison(){
+  const list=selectedComparison();
+  $('comparison-bar').hidden=list.length===0;
+  $('comparison-summary').textContent=`المقارنة · ${number.format(list.length)} من ٣`;
+  $('open-comparison').disabled=list.length<2;
+  for(const control of buttons('[data-compare]')){
+    control.setAttribute('aria-pressed',String(comparison.has(control.dataset.compare)));
+  }
+}
+function changeComparison(id){
+  if(comparison.has(id))comparison.delete(id);
+  else if(comparison.size<3)comparison.add(id);
+  else{announce('يمكن مقارنة ثلاث فرص في الوقت نفسه.');return}
+  storage.set('comparison',[...comparison]);
+  renderComparison();
+}
+function openComparison(){
+  const list=selectedComparison();
+  if(list.length<2)return;
+  const now=Date.now();
+  const fields=[
+    ['الجهة',item=>item.organizer],
+    ['الحضور',item=>[modes[item.attendanceMode],item.city].filter(Boolean).join(' · ')],
+    ['حالة التسجيل',item=>statuses[stateOf(item,now)]],
+    ['آخر التسجيل',item=>readableDate(item.registrationDeadline)],
+    ['بداية البرنامج',item=>readableDate(item.startDate)],
+    ['التكلفة',item=>[costs[item.cost?.type],amountText(item.cost)].filter(Boolean).join(' · ')],
+    ['الجوائز',item=>amountText(item.prizes)],
+  ];
+  $('comparison-content').innerHTML=`<div class="comparison-scroll" role="region" aria-label="جدول المقارنة" tabindex="0">
+    <table class="comparison-table"><thead><tr><th scope="col">الخاصية</th>
+    ${list.map(item=>`<th scope="col"><button type="button" data-open="${esc(item.id)}">${esc(item.titleAr)}</button></th>`).join('')}</tr></thead>
+    <tbody>${fields.map(([label,display])=>`<tr><th scope="row">${label}</th>${list.map(item=>`<td>${esc(display(item)||'غير معلن')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  $('comparison-dialog').showModal();
+}
 function render(now=Date.now()) {
   $('open-count').textContent=state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—';
-  const discovery=!['stats','calendar'].includes(state.view);
-  $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';
+  const discovery=!['stats','calendar','preparation'].includes(state.view);
+  $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';$('preparation').hidden=state.view!=='preparation';
   for(const b of buttons('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
   for(const b of buttons('[data-layout]'))b.setAttribute('aria-pressed',String(b.dataset.layout===state.layout));
   if(discovery)renderList(now);else $('highlights').replaceChildren();
   if(state.view==='calendar')renderCalendar();
   if(state.view==='stats')renderStats(now);
+  if(state.view==='preparation')renderPreparation();
+  renderComparison();
 }
 const analysisLabels={goals:'الأهداف',tracks:'المسارات والتحديات',skills:'المهارات',technologies:'التقنيات المقترحة',team:'تكوين الفريق',
   preparation:'خطة الاستعداد',mvp:'خطة النموذج الأولي',pitch:'العرض أمام اللجنة',judging:'التحكيم المعلن',competitionTips:'تحسين المنافسة'};
@@ -232,7 +283,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     ${fields({...item,attendanceMode:modes[item.attendanceMode],experienceLevel:levels[item.experienceLevel],cost:[costs[item.cost?.type],amountText(item.cost)].filter(Boolean).join(' · '),prizes:amountText(item.prizes)},
       {city:'المدينة',region:'المنطقة',attendanceMode:'طريقة الحضور',experienceLevel:'مستوى الخبرة',cost:'التكلفة',prizes:'الجوائز'})}</dl>${item.notes?`<p class="notice">${esc(item.notes)}</p>`:''}</section>
     <section><h3>المشاركة</h3><dl class="facts">${fields(item,{objectives:'الأهداف',eligibility:'الشروط',targetAudience:'الفئة المستهدفة',requirements:'المتطلبات',benefits:'الفوائد',skills:'المهارات',technicalFields:'المجالات'})}</dl></section>
-    ${analysis?`<section><h3>تحليل المشاركة ومقترحات الذكاء الاصطناعي</h3><p class="muted">المقترحات والتكاليف تقديرية. راجع الإعلان الرسمي للمسارات والشروط.</p>
+    ${analysis?`<section id="analysis-section" tabindex="-1"><h3>تحليل المشاركة ومقترحات الذكاء الاصطناعي</h3><p class="muted">المقترحات والتكاليف تقديرية. راجع الإعلان الرسمي للمسارات والشروط.</p>
       <dl class="facts">${fields(analysis,analysisLabels)}</dl>${analysis.ideas.map(idea=>`<details><summary>${esc(idea.name)}</summary><dl class="facts">${fields(idea,ideaLabels)}</dl></details>`).join('')}</section>`:
       item.category==='hackathon'?'<section><h3>تحليل المشاركة</h3><p class="muted">التحليل غير متاح بعد. راجع المسارات في الإعلان الرسمي.</p></section>':''}
     ${toolRows?`<section><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:''}
@@ -377,6 +428,12 @@ async function update() {
     const changed=data.generatedAt!==state.feeds?.generatedAt;
     state.feeds=data;state.items=data.items;state.error=false;state.loaded=true;
     if(changed){
+      const ids=[...new Set(selectedComparison().map(item=>item.id))];
+      if(ids.length!==comparison.size||ids.some(id=>!comparison.has(id))){
+        comparison.clear();
+        ids.forEach(id=>comparison.add(id));
+        storage.set('comparison',ids);
+      }
       setupFilters();renderHealth();render();notify(true);
       if(!$('dialog').open)deepLink();
     }
@@ -415,6 +472,14 @@ function bind() {
     if(e.target.dataset.filter){state.filters[e.target.dataset.filter]=e.target.value;render();}
   });
   $('reset').addEventListener('click',()=>{resetFilters();render();$('query').focus();});
+  $('open-comparison').addEventListener('click',openComparison);
+  $('close-comparison').addEventListener('click',()=>$('comparison-dialog').close());
+  $('clear-comparison').addEventListener('click',()=>{
+    comparison.clear();
+    storage.set('comparison',[]);
+    renderComparison();
+    $('results').focus();
+  });
   $('notifications').addEventListener('click',browserNotifications);
   for(const [control,key] of [['follow-organizer','organizers'],['follow-field','fields']]){
     $(control).addEventListener('change',e=>{
@@ -429,7 +494,15 @@ function bind() {
     const d=b.dataset;
     if(d.view)setView(d.view,b.closest('.intro')!==null);
     if(d.layout){state.layout=d.layout;storage.set('layout',d.layout);render();}
-    if(d.open){const item=find(d.open);if(item)detail(item);}
+    if(d.open){
+      const item=find(d.open);
+      if(item){
+        if($('comparison-dialog').open)$('comparison-dialog').close();
+        detail(item);
+        if(Object.hasOwn(d,'analysis'))$('analysis-section')?.focus();
+      }
+    }
+    if(d.compare)changeComparison(d.compare);
     if(d.save)toggleSaved(d.save);
     if(d.share)share(d.share);
     if(d.ics)download(d.ics);

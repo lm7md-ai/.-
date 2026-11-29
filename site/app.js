@@ -37,18 +37,40 @@
   }
   let editionItems;
   function renderEdition(){
-    $('edition').hidden=state.view!=='all'||state.topic!=='all'||countFilters()>0;
+    const edition=$('edition');
+    edition.hidden=state.view!=='all'||state.topic!=='all'||countFilters()>0;
+    $('sectionTitle').setAttribute('aria-level',edition.hidden?'1':'2');
     window.dispatchEvent(new CustomEvent('nabdh:view',{detail:state.view}));
-    if($('edition').hidden||editionItems===state.items)return;
+    if(edition.hidden||editionItems===state.items)return;
     editionItems=state.items;
     const now=Date.now();
-    const recent=state.items.filter(item=>item.kind==='news'&&Number.isFinite(Date.parse(item.publishedAt))&&Date.parse(item.publishedAt)<=now)
+    $('edition-date').textContent=dateTime(new Date(now).toISOString());
+    const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
-    const curated=recent.filter(item=>editorialFor(item)&&now-Date.parse(item.publishedAt)<2*86400000);
+    const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
+    const lead=current.find(item=>item.region==='السعودية'&&safeUrl(item.image))||
+      current.find(item=>editorialFor(item)&&safeUrl(item.image))||
+      current.find(item=>safeUrl(item.image))||recent[0];
     const picks=[];
-    for(const item of [...curated,...recent]) {
-      if(!picks.some(pick=>pick.category===item.category))picks.push(item);
+    for(const item of recent){
+      if(item!==lead&&!picks.some(pick=>pick.category===item.category))picks.push(item);
       if(picks.length===3)break;
+    }
+    if(lead){
+      const image=safeUrl(lead.image);
+      $('edition-lead').innerHTML=`<article class="edition-lead">
+        <figure class="lead-media">
+          ${image?`<img src="${esc(image)}" alt="" referrerpolicy="no-referrer" fetchpriority="high">`:''}
+          <span class="lead-fallback" aria-hidden="true">${esc(label(lead))}</span>
+        </figure>
+        <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
+          <h2 dir="auto"><button type="button" data-open="${esc(lead.id)}">${esc(lead.title)}</button></h2>
+          ${lead.description?`<p dir="auto">${esc(trimmed(lead.description,160))}</p>`:''}
+          <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر</button>
+        </div></article>`;
+    }else if(state.loaded){
+      const placeholder=$('edition-lead').querySelector('.lead-placeholder p');
+      if(placeholder)placeholder.textContent='لا توجد أخبار متاحة الآن.';
     }
     $('edition-stories').innerHTML=picks.map(item=>`<button class="edition-story" type="button" data-open="${esc(item.id)}">
       <span>${esc(item.category)} · ${esc(item.source)}</span><strong dir="auto">${esc(item.title)}</strong>
@@ -426,6 +448,10 @@
       state.q=e.target.value;
       clearTimeout(searchTimer);
       searchTimer=setTimeout(()=>{state.shown=9;render()},150);
+    });
+    $('edition-digest-toggle').addEventListener('click',event=>{
+      const toggle=event.currentTarget;
+      toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
     });
     $('loadMore').addEventListener('click',()=>{
       const firstNew=state.shown;
