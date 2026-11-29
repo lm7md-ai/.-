@@ -35,6 +35,26 @@
     const states={ok:'متاح',empty:'لا نتائج جديدة',error:'تعذر الجمع'};
     $('sourceHealth').innerHTML=status?.sources?.length?`<p>آخر محاولة: ${esc(dateTime(status.lastAttemptAt,true))} · النتائج تشمل المحتوى المحتفظ به من تشغيلات سابقة.</p><div class="source-health-grid">${status.sources.map(x=>`<div class="source-status ${x.state==='error'?'source-error':''}"><b>${esc(x.name)}</b><span>${esc(states[x.state]||'غير معروف')} · ${arNumber(x.items)}</span>${x.error?`<small>${esc(x.error)}</small>`:''}</div>`).join('')}</div>`:'ستظهر نتائج فحص المصادر بعد تشغيل المجمع المطوّر.';
   }
+  let editionItems;
+  function renderEdition(){
+    $('edition').hidden=state.view!=='all'||state.topic!=='all'||countFilters()>0;
+    window.dispatchEvent(new CustomEvent('nabdh:view',{detail:state.view}));
+    if($('edition').hidden||editionItems===state.items)return;
+    editionItems=state.items;
+    const now=Date.now();
+    const recent=state.items.filter(item=>item.kind==='news'&&Number.isFinite(Date.parse(item.publishedAt))&&Date.parse(item.publishedAt)<=now)
+      .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+    const curated=recent.filter(item=>editorialFor(item)&&now-Date.parse(item.publishedAt)<2*86400000);
+    const picks=[];
+    for(const item of [...curated,...recent]) {
+      if(!picks.some(pick=>pick.category===item.category))picks.push(item);
+      if(picks.length===3)break;
+    }
+    $('edition-stories').innerHTML=picks.map(item=>`<button class="edition-story" type="button" data-open="${esc(item.id)}">
+      <span>${esc(item.category)} · ${esc(item.source)}</span><strong dir="auto">${esc(item.title)}</strong>
+    </button>`).join('');
+    $('edition-digest').hidden=state.loaded&&picks.length===0;
+  }
   function renderBrief(){
     const active=state.view==='all'&&state.topic==='all'&&countFilters()===0;
     const news=active?state.items.filter(x=>x.kind==='news'&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
@@ -219,6 +239,7 @@
     }
     $('loadMore').hidden=!state.loaded||state.filtered.length<=list.length;
     renderBrief();
+    renderEdition();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
       const replacement=[...document.querySelectorAll(`[data-${key}]`)].find(b=>b.dataset[key]===active.dataset[key]);
       (replacement||$('newsSection')).focus({preventScroll:true});

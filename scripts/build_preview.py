@@ -7,6 +7,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 html=(ROOT/'site/index.html').read_text(encoding='utf8')
 css=(ROOT/'site/assets/theme.css').read_text(encoding='utf8')+'\n'+(ROOT/'site/styles.css').read_text(encoding='utf8')
+art = base64.b64encode((ROOT/'site/assets/pulse-wave.webp').read_bytes()).decode('ascii')
+css = css.replace('./assets/pulse-wave.webp', 'data:image/webp;base64,'+art)
 theme=(ROOT/'site/assets/theme.js').read_text(encoding='utf8')
 ideas=(ROOT/'site/ideas.js').read_text(encoding='utf8')
 app=(ROOT/'site/app.js').read_text(encoding='utf8')
@@ -21,6 +23,7 @@ html = html.replace("script-src 'self';", "script-src " + " ".join(map(csp_hash,
 html = html.replace("style-src 'self' ", "style-src " + csp_hash(css) + " ")
 html = html.replace("img-src 'self' https:;", "img-src data: https:;")
 html = re.sub(r'  <link rel="stylesheet" href="https://fonts.googleapis.com/[^"]+">\n', "", html)
+html = html.replace('<link rel="preload" as="image" href="./assets/pulse-wave.webp">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/theme.css">', '')
 html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>'+css+'</style>')
 html = html.replace('<script src="./assets/theme.js"></script>', '<script>'+theme+'</script>')

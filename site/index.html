@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f7f8f4">
+  <meta name="theme-color" content="#101024">
   <meta name="description" content="تابع أخبار التقنية والذكاء الاصطناعي بمصادرها، واستكشف مشاريع مفتوحة المصدر وأفكارًا للبناء عليها.">
   <title>نَبض — أخبار التقنية والمصدر المفتوح</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="./assets/pulse-wave.webp">
   <link rel="stylesheet" href="./assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="./assets/theme.js"></script>
@@ -21,7 +22,7 @@
   <div class="app-shell" id="home">
     <header class="masthead">
       <div class="container masthead-inner">
-        <a href="#home" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span>.</span></a>
+        <a href="#home" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span>.</span><small>مرصد التقنية</small></a>
         <nav class="primary-nav" aria-label="أقسام نبض">
           <button class="nav-link" data-nav="all" aria-current="page" type="button">الأخبار</button>
           <button class="nav-link" data-nav="مفتوح المصدر" type="button">المشاريع</button>
@@ -35,6 +36,21 @@
       </div>
     </header>
     <main class="container">
+      <section class="edition" id="edition" aria-label="الرئيسية">
+        <div class="edition-cover">
+          <p class="edition-kicker"><span></span> المرصد التقني العربي</p>
+          <h2>ما الذي يتغيّر<br>في التقنية؟</h2>
+          <p>تابع الأخبار والأبحاث، واكتشف المشاريع والفرص التي يمكنك العمل عليها.</p>
+          <div class="edition-actions">
+            <a href="#newsSection" class="edition-primary">أحدث الأخبار</a>
+            <a href="./opportunities/" class="edition-secondary">الفرص السعودية</a>
+          </div>
+        </div>
+        <aside id="edition-digest" class="edition-digest" aria-label="مختارات الأخبار">
+          <h2>في موجز اليوم</h2><div id="edition-stories"></div>
+          <a href="#newsSection">تصفّح المرصد</a>
+        </aside>
+      </section>
       <div class="workspace">
         <section class="news-section" id="newsSection" tabindex="-1" aria-labelledby="sectionTitle">
           <header class="feed-header">
@@ -79,6 +95,11 @@
           <div class="load-row"><button id="loadMore" class="secondary" type="button" hidden>عرض المزيد</button></div>
         </section>
         <aside class="rail" aria-label="موجز نبض والمصادر">
+          <section id="saved-opportunities" class="brief" hidden aria-labelledby="saved-opportunities-title">
+            <h2 id="saved-opportunities-title">الفرص المحفوظة</h2><div id="saved-opportunities-list"></div>
+            <a class="text-button" href="./opportunities/?view=saved">جميع الفرص المحفوظة</a>
+          </section>
+          <div id="opportunity-brief" hidden></div>
           <section class="brief" id="dailyBrief" aria-labelledby="briefTitle" hidden>
             <h2 id="briefTitle">موجز الأسبوع</h2><div id="briefItems"></div>
           </section>
@@ -86,7 +107,6 @@
             <h2 id="projectsTitle">مشاريع للاستكشاف</h2><div id="shelfItems"></div>
             <button class="text-button" id="exploreProjects" type="button">جميع المشاريع</button>
           </section>
-          <div id="opportunity-brief" hidden></div>
           <nav class="rail-nav" aria-label="أقسام إضافية"><a href="./opportunities/">الهاكثونات والبرامج السعودية</a></nav>
           <section class="content-health" aria-labelledby="healthTitle">
             <h2 id="healthTitle">حالة المحتوى</h2>

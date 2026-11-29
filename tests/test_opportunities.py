@@ -55,6 +55,15 @@ class TestOpportunities(unittest.TestCase):
         self.assertNotIn("registrationDeadline",row)
         self.assertIsNone(mod.event_record({**event,"location":{"address":{"addressCountry":"US"}}},URL,CONFIG,STAMP))
 
+    def test_history_uses_riyadh_days_and_updates_same_day(self):
+        ongoing = {**record(), "endDate": "2026-12-02"}
+        cancelled = {**record("cancelled-example"), "status": "cancelled"}
+        first = mod.capture_history([], [ongoing], "2026-11-29T20:55:00+00:00")
+        second = mod.capture_history(first, [ongoing, cancelled], "2026-11-29T21:05:00+00:00")
+        self.assertEqual(first, [{"date":"2026-11-29","active":1,"total":1}])
+        self.assertEqual(second[-1], {"date":"2026-11-30","active":1,"total":2})
+        self.assertEqual(mod.capture_history(second, [ongoing,cancelled], "2026-11-29T22:00:00+00:00"), second)
+
     def test_repository_data(self):
         hosts={host for item in mod.load_catalog() for host in item["hosts"]}
         records=mod.load_submissions(hosts)

@@ -105,3 +105,5 @@ node --check site/ideas.js
 [افتح دليل الفرص](https://lm7md-ai.github.io/.-/opportunities/) · [مخطط البيانات ودورة التحديث والتحرير](docs/OPPORTUNITIES.md) · [تقرير تطوير المنصة](docs/PLATFORM_REVIEW.md)
 
 البيانات معروضة بحسب آخر مراجعة من مصادر الجهات. جرّب `python scripts/opportunities.py validate` ثم `node --test tests/opportunities.test.mjs`. لتشغيل اختبار المتصفح مع Chromium المتاح محليًا استخدم `NABD_CHROMIUM=/usr/bin/chromium python tests/browser_smoke.py`.
+
+تفاصيل الجولة التالية من إعادة تصميم المرصد ودليل الفرص موثقة في [مراجعة إعادة التصميم](docs/REDESIGN.md).

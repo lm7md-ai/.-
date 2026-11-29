@@ -9,6 +9,7 @@
   <title>الهاكثونات والبرامج السعودية | نَبض</title>
   <link rel="icon" href="../assets/favicon.svg">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="preload" as="image" href="../assets/pulse-wave.webp">
   <link rel="stylesheet" href="../assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
   <script src="../assets/theme.js"></script>
@@ -18,7 +19,7 @@
   <a class="skip" href="#results">انتقل إلى النتائج</a>
   <header class="mast">
     <div class="shell mast-inner">
-      <a class="wordmark" href="../" aria-label="العودة إلى نَبض">نَبض<span>.</span></a>
+      <a class="wordmark" href="../" aria-label="العودة إلى نَبض">نَبض<span>.</span><small>مرصد التقنية</small></a>
       <nav aria-label="التنقل الرئيسي"><a href="../">المرصد</a><a href="./" aria-current="page">الفرص السعودية</a></nav>
       <button type="button" id="theme" class="quiet" aria-label="التبديل إلى المظهر الداكن">المظهر الداكن</button>
     </div>
@@ -26,15 +27,19 @@
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
+        <p class="edition-kicker"><span></span> التوقيت حسب الرياض</p>
         <h1 id="page-title">الهاكثونات والبرامج السعودية</h1>
-        <p>اكتشف الفرص التقنية، تابع مواعيد التسجيل بتوقيت الرياض، واحفظ برامجك القادمة.</p>
+        <p>فرص وبرامج تقنية من الجهات المنظّمة.</p>
+        <div class="intro-actions"><button type="button" data-view="closing">أقرب مواعيد التسجيل</button><a href="#following">تابع الجهات</a></div>
       </div>
       <div class="intro-stat"><strong id="open-count">—</strong><span>فرصة مفتوحة للتسجيل</span></div>
     </section>
     <nav class="views" aria-label="طرق استعراض الفرص">
       <button type="button" data-view="all" aria-pressed="true">الفرص</button>
+      <button type="button" data-view="closing" aria-pressed="false">مواعيد التسجيل</button>
       <button type="button" data-view="calendar" aria-pressed="false">التقويم</button>
       <button type="button" data-view="stats" aria-pressed="false">الإحصائيات</button>
+      <button type="button" data-view="following" aria-pressed="false">أتابعها</button>
       <button type="button" data-view="saved" aria-pressed="false">المحفوظات</button>
       <button type="button" data-view="archive" aria-pressed="false">الأرشيف</button>
     </nav>
@@ -60,7 +65,7 @@
       </section>
       <aside aria-label="المتابعة والمصادر">
         <div id="highlights"></div>
-        <section class="box">
+        <section class="box" id="following">
           <h2>المتابعة والتنبيهات</h2>
           <p>تابع جهة أو مجالًا. تظهر التذكيرات أثناء فتح القسم، ويمكن إضافة تنبيه إلى تقويمك.</p>
           <div class="follow">
