@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-29T06:13:06+03:00",
+  "mainCommit": "7643483b6c29a58f1c94c061501bd6dd67c72925",
+  "oldIncomingFilesAudited": 155,
+  "oldIncomingAppearances": 1630,
+  "exactImportedOccurrences": 1403,
+  "seenOnlyOccurrences": 227,
+  "currentFeedExactNotImported": 0,
+  "idUrlMismatches": 0,
+  "confirmedExpired": 0,
+  "invalidEnvelopeFiles": 1,
+  "invalidEnvelopeRecords": 7,
+  "invalidEnvelopeAlreadyImported": 1,
+  "invalidEnvelopeWaiting": 6,
+  "currentFeed": {
+    "items": 800,
+    "news": 700,
+    "projects": 100
+  },
+  "editorialBefore": 1194,
+  "newBatch": {
+    "file": "editorial/incoming/nabdh-editorial-2026-11-29-0613.json",
+    "entries": 11,
+    "news": 10,
+    "projects": 1,
+    "allExactFeedIdUrlMatches": true,
+    "allAbsentFromPriorEditorial": true
+  },
+  "incomingFilesAfterPreparedBatch": 156,
+  "specialRecords": {
+    "940ec4695c1e241c2f": {
+      "name": "NVIDIA OpenShell",
+      "feed": false,
+      "editorial": false,
+      "seen": true,
+      "action": "keep in historical research/pending; do not recreate identity"
+    },
+    "317abcdd1b20728a7e": {
+      "name": "Canva Craft",
+      "feed": false,
+      "editorial": false,
+      "seen": true,
+      "action": "keep pending; do not assume missing or re-add"
+    },
+    "662e68277c6361dd4b": {
+      "name": "1Password agent sign-in",
+      "feed": false,
+      "editorial": false,
+      "seen": true,
+      "action": "keep pending; do not conflate with separate 1Password security story"
+    }
+  },
+  "invalidEnvelope": {
+    "file": "nabdh-news-2026-11-20-1813.json",
+    "issue": "schemaVersion instead of version",
+    "waitingIds": [
+      "97dffa3b72860b1f67",
+      "bda522de56a34a98c0",
+      "b1430f615687828286",
+      "b6973fc351e5f01d48",
+      "c50a064b65c55ff5ed",
+      "f78d1ebaf9c5d49889"
+    ],
+    "alreadyImportedId": "7bdcb7fa3841c84cc9"
+  },
+  "identityPolicy": "Keep original IDs and exact URLs; never synthesize identity from title.",
+  "action": "Leave all 227 seen-only occurrences in their original incoming files. Reconsider only if the exact same ID and URL reappear in a future feed."
+}
