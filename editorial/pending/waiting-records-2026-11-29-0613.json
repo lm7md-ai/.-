@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-29T06:13:06+03:00",
+  "status": "waiting-not-imported",
+  "waitingAppearances": 227,
+  "waitingRecordsAreOccurrencesNotUniqueIds": true,
+  "sourceFiles": 155,
+  "expiryConfirmed": 0,
+  "idUrlMismatch": 0,
+  "reason": "The exact ID/URL pairs are absent from current feed and editorial, while all are present in seen.json. They are not eligible for import in this cycle.",
+  "action": "Keep the original files unchanged. Do not generate alternate IDs or normalize URLs. Reconsider only when the exact ID and exact URL reappear in a future feed.",
+  "invalidEnvelopeQuarantine": {
+    "file": "nabdh-news-2026-11-20-1813.json",
+    "issue": "schemaVersion instead of version",
+    "waitingItems": 6,
+    "alreadyImportedItems": 1,
+    "waitingIds": [
+      "97dffa3b72860b1f67",
+      "bda522de56a34a98c0",
+      "b1430f615687828286",
+      "b6973fc351e5f01d48",
+      "c50a064b65c55ff5ed",
+      "f78d1ebaf9c5d49889"
+    ]
+  }
+}
