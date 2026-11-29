@@ -1,33 +1,38 @@
-/* Shared editorial palette with high-contrast light and dark reading surfaces. */
+/* Shared color, typography and focus tokens. */
 :root {
   color-scheme: light;
-  --nabd-paper:#f5f4fa;
-  --nabd-surface:#fff;
-  --nabd-ink:#18162c;
-  --nabd-muted:#56536b;
-  --nabd-line:#dedbea;
-  --nabd-tint:#efebfb;
-  --nabd-accent:#4936a4;
-  --nabd-on-accent:#fff;
-  --nabd-mast:#111025;
-  --nabd-on-mast:#faf9ff;
-  --nabd-lime:#d7cdff;
-  --nabd-radius:1rem;
-  --nabd-font:"IBM Plex Sans Arabic",system-ui,sans-serif;
-  --nabd-motion:180ms cubic-bezier(.2,.7,.3,1);
+  --nabd-paper: #f6f7fa;
+  --nabd-surface: #fff;
+  --nabd-ink: #142038;
+  --nabd-muted: #4f5d73;
+  --nabd-line: #d6ddea;
+  --nabd-tint: #ecf2ff;
+  --nabd-accent: #153fab;
+  --nabd-on-accent: #fff;
+  --nabd-mast: #101c32;
+  --nabd-on-mast: #f8fbff;
+  --nabd-highlight: #ffd28b;
+  --nabd-radius: .8rem;
+  --nabd-font: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --nabd-motion: 160ms cubic-bezier(.2, .7, .3, 1);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --nabd-paper:#121122;
-  --nabd-surface:#1c1a31;
-  --nabd-ink:#f5f1ff;
-  --nabd-muted:#c2bbd8;
-  --nabd-line:#403852;
-  --nabd-tint:#2b2544;
-  --nabd-accent:#c9baff;
-  --nabd-on-accent:#1a1236;
-  --nabd-mast:#111025;
+  --nabd-paper: #101827;
+  --nabd-surface: #172337;
+  --nabd-ink: #f0f5ff;
+  --nabd-muted: #bbc9de;
+  --nabd-line: #3b4e67;
+  --nabd-tint: #22344f;
+  --nabd-accent: #b4cbff;
+  --nabd-on-accent: #11213c;
+  --nabd-mast: #0c1628;
 }
-@media (prefers-reduced-motion:reduce) {
-  :root { --nabd-motion:0ms linear; }
-}
+:root[data-reading-size="large"] { font-size: 112.5%; }
+@media (prefers-reduced-motion: reduce) { :root { --nabd-motion: 0ms linear; } }
+.preferences-dialog { width: min(calc(100% - 1rem), 27rem); border: 1px solid var(--nabd-line); border-radius: .8rem; padding: 1rem; color: var(--nabd-ink); background: var(--nabd-surface); }
+.preferences-dialog::backdrop { background: #0b162bbb; }
+.preferences-head { display: flex; gap: .5rem; justify-content: space-between; align-items: center; margin-bottom: .8rem; }
+.preferences-head h2 { font-size: 1.15rem; }
+.preferences-head button { border: 1px solid var(--nabd-line); border-radius: .5rem; color: var(--nabd-ink); background: var(--nabd-tint); padding: .35rem .65rem; min-height: 44px; }
+.preferences-dialog label { display: grid; gap: .25rem; }

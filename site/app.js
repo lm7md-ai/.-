@@ -36,19 +36,49 @@
     $('sourceHealth').innerHTML=status?.sources?.length?`<p>آخر محاولة: ${esc(dateTime(status.lastAttemptAt,true))} · النتائج تشمل المحتوى المحتفظ به من تشغيلات سابقة.</p><div class="source-health-grid">${status.sources.map(x=>`<div class="source-status ${x.state==='error'?'source-error':''}"><b>${esc(x.name)}</b><span>${esc(states[x.state]||'غير معروف')} · ${arNumber(x.items)}</span>${x.error?`<small>${esc(x.error)}</small>`:''}</div>`).join('')}</div>`:'ستظهر نتائج فحص المصادر بعد تشغيل المجمع المطوّر.';
   }
   let editionItems;
+  function editionMessage(message){
+    const placeholder=document.createElement('div');
+    const text=document.createElement('p');
+    placeholder.className='lead-placeholder';
+    placeholder.setAttribute('role','status');
+    text.textContent=message;
+    placeholder.append(text);
+    $('edition-lead').replaceChildren(placeholder);
+  }
   function renderEdition(){
-    $('edition').hidden=state.view!=='all'||state.topic!=='all'||countFilters()>0;
+    const edition=$('edition');
+    edition.hidden=state.view!=='all'||state.topic!=='all'||countFilters()>0;
+    $('sectionTitle').setAttribute('aria-level',edition.hidden?'1':'2');
     window.dispatchEvent(new CustomEvent('nabdh:view',{detail:state.view}));
-    if($('edition').hidden||editionItems===state.items)return;
+    if(edition.hidden||editionItems===state.items)return;
     editionItems=state.items;
     const now=Date.now();
-    const recent=state.items.filter(item=>item.kind==='news'&&Number.isFinite(Date.parse(item.publishedAt))&&Date.parse(item.publishedAt)<=now)
+    $('edition-date').textContent=dateTime(new Date(now).toISOString());
+    const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
-    const curated=recent.filter(item=>editorialFor(item)&&now-Date.parse(item.publishedAt)<2*86400000);
+    const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
+    const lead=current.find(item=>item.region==='السعودية'&&safeUrl(item.image))||
+      current.find(item=>editorialFor(item)&&safeUrl(item.image))||
+      current.find(item=>safeUrl(item.image))||recent[0];
     const picks=[];
-    for(const item of [...curated,...recent]) {
-      if(!picks.some(pick=>pick.category===item.category))picks.push(item);
+    for(const item of recent){
+      if(item!==lead&&!picks.some(pick=>pick.category===item.category))picks.push(item);
       if(picks.length===3)break;
+    }
+    if(lead){
+      const image=safeUrl(lead.image);
+      $('edition-lead').innerHTML=`<article class="edition-lead">
+        <figure class="lead-media">
+          ${image?`<img src="${esc(image)}" alt="" referrerpolicy="no-referrer" fetchpriority="high">`:''}
+          <span class="lead-fallback" aria-hidden="true">${esc(label(lead))}</span>
+        </figure>
+        <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
+          <h2 dir="auto"><button type="button" data-open="${esc(lead.id)}">${esc(lead.title)}</button></h2>
+          ${lead.description?`<p dir="auto">${esc(trimmed(lead.description,160))}</p>`:''}
+          <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر</button>
+        </div></article>`;
+    }else if(state.loaded){
+      editionMessage('لا توجد أخبار متاحة الآن.');
     }
     $('edition-stories').innerHTML=picks.map(item=>`<button class="edition-story" type="button" data-open="${esc(item.id)}">
       <span>${esc(item.category)} · ${esc(item.source)}</span><strong dir="auto">${esc(item.title)}</strong>
@@ -361,6 +391,7 @@
   let fetching=false;
   async function fetchFeed(notify=false){
     if(fetching)return;fetching=true;$('refreshButton').disabled=true;$('refreshButton').textContent='جارٍ الفحص…';
+    if(!state.loaded&&notify)editionMessage('جارٍ تحميل الخبر الرئيسي…');
     try{
       const fetchFullEditorial=!!$('bootstrapEditorial')||fullEditorial;
       const [data,editorial,health,library,research]=await Promise.all([
@@ -384,7 +415,16 @@
       render();
       const deepId=new URLSearchParams(location.hash.slice(1)).get('item');if(deepId&&$('detailWrap').hidden&&!await requestDetail(deepId))toast('هذا العنصر غير متاح في المحتوى الحالي');
       if(notify)toast(state.demo?'تم تحميل البيانات الأولية':'تم فحص آخر البيانات المنشورة');
-    }catch(e){console.error('Feed load failed:',e);if(!state.loaded){$('feedGrid').setAttribute('aria-busy','false');$('feedGrid').innerHTML='<p class="empty">تعذّر تحميل المحتوى. استخدم زر فحص التحديثات لإعادة المحاولة.</p>'}$('freshnessMessage').textContent='تعذر فحص التحديث؛ نحتفظ بآخر محتوى محمّل إن توفر.';toast('تعذّر تحديث الأخبار حاليًا')}finally{fetching=false;$('refreshButton').disabled=false;$('refreshButton').textContent='فحص التحديثات';lastFetch=Date.now()}
+    }catch(e){
+      console.error('Feed load failed:',e);
+      if(!state.loaded){
+        editionMessage('تعذّر تحميل الخبر الرئيسي.');
+        $('feedGrid').setAttribute('aria-busy','false');
+        $('feedGrid').innerHTML='<p class="empty">تعذّر تحميل المحتوى. استخدم زر فحص التحديثات لإعادة المحاولة.</p>';
+      }
+      $('freshnessMessage').textContent='تعذر فحص التحديث؛ نحتفظ بآخر محتوى محمّل إن توفر.';
+      toast('تعذّر تحديث الأخبار حاليًا');
+    }finally{fetching=false;$('refreshButton').disabled=false;$('refreshButton').textContent='فحص التحديثات';lastFetch=Date.now()}
   }
   function clearFilters(){
     resetFilters();
@@ -426,6 +466,10 @@
       state.q=e.target.value;
       clearTimeout(searchTimer);
       searchTimer=setTimeout(()=>{state.shown=9;render()},150);
+    });
+    $('edition-digest-toggle').addEventListener('click',event=>{
+      const toggle=event.currentTarget;
+      toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
     });
     $('loadMore').addEventListener('click',()=>{
       const firstNew=state.shown;

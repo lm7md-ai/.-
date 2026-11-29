@@ -8,7 +8,6 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>الهاكثونات والبرامج السعودية | نَبض</title>
   <link rel="icon" href="../assets/favicon.svg">
-  <link rel="preload" as="image" href="../assets/pulse-wave.webp">
   <link rel="preload" as="font" href="../assets/fonts/ibm-plex-arabic-400-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="../assets/fonts/ibm-plex-arabic-700-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/fonts.css">
@@ -23,23 +22,23 @@
     <div class="shell mast-inner">
       <a class="wordmark" href="../" aria-label="العودة إلى نَبض">نَبض<span>.</span><small>مرصد التقنية</small></a>
       <nav aria-label="التنقل الرئيسي"><a href="../">المرصد</a><a href="./" aria-current="page">الفرص السعودية</a></nav>
-      <button type="button" id="theme" class="quiet" aria-label="التبديل إلى المظهر الداكن">المظهر الداكن</button>
+      <div class="mast-actions"><button type="button" id="theme" class="quiet" aria-label="التبديل إلى المظهر الداكن">المظهر الداكن</button><button id="reading-settings" type="button" class="quiet">الإعدادات</button></div>
     </div>
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="edition-kicker"><span></span> التوقيت حسب الرياض</p>
         <h1 id="page-title">الهاكثونات والبرامج السعودية</h1>
-        <p>فرص وبرامج تقنية من الجهات المنظّمة.</p>
-        <div class="intro-actions"><button type="button" data-view="closing">أقرب مواعيد التسجيل</button><a href="#following">تابع الجهات</a></div>
+        <p>المواعيد بتوقيت الرياض</p>
+        <div class="intro-actions"><button type="button" data-view="closing">أقرب مواعيد التسجيل</button><a href="#following">إدارة المتابعة</a></div>
       </div>
-      <div class="intro-stat"><strong id="open-count">—</strong><span>فرصة مفتوحة للتسجيل</span></div>
+      <div class="intro-stat"><strong id="open-count">—</strong><span>مفتوحة للتسجيل</span></div>
     </section>
     <nav class="views" aria-label="طرق استعراض الفرص">
       <button type="button" data-view="all" aria-pressed="true">الفرص</button>
       <button type="button" data-view="closing" aria-pressed="false">مواعيد التسجيل</button>
       <button type="button" data-view="calendar" aria-pressed="false">التقويم</button>
+      <button type="button" data-view="preparation" aria-pressed="false">دليل المشاركة</button>
       <button type="button" data-view="stats" aria-pressed="false">الإحصائيات</button>
       <button type="button" data-view="following" aria-pressed="false">أتابعها</button>
       <button type="button" data-view="saved" aria-pressed="false">المحفوظات</button>
@@ -63,6 +62,7 @@
           <div id="cards" class="cards"></div>
         </div>
         <section id="calendar" aria-label="تقويم الفرص" hidden></section>
+        <section id="preparation" aria-label="دليل المشاركة" hidden></section>
         <section id="dashboard" aria-label="إحصائيات الفرص" hidden></section>
       </section>
       <aside aria-label="المتابعة والمصادر">
@@ -87,6 +87,19 @@
     </div>
     <footer><a href="../">نَبض</a><span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span></footer>
   </main>
+  <div id="comparison-bar" class="comparison-bar" hidden>
+    <p id="comparison-summary" role="status"></p>
+    <button type="button" id="open-comparison" class="primary">اعرض المقارنة</button>
+    <button type="button" id="clear-comparison">مسح</button>
+  </div>
+  <dialog class="comparison-dialog" id="comparison-dialog" aria-labelledby="comparison-title">
+    <div class="dialog-head between"><h2 id="comparison-title">مقارنة الفرص</h2><button type="button" id="close-comparison">إغلاق</button></div>
+    <div id="comparison-content"></div>
+  </dialog>
+  <dialog class="preferences-dialog" id="preferences-dialog" aria-labelledby="preferences-title">
+    <div class="preferences-head"><h2 id="preferences-title">إعدادات القراءة</h2><button type="button" data-close-preferences>إغلاق</button></div>
+    <label>حجم النص <select id="reading-size"><option value="standard">قياسي</option><option value="large">كبير</option></select></label>
+  </dialog>
   <dialog id="dialog" aria-labelledby="detail-title">
     <div class="dialog-head between"><span>تفاصيل الفرصة</span><form method="dialog"><button class="quiet" aria-label="إغلاق التفاصيل">إغلاق</button></form></div>
     <div id="details"></div>
