@@ -36,6 +36,15 @@
     $('sourceHealth').innerHTML=status?.sources?.length?`<p>آخر محاولة: ${esc(dateTime(status.lastAttemptAt,true))} · النتائج تشمل المحتوى المحتفظ به من تشغيلات سابقة.</p><div class="source-health-grid">${status.sources.map(x=>`<div class="source-status ${x.state==='error'?'source-error':''}"><b>${esc(x.name)}</b><span>${esc(states[x.state]||'غير معروف')} · ${arNumber(x.items)}</span>${x.error?`<small>${esc(x.error)}</small>`:''}</div>`).join('')}</div>`:'ستظهر نتائج فحص المصادر بعد تشغيل المجمع المطوّر.';
   }
   let editionItems;
+  function editionMessage(message){
+    const placeholder=document.createElement('div');
+    const text=document.createElement('p');
+    placeholder.className='lead-placeholder';
+    placeholder.setAttribute('role','status');
+    text.textContent=message;
+    placeholder.append(text);
+    $('edition-lead').replaceChildren(placeholder);
+  }
   function renderEdition(){
     const edition=$('edition');
     edition.hidden=state.view!=='all'||state.topic!=='all'||countFilters()>0;
@@ -69,8 +78,7 @@
           <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر</button>
         </div></article>`;
     }else if(state.loaded){
-      const placeholder=$('edition-lead').querySelector('.lead-placeholder p');
-      if(placeholder)placeholder.textContent='لا توجد أخبار متاحة الآن.';
+      editionMessage('لا توجد أخبار متاحة الآن.');
     }
     $('edition-stories').innerHTML=picks.map(item=>`<button class="edition-story" type="button" data-open="${esc(item.id)}">
       <span>${esc(item.category)} · ${esc(item.source)}</span><strong dir="auto">${esc(item.title)}</strong>
@@ -383,6 +391,7 @@
   let fetching=false;
   async function fetchFeed(notify=false){
     if(fetching)return;fetching=true;$('refreshButton').disabled=true;$('refreshButton').textContent='جارٍ الفحص…';
+    if(!state.loaded&&notify)editionMessage('جارٍ تحميل الخبر الرئيسي…');
     try{
       const fetchFullEditorial=!!$('bootstrapEditorial')||fullEditorial;
       const [data,editorial,health,library,research]=await Promise.all([
@@ -406,7 +415,16 @@
       render();
       const deepId=new URLSearchParams(location.hash.slice(1)).get('item');if(deepId&&$('detailWrap').hidden&&!await requestDetail(deepId))toast('هذا العنصر غير متاح في المحتوى الحالي');
       if(notify)toast(state.demo?'تم تحميل البيانات الأولية':'تم فحص آخر البيانات المنشورة');
-    }catch(e){console.error('Feed load failed:',e);if(!state.loaded){$('feedGrid').setAttribute('aria-busy','false');$('feedGrid').innerHTML='<p class="empty">تعذّر تحميل المحتوى. استخدم زر فحص التحديثات لإعادة المحاولة.</p>'}$('freshnessMessage').textContent='تعذر فحص التحديث؛ نحتفظ بآخر محتوى محمّل إن توفر.';toast('تعذّر تحديث الأخبار حاليًا')}finally{fetching=false;$('refreshButton').disabled=false;$('refreshButton').textContent='فحص التحديثات';lastFetch=Date.now()}
+    }catch(e){
+      console.error('Feed load failed:',e);
+      if(!state.loaded){
+        editionMessage('تعذّر تحميل الخبر الرئيسي.');
+        $('feedGrid').setAttribute('aria-busy','false');
+        $('feedGrid').innerHTML='<p class="empty">تعذّر تحميل المحتوى. استخدم زر فحص التحديثات لإعادة المحاولة.</p>';
+      }
+      $('freshnessMessage').textContent='تعذر فحص التحديث؛ نحتفظ بآخر محتوى محمّل إن توفر.';
+      toast('تعذّر تحديث الأخبار حاليًا');
+    }finally{fetching=false;$('refreshButton').disabled=false;$('refreshButton').textContent='فحص التحديثات';lastFetch=Date.now()}
   }
   function clearFilters(){
     resetFilters();
