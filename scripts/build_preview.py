@@ -1,5 +1,7 @@
 """Generate a single-file offline preview (does not live-update)."""
-import json
+import base64
+import hashlib
+import re
 import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -8,9 +10,17 @@ css=(ROOT/'site/styles.css').read_text(encoding='utf8')
 ideas=(ROOT/'site/ideas.js').read_text(encoding='utf8')
 app=(ROOT/'site/app.js').read_text(encoding='utf8')
 feed=(ROOT/'site/data/feed.json').read_text(encoding='utf8')
-html=html.replace('<link rel="stylesheet" href="./editorial.css" id="editorialTheme" />','<style id="editorialTheme">'+ (ROOT/'site/editorial.css').read_text(encoding='utf8')+'</style>')
-html=html.replace('<link rel="stylesheet" href="./classic.css" id="classicTheme" media="not all" />','<style id="classicTheme" media="not all">'+ (ROOT/'site/classic.css').read_text(encoding='utf8')+'</style>')
-html=html.replace('<link rel="stylesheet" href="./styles.css" />','<style>\n'+css+'\n</style>')
+def csp_hash(text):
+    digest = hashlib.sha256(text.encode("utf8")).digest()
+    return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
+
+
+# Authorize only the exact embedded scripts and stylesheet in the offline export.
+html = html.replace("script-src 'self';", "script-src " + " ".join(map(csp_hash, (ideas, app))) + ";")
+html = html.replace("style-src 'self' ", "style-src " + csp_hash(css) + " ")
+html = html.replace("img-src 'self' https:;", "img-src data: https:;")
+html = re.sub(r'  <link rel="stylesheet" href="https://fonts.googleapis.com/[^"]+">\n', "", html)
+html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>'+css+'</style>')
 html=html.replace('  <script defer src="./ideas.js"></script>','')
 html=html.replace('  <script defer src="./app.js"></script>','')
 html=html.replace('href="./assets/favicon.svg"','href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'%230c1521\'/%3E%3C/svg%3E"')
