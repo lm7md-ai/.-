@@ -143,7 +143,7 @@ def run():
         results["opportunities_mobile"]=metrics(page)
         audit(page,"opportunities_light",results)
         page.locator("#query").fill("تيليثون")
-        assert page.locator(".card").count()==1
+        expect(page.locator(".card")).to_have_count(1)
         page.locator("#reset").click()
         page.locator("#category").select_option("competition")
         assert page.locator(".card").count()>=2
@@ -152,10 +152,10 @@ def run():
         page.locator("#reset").click()
         page.locator('.card [data-save="telethon-2026"]').click()
         page.locator('[data-view="saved"]').click()
-        assert page.locator(".card").count()==1
+        expect(page.locator(".card")).to_have_count(1)
         page.reload()
         page.locator('[data-view="saved"]').click()
-        assert page.locator(".card").count()==1
+        expect(page.locator(".card")).to_have_count(1)
         page.locator('[data-view="archive"]').click()
         assert page.locator(".card").count()>0
         page.locator('[data-view="calendar"]').click()
