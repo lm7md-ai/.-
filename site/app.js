@@ -57,11 +57,13 @@
     const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
     const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
-    const lead=current.find(item=>item.region==='السعودية'&&safeUrl(item.image))||
-      current.find(item=>editorialFor(item)&&safeUrl(item.image))||
-      current.find(item=>safeUrl(item.image))||recent[0];
+    const arabic=current.filter(item=>/\p{Script=Arabic}{3}/u.test(item.title));
+    const candidates=arabic.length?arabic:current;
+    const lead=candidates.find(item=>item.region==='السعودية'&&safeUrl(item.image))||
+      candidates.find(item=>editorialFor(item))||
+      candidates.find(item=>safeUrl(item.image))||candidates[0]||recent[0];
     const picks=[];
-    for(const item of recent){
+    for(const item of [...arabic,...recent]){
       if(item!==lead&&!picks.some(pick=>pick.category===item.category))picks.push(item);
       if(picks.length===3)break;
     }
