@@ -23,7 +23,7 @@ from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, urlencode, urlparse, urlunparse, parse_qsl, urljoin
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -132,13 +132,50 @@ def title_fingerprint(title):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()[:18] if len(value) >= 18 else ""
 
 
+class AllowedRedirects(HTTPRedirectHandler):
+    """Keep restricted requests on their approved HTTPS hosts, including redirects."""
+
+    def __init__(self, hosts, *, subdomains=False):
+        self.hosts = hosts
+        self.subdomains = subdomains
+
+    def accepts(self, url):
+        try:
+            parsed = urlparse(url)
+            host = parsed.hostname or ""
+            return (
+                parsed.scheme == "https"
+                and parsed.port in (None, 443)
+                and parsed.username is None
+                and parsed.password is None
+                and any(host == allowed or self.subdomains and host.endswith("." + allowed)
+                        for allowed in self.hosts)
+            )
+        except ValueError:
+            return False
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not self.accepts(newurl):
+            raise HTTPError(req.full_url, code, "Redirect outside approved HTTPS hosts", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+GITHUB_REDIRECTS = AllowedRedirects(("api.github.com",))
+GITHUB_OPENER = build_opener(GITHUB_REDIRECTS)
+
+
 def request_bytes(url, headers=None):
     h = dict(DEFAULT_HEADERS)
     if headers: h.update(headers)
+    open_request = urlopen
+    if any(name.lower() == "authorization" for name in h):
+        if not GITHUB_REDIRECTS.accepts(url):
+            raise ValueError("Authenticated requests require the GitHub API host")
+        open_request = GITHUB_OPENER.open
     for attempt in range(3):
         try:
             req = Request(url, headers=h)
-            with urlopen(req, timeout=TIMEOUT) as resp:
+            with open_request(req, timeout=TIMEOUT) as resp:
                 if resp.status != 200: raise RuntimeError("HTTP " + str(resp.status))
                 body = resp.read(3_000_000 + 1)
                 if len(body) > 3_000_000: raise ValueError("feed too large")
@@ -255,17 +292,21 @@ ARTICLE_IMAGE_HOSTS = (
 )
 
 
+ARTICLE_REDIRECTS = AllowedRedirects(ARTICLE_IMAGE_HOSTS, subdomains=True)
+ARTICLE_OPENER = build_opener(ARTICLE_REDIRECTS)
+
+
 def article_image(url):
     """Extract an official publisher image from known domains only."""
-    domain = (urlparse(url).hostname or "").lower()
-    if not domain or not any(domain == host or domain.endswith("." + host) for host in ARTICLE_IMAGE_HOSTS):
+    if not ARTICLE_REDIRECTS.accepts(url):
         return ""
+    domain = urlparse(url).hostname
     if urlparse(url).path.lower().endswith((".pdf", ".json", ".xml")):
         return ""
     try:
         # Only read the first 320 KiB; most og:image tags appear in <head>.
         req = Request(url, headers={**DEFAULT_HEADERS, "Accept":"text/html,application/xhtml+xml;q=0.9,*/*;q=0.8"})
-        with urlopen(req, timeout=7) as response:
+        with ARTICLE_OPENER.open(req, timeout=7) as response:
             content_type = response.headers.get("Content-Type", "").lower()
             if "html" not in content_type:
                 return ""

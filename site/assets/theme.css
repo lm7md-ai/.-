@@ -1,0 +1,33 @@
+/* NABD typography, color and motion tokens shared by the editorial and opportunity surfaces. */
+:root {
+  color-scheme: light;
+  --nabd-paper:#f2f5ef;
+  --nabd-surface:#fff;
+  --nabd-ink:#152620;
+  --nabd-muted:#43574e;
+  --nabd-line:#a6b6aa;
+  --nabd-tint:#e3ede4;
+  --nabd-accent:#175642;
+  --nabd-on-accent:#fff;
+  --nabd-mast:#10382d;
+  --nabd-on-mast:#fff;
+  --nabd-lime:#d9f99d;
+  --nabd-radius:.85rem;
+  --nabd-font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --nabd-motion:160ms cubic-bezier(.2,.7,.3,1);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nabd-paper:#111b16;
+  --nabd-surface:#1b2a22;
+  --nabd-ink:#f1f6ef;
+  --nabd-muted:#bbcabd;
+  --nabd-line:#637b6a;
+  --nabd-tint:#273b2e;
+  --nabd-accent:#b0e3bc;
+  --nabd-on-accent:#10271c;
+  --nabd-mast:#0c2119;
+}
+@media (prefers-reduced-motion:reduce) {
+  :root { --nabd-motion:0ms linear; }
+}

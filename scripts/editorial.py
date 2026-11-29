@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / 'site/data/feed.json'
 EDITORIAL = ROOT / 'site/data/editorial.json'
+READING_INDEX = ROOT / 'site/data/editorial-index.json'
 TEXT_FIELDS = ('titleAr', 'summaryAr', 'whyItMatters', 'audience', 'overview', 'requirements', 'quickStart', 'limitations')
 PROPOSAL_FIELDS = ('title', 'problem', 'approach', 'stack', 'metric', 'difficulty', 'risks')
 
@@ -93,14 +94,33 @@ def merge_documents(existing, incoming, feed):
     return validate(merged)
 
 
+def reading_index(feed, editorial):
+    active = {item['id']: item.get('url') for item in feed['items']}
+    entries = {}
+    for item_id, item in editorial['items'].items():
+        if active.get(item_id) != item['url']:
+            continue
+        entries[item_id] = {
+            'url': item['url'], 'titleAr': item['titleAr'], 'summaryAr': item['summaryAr'],
+            'hasStudy': any(isinstance(item.get(k), list) for k in ('improvements', 'spinoffs', 'religious')),
+        }
+    return {'version': 1, 'items': entries}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['queue', 'validate', 'import'])
+    parser.add_argument('command', choices=['queue', 'validate', 'import', 'index'])
     parser.add_argument('file', nargs='?', type=Path)
     parser.add_argument('--limit', type=int, default=20)
     parser.add_argument('--kind', choices=['all','news','project'], default='all')
     args = parser.parse_args()
-    if args.command == 'queue':
+    if args.command == 'index':
+        data = reading_index(json.loads(FEED.read_text(encoding='utf-8')), validate(json.loads(EDITORIAL.read_text(encoding='utf-8'))))
+        path = args.file or READING_INDEX
+        temporary = path.with_suffix('.tmp')
+        temporary.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
+        temporary.replace(path)
+    elif args.command == 'queue':
         feed = json.loads(FEED.read_text())
         editorial = validate(json.loads(EDITORIAL.read_text()))
         # Unenriched items first; a bounded queue keeps scheduled work manageable.

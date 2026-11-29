@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="دليل نَبض للهاكثونات والبرامج التقنية والفرص الطلابية وريادة الأعمال في السعودية، من مصادر الجهات المنظمة.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>الهاكثونات والبرامج السعودية | نَبض</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="../assets/theme.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#results">انتقل إلى النتائج</a>
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a class="wordmark" href="../" aria-label="العودة إلى نَبض">نَبض<span>.</span></a>
+      <nav aria-label="التنقل الرئيسي"><a href="../">المرصد</a><a href="./" aria-current="page">الفرص السعودية</a></nav>
+      <button type="button" id="theme" class="quiet" aria-label="التبديل إلى المظهر الداكن">المظهر الداكن</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title">الهاكثونات والبرامج السعودية</h1>
+        <p>اكتشف الفرص التقنية، تابع مواعيد التسجيل بتوقيت الرياض، واحفظ برامجك القادمة.</p>
+      </div>
+      <div class="intro-stat"><strong id="open-count">—</strong><span>فرصة مفتوحة للتسجيل</span></div>
+    </section>
+    <nav class="views" aria-label="طرق استعراض الفرص">
+      <button type="button" data-view="all" aria-pressed="true">الفرص</button>
+      <button type="button" data-view="calendar" aria-pressed="false">التقويم</button>
+      <button type="button" data-view="stats" aria-pressed="false">الإحصائيات</button>
+      <button type="button" data-view="saved" aria-pressed="false">المحفوظات</button>
+      <button type="button" data-view="archive" aria-pressed="false">الأرشيف</button>
+    </nav>
+    <div id="alert-summary" class="notice" role="status" hidden></div>
+    <div class="work">
+      <section id="results" tabindex="-1" aria-label="نتائج الفرص">
+        <div id="discovery">
+          <div class="controls">
+            <label class="grow"><span>البحث</span><input id="query" type="search" placeholder="ابحث بالعنوان أو المجال أو الجهة"></label>
+            <label><span>نوع الفرصة</span><select id="category"></select></label>
+            <label><span>الترتيب</span><select id="sort"><option value="newest">الأحدث</option><option value="nearest">الأقرب موعدًا</option><option value="prize">الأعلى جوائز</option><option value="relevant">الأكثر ملاءمة</option></select></label>
+          </div>
+          <details id="refine"><summary>فلاتر متقدمة <span id="filter-count"></span></summary><div class="filters" id="filters"></div></details>
+          <div class="between tools">
+            <div><span id="result-count" role="status">جارٍ تحميل الفرص…</span> <button type="button" id="reset" class="text-btn" hidden>مسح التصفية</button></div>
+            <div class="seg" role="group" aria-label="عرض النتائج"><button type="button" data-layout="grid" aria-pressed="true">بطاقات</button><button type="button" data-layout="list" aria-pressed="false">قائمة</button></div>
+          </div>
+          <h2 id="result-title">أحدث الفرص</h2>
+          <div id="cards" class="cards"></div>
+        </div>
+        <section id="calendar" aria-label="تقويم الفرص" hidden></section>
+        <section id="dashboard" aria-label="إحصائيات الفرص" hidden></section>
+      </section>
+      <aside aria-label="المتابعة والمصادر">
+        <div id="highlights"></div>
+        <section class="box">
+          <h2>المتابعة والتنبيهات</h2>
+          <p>تابع جهة أو مجالًا. تظهر التذكيرات أثناء فتح القسم، ويمكن إضافة تنبيه إلى تقويمك.</p>
+          <div class="follow">
+            <label>جهة منظّمة<select id="follow-organizer"></select></label>
+            <label>مجال تقني<select id="follow-field"></select></label>
+          </div>
+          <button class="quiet" id="notifications" type="button">تفعيل إشعارات المتصفح</button>
+          <p id="notification-status" role="status"></p>
+          <div id="followed"></div>
+        </section>
+        <section class="box">
+          <h2>حالة البيانات</h2>
+          <p id="updated">جارٍ تحميل حالة المصادر…</p>
+          <details><summary>نتائج فحص الجهات</summary><ul id="source-health"></ul></details>
+        </section>
+      </aside>
+    </div>
+    <footer><a href="../">نَبض</a><span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span></footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="detail-title">
+    <div class="dialog-head between"><span>تفاصيل الفرصة</span><form method="dialog"><button class="quiet" aria-label="إغلاق التفاصيل">إغلاق</button></form></div>
+    <div id="details"></div>
+  </dialog>
+  <p id="announcement" class="sr" role="status"></p>
+  <noscript><p class="shell">فعّل JavaScript لعرض الفرص والتقويم.</p></noscript>
+</body>
+</html>
