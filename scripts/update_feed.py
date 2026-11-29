@@ -35,6 +35,8 @@ USER_AGENT = "TechPulseArabic/1.0 (+https://github.com; public feeds; editorial 
 TIMEOUT = 16
 MAX_NEWS = max(1, min(2000, int(os.getenv("NABDH_MAX_NEWS", "700"))))
 MAX_PROJECTS = max(1, min(250, int(os.getenv("NABDH_MAX_PROJECTS", "100"))))
+MAX_INBOX_NEWS = max(1, min(2000, int(os.getenv("NABDH_MAX_INBOX_NEWS", "700"))))
+NEWS_ARCHIVE = ROOT / "editorial" / "news-archive"
 SOURCE_STATUS = []
 STATUS = ROOT / "site" / "data" / "status.json"
 DEFAULT_HEADERS = {"User-Agent": USER_AGENT, "Accept": "application/json, application/rss+xml, application/atom+xml, */*"}
@@ -325,7 +327,7 @@ def article_image(url):
 
 
 def enrich_missing_news_images(fresh, old_items, limit=24):
-    """Best-effort enrichment. Stored results survive the next three-hour update."""
+    """Best-effort enrichment. Stored results survive subsequent updates."""
     cached = {canonical(x.get("url", "")): x.get("image", "") for x in old_items if x.get("image")}
     missing = sorted((x for x in fresh if x.get("kind") == "news" and not x.get("image")),
                      key=lambda x: x.get("publishedAt", ""), reverse=True)
@@ -533,7 +535,21 @@ def write_json(path, data):
     temp.replace(path)
 
 
-def merge(new_items, prior):
+def recent_inbox_ids(archive=None):
+    """Retain recently submitted news separately from the regular RSS quota."""
+    archive = archive or NEWS_ARCHIVE
+    cutoff = (NOW - dt.timedelta(days=22)).strftime("%Y-%m-%d")
+    ids = set()
+    for path in archive.glob("*.json"):
+        if path.name[:10] < cutoff:
+            continue
+        # Archives were validated before import. Fail closed on corruption.
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        ids.update(item["id"] for item in doc["items"])
+    return ids
+
+
+def merge(new_items, prior, inbox_ids=()):
     existing = {x.get("id"): x for x in prior if isinstance(x, dict) and x.get("id")}
     key_to_id = {canonical(x.get("url", "")): x["id"] for x in existing.values() if x.get("url")}
     title_to_id = {title_fingerprint(x.get("title", "")):x["id"] for x in existing.values() if x.get("kind")=="news" and title_fingerprint(x.get("title", ""))}
@@ -572,7 +588,9 @@ def merge(new_items, prior):
     values = [v for v in existing.values() if v.get("kind") in ("project", "news") and valid_url(v.get("url", ""))]
     for v in values: v["score"] = score_item(v)
     news = sorted([x for x in values if x["kind"] == "news"], key=lambda x:x.get("publishedAt", ""), reverse=True)
-    news = diverse_selection(news, MAX_NEWS, "category")
+    extra = [x for x in news if x["id"] in inbox_ids and age_hours(x.get("publishedAt")) <= 21 * 24][:MAX_INBOX_NEWS]
+    extra_ids = {x["id"] for x in extra}
+    news = diverse_selection([x for x in news if x["id"] not in extra_ids], MAX_NEWS, "category") + extra
     projects = sorted([x for x in values if x["kind"] == "project"], key=lambda x:x.get("score", 0), reverse=True)
     projects = diverse_selection(projects, MAX_PROJECTS, "ideaDomain")
     return sorted(news + projects, key=lambda x:(x["score"], x.get("publishedAt", "")), reverse=True), added
@@ -608,7 +626,7 @@ def main():
         logging.warning("All sources unavailable; preserving previous snapshot, no bogus new timestamp")
         if old_data.get("items"): return 0
         return 1
-    merged, added = merge(fresh, old_data.get("items", []))
+    merged, added = merge(fresh, old_data.get("items", []), recent_inbox_ids())
     payload = {"generatedAt": NOW.isoformat(timespec="seconds"), "timezone": "Asia/Riyadh",
                "newItems": added, "rankNote": "مؤشر تقريبي من تفاعل Hacker News ونجوم GitHub وحداثة التحديث؛ لا يمثل المشاهدات الفعلية.",
                "items": merged}
@@ -616,6 +634,9 @@ def main():
     write_json(OUTPUT, payload)
     seen_ids.update(x["id"] for x in candidate_news)
     seen_ids.update(x["id"] for x in merged if x["kind"]=="news")
+    # Also remember canonical URL hashes when a collector record retained an older ID.
+    seen_ids.update(stable_id(x["url"]) for x in old_data.get("items", []) if x.get("kind") == "news" and valid_url(x.get("url")))
+    seen_ids.update(stable_id(x["url"]) for x in merged if x["kind"] == "news")
     seen_titles.update(title_fingerprint(x.get("title", "")) for x in candidate_news)
     seen_titles.update(title_fingerprint(x.get("title", "")) for x in merged if x["kind"]=="news")
     SEEN.write_text(json.dumps({"ids": sorted(seen_ids), "titles": sorted(t for t in seen_titles if t)}, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Every three hours (UTC). Local Saudi Arabia time: 03:17, 06:17, ...
+    # News every ten minutes; preserve the separate Saudi opportunity refresh cadence.
+    - cron: '*/10 * * * *'
     - cron: '17 */3 * * *'
   workflow_dispatch:
     inputs:
@@ -61,36 +62,45 @@ jobs:
           node --test tests/opportunities.test.mjs
           find site -type f \( -name '*.js' -o -name '*.mjs' \) -exec node --check {} \;
 
-      - name: Refresh public feeds (scheduled or manual dispatch only)
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_feed != false)
+      - name: Import news and refresh snapshots with safe retry
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/update_feed.py
-
-      - name: Collect Saudi opportunities
-        if: github.event_name != 'push'
-        run: python scripts/opportunities.py refresh
-
-      - name: Import queued editorial inbox batches
-        run: |
-          python scripts/editorial.py import-inbox
-          python scripts/editorial.py validate
-
-      - name: Preserve source snapshots and editorial updates
+          REFRESH_NEWS: ${{ (github.event_name == 'schedule' && github.event.schedule == '*/10 * * * *') || (github.event_name == 'workflow_dispatch' && inputs.refresh_feed != false) }}
+          REFRESH_OPPORTUNITIES: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 */3 * * *') || github.event_name == 'workflow_dispatch' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
+            # Only reset this disposable runner checkout; never force-push.
+            git fetch origin main
+            git reset --hard origin/main
+            git pull --rebase origin main
+            base=$(git rev-parse HEAD)
+            python scripts/news_inbox.py import
+            python scripts/editorial.py import-inbox
+            if [ "$REFRESH_NEWS" = true ]; then
+              python scripts/update_feed.py
+            fi
+            if [ "$REFRESH_OPPORTUNITIES" = true ]; then
+              python scripts/opportunities.py refresh
+            fi
+            python scripts/editorial.py validate
             python scripts/opportunities.py build
             python scripts/editorial.py index
-            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming
+            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive
             if ! git diff --cached --quiet; then
-              git commit -m 'data: refresh Nabdh news and Saudi opportunity snapshots'
+              git commit -m 'data: import news and refresh Nabdh snapshots'
             fi
-            if git push origin HEAD:main; then
+            # If a PR merged during generation, regenerate from its latest
+            # snapshot instead of rebasing conflicting generated JSON.
+            git fetch origin main
+            if [ "$(git rev-parse origin/main)" != "$base" ]; then
+              continue
+            fi
+            if git pull --rebase origin main && [ "$(git rev-parse origin/main)" = "$base" ] && git push origin HEAD:main; then
               exit 0
             fi
-            git pull --rebase origin main
+            git rebase --abort || true
           done
           exit 1
 

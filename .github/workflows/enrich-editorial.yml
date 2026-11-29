@@ -2,7 +2,7 @@ name: Enrich Nabdh editorial content
 
 on:
   schedule:
-    # Every six hours (UTC), 30 minutes after feed refresh.
+    # Every six hours (UTC); independent of the ten-minute news refresh.
     - cron: '47 */6 * * *'
   workflow_dispatch:
     inputs:
@@ -50,6 +50,11 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Import paired news and editorial batches first
+        run: |
+          python scripts/news_inbox.py import
+          python scripts/editorial.py import-inbox
+
       - name: Run autonomous enrichment
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -62,7 +67,7 @@ jobs:
       - name: Check for editorial updates
         id: changes
         run: |
-          if [ -n "$(git status --porcelain site/data/editorial.json editorial/inbox editorial/incoming)" ]; then
+          if [ -n "$(git status --porcelain site/data/editorial.json site/data/feed.json site/data/seen.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -82,7 +87,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data/editorial.json site/data/editorial-index.json editorial/inbox editorial/incoming
+          git add site/data/editorial.json site/data/editorial-index.json site/data/feed.json site/data/seen.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive
           if ! git diff --cached --quiet; then
             git commit -m 'editorial: autonomous Arabic enrichment batch'
             git pull --rebase origin main
