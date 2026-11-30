@@ -371,7 +371,7 @@
   }
   function emptyState(view){
     if(view==='saved')return `<div class="empty empty-state"><svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 8h20a3 3 0 0 1 3 3v29l-13-8-13 8V11a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>لا شيء محفوظ بعد</h3><p>احفظ خبرًا أو مشروعًا أو فرصة بالضغط على «حفظ» لتعود إليه لاحقًا من أي جهاز في هذا المتصفح.</p><div class="empty-links"><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
-    return '<div class="empty empty-state"><h3>لا توجد نتائج مطابقة</h3><p>جرّب كلمة أقصر أو امسح التصفية لعرض كل العناصر.</p><div class="empty-links"><button type="button" class="text-button" data-clear-filters>مسح التصفية</button></div></div>';
+    return `<div class="empty empty-state"><img class="empty-art" src="./assets/icons/empty-search.svg" alt="" aria-hidden="true" width="120" height="96"><h3>لا توجد نتائج مطابقة</h3><p>جرّب كلمة أقصر، أو امسح التصفية لعرض كل العناصر، أو تصفّح قسمًا آخر.</p><div class="empty-links"><button type="button" class="text-button" data-clear-filters>مسح التصفية</button><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
   }
   function countFilters(includeSearch=true){
     return [includeSearch&&!!state.q.trim(),state.days!=='all',state.period!==null,state.source!=='all',state.region!=='all',state.language!=='all',state.reviewedOnly,state.imagesOnly].filter(Boolean).length;

@@ -333,6 +333,33 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
 }
 :root[data-theme="dark"] .card-content p { color: color-mix(in oklab, var(--nabd-ink) 88%, transparent); }
 
+/* ---------- 2f. Bespoke empty states -------------------------------------- */
+/* A compact centred composition instead of a tall blank panel: a geometric
+   mark, one clear sentence and the two or three routes worth taking next. */
+.empty-state {
+  display: grid; justify-items: center; gap: .55rem;
+  padding-block: 2.2rem; padding-inline: 1.2rem;
+  text-align: center; border-radius: var(--nabd-radius-lg);
+  border: 1px dashed var(--nabd-line-strong);
+  background: color-mix(in oklab, var(--nabd-surface) 70%, transparent);
+}
+.empty-state .empty-art { inline-size: clamp(6rem, 22vw, 8rem); block-size: auto; color: var(--nabd-accent); opacity: .85; }
+.empty-state .empty-icon { inline-size: 2.6rem; block-size: 2.6rem; color: var(--nabd-accent); opacity: .9; }
+.empty-state h3 { margin: 0; font-family: var(--nabd-display); font-size: 1.12rem; }
+.empty-state p { margin: 0; max-inline-size: 34rem; color: var(--nabd-dim); line-height: 1.8; }
+.empty-state .empty-links { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-block-start: .5rem; }
+.empty-state .empty-links a, .empty-state .empty-links button {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1rem;
+  border-radius: 999px; border: 1px solid var(--nabd-line-strong);
+  background: var(--nabd-surface); color: var(--nabd-accent);
+  font-weight: 600; text-decoration: none;
+  transition: transform 240ms cubic-bezier(.34,1.4,.64,1), border-color var(--nabd-motion), background var(--nabd-motion);
+}
+.empty-state .empty-links a:hover, .empty-state .empty-links button:hover {
+  transform: translateY(-2px); border-color: var(--nabd-accent);
+  background: color-mix(in oklab, var(--nabd-accent) 8%, var(--nabd-surface));
+}
+
 /* ---------- 3. Selection & focus ----------------------------------------- */
 
 ::selection { background: color-mix(in oklab, var(--nabd-accent) 28%, var(--nabd-gold) 22%); color: var(--nabd-ink); }
