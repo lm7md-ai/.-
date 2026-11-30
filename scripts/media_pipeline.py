@@ -111,7 +111,7 @@ def verify_image(url,fetch=public_http.fetch,with_body=False):
     return (evidence,r.body) if with_body else evidence
 
 def validate_approval(row):
-    for k in ("id","itemUrl","url","sourceUrl","kind","attribution","rightsUrl","rightsBasis","reviewedAt","reviewer","altAr","sha256"):
+    for k in ("id","itemUrl","url","sourceUrl","kind","attribution","rightsUrl","rightsBasis","rightsNote","reviewedAt","reviewer","altAr","sha256"):
         if not isinstance(row.get(k),str) or not row[k].strip():raise ValueError("missing media "+k)
     if row["kind"] not in KINDS or row.get("visualReview") is not True or row["rightsBasis"] not in ("explicit-permission","licensed","public-domain"):raise ValueError("visual and reuse approval required")
     if not re.fullmatch(r"[0-9a-f]{64}",row["sha256"]):raise ValueError("invalid reviewed hash")
@@ -187,11 +187,14 @@ def run(mode,limit=6,selected=()):
             try:
                 candidates=discover(active[row["id"]])
                 for c in candidates:
-                    if not any(x["url"]==c["url"] for x in row["candidates"]):
+                    prior=next((x for x in row["candidates"] if x["url"]==c["url"]),None)
+                    if prior is None:
                         c["rightsStatus"]="unverified";c["visualStatus"]="unverified"
-                        try:c["network"]=verify_image(c["url"])
-                        except (ValueError,URLError,TimeoutError,OSError) as exc:c["error"]=str(exc)[:220]
-                        row["candidates"].append(c)
+                        row["candidates"].append(c);prior=c
+                    if "network" not in prior or "error" in prior:
+                        try:
+                            prior["network"]=verify_image(c["url"]);prior.pop("error",None)
+                        except (ValueError,URLError,TimeoutError,OSError) as exc:prior["error"]=str(exc)[:220]
                 row["status"]="needs-review" if row["candidates"] else "no-candidate"
                 row.pop("lastError",None)
             except (ValueError,URLError,TimeoutError,OSError) as exc:

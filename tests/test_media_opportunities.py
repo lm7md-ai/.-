@@ -56,3 +56,33 @@ class MediaOpportunityTests(unittest.TestCase):
             conn.return_value.getresponse.return_value=Response()
             with self.assertRaises(net.PolicyError):net.raw_fetch("https://example.com/a",hosts={"example.com"})
         self.assertEqual(conn.call_count,1)
+
+    def test_attaa_official_table(self):
+        cfg=next(x for x in o.load_catalog() if c.profile(x)[0]=="attaa")
+        url="https://attaawebinar.mcit.gov.sa/view/1478"
+        markup='<h1>التوعية الرقمية بالذكاء الاصطناعي والتقنيات الناشئة</h1><table><tr><td>الموعد</td><td>2026-12-01</td></tr><tr><td>التوقيت</td><td>09:00 صباحاً</td></tr><tr><td>نوع اللقاء</td><td>رقمي</td></tr><tr><td>الحالة</td><td>متاحة</td></tr></table>'
+        e=c.extract(cfg,markup,url)[0]
+        self.assertEqual(e["startDate"],"2026-12-01T09:00:00+03:00")
+        r=o.event_record(e,url,cfg,"2026-11-30T03:00:00Z")
+        self.assertEqual(r["status"],"unknown")
+        self.assertEqual(r["attendanceMode"],"online")
+    def test_kaust_distinct_stages(self):
+        cfg=next(x for x in o.load_catalog() if c.profile(x)[0]=="kaust-academy")
+        url="https://academy.kaust.edu.sa/programs/kaust-mathematics-competition/"
+        markup='<h1>KAUST Mathematics Competition</h1><p>Phase one date: January 23, 2027</p><p>Final phase date: April 2 – 4, 2027</p>'
+        e=c.extract(cfg,markup,url)[0]
+        self.assertEqual(e["startDate"],"2027-01-23");self.assertEqual(e["endDate"],"2027-04-04")
+        record=o.event_record(e,url,cfg,"2026-11-30T03:00:00Z")
+        old={**record,"id":"manual-2027","officialUrl":cfg["url"],"sources":[{"title":"official","url":cfg["url"]}],"verification":"editor-reviewed","status":"open"}
+        result=o.merge_records([old],[record],[])
+        self.assertEqual(len(result),1);self.assertEqual(result[0]["id"],"manual-2027");self.assertEqual(result[0]["status"],"open")
+    def test_misbar_deadline_is_evidence_not_open(self):
+        cfg=next(x for x in o.load_catalog() if c.profile(x)[0]=="misbar")
+        url="https://misbar.org.sa/aiic/register"
+        evidence=c.review_evidence(cfg,"<p>يستمر التسجيل في المسابقة حتى الأحد 20 ديسمبر 2026م، الساعة 11:59 مساءً بتوقيت الرياض</p>",url)
+        self.assertEqual(evidence[0]["value"],"2026-12-20T23:59:00+03:00")
+        self.assertEqual(evidence[0]["status"],"review-required")
+    def test_maarefathon_explicit_range(self):
+        cfg=next(x for x in o.load_catalog() if c.profile(x)[0]=="maarefathon")
+        event=c.extract(cfg,"<h1>هاكاثون نبض الابتكار</h1><p>الأربعاء – الخميس 9–10 ديسمبر 2026 (حضوري)</p>",cfg["url"])[0]
+        self.assertEqual((event["startDate"],event["endDate"]),("2026-12-09","2026-12-10"))

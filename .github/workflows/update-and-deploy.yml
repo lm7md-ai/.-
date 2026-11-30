@@ -104,7 +104,7 @@ jobs:
             python scripts/editorial.py index
             python scripts/editorial.py coverage-queue editorial/queues/unenriched-v1.json
             if [ ! -f editorial/queues/media-repair-v1.json ]; then
-              python scripts/media_pipeline.py refresh --limit 2 --id 0ab6c1bbc0598b62ac --id 6e18aa23e1f0d14413
+              python scripts/media_pipeline.py refresh --limit 3 --id 0ab6c1bbc0598b62ac --id 6e18aa23e1f0d14413 --id c2bd7953104652e48b
             elif [ "$REFRESH_NEWS" = true ] || [ "$REFRESH_OPPORTUNITIES" = true ]; then
               python scripts/media_pipeline.py refresh --limit 6
             else

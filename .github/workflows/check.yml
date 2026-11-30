@@ -53,7 +53,7 @@ jobs:
         run: |
           python scripts/opportunities.py refresh
           python -c 'import json; print(json.dumps(json.load(open("site/data/opportunities.json"))["sources"],ensure_ascii=False))'
-          python scripts/media_pipeline.py refresh --limit 2 --id 0ab6c1bbc0598b62ac --id 6e18aa23e1f0d14413
+          python scripts/media_pipeline.py refresh --limit 3 --id 0ab6c1bbc0598b62ac --id 6e18aa23e1f0d14413 --id c2bd7953104652e48b
       - name: Preserve live probe evidence
         uses: actions/upload-artifact@v4
         with:

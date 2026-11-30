@@ -314,6 +314,7 @@ def collect_source(config, stamp):
     examined=0
     reasons=[]
     discovered_links=[]
+    review_candidates=[]
     adapter=connectors.profile(config)
     pattern=re.compile(config["detailPath"]) if config.get("detailPath") else None
     while pages and len(visited)<5:
@@ -326,6 +327,7 @@ def collect_source(config, stamp):
             markup=fetch(url,hosts)
             parser.feed(markup)
             examined+=1
+            review_candidates.extend(connectors.review_evidence(config,markup,url))
             structured=list(event_objects(parser.data))
             events=structured or connectors.extract(config,markup,url)
             for event in events:
@@ -352,7 +354,7 @@ def collect_source(config, stamp):
             reasons.append({"url":url,"type":type(exc).__name__,"message":str(exc)[:220]})
             errors+=1
     state = "partial" if errors and examined else "error" if errors else "ok" if records else "unstructured"
-    return records,{"organizer":config["organizer"],"url":root,"state":state,"pages":examined,"items":len(records),"errors":errors,"checkedAt":stamp,"connector":adapter[0] if adapter else "json-ld","candidateLinks":discovered_links[:30],"errorDetails":reasons}
+    return records,{"organizer":config["organizer"],"url":root,"state":state,"pages":examined,"items":len(records),"errors":errors,"checkedAt":stamp,"connector":adapter[0] if adapter else "json-ld","candidateLinks":discovered_links[:30],"reviewCandidates":review_candidates,"errorDetails":reasons}
 
 
 def identity(record):
@@ -377,6 +379,10 @@ def merge_records(old, discovered, editorial):
                        and (not by_id[i].get("startDate") or not item.get("startDate") or by_id[i]["startDate"][:10]==item["startDate"][:10])]
             if len(same_page)==1:
                 previous_id=same_page[0]
+        if previous_id is None and item.get('verification')=='organizer-structured' and item.get('titleEn') and item.get('startDate'):
+            # Same organizer, explicit identical name and Riyadh edition day only; never merge unrelated editions.
+            matches=[x['id'] for x in by_id.values() if x.get('organizer')==item['organizer'] and x.get('titleEn','') and x['titleEn'].casefold()==item['titleEn'].casefold() and x.get('startDate') and date_value(x['startDate']).astimezone(RIYADH).date()==date_value(item['startDate']).astimezone(RIYADH).date()]
+            if len(matches)==1: previous_id=matches[0]
         previous=by_id.get(previous_id)
         incoming=dict(item)
         if previous:

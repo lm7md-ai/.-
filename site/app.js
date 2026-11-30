@@ -201,6 +201,12 @@
     const row=state.media?.items?.[item.id];
     return row?.itemUrl===item.url?(row.images||[]).filter(x=>typeof x.assetPath==="string"&&/^assets\/editorial-media\/[a-f0-9]{64}\.(png|jpg|gif|webp)$/.test(x.assetPath)&&x.visualReview===true):[];
   }
+  function mediaChoices(item){
+    const approved=verifiedMedia(item).map(x=>({src:'./'+x.assetPath,alt:x.altAr||'',caption:(x.kind==='project-screenshot'?'لقطة واجهة موثقة':'صورة رسمية موثقة')+' · '+x.attribution,rights:safeUrl(x.rightsUrl)}));
+    const legacy=[item.image,...(item.gallery||[])].map(safeUrl).filter(Boolean);
+    const known=new Set(verifiedMedia(item).flatMap(x=>[safeUrl(x.url),safeUrl(x.finalUrl)]));
+    return [...approved,...[...new Set(legacy)].filter(x=>!known.has(x)).map(src=>({src,alt:'',caption:'صورة مرتبطة بالمصدر — لم تُراجع بصريًا',rights:''}))];
+  }
   function getCover(item, full=false){
     const approved=verifiedMedia(item)[0];
     const original=approved?'./'+approved.assetPath:safeUrl(item.image);
@@ -349,14 +355,15 @@
     const isIdea=item.kind==='idea',isProj=item.kind==='project',url=safeUrl(item.url);
     const ideas=isProj?studyFor(item):null;
     const spec=isProj?`<div class="project-specs"><div><span>النجوم</span><b>★ ${arNumber(item.stars)}</b></div><div><span>لغة البرمجة</span><b>${esc(item.language||'غير محدد')}</b></div><div><span>الرخصة</span><b>${esc(item.license||'غير محدد')}</b></div></div>`:'';
-    const gallery=(item.gallery||[]).map((url,i)=>safeUrl(url)?`<button type="button" data-gallery="${i}" aria-label="عرض صورة المشروع ${i+1}"><img src="${esc(safeUrl(url))}" loading="lazy" alt="" referrerpolicy="no-referrer"></button>`:'').join('');
+    const choices=mediaChoices(item);
+    const gallery=choices.length>1?choices.map((choice,i)=>`<button type="button" data-gallery="${i}" aria-label="عرض صورة ${i+1}: ${esc(choice.caption)}"><img src="${esc(choice.src)}" loading="lazy" alt="${esc(choice.alt)}" referrerpolicy="no-referrer"></button>`).join(''):'';
     const translation=!isProj&&!isIdea&&url?`<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">اقرأ المصدر بترجمة عربية آلية</a>`:'';
     const lists=ideas&&!item.library?`<section class="research-context"><strong>${ideas.reviewed?'◉ مقترحات خاصة بالمشروع':'◌ مقترحات تحتاج تدقيق المستودع'}</strong><p>${esc(ideas.summary)}</p><small>${esc(ideas.verified)}</small></section>
     ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}" data-reader-title="${heading}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
     $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${esc(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}">${favoriteExists(item.id)?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(item.description)}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(item.impact||'اقرأ المصدر الأصلي للتفاصيل الكاملة.')}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
-    $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const img=$('detailContent').querySelector('.detail-picture img');if(img){img.hidden=false;img.src=safeUrl(item.gallery[+b.dataset.gallery]);const caption=$('detailContent').querySelector('.picture-caption');if(caption)caption.textContent='صورة مرتبطة بالمصدر — لم تُراجع بصريًا';}}));
+    $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const choice=choices[+b.dataset.gallery],img=$('detailContent').querySelector('.detail-picture img');if(img&&choice){img.hidden=false;img.alt=choice.alt;img.src=choice.src;const figure=img.closest('figure');figure.classList.remove('has-avatar');const caption=figure.querySelector('figcaption');caption.textContent=choice.caption;if(choice.rights){const a=document.createElement('a');a.href=choice.rights;a.target='_blank';a.rel='noopener noreferrer';a.textContent=' حقوق الاستخدام';caption.append(a);}}}));
     $('shareItem').addEventListener('click',copyDetailLink);
     $('saveInside').addEventListener('click',event=>{
       const control=event.currentTarget,saved=toggleSaved(item.id);
@@ -466,12 +473,16 @@
   let detailRequest=0;
   async function requestDetail(id){
     const ticket=++detailRequest;
-    await mediaRequest;
-    if(ticket!==detailRequest)return true;
     const direct=state.items.find(item=>item.id===id);
     if(direct?.kind==='news'){
       const opened=openDetail(id);
       const editorial=$('news-editorial');
+      mediaRequest?.then(()=>{
+        if(ticket!==detailRequest||!opened||!verifiedMedia(direct).length)return;
+        const cover=$('detailContent').querySelector('.detail-picture');
+        if(cover)cover.outerHTML=getCover(direct,true);
+        else $('detailContent').querySelector('.detail-links')?.insertAdjacentHTML('afterend',getCover(direct,true));
+      });
       if(opened&&editorial&&!fullEditorial&&(indexRequest||editorialFor(direct))){
         editorial.textContent='جارٍ تحميل الشرح المخصص…';
         if(!editorialFor(direct))await indexRequest;
@@ -485,6 +496,7 @@
       if(!direct||!editorialFor(direct))await indexRequest;
       if(!direct||editorialFor(direct))await loadFullEditorial();
       await researchRequest;
+      await mediaRequest;
     }
     if(ticket!==detailRequest)return true;
     return openDetail(id);

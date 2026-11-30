@@ -105,6 +105,10 @@
                 "assetPath": {
                   "type": "string",
                   "pattern": "^assets/editorial-media/[0-9a-f]{64}\\.(png|jpg|gif|webp)$"
+                },
+                "rightsNote": {
+                  "type": "string",
+                  "minLength": 1
                 }
               },
               "required": [
@@ -126,7 +130,8 @@
                 "bytes",
                 "redirects",
                 "verifiedAt",
-                "assetPath"
+                "assetPath",
+                "rightsNote"
               ]
             }
           }

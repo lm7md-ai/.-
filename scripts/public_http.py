@@ -5,7 +5,7 @@ import socket
 import ssl
 import urllib.robotparser
 from dataclasses import dataclass
-from urllib.parse import urlsplit, urljoin
+from urllib.parse import urlsplit, urljoin, quote
 from urllib.error import HTTPError, URLError
 from functools import lru_cache
 
@@ -30,7 +30,7 @@ def public_addresses(host):
         ip=ipaddress.ip_address(raw)
         if not ip.is_global or ip.is_multicast or ip.is_reserved or ip.is_loopback or ip.is_link_local or getattr(ip,"ipv4_mapped",None):
             raise PolicyError("non-public DNS answer")
-    return addresses
+    return sorted(addresses,key=lambda raw:(ipaddress.ip_address(raw).version,raw))
 
 class PinnedHTTPS(http.client.HTTPSConnection):
     def __init__(self, host, ip, timeout):
@@ -57,12 +57,32 @@ def raw_fetch(url, *, hosts=None, limit=1500000, timeout=6, redirects=4, accept=
         if hosts is not None and p.hostname not in hosts: raise PolicyError("outside approved host")
         if check is not None: check(url)
         addresses=public_addresses(p.hostname)
-        conn=PinnedHTTPS(p.hostname,addresses[0],timeout)
+        conn=None
+        response=None
+        path=quote(p.path or "/",safe="/%:@!        conn=PinnedHTTPS(p.hostname,addresses[0],timeout)
         try:
             path=p.path or "/"
             if p.query: path+="?"+p.query
             conn.request("GET",path,headers={"User-Agent":AGENT,"Accept":accept,"Accept-Encoding":"identity","Connection":"close"})
-            response=conn.getresponse()
+            response=conn.getresponse()'()*+,;=-._~")
+        if p.query: path+="?"+quote(p.query,safe="%:/?@!        conn=PinnedHTTPS(p.hostname,addresses[0],timeout)
+        try:
+            path=p.path or "/"
+            if p.query: path+="?"+p.query
+            conn.request("GET",path,headers={"User-Agent":AGENT,"Accept":accept,"Accept-Encoding":"identity","Connection":"close"})
+            response=conn.getresponse()'()*+,;=-._~")
+        last=None
+        for ip in addresses[:3]:
+            candidate=PinnedHTTPS(p.hostname,ip,timeout)
+            try:
+                candidate.request("GET",path,headers={"User-Agent":AGENT,"Accept":accept,"Accept-Encoding":"identity","Connection":"close"})
+                response=candidate.getresponse()
+                conn=candidate
+                break
+            except (OSError,http.client.HTTPException) as exc:
+                last=exc;candidate.close()
+        if response is None: raise URLError(str(last))
+        try:
             if response.status in (301,302,303,307,308):
                 location=response.getheader("Location")
                 if not location: raise PolicyError("redirect without location")
