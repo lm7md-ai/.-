@@ -12,6 +12,7 @@
   <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-400-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-700-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/fonts.css">
+  <link rel="preload" as="font" href="./assets/fonts/noto-naskh-700-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/theme.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/motion.css">
@@ -28,13 +29,13 @@
       <div class="container masthead-inner">
         <a href="#home" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span>.</span><small>مرصد التقنية</small></a>
         <nav class="primary-nav" aria-label="أقسام نبض">
-          <button class="nav-link" data-nav="all" aria-current="page" type="button">الأخبار</button>
-          <button class="nav-link" data-nav="مفتوح المصدر" type="button">المشاريع</button>
-          <button class="nav-link" data-nav="library" type="button">المكتبة</button>
-          <button class="nav-link" data-nav="ideas" type="button">الأفكار</button>
-          <button class="nav-link" data-nav="religious" type="button">استخدامات دينية</button>
+          <a class="nav-link" href="./" data-nav="all" aria-current="page">الأخبار</a>
+          <a class="nav-link" href="?section=projects" data-nav="مفتوح المصدر">المشاريع</a>
           <a href="./opportunities/" class="nav-link opportunities-nav">الفرص السعودية</a>
-          <button class="nav-link" data-nav="saved" type="button">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></button>
+          <a class="nav-link" href="?section=library" data-nav="library">المكتبة</a>
+          <a class="nav-link" href="?section=ideas" data-nav="ideas">الأفكار</a>
+          <a class="nav-link" href="?section=religious" data-nav="religious">استخدامات دينية</a>
+          <a class="nav-link" href="?section=saved" data-nav="saved">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></a>
         </nav>
         <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" disabled>ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
       </div>
@@ -135,7 +136,7 @@
   <div class="overlay" id="overlay" hidden></div>
   <div class="detail-wrap" id="detailWrap" hidden>
     <section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1">
-      <div class="detail-top"><span class="detail-eyebrow">تفاصيل المحتوى</span><button class="detail-close" id="closeDetail" aria-label="إغلاق التفاصيل" type="button">✕</button></div>
+      <div class="detail-top"><span class="detail-eyebrow">قارئ نَبض</span><button class="detail-close" id="closeDetail" aria-label="إغلاق التفاصيل" type="button"><span class="close-mark" aria-hidden="true"></span></button></div>
       <div id="detailContent"></div>
     </section>
   </div>

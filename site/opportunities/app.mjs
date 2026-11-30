@@ -15,6 +15,7 @@ const storage = {
 const rememberedComparison=storage.get('comparison',[]);
 const comparison=new Set(Array.isArray(rememberedComparison)?rememberedComparison.filter(id=>typeof id==='string').slice(0,3):[]);
 const today = dayKey(Date.now());
+const deadlineDate=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',calendar:'gregory',month:'short',day:'numeric'});
 const state = {items:[], library:new Map(), feeds:null, error:false, loaded:false, filters:{}, sort:'newest',
   view:views.has(urlView)?urlView:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
   saved:new Set(storage.get('saved',[])), prefs:storage.get('prefs',{organizers:[],fields:[]}), detail:null};
@@ -242,7 +243,17 @@ function openComparison(){
 }
 let animatedView;
 function render(now=Date.now()) {
-  counter('open-count',state.loaded?number.format(state.items.filter(x=>openStatuses.has(stateOf(x,now))).length):'—');
+  const openings=state.items.filter(item=>openStatuses.has(stateOf(item,now)));
+  counter('open-count',state.loaded?number.format(openings.length):'—');
+  const next=openings.filter(item=>timestamp(item.registrationDeadline,true)>now)
+    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true))[0];
+  const nextRegistration=$('next-registration');
+  nextRegistration.hidden=!next;
+  if(next){
+    nextRegistration.href='#op='+encodeURIComponent(next.id);
+    nextRegistration.textContent='أقرب مهلة · '+deadlineDate.format(timestamp(next.registrationDeadline,true));
+    nextRegistration.setAttribute('aria-label',`${nextRegistration.textContent} · ${next.titleAr}`);
+  }
   counter('saved-count',number.format(state.saved.size));
   const discovery=!['stats','calendar','preparation'].includes(state.view);
   $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';$('preparation').hidden=state.view!=='preparation';
@@ -289,9 +300,9 @@ function detail(item,now=Date.now(),replaceUrl=true) {
   const description=item.verification==='organizer-structured'?'بيانات منشورة آليًا من الجهة المنظّمة':'بيانات راجعها التحرير من مصادر الجهة المنظّمة';
   const focused=document.activeElement?.dataset.save;
   $('details').innerHTML=`<div class="badges">${statusBadge(item,now)}<span class="badge">${esc(categories[item.category])}</span></div>
-    <h2 id="detail-title" dir="auto">${esc(item.titleAr)}</h2>${item.titleEn?`<p dir="ltr">${esc(item.titleEn)}</p>`:''}
+    <h2 id="detail-title" dir="auto">${esc(item.titleAr)}</h2>${item.titleEn?`<p class="translated-title"><bdi dir="ltr">${esc(item.titleEn)}</bdi></p>`:''}
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
-    <div class="actions">${register(item,now)}${external(item.officialUrl,'الإعلان الرسمي','primary')}
+    <div class="actions">${register(item,now)}${external(item.officialUrl,'الإعلان الرسمي','source-action')}
       <button type="button" data-save="${esc(item.id)}" aria-pressed="${state.saved.has(item.id)}">${state.saved.has(item.id)?'محفوظة':'حفظ الفرصة'}</button>
       <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button>
       ${item.startDate&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="start">موعد البرنامج · ICS</button>`:''}
@@ -299,16 +310,17 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     <div class="meta">${clocks(item,now)}</div>
     <div class="follow-actions">${[['organizers',item.organizer],...item.technicalFields.map(field=>['fields',field])].map(([key,value])=>
       `<button type="button" data-follow="${key}" data-value="${esc(value)}" aria-pressed="${state.prefs[key].includes(value)}">تابع ${esc(value)}</button>`).join('')}</div>
-    <section><h3>حول الفرصة ومواعيدها</h3><dl class="facts">${dateRows.map(([key,label])=>`<div><dt>${label}</dt><dd>${esc(readableDate(item[key]))}</dd></div>`).join('')}
+    <section data-reader-title="المواعيد"><h3>حول الفرصة ومواعيدها</h3><dl class="facts">${dateRows.map(([key,label])=>`<div><dt>${label}</dt><dd>${esc(readableDate(item[key]))}</dd></div>`).join('')}
     ${fields({...item,attendanceMode:modes[item.attendanceMode],experienceLevel:levels[item.experienceLevel],cost:[costs[item.cost?.type],amountText(item.cost)].filter(Boolean).join(' · '),prizes:amountText(item.prizes)},
       {city:'المدينة',region:'المنطقة',attendanceMode:'طريقة الحضور',experienceLevel:'مستوى الخبرة',cost:'التكلفة',prizes:'الجوائز'})}</dl>${item.notes?`<p class="notice">${esc(item.notes)}</p>`:''}</section>
-    <section><h3>المشاركة</h3><dl class="facts">${fields(item,{objectives:'الأهداف',eligibility:'الشروط',targetAudience:'الفئة المستهدفة',requirements:'المتطلبات',benefits:'الفوائد',skills:'المهارات',technicalFields:'المجالات'})}</dl></section>
-    ${analysis?`<section id="analysis-section" tabindex="-1"><h3>تحليل المشاركة ومقترحات الذكاء الاصطناعي</h3><p class="muted">المقترحات والتكاليف تقديرية. راجع الإعلان الرسمي للمسارات والشروط.</p>
+    <section data-reader-title="المشاركة"><h3>المشاركة</h3><dl class="facts">${fields(item,{objectives:'الأهداف',eligibility:'الشروط',targetAudience:'الفئة المستهدفة',requirements:'المتطلبات',benefits:'الفوائد',skills:'المهارات',technicalFields:'المجالات'})}</dl></section>
+    ${analysis?`<section id="analysis-section" tabindex="-1" data-reader-title="التحليل"><h3>تحليل المشاركة ومقترحات الذكاء الاصطناعي</h3><p class="muted">المقترحات والتكاليف تقديرية. راجع الإعلان الرسمي للمسارات والشروط.</p>
       <dl class="facts">${fields(analysis,analysisLabels)}</dl>${analysis.ideas.map(idea=>`<details><summary>${esc(idea.name)}</summary><dl class="facts">${fields(idea,ideaLabels)}</dl></details>`).join('')}</section>`:
       item.category==='hackathon'?'<section><h3>تحليل المشاركة</h3><p class="muted">التحليل غير متاح بعد. راجع المسارات في الإعلان الرسمي.</p></section>':''}
-    ${toolRows?`<section><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:''}
-    <section><h3>المصادر</h3><p class="muted">${description} · ${esc(readableDate(item.reviewedAt))}</p>
+    ${toolRows?`<section data-reader-title="الأدوات"><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:''}
+    <section data-reader-title="المصادر"><h3>المصادر</h3><p class="muted">${description} · ${esc(readableDate(item.reviewedAt))}</p>
     <ul>${item.sources.map(source=>`<li>${external(source.url,source.title)}</li>`).join('')}</ul></section>`;
+  window.NabdMotion?.outlineReader?.($('details'));
   if(isNew){dialog.showModal();dialog.scrollTop=0;dialog.querySelector('.dialog-head button').focus();}
   else if(focused)dialog.querySelector('[data-save]')?.focus({preventScroll:true});
   if(replaceUrl) history.replaceState(null,'','#op='+encodeURIComponent(item.id));
