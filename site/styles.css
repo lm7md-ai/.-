@@ -140,12 +140,27 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
    a hole: the frame is always present and always the same height. */
 .card-image { aspect-ratio: 2.2; overflow: hidden; background: var(--tint); flex: none; position: relative; }
 .card-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--nabd-motion-slow), opacity var(--nabd-motion); }
+/* Project logos are square/round avatars. Cover cropped their left and right
+   edges away, so a logo read as an accidental crop instead of a mark. They get
+   `contain` inside a framed backdrop with breathing room instead. */
+.card-image.is-logo { background: var(--nabd-surface-sunken); display: grid; place-items: center; }
+.card-image.is-logo img { object-fit: contain; inline-size: auto; block-size: auto; max-inline-size: 66%; max-block-size: 62%; border-radius: .5rem; }
+.card-image.is-logo::after {
+  content: ""; position: absolute; inset: .55rem; border: 1px solid var(--nabd-line);
+  border-radius: .7rem; pointer-events: none;
+}
+/* The Reader shows the same mark at a calm size, never stretched. */
+.detail-picture.is-logo { background: var(--nabd-surface-sunken); display: grid; place-items: center; }
+.detail-picture.is-logo img { object-fit: contain; max-inline-size: 42%; max-block-size: 8rem; inline-size: auto; block-size: auto; }
 /* Images are visible by default: the fade is an enhancement applied only when
    the runtime confirms a decoded image, so a blocked/failed request can never
    leave an invisible photo behind. */
 .card-image img { opacity: 1; }
 .card-image img[data-pending="true"] { opacity: 0; }
 .card-image img[data-loaded="true"] { opacity: 1; animation: nabd-media-in 320ms var(--ease-out-expo) both; }
+/* Once the photo has really decoded, the fallback behind it is retired. */
+.card-image.has-photo .media-fallback { display: none; }
+.card-image.has-photo { background-image: none; background-color: var(--nabd-surface-sunken); }
 @keyframes nabd-media-in { from { opacity: .35; transform: scale(1.02); } to { opacity: 1; transform: none; } }
 :root[data-motion="off"] .card-image img[data-loaded="true"] { animation: none; }
 .card-image:has(img[hidden]) { display: block; background: var(--tint); }

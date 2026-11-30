@@ -88,6 +88,12 @@ function openSearch() {
   animatedSearchType=undefined;
   query.focus();
   render();
+  /* The scopes row has no size until the dialog is in the top layer, so the
+     sliding indicator measured itself against a 0-width track and parked a few
+     pixels away from its chip. Re-measure once layout has settled. */
+  const settle = () => window.NabdMotion?.refreshNav?.(dialog);
+  requestAnimationFrame(() => requestAnimationFrame(settle));
+  document.fonts?.ready.then(settle).catch(() => {});
 }
 $('global-search')?.addEventListener('click',openSearch);
 $('close-search')?.addEventListener('click',()=>dialog.close());

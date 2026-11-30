@@ -130,9 +130,7 @@
       if (!active || !nav.offsetWidth) { marker.hidden = true; return; }
       const box = nav.getBoundingClientRect(), item = active.getBoundingClientRect();
       marker.hidden = false;
-      marker.style.setProperty('--nav-x', `${item.left - box.left + nav.scrollLeft + 6}px`);
-      marker.style.setProperty('--nav-y', `${item.bottom - box.top - 5}px`);
-      marker.style.setProperty('--nav-width', `${Math.max(10, item.width - 12)}px`);
+      paintMarker(marker, markerGeometry(nav, item, box, nav.scrollLeft));
     };
     panel.dataset.readerOutline = 'ready';
     place();
@@ -276,6 +274,41 @@
   }
 
   const navMarkers = new WeakMap();
+
+  /* How a track wants its indicator drawn.
+     - `pill`  : the tabs are rounded chips, so the bar is inset inside the chip.
+     - `bar`   : flat tabs, so the bar is an underline just above the bottom edge.
+     A rounded chip with the bar at its outer bottom edge is exactly what read
+     as a stray floating line in Ctrl K and the Reader outline. */
+  function markerGeometry(track, item, parent, scrollLeft) {
+    const style = getComputedStyle(track);
+    /* Two idiomatic indicators, each native to the shape of its track:
+       `pill` tracks get a filled rounded highlight that slides *behind* the
+       active chip; flat tab rows get a thin bar under the active tab.
+       A 3px bar inside a 44px pill could never stay off the rounded corners —
+       that corner overshoot is what read as a stray line. */
+    const pill = parseFloat(style.getPropertyValue('--marker-inset')) > 0;
+    const x = item.left - parent.left + scrollLeft;
+    if (pill) {
+      return { mode: 'pill', width: item.width, height: item.height, x, y: item.top - parent.top, radius: item.height / 2 };
+    }
+    const width = Math.max(10, item.width * .55);
+    return {
+      mode: 'bar', width,
+      x: x + (item.width - width) / 2,
+      y: item.bottom - parent.top - 4, radius: 3
+    };
+  }
+
+  function paintMarker(marker, geo) {
+    marker.dataset.markerMode = geo.mode;
+    marker.style.setProperty('--nav-width', `${geo.width}px`);
+    marker.style.setProperty('--nav-height', `${geo.height || 3}px`);
+    marker.style.setProperty('--nav-x', `${geo.x}px`);
+    marker.style.setProperty('--nav-y', `${geo.y}px`);
+    marker.style.setProperty('--nav-radius', `${geo.radius}px`);
+  }
+
   function setupNavMotion(scope) {
     for (const nav of (scope || document).querySelectorAll('.primary-nav, .topics, .views, .search-scopes, .reader-outline, .seg')) {
       if (navMarkers.has(nav)) { navMarkers.get(nav)(); continue; }
@@ -303,9 +336,16 @@
              shows when the active item is really inside the visible track. */
           if (item.left < parent.left - 1 || item.left + item.width > parent.right + 1) { marker.hidden = true; return; }
           marker.hidden = false;
-          marker.style.setProperty('--nav-width', `${Math.max(10, item.width - 12)}px`);
-          marker.style.setProperty('--nav-x', `${item.left - parent.left + nav.scrollLeft + 6}px`);
-          marker.style.setProperty('--nav-y', `${item.bottom - parent.top - 5}px`);
+          const geo = markerGeometry(nav, item, parent, nav.scrollLeft);
+          paintMarker(marker, geo);
+          /* A track that was measured while its surface was still 0-width
+             (a dialog that had not entered the top layer yet) is corrected on
+             the first frame where it really has a box, instead of parking a few
+             pixels off its chip for the rest of the session. */
+          if (!nav.dataset.markerSettled && nav.offsetWidth > 0) {
+            nav.dataset.markerSettled = '';
+            requestAnimationFrame(() => { navMarkers.get(nav)?.(); });
+          }
         });
       };
       navMarkers.set(nav, update);

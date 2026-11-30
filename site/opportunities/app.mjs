@@ -40,7 +40,9 @@ function announce(message,type){
 function counter(id,value){
   const node=$(id);
   if(!node)return;
-  if(window.NabdMotion?.countUp)window.NabdMotion.countUp(node,value);
+  /* #saved-count disappears at zero instead of printing a lone ٠, and the
+     shared runtime owns both the hide and the roll-up animation. */
+  if(window.NabdMotion?.setCounter)window.NabdMotion.setCounter(node,value);
   else node.textContent=value;
 }
 const distinct = values => [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));

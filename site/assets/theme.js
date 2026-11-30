@@ -66,30 +66,63 @@
     }
   }
 
+  /* Arabic-Indic digits are digits too. The earlier regex only matched ASCII,
+     so the value itself was read as the "suffix" and every frame wrote the
+     running total in front of it — ٨ became ٠٨ and ٠ became ٠٠. */
+  const ARABIC_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  const toLatin = text => String(text).replace(/[\u0660-\u0669]/g, d => String(ARABIC_DIGITS.indexOf(d)));
+  const toArabic = text => String(text).replace(/[0-9]/g, d => ARABIC_DIGITS[+d]);
+  const NUMERIC = /^-?[\d.]+$/;
+
   function countUp(element, value) {
     if (!element) return;
-    const target = Number(String(value).replace(/[^\d.-]/g, ''));
+    const raw = String(value);
+    const latin = toLatin(raw);
+    /* Only clean, fully numeric values are worth animating. Anything else
+       (an em dash placeholder, a value with units) is written once and left
+       alone — rewriting it mid-flight is what produced the corrupt twos. */
+    const target = NUMERIC.test(latin) ? Number(latin) : NaN;
     const previous = element.dataset.countValue;
-    element.textContent = value;
-    if (!Number.isFinite(target) || !allowed() || previous === String(value)) { element.dataset.countValue = String(value); return; }
-    element.dataset.countValue = String(value);
-    const decimals = (String(value).split('.')[1] || '').length;
-    const suffix = String(value).replace(/^[\d.,\s-]+/, '');
+    if (previous === raw) return;
+    element.dataset.countValue = raw;
+    const restore = () => { element.textContent = raw; };
+    if (!Number.isFinite(target) || !allowed()) { restore(); return; }
+    if (previous === undefined) { restore(); return; }
+    const decimals = (latin.split('.')[1] || '').length;
     const formatter = new Intl.NumberFormat('ar-SA', { maximumFractionDigits: decimals, minimumFractionDigits: decimals });
+    const render = n => toArabic(formatter.format(n));
     const started = performance.now();
     const tick = now => {
-      const progress = Math.min(1, (now - started) / 620);
+      const progress = Math.min(1, (now - started) / 560);
       const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = (progress < 1 ? formatter.format(target * eased) : formatter.format(target)) + suffix;
+      /* The final frame writes the authoritative string, never a re-format of
+         the target, so a zero-pad or a rounding drift can never survive. */
+      element.textContent = progress < 1 ? render(target * eased) : raw;
       if (progress < 1 && element.isConnected) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  }
+
+  /* A counter that is meaningless at zero is hidden, not printed as «٠». */
+  function setCounter(element, value) {
+    if (!element) return;
+    const shown = String(value ?? '').trim();
+    const zero = /^[٠0]$/.test(shown);
+    if (zero) {
+      element.hidden = true;
+      element.textContent = '';
+      element.dataset.countValue = '';
+      return;
+    }
+    element.hidden = false;
+    countUp(element, shown);
   }
 
   window.NabdMotion = {
     animate,
     reveal,
     countUp,
+    setCounter,
     notice(message, type = 'info', timeout = 3400) {
       const announcement = document.getElementById('announcement');
       if (announcement) announcement.textContent = message;

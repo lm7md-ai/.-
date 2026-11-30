@@ -106,19 +106,63 @@
   bottom: auto;
   inline-size: var(--nav-width, 0);
   block-size: 3px;
-  /* `translate` offsets the indicator outside its measured box, and the nav is
-     `overflow: clip` at small sizes, so it can never be counted as clipped
-     content or widen the page while it is being positioned. */
   border-radius: 3px;
   background: linear-gradient(to left, var(--nabd-jade), var(--nabd-sand));
-  /* translate() is physical in both directions, which is exactly what we want:
-     the offsets are measured from the same physical box the tabs live in, so
-     RTL and a wrapped two-row nav both place the indicator correctly. */
-  transform: translate(var(--nav-x, 0px), var(--nav-y, 0px));
+  /* Physical offsets, set directly. `inset-inline-start` is logical: inside an
+     RTL track the browser resolves it from the *end* edge (635px against a
+     667px track), so a translate() anchored to it started far from the chip
+     and the bar painted outside the pill. `left`/`top` are unambiguous. */
+  left: var(--nav-x, 0px);
+  top: var(--nav-y, 0px);
+  right: auto;
+  bottom: auto;
   pointer-events: none;
   z-index: 2;
-  transition: transform 380ms var(--ease-out-expo), inline-size 380ms var(--ease-out-expo), opacity 200ms linear;
+  transition: left 380ms var(--ease-out-expo), top 380ms var(--ease-out-expo),
+              inline-size 380ms var(--ease-out-expo), opacity 200ms linear;
 }
+/* Rounded chip tracks tell the geometry helper to inset the indicator so it
+   lands inside the chip rather than under its bottom edge. */
+:where(.topics, .search-scopes) { --marker-inset: 1; padding-block: 4px; box-sizing: border-box; }
+:where(.views, .seg, .reader-outline) { --marker-inset: 1; }
+
+/* The track owns every measurement, so the indicator is taken out of flex
+   layout completely. As a flex child it inherited `align-self: stretch`, and
+   Chromium then resolved the `auto` insets from the track box instead of
+   leaving them zero — `bottom` computed to the full track height (49px), which
+   drew a 3px bar as a line hanging below the pill. Direct-child selectors keep
+   this from touching the Reader's own marker. */
+:where(.primary-nav, .topics, .search-scopes, .views, .seg, .reader-outline) > .nav-motion-marker {
+  position: absolute;
+  left: var(--nav-x, 0px);
+  top: var(--nav-y, 0px);
+  inline-size: var(--nav-width, 0px);
+  block-size: var(--nav-height, 3px);
+  border-radius: var(--nav-radius, 3px);
+  pointer-events: none;
+  flex: none;
+  margin: 0;
+  z-index: 0;
+  transition: left 380ms var(--ease-out-expo), top 380ms var(--ease-out-expo),
+              inline-size 380ms var(--ease-out-expo), block-size 380ms var(--ease-out-expo),
+              border-radius 380ms var(--ease-out-expo), opacity 200ms linear;
+}
+/* A chip track's indicator is a rounded highlight that sits *behind* the
+   active chip, so the chip's own fill reads as selected on top of it. */
+:where(.topics, .search-scopes, .views, .seg, .reader-outline) > .nav-motion-marker[data-marker-mode="pill"] {
+  z-index: 0;
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--nabd-accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--nabd-accent) 34%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 40%, transparent);
+}
+:where(.primary-nav) > .nav-motion-marker {
+  z-index: 2;
+  background: linear-gradient(to left, var(--nabd-jade), var(--nabd-sand));
+}
+/* Chips must sit above the highlight they float on. */
+:where(.topics, .search-scopes, .views, .seg, .reader-outline) > button,
+:where(.topics, .search-scopes, .views, .seg, .reader-outline) > a { position: relative; z-index: 1; }
 :root[data-motion="off"] .nav-motion-marker { transition: none; }
 :root:not([data-motion="off"]) :where(.primary-nav, .topics, .views, .search-scopes, .reader-outline) :is([aria-current="page"], [aria-pressed="true"])::after { display: none; }
 

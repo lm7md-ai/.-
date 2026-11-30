@@ -48,8 +48,12 @@
   --nabd-radius: 1rem;
 
   /* typography */
-  --nabd-font: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  --nabd-display: "Noto Naskh Arabic", var(--nabd-font);
+  /* Arabic-capable system faces come before the generic family so a slow or
+     blocked webfont never falls back to a Latin-only system font, which renders
+     Arabic as tofu boxes for the length of the swap window. */
+  --nabd-font: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", "Tahoma",
+               "Geeza Pro", "Dubai", system-ui, -apple-system, sans-serif;
+  --nabd-display: "Noto Naskh Arabic", "Traditional Arabic", "Amiri", var(--nabd-font);
 
   /* motion: transform/opacity only, editorial spring feel */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);

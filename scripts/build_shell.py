@@ -32,13 +32,28 @@ def load_shell():
 # The saved counter is a shell-level affordance. Pages that already own a
 # #saved-count (the opportunities directory keeps one on its own tab row) pass
 # include_counter=False so the document never carries a duplicate id.
-COUNTER = '<span class="motion-counter" id="saved-count" aria-hidden="true">٠</span>'
+COUNTER = '<span class="motion-counter" id="saved-count" aria-hidden="true"></span>'
 
 
-def nav_links(shell, active, include_counter=True):
+def resolve(href, prefix):
+    """Make a shell link work from any depth in the site.
+
+    shell.json stores site-root-relative hrefs (``./`` and ``?section=library``)
+    because that is how they read from the home page. A page one level down
+    needs ``../`` in front, or the browser resolves the link against
+    ``/opportunities/`` and the reader is trapped in the directory.
+    """
+    if href.startswith("?") or href.startswith("#"):
+        return prefix + href
+    if href.startswith("./"):
+        return prefix + href[2:]
+    return href
+
+
+def nav_links(shell, active, prefix, include_counter=True):
     parts = []
     for entry in shell["nav"]:
-        attrs = [f'href="{entry["href"]}"', 'class="nav-link"']
+        attrs = [f'href="{resolve(entry["href"], prefix)}"', 'class="nav-link"']
         if entry.get("nav"):
             attrs.append(f'data-nav="{entry["nav"]}"')
         if entry["label"] == active:
@@ -51,7 +66,7 @@ def nav_links(shell, active, include_counter=True):
 
 
 def header(shell, prefix, active, include_search=True, include_counter=True):
-    nav = "\n            ".join(nav_links(shell, active, include_counter))
+    nav = "\n            ".join(nav_links(shell, active, prefix, include_counter))
     search = ('<button id="global-search" type="button" class="nav-link search-trigger" '
               'aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button>') if include_search else ""
     tools = [search,
