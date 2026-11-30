@@ -385,3 +385,47 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
 :root[data-motion="off"] .nabdh-check-chip,
 :root[data-motion="off"] .nabdh-check-chip::after,
 :root[data-motion="off"] .nabdh-select::after { transition-duration: 1ms; animation: none; }
+
+/* ---------- 5. Floating RTL toast ---------------------------------------- */
+/* Slides in from the reading-left corner, carries its own auto-dismiss progress
+   bar along its bottom edge, and never blocks the page. */
+.motion-notice {
+  position: fixed;
+  inset-block-end: 1.15rem;
+  inset-inline-start: 1.15rem;
+  z-index: 60;
+  display: flex; align-items: center; gap: .55rem;
+  max-inline-size: min(26rem, calc(100vw - 2.3rem));
+  padding: .7rem 1rem .85rem;
+  border-radius: 12px;
+  border: 1px solid var(--nabd-line-strong);
+  background: var(--nabd-surface);
+  color: var(--nabd-ink);
+  box-shadow: 0 14px 40px -20px color-mix(in oklab, #00231a 65%, transparent);
+  font-size: .9rem; line-height: 1.5;
+  overflow: hidden;
+}
+.motion-notice[data-tone="success"] { border-color: color-mix(in oklab, var(--nabd-accent) 46%, var(--nabd-line)); }
+.motion-notice .motion-notice-icon {
+  inline-size: 1.05rem; block-size: 1.05rem; flex: none;
+  background: var(--nabd-accent);
+}
+.motion-notice[data-tone="success"] .motion-notice-icon { color: var(--nabd-accent); background: var(--nabd-accent); }
+/* the auto-dismiss bar: a filled strip that drains across the timeout */
+.motion-notice::after {
+  content: ""; position: absolute; inset-block-end: 0; inset-inline: 0;
+  block-size: 3px; background: var(--nabd-accent);
+  transform-origin: right center; transform: scaleX(1);
+}
+@keyframes nabd-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nabd-count-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-notice { animation: none !important; }
+  .motion-notice::after { animation: none !important; transform: scaleX(1); }
+}

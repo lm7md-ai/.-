@@ -22,8 +22,13 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     const control = document.getElementById('theme');
     if (control) {
-      control.textContent = dark ? 'المظهر الفاتح' : 'المظهر الداكن';
-      control.setAttribute('aria-label', 'التبديل إلى ' + control.textContent);
+      /* Only the label span is rewritten: the button also carries the Sun/Moon
+         glyph, and setting textContent on the button would delete it. */
+      const label = dark ? 'المظهر الفاتح' : 'المظهر الداكن';
+      const slot = control.querySelector('.theme-label');
+      if (slot) slot.textContent = label;
+      else control.textContent = label;
+      control.setAttribute('aria-label', 'التبديل إلى ' + label);
     }
   }
   function current() { return selected === 'dark' ? 'dark' : 'light'; }
@@ -131,10 +136,11 @@
       notice.className = 'motion-notice';
       notice.dataset.tone = type;
       notice.setAttribute('role', 'presentation');
+      /* A drawn mark, not a ✓/◆ glyph: the icons come from the shared local set
+         so the toast matches the rest of the interface in both themes. */
       const icon = document.createElement('span');
-      icon.className = 'motion-notice-icon';
+      icon.className = `motion-notice-icon nabd-icon nabd-icon--${type === 'success' ? 'check' : 'dot'}`;
       icon.setAttribute('aria-hidden', 'true');
-      icon.textContent = type === 'success' ? '✓' : '◆';
       const text = document.createElement('span');
       text.textContent = message;
       notice.append(icon, text);

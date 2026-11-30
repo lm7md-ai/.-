@@ -70,7 +70,9 @@ def header(shell, prefix, active, include_search=True, include_counter=True):
     search = ('<button id="global-search" type="button" class="nav-link search-trigger" '
               'aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button>') if include_search else ""
     tools = [search,
-             '<button id="theme" type="button" class="nav-link">المظهر الداكن</button>',
+             '<button id="theme" type="button" class="nav-link">'
+             '<span class="theme-glyph" aria-hidden="true"></span>'
+             '<span class="theme-label">المظهر الداكن</span></button>',
              '<button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button>']
     return f"""<header class="masthead">
       <div class="container masthead-inner">

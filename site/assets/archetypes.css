@@ -391,3 +391,39 @@
   .detail-panel, .detail-panel .detail-top, .reader-rail a { transition-duration: 1ms; }
 }
 :root[data-motion="off"] .detail-panel { transition-duration: 1ms; }
+
+/* ---------- Theme switch: circular radial reveal ------------------------- */
+/* The reveal expands from the button itself. --theme-origin-x/y are written by
+   theme.js before the transition starts, and the radius reaches the furthest
+   corner so the new theme always covers the viewport. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  clip-path: circle(0 at var(--theme-origin-x, 90%) var(--theme-origin-y, 3rem));
+  animation: nabdh-theme-reveal 460ms var(--ease-out-expo) forwards;
+}
+@keyframes nabdh-theme-reveal {
+  to { clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-origin-x, 90%) var(--theme-origin-y, 3rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; clip-path: none; }
+}
+
+/* Sun / Moon: one mask crossfades into the other while the mark turns a quarter,
+   so the control reflects the theme without a glyph or a text swap. */
+#theme .theme-glyph {
+  display: inline-block; inline-size: 1rem; block-size: 1rem;
+  vertical-align: -.16em; margin-inline-end: .34rem; background: currentColor;
+  -webkit-mask: url("./icons/sun.svg") center / contain no-repeat;
+  mask: url("./icons/sun.svg") center / contain no-repeat;
+  transition: transform 420ms cubic-bezier(.34,1.4,.64,1);
+}
+:root[data-theme="dark"] #theme .theme-glyph {
+  -webkit-mask-image: url("./icons/moon.svg");
+  mask-image: url("./icons/moon.svg");
+  transform: rotate(-180deg);
+}
+#theme:active .theme-glyph { transform: scale(.86); }
+@media (prefers-reduced-motion: reduce) { #theme .theme-glyph { transition-duration: 1ms; } }
