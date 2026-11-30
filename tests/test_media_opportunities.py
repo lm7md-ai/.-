@@ -17,7 +17,7 @@ class MediaOpportunityTests(unittest.TestCase):
         self.assertTrue(m.candidate_url("https://example.com/workbench.jpg"))
         with self.assertRaises(ValueError):
             m.verify_image("https://example.com/workbench.jpg",lambda *a,**k:net.Response(a[0],"image/jpeg",b"<html>error</html>",[]))
-        body=b"\xff\xd8\xff"+b"a"*40+b"\xff\xd9"
+        body=bytes.fromhex("ffd8ffc0000b080001000101011100ffd9")
         self.assertEqual(m.verify_image("https://example.com/workbench.jpg",lambda *a,**k:net.Response(a[0],"image/jpeg",body,[]))["bytes"],len(body))
     def test_queue_preserves_history(self):
         q={"version":1,"items":{},"history":[]};media={"items":{}}
@@ -45,3 +45,14 @@ class MediaOpportunityTests(unittest.TestCase):
         previous += [{"date":f"2025-01-{i:02d}","active":1,"total":1} for i in range(1,29)]
         previous += [{"date":f"2025-02-{i:02d}","active":1,"total":1} for i in range(1,10)]
         self.assertEqual(len(o.capture_history(previous,[],"2026-11-30T03:00:00Z")),len(previous)+1)
+
+    def test_approval_requires_visual_rights_and_source(self):
+        with self.assertRaises(ValueError):m.validate_approval({"url":"https://example.com/pic.jpg"})
+    def test_redirect_to_private_or_unapproved_host(self):
+        class Response:
+            status=302;reason="Found"
+            def getheader(self,key,default=None):return "https://private.example/a" if key=="Location" else default
+        with patch.object(net,"public_addresses",return_value=["8.8.8.8"]),patch.object(net,"PinnedHTTPS") as conn:
+            conn.return_value.getresponse.return_value=Response()
+            with self.assertRaises(net.PolicyError):net.raw_fetch("https://example.com/a",hosts={"example.com"})
+        self.assertEqual(conn.call_count,1)

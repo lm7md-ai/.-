@@ -23,6 +23,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/"site/data/media.json"
 QUEUE=ROOT/"editorial/queues/media-repair-v1.json"
 APPROVALS=ROOT/"editorial/media"
+ASSETS=ROOT/"site/assets/editorial-media"
 KINDS={"project-screenshot","official-news-image"}
 MIME={"image/png","image/jpeg","image/gif","image/webp"}
 BLOCKED=re.compile(r"(?:avatar|gravatar|badge|shield|logo|favicon|pixel|tracking|beacon|icon)(?:[./_-]|$)",re.I)
@@ -80,17 +81,34 @@ def image_signature(mime,body):
     if mime=="image/png" and body.startswith(b"\x89PNG\r\n\x1a\n") and len(body)>=33 and body[12:16]==b"IHDR":
         w,h=struct.unpack(">II",body[16:24])
         return 0<w<=12000 and 0<h<=12000 and w*h<=40000000
-    if mime=="image/jpeg":return len(body)>32 and body.startswith(b"\xff\xd8\xff") and body.endswith(b"\xff\xd9")
+    if mime=="image/jpeg":
+        if not body.startswith(b"\xff\xd8") or not body.endswith(b"\xff\xd9"):return False
+        i=2
+        while i+4<len(body):
+            if body[i]!=255:return False
+            while i<len(body) and body[i]==255:i+=1
+            if i>=len(body):return False
+            marker=body[i];i+=1
+            if marker in (0xd8,0xd9,0xda):return False
+            if i+2>len(body):return False
+            length=int.from_bytes(body[i:i+2],"big")
+            if length<2 or i+length>len(body):return False
+            if marker in (0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf) and length>=8:
+                h,w=struct.unpack(">HH",body[i+3:i+7])
+                return 0<w<=12000 and 0<h<=12000 and w*h<=40000000
+            i+=length
+        return False
     if mime=="image/gif" and body[:6] in (b"GIF87a",b"GIF89a") and len(body)>13:
         w,h=struct.unpack("<HH",body[6:10]);return 0<w<=12000 and 0<h<=12000 and w*h<=40000000
     if mime=="image/webp":return len(body)>20 and body[:4]==b"RIFF" and body[8:12]==b"WEBP" and int.from_bytes(body[4:8],"little")+8==len(body)
     return False
-def verify_image(url,fetch=public_http.fetch):
+def verify_image(url,fetch=public_http.fetch,with_body=False):
     if not candidate_url(url):raise ValueError("unsupported or non-content image")
     r=fetch(url,limit=8000000,accept="image/png,image/jpeg,image/gif,image/webp")
     if not candidate_url(r.url) or r.mime not in MIME or not image_signature(r.mime,r.body):
         raise ValueError("image MIME/signature or final URL rejected")
-    return {"finalUrl":r.url,"mime":r.mime,"sha256":hashlib.sha256(r.body).hexdigest(),"bytes":len(r.body),"redirects":r.redirects,"verifiedAt":stamp()}
+    evidence={"finalUrl":r.url,"mime":r.mime,"sha256":hashlib.sha256(r.body).hexdigest(),"bytes":len(r.body),"redirects":r.redirects,"verifiedAt":stamp()}
+    return (evidence,r.body) if with_body else evidence
 
 def validate_approval(row):
     for k in ("id","itemUrl","url","sourceUrl","kind","attribution","rightsUrl","rightsBasis","reviewedAt","reviewer","altAr","sha256"):
@@ -123,7 +141,7 @@ def plan(feed,queue,media):
     for ident,row in rows.items():row["active"]=ident in active
     return queue
 
-def run(mode,limit=6):
+def run(mode,limit=6,selected=()):
     feed=load(ROOT/"site/data/feed.json",{})
     queue=load(QUEUE,{"version":1,"items":{},"history":[]})
     media=load(OUTPUT,{"version":1,"items":{}})
@@ -139,17 +157,31 @@ def run(mode,limit=6):
             item=active.get(row["id"])
             if not item or item["url"]!=row["itemUrl"] or (item["kind"]=="project")!=(row["kind"]=="project-screenshot"):continue
             try:
-                evidence=verify_image(row["url"])
+                # Re-fetch provenance and reuse evidence from the exact reviewed URLs.
+                candidates=discover(item)
+                if not any(c["url"]==row["url"] and c["sourceUrl"]==row["sourceUrl"] and c["kind"]==row["kind"] for c in candidates):
+                    raise ValueError("image not present in current official source discovery")
+                rights=public_http.fetch(row["rightsUrl"],limit=500000,accept="text/html,text/plain,application/json")
+                if rights.mime not in ("text/html","text/plain","application/json","application/xhtml+xml"):raise ValueError("rights source inaccessible or unexpected MIME")
+                evidence,body=verify_image(row["url"],with_body=True)
                 if evidence["sha256"]!=row["sha256"]:raise ValueError("image differs from visually reviewed bytes")
                 previous=media["items"].get(row["id"])
                 if previous and previous["itemUrl"]!=row["itemUrl"]:raise ValueError("historical media identity conflict")
                 records=list(previous["images"]) if previous else []
-                entry={**row,**evidence}
+                # Serve immutable verified bytes, not a mutable remote URL.
+                extension={"image/png":"png","image/jpeg":"jpg","image/gif":"gif","image/webp":"webp"}[evidence["mime"]]
+                name=evidence["sha256"]+"."+extension
+                ASSETS.mkdir(parents=True,exist_ok=True)
+                asset=ASSETS/name
+                if asset.exists() and asset.read_bytes()!=body:raise ValueError("local content-addressed image mismatch")
+                if not asset.exists():
+                    tmp=asset.with_suffix(".tmp");tmp.write_bytes(body);tmp.replace(asset)
+                entry={**row,**evidence,"assetPath":"assets/editorial-media/"+name}
                 if not any(x["sha256"]==entry["sha256"] for x in records):records.append(entry)
                 media["items"][row["id"]]={"itemUrl":row["itemUrl"],"images":records}
             except (ValueError,URLError,TimeoutError,OSError) as exc:
                 queue["items"][row["id"]]["lastError"]=str(exc)[:220]
-        todo=sorted((r for r in queue["items"].values() if r["active"] and r["status"]!="verified"),key=lambda x:(x.get("lastAttempt",""),x["id"]))[:max(0,min(limit,20))]
+        todo=sorted((r for r in queue["items"].values() if r["active"] and r["status"]!="verified" and (not selected or r["id"] in selected)),key=lambda x:(x.get("lastAttempt",""),x["id"]))[:max(0,min(limit,20))]
         for row in todo:
             row["attempts"]+=1;row["lastAttempt"]=stamp()
             try:
@@ -170,6 +202,9 @@ def run(mode,limit=6):
     schema_contract.contract("media-repair",queue)
     save(OUTPUT,media);save(QUEUE,queue)
     print(f"Media repair queue: {len(queue['items'])} identities; {len(media['items'])} approved media records")
+    if mode=="refresh":
+        for row in todo:
+            print(json.dumps({"id":row["id"],"status":row["status"],"candidates":row["candidates"],"lastError":row.get("lastError")},ensure_ascii=False))
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","refresh"]);p.add_argument("--limit",type=int,default=6)
-    a=p.parse_args();run(a.mode,a.limit)
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","refresh"]);p.add_argument("--limit",type=int,default=6);p.add_argument("--id",action="append",default=[])
+    a=p.parse_args();run(a.mode,a.limit,a.id)

@@ -103,7 +103,9 @@ jobs:
             python scripts/opportunities.py build
             python scripts/editorial.py index
             python scripts/editorial.py coverage-queue editorial/queues/unenriched-v1.json
-            if [ "$REFRESH_NEWS" = true ] || [ "$REFRESH_OPPORTUNITIES" = true ]; then
+            if [ ! -f editorial/queues/media-repair-v1.json ]; then
+              python scripts/media_pipeline.py refresh --limit 2 --id 0ab6c1bbc0598b62ac --id 6e18aa23e1f0d14413
+            elif [ "$REFRESH_NEWS" = true ] || [ "$REFRESH_OPPORTUNITIES" = true ]; then
               python scripts/media_pipeline.py refresh --limit 6
             else
               python scripts/media_pipeline.py plan
@@ -112,7 +114,7 @@ jobs:
             flag=ok
             if [ "$source_failed" = true ]; then flag=source_failed; fi
             python scripts/publication_outcome.py "$outcome" compare "$flag"
-            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive editorial/queues/unenriched-v1.json editorial/queues/media-repair-v1.json site/data/media.json
+            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive editorial/queues/unenriched-v1.json editorial/queues/media-repair-v1.json site/data/media.json site/assets/editorial-media
             if ! git diff --cached --quiet; then
               git commit -m 'data: import news and refresh Nabdh snapshots'
             fi

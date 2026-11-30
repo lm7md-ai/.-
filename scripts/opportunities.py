@@ -188,7 +188,7 @@ def fetch(url, hosts):
                 raise ValueError("unexpected source MIME")
             return response.body.decode("utf8",errors="replace")
         except (URLError,TimeoutError) as exc:
-            if attempt or isinstance(exc,HTTPError) and exc.code not in {429,500,502,503,504}:
+            if attempt or isinstance(exc,HTTPError) and exc.code not in {500,502,503,504}:
                 raise
             time.sleep(1)
 

@@ -199,11 +199,11 @@
   function favoriteExists(id){return proposalKeys(id).some(key=>state.saved.has(key))}
   function verifiedMedia(item){
     const row=state.media?.items?.[item.id];
-    return row?.itemUrl===item.url?(row.images||[]).filter(x=>safeUrl(x.finalUrl)&&x.visualReview===true):[];
+    return row?.itemUrl===item.url?(row.images||[]).filter(x=>typeof x.assetPath==="string"&&/^assets\/editorial-media\/[a-f0-9]{64}\.(png|jpg|gif|webp)$/.test(x.assetPath)&&x.visualReview===true):[];
   }
   function getCover(item, full=false){
     const approved=verifiedMedia(item)[0];
-    const original=safeUrl(approved?.finalUrl||item.image);
+    const original=approved?'./'+approved.assetPath:safeUrl(item.image);
     const avatar=full&&item.kind==='project'?safeUrl(item.avatar):'';
     const url=original||avatar;
     if(!url)return '';
@@ -246,7 +246,7 @@
     const items=viewItems().filter(x=>{
       const parent=x.kind==='idea'?projectById(x.parentId):null;
       if(state.source!=='all'&&x.source!==state.source)return false;
-      if(state.imagesOnly&&!safeUrl(verifiedMedia(x)[0]?.finalUrl||x.image))return false;
+      if(state.imagesOnly&&!verifiedMedia(x).length&&!safeUrl(x.image))return false;
       if(today&&(dayKey(x.publishedAt)!==today||detectSlot(x.publishedAt)!==state.period))return false;
       if(cutoff&&!(Date.parse(x.publishedAt)>=cutoff))return false;
       if(state.region!=='all'&&(x.region||parent?.region)!==state.region)return false;

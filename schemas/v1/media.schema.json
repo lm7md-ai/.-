@@ -101,6 +101,10 @@
                 "verifiedAt": {
                   "type": "string",
                   "minLength": 1
+                },
+                "assetPath": {
+                  "type": "string",
+                  "pattern": "^assets/editorial-media/[0-9a-f]{64}\\.(png|jpg|gif|webp)$"
                 }
               },
               "required": [
@@ -121,7 +125,8 @@
                 "mime",
                 "bytes",
                 "redirects",
-                "verifiedAt"
+                "verifiedAt",
+                "assetPath"
               ]
             }
           }

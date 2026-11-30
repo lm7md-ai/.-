@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline structural audit. Live source evidence is a separate mandatory gate."""
 import argparse
+import hashlib
 import datetime as dt
 import json
 from pathlib import Path
@@ -141,6 +142,9 @@ def audit(root=ROOT):
         for image in record["images"]:
             media_pipeline.validate_approval(image)
             require(image["id"]==ident and image["itemUrl"]==record["itemUrl"],"media identity mismatch")
+            asset=root/"site"/image["assetPath"]
+            require(asset.is_file() and asset.stat().st_size==image["bytes"] and hashlib.sha256(asset.read_bytes()).hexdigest()==image["sha256"],"missing or altered approved media asset")
+            require(media_pipeline.image_signature(image["mime"],asset.read_bytes()),"invalid approved image signature")
     # Recursively verify syntactic URLs in named link fields; repeated references are allowed.
     def scan(value, path):
         if isinstance(value, list):

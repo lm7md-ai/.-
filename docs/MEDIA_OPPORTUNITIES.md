@@ -9,3 +9,5 @@ All 20 catalog entries unchanged. Scheduled run 46327087001 logged SDAIA and Mon
 
 ## Gates
 Existing Tier 1, Tier 2, scoreboard, prompt, paired inbox, schema and opportunity validation remain required. New ninth dataset media.json is explicitly schema-validated; media queue is not published. No paid keys, cron changes, archived deletion or unrelated UI redesign. Browser and fixture regressions test new behavior. Live access/reuse verification may remain blocked; report separately.
+
+Approved media are stored in content-addressed local assets and verified against the published index by Tier 1. This prevents an approved remote URL changing bytes after review. The read-only PR CI source probe reports every organizer's actual state and targeted project discovery results; it never pushes generated data. The production bootstrap checks the two target project READMEs on the first queue creation. No automated retry on HTTP 429.
