@@ -43,7 +43,7 @@
   const compact = (n) => new Intl.NumberFormat(NUMERALS,{notation:'compact',maximumFractionDigits:1}).format(Number(n)||0);
   const hijriDate=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Riyadh',
     day:'numeric',month:'long',year:'numeric'});
-  const dateTime = (iso, withTime=false) => {if(!iso)return 'تاريخ غير متاح';try{return new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',year:'numeric',month:'short',day:'numeric', ...(withTime?{hour:'2-digit',minute:'2-digit',hour12:true}:{})}).format(new Date(iso))}catch{return 'تاريخ غير محدد'}};
+  const dateTime = (iso, withTime=false) => {if(!iso)return 'تاريخ غير متاح';try{return new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',year:'numeric',month:'short',day:'numeric', ...(withTime?{hour:'numeric',minute:'2-digit',hour12:true}:{})}).format(new Date(iso))}catch{return 'تاريخ غير محدد'}};
   const dayKey = (iso) => {if(!iso)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso))}catch{return ''}};
   const hourKSA = (iso) => {if(!iso)return -1;try{return +new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Riyadh'}).format(new Date(iso))}catch{return -1}};
   const detectSlot = iso => Math.floor(hourKSA(iso)/6);
@@ -91,7 +91,7 @@
   function renderHealth(){
     const age=state.generatedAt?(Date.now()-Date.parse(state.generatedAt))/3600000:Infinity;
     const status=state.health;
-    const message=state.demo?'هذه بيانات تعريفية أولية.':!Number.isFinite(age)?'وقت جمع المحتوى غير متاح.':`آخر جمع ناجح: ${dateTime(state.generatedAt,true)}. ${age>8?'المحتوى يحتاج تحديثًا؛ قد تتعطل بعض المصادر.':'فحص الأخبار مجدول كل 10 دقائق، وقد يتأخر.'}`;
+    const message=state.demo?'هذه بيانات تعريفية أولية.':!Number.isFinite(age)?'وقت جمع المحتوى غير متاح.':`آخر جمع ناجح: ${dateTime(state.generatedAt,true)}. ${age>8?'المحتوى يحتاج تحديثًا؛ قد تتعطل بعض المصادر.':`فحص الأخبار مجدول كل ${arNumber(10)} دقائق، وقد يتأخر.`}`;
     $('freshnessMessage').textContent=message;
     $('freshnessMessage').classList.toggle('stale',age>8||state.demo||status?.state==='error');
     const states={ok:'متاح',empty:'لا نتائج جديدة',error:'تعذر الجمع'};

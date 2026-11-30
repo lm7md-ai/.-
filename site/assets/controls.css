@@ -429,3 +429,17 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
   .motion-notice { animation: none !important; }
   .motion-notice::after { animation: none !important; transform: scaleX(1); }
 }
+
+/* ---------- 6. Numeral isolation ------------------------------------------ */
+/* Arabic-Indic digits are not "European numbers" to the bidi algorithm, so two
+   numbers separated by weak characters reorder visually: «٢٠ فرصة · ٨ مفتوحة»
+   paints as «٨٠» because the ٨ lands left of the ٢٠. Isolating each number in its
+   own LTR run keeps every figure exactly where it was written. */
+.num-iso {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+/* a number plus its unit, as one unbreakable run */
+.num-iso-group { unicode-bidi: isolate; white-space: nowrap; }
