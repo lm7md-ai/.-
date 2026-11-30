@@ -2,11 +2,11 @@
   "version": 1,
   "repository": "lm7md-ai/.-",
   "baseline": {
-    "mainSha": "467cba49729a0a9763da0d4925d27bbc0f3891de",
+    "mainSha": "26358d5ed27c5f607a8d778f13e88ce3eb4c102d",
     "feedBlobSha": "c4c9790941ae863aee575738a04b3d0adf1af515",
-    "editorialBlobSha": "9365ab93e93d43239bef444f370a91169c21b57c",
-    "editorialIndexBlobSha": "6c79afb56fc31809d64439c1742a1218f7ca5aff",
-    "unenrichedQueueBlobSha": "a9d1fb8d92cca43206574b5769dc6eb1b27d2bf6",
+    "editorialBlobSha": "d214924b720ac0f90d90aaf277c273f581e219f0",
+    "editorialIndexBlobSha": "9bab749fd3e805028bbb765f21607798a67d70a8",
+    "unenrichedQueueBlobSha": "59be39331cfd97113b00b1a9411e8d4d9f8b2a3a",
     "mediaBlobSha": "d95b347c452f14a5bb398d0ea53e9ca752305244",
     "mediaRepairQueueBlobSha": "172d4105c20288cb38466d812e598685f50fc929",
     "feedGeneratedAt": "2026-11-30T01:38:09+00:00",
@@ -275,7 +275,18 @@
     "c5b3b9c6d575dc7bd6",
     "bb9da84a9c3c24b4f7",
     "a1eadb3aa5551aa575",
-    "a17476e9d795515213"
+    "a17476e9d795515213",
+    "dafaa96accfebf3c4d",
+    "5de33652bec69906b9",
+    "0127dc7c4bbce04aec",
+    "350f79440988f21f42",
+    "14ac0066491be6bb73",
+    "14321f8c74ae124d22",
+    "0a5505fc59df05f1e2",
+    "7473b7b565a0c4baba",
+    "761c8ff9d0655ac275",
+    "366ba9c8e4bafd1b96",
+    "52e56654b91f24a09a"
   ],
   "completedContentIds": [
     "0604d6a7a7d7afd211",
@@ -507,7 +518,17 @@
     "cc73ac3d59361d264c",
     "c5b3b9c6d575dc7bd6",
     "bb9da84a9c3c24b4f7",
-    "a1eadb3aa5551aa575"
+    "a1eadb3aa5551aa575",
+    "dafaa96accfebf3c4d",
+    "5de33652bec69906b9",
+    "0127dc7c4bbce04aec",
+    "350f79440988f21f42",
+    "14ac0066491be6bb73",
+    "14321f8c74ae124d22",
+    "0a5505fc59df05f1e2",
+    "7473b7b565a0c4baba",
+    "761c8ff9d0655ac275",
+    "366ba9c8e4bafd1b96"
   ],
   "batchHistory": [
     {
@@ -1036,6 +1057,45 @@
       "imagesVerifiedAt": "2026-11-30T06:25:23Z",
       "sourceMethod": "Reviewed accessible original arXiv abstracts; full text not reviewed, so basis=metadata and limitations state the boundary.",
       "projectSource": "Official Hermes Agent README reviewed on GitHub."
+    },
+    {
+      "number": 7,
+      "file": "editorial/inbox/2026-11-30-0707Z-backlog-batch-07.json",
+      "baselineSha": "26358d5ed27c5f607a8d778f13e88ce3eb4c102d",
+      "records": 11,
+      "newlyEnrichedNewsIds": [
+        "dafaa96accfebf3c4d",
+        "5de33652bec69906b9",
+        "0127dc7c4bbce04aec",
+        "350f79440988f21f42",
+        "14ac0066491be6bb73",
+        "14321f8c74ae124d22",
+        "0a5505fc59df05f1e2",
+        "7473b7b565a0c4baba",
+        "761c8ff9d0655ac275",
+        "366ba9c8e4bafd1b96"
+      ],
+      "existingIncompleteRepairs": {},
+      "projectIdeaRepairs": {
+        "52e56654b91f24a09a": {
+          "appended": {
+            "improvements": 7,
+            "spinoffs": 8,
+            "religious": 9
+          },
+          "finalCounts": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          }
+        }
+      },
+      "imageVerifiedIds": [],
+      "imageApprovalsAdded": 0,
+      "noOfficialImageAvailableIds": [],
+      "reviewedAt": "2026-11-30T07:07:01Z",
+      "sourceMethod": "راجعت المقالات الأصلية المتاحة، واستخدمت metadata وشرحت القيود للمواد التي تعذر الوصول إلى ناشرها الأصلي.",
+      "projectSource": "Official AutoGPT README read from current repository."
     }
   ],
   "verifiedImageUrls": [
@@ -2140,12 +2200,33 @@
       "sourceUrl": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPTFdrSVg1RzliWFNyWmQ0bmVRRVprMFZFUkI4WVByMXZmZW9CQU9oMWo2TXNBNW00eGU5VHBzZVFuV1JnV1duaGpfUE1pVVhwZGZ6SEZ2T3o4eWtDNjNzRjZjd0M1MDluYW1obWdFZEIzaGlXMG9BM0RNMjYwMFpteGhjdU5jOF82SWoydElQVWU3TV9ucDJiRmJVd19Hc3RhR3hUZmtxd1Y2Z3JtRkVQdndpdHpraTF2T2t6czZQeWhZQlJ0dk12VjJLQkE3aWw5cm1lZG1RRFRKTUpqV21VNXV3TzVieHJoeTUwN0ltaXM5MFF4clpicVNDenh3dGx5c084RkdkQW9oVktSWEZkOU0ybnl3NENlYkJESXgyZkp0ZmFvVGlUTVJUNmlub1duRGdoWnZpaFFPVEk5bmZPNG8yWTA?oc=5",
       "batch": 5,
       "reason": "تعذر الوصول إلى نص صحيفة الاقتصاد الأصلية؛ الملخص metadata فقط ولا يتبنى تفاصيل غير متحققة."
+    },
+    {
+      "id": "350f79440988f21f42",
+      "url": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxOWTZ2WF9oaWdZY3pOWjNhTVpXOTdLQ0lDNDZkUEpIZGVhQWxyMHlRbnJFaXd0RG9kOVBraGdJVzVBZDVaWDZqS0hVS2pGOWVWZTRYRFNKMFdlNVBwQk1uUUgzU0RxdTlFM1JjaDl0TEMwalBORUJKY0ppeV9ic2cwX0tLcWNYajBJU0ItSTlJdjNLbXduN1RNOWZJR3cyb0RBMExZeTFlSVhEQTBpbThZWUhVR3BtU2NQcXFHQV9iY1llZkVDS0JVNUpSUXQ4Y2pRWlNhNS1MVWZSQWdGR3NUbXQyMkVjdkFwSVJYcDNQX09xUTV3WGpIREZveDFYN3dIcHhUY0tEeEttaWpxcTh6a1VKRlFkVXFWNk05R0REbV9jbVFvSVMwVmpWTXFJMUkzNzFpcDJhcDV5N1U5VWZZUXV2QjNFSndXRkRxSk5yZmVRSXJ0cGR5UFpDUlFndEQ4TkU3Y1c5LThiWVlvNFBGZ3NCX0JKdlByOExkejFiWmFQWTBQRmxJRXBmTTVlOEFhbXZJUC12Ulhyb2gtcUhQYXNKbnZ3UmtpQWNRQ2picXZLclhnMkxvekFRY3EzNi1YS3Z6Q3lmeUtNNUNWODNabDc5V2hqZw?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMi1gNBVV95cUxOWTZ2WF9oaWdZY3pOWjNhTVpXOTdLQ0lDNDZkUEpIZGVhQWxyMHlRbnJFaXd0RG9kOVBraGdJVzVBZDVaWDZqS0hVS2pGOWVWZTRYRFNKMFdlNVBwQk1uUUgzU0RxdTlFM1JjaDl0TEMwalBORUJKY0ppeV9ic2cwX0tLcWNYajBJU0ItSTlJdjNLbXduN1RNOWZJR3cyb0RBMExZeTFlSVhEQTBpbThZWUhVR3BtU2NQcXFHQV9iY1llZkVDS0JVNUpSUXQ4Y2pRWlNhNS1MVWZSQWdGR3NUbXQyMkVjdkFwSVJYcDNQX09xUTV3WGpIREZveDFYN3dIcHhUY0tEeEttaWpxcTh6a1VKRlFkVXFWNk05R0REbV9jbVFvSVMwVmpWTXFJMUkzNzFpcDJhcDV5N1U5VWZZUXV2QjNFSndXRkRxSk5yZmVRSXJ0cGR5UFpDUlFndEQ4TkU3Y1c5LThiWVlvNFBGZ3NCX0JKdlByOExkejFiWmFQWTBQRmxJRXBmTTVlOEFhbXZJUC12Ulhyb2gtcUhQYXNKbnZ3UmtpQWNRQ2picXZLclhnMkxvekFRY3EzNi1YS3Z6Q3lmeUtNNUNWODNabDc5V2hqZw?oc=5",
+      "batch": 7,
+      "reason": "صفحة Middle East Online الأصلية لم تتوفر؛ استخدمت عنوان السجل وحده لوصفه، وأوردت الإطار الرسمي الإماراتي منفصلًا كسياق."
+    },
+    {
+      "id": "0a5505fc59df05f1e2",
+      "url": "https://aitnews.com/2026/11/27/%d9%85%d9%88%d9%86-%d8%b4%d9%88%d8%aa-%d8%a3%d8%b1%d8%b5%d8%af%d8%a9-%d9%83%d9%8a%d9%85%d9%8a-%d9%84%d9%84%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%86/",
+      "sourceUrl": "https://aitnews.com/2026/11/27/%d9%85%d9%88%d9%86-%d8%b4%d9%88%d8%aa-%d8%a3%d8%b1%d8%b5%d8%af%d8%a9-%d9%83%d9%8a%d9%85%d9%8a-%d9%84%d9%84%d8%a8%d8%a7%d8%ad%d8%ab%d9%8a%d9%86/",
+      "batch": 7,
+      "reason": "صفحة AITnews أعادت 403؛ الاعتماد على مقتطف مفهرس، ويلزم الرجوع للشروط الأصلية قبل إضافة التفاصيل."
+    },
+    {
+      "id": "366ba9c8e4bafd1b96",
+      "url": "https://news.google.com/rss/articles/CBMigANBVV95cUxQZE5ZTk05VDF5eS1mTF9Sa0dIc09JS2ItQmZrd0twWHA4Q3F5aHVJNGdzdENBNmhzUkRqNEl1bF9Jc0NJeU1OYlgzX09aVnVBMnFTZmhKWlVOLV90Wi1NSXV5ai1xRlhHYldDSUg2MFJZWkhrQ0VDVmRPNmo0ZW02WUs2RGJ1akh3TmhZTklDY0NwVWlaYWZsU1gwai1fNDlyLXZZM1B1bjJ1YWVvSTRYanczYmJVdWM1S0N1X245dFlISDZ0NHRDWDhTY0lKVDhrUW1Bb1Q3Z0FmdldhVDVHVU5GYVNuMXZNcmVpRHFraXJMa0RFRkdmcGRWTXVGTjNlMlNoTVo5TjFLZTBJX3haeWd2MHgtanM1aWlMcVhCX2gySlo2OHJ3X2E2LWUzS1FlZ3lSSmdZLXVWa2NGZXRKU0dMaTZQcWlKTWFnajBZWFRiWlRrNVhZUkFpR2tTUmFZeklpOEI0Z2xZX2plTFlXclhGOW9id0d0S0hZMnBweC0?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigANBVV95cUxQZE5ZTk05VDF5eS1mTF9Sa0dIc09JS2ItQmZrd0twWHA4Q3F5aHVJNGdzdENBNmhzUkRqNEl1bF9Jc0NJeU1OYlgzX09aVnVBMnFTZmhKWlVOLV90Wi1NSXV5ai1xRlhHYldDSUg2MFJZWkhrQ0VDVmRPNmo0ZW02WUs2RGJ1akh3TmhZTklDY0NwVWlaYWZsU1gwai1fNDlyLXZZM1B1bjJ1YWVvSTRYanczYmJVdWM1S0N1X245dFlISDZ0NHRDWDhTY0lKVDhrUW1Bb1Q3Z0FmdldhVDVHVU5GYVNuMXZNcmVpRHFraXJMa0RFRkdmcGRWTXVGTjNlMlNoTVo5TjFLZTBJX3haeWd2MHgtanM1aWlMcVhCX2gySlo2OHJ3X2E2LWUzS1FlZ3lSSmdZLXVWa2NGZXRKU0dMaTZQcWlKTWFnajBZWFRiWlRrNVhZUkFpR2tTUmFZeklpOEI0Z2xZX2plTFlXclhGOW9id0d0S0hZMnBweC0?oc=5",
+      "batch": 7,
+      "reason": "لم أعثر على صفحة Lovin Saudi الأصلية القابلة للقراءة؛ النص المتاح مرآة نبض مقتضبة ولا يثبت الأداء."
     }
   ],
   "remainingCounts": {
-    "exactIdAndUrlEnriched": 370,
+    "exactIdAndUrlEnriched": 380,
     "totalActive": 802,
-    "unenrichedActiveNews": 432,
+    "unenrichedActiveNews": 422,
     "incompleteExistingEnrichments": 0,
     "verifiedImageMappingsLogged": 45,
     "verifiedImagesCoverageDenominator": 802,
@@ -2155,16 +2236,16 @@
     "imageMappingsPendingMediaIntegration": 45,
     "uniqueRemainingBacklogRecords": 592,
     "existingSummaryRepairsRemaining": 0,
-    "activeProjectIdeaRepairsRemaining": 99,
+    "activeProjectIdeaRepairsRemaining": 98,
     "activeProjectIdeaRecordsBelow10": {
-      "improvements": 99,
-      "spinoffs": 99,
-      "religious": 99
+      "improvements": 98,
+      "spinoffs": 98,
+      "religious": 98
     },
     "activeProjectIdeaSlotsToTenDistinct": {
-      "improvements": 731,
-      "spinoffs": 749,
-      "religious": 957
+      "improvements": 724,
+      "spinoffs": 741,
+      "religious": 948
     }
   },
   "remainingQueueOrder": [
@@ -3491,7 +3572,6 @@
     {
       "id": "dafaa96accfebf3c4d",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
@@ -3504,21 +3584,18 @@
     {
       "id": "5de33652bec69906b9",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "0127dc7c4bbce04aec",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "350f79440988f21f42",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
@@ -3531,42 +3608,36 @@
     {
       "id": "14ac0066491be6bb73",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "14321f8c74ae124d22",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "0a5505fc59df05f1e2",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "7473b7b565a0c4baba",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "761c8ff9d0655ac275",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
     {
       "id": "366ba9c8e4bafd1b96",
       "needs": [
-        "enrichment",
         "image_review"
       ]
     },
@@ -6626,14 +6697,15 @@
     }
   ],
   "activeProjectIdeaChecks": {
-    "checkedAt": "2026-11-30T06:25:23Z",
+    "checkedAt": "2026-11-30T07:07:01Z",
     "activeProjects": 100,
-    "improvementsMissing": 99,
-    "spinoffsMissing": 99,
-    "religiousMissingOrEmpty": 99,
+    "improvementsMissing": 98,
+    "spinoffsMissing": 98,
+    "religiousMissingOrEmpty": 98,
     "religiousPolicy": "Strict mission target: append practical technology ideas up to ten per active project; do not generate Sharia rulings or fatwas.",
     "repairedIds": [
-      "a17476e9d795515213"
+      "a17476e9d795515213",
+      "52e56654b91f24a09a"
     ],
     "repairedFields": [
       "improvements",
@@ -6641,19 +6713,19 @@
       "religious"
     ],
     "belowTenByCategory": {
-      "improvements": 99,
-      "spinoffs": 99,
-      "religious": 99
+      "improvements": 98,
+      "spinoffs": 98,
+      "religious": 98
     },
     "ideaSlotsBeforeBatch": {
-      "improvements": 738,
-      "spinoffs": 756,
-      "religious": 967
-    },
-    "ideaSlotsAfterBatch": {
       "improvements": 731,
       "spinoffs": 749,
       "religious": 957
+    },
+    "ideaSlotsAfterBatch": {
+      "improvements": 724,
+      "spinoffs": 741,
+      "religious": 948
     }
   }
 }
