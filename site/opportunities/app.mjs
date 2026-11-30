@@ -369,7 +369,11 @@ function detail(item,now=Date.now(),replaceUrl=true) {
   const analysis=item.analysis;
   const toolRows=linkedTools(item);
   const description=item.verification==='organizer-structured'?'بيانات منشورة آليًا من الجهة المنظّمة':'بيانات راجعها التحرير من مصادر الجهة المنظّمة';
+  /* The panel is re-rendered in place, and a re-render replaces every child, so
+     the focused node dies with it. Remember what held focus — the save toggle or
+     a named section such as #analysis-section — and put focus back afterwards. */
   const focused=document.activeElement?.dataset.save;
+  const focusedId=document.activeElement?.closest?.('#details')?document.activeElement.id:'';
   $('details').innerHTML=`<div class="badges">${statusBadge(item,now)}<span class="badge">${esc(categories[item.category])}</span></div>
     <h2 id="detail-title" dir="auto">${esc(item.titleAr)}</h2>${item.titleEn?`<p class="translated-title"><bdi dir="ltr">${esc(item.titleEn)}</bdi></p>`:''}
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
@@ -394,6 +398,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
   window.NabdMotion?.outlineReader?.($('details'));
   if(isNew){dialog.showModal();dialog.scrollTop=0;dialog.querySelector('.dialog-head button').focus();}
   else if(focused)dialog.querySelector('[data-save]')?.focus({preventScroll:true});
+  else if(focusedId)dialog.querySelector('#'+CSS.escape(focusedId))?.focus({preventScroll:true});
   if(replaceUrl) history.replaceState(null,'','#op='+encodeURIComponent(item.id));
 }
 function deepLink() {

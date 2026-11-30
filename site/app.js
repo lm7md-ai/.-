@@ -21,7 +21,12 @@
      scrambled word salad. Wrapping each contiguous Latin token (repo names,
      product names, technical terms) in bdi dir=ltr isolates it, so the Arabic
      sentence keeps its order and the Latin run keeps its own. */
-  const LATIN_RUN=/([A-Za-z][A-Za-z0-9.+/_%#-]*(?:[ \t]+[A-Za-z][A-Za-z0-9.+/_%#-]*)*)/g;
+  /* A run starts with a Latin letter and may then continue across spaces into
+     further Latin tokens *or numerals*, so «FastAPI 2.0» and «macOS 15» stay one
+     isolated unit instead of splitting into «FastAPI» and «2.0». A run never
+     swallows a bare number that belongs to Arabic prose, because it must contain
+     at least one Latin letter to match at all. */
+  const LATIN_RUN=/([A-Za-z][A-Za-z0-9.+/_%#-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%#-]*)*)/g;
   function bidiMarkup(value){
     const text=String(value ?? '');
     if(!hasArabic(text)||!/[A-Za-z]/.test(text))return esc(text);
