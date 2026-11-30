@@ -14,9 +14,10 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 if __package__:
-    from . import editorial, update_feed as collector
+    from . import editorial, update_feed as collector, schema_contract
 else:
     import editorial
+    import schema_contract
     import update_feed as collector
 
 ROOT = collector.ROOT
@@ -101,6 +102,7 @@ def plan(feed, seen, batches, pairs, now, *, strict=True):
     batch_ids, batch_urls, batch_titles = set(), set(), set()
     additions, skipped = [], []
     for name, doc in batches:
+        schema_contract.contract('news-inbox',doc)
         if not NAME.fullmatch(name):
             raise ValueError(f"invalid news batch filename: {name}")
         if not isinstance(doc, dict) or set(doc) != {"version", "items"} or type(doc["version"]) is not int or doc["version"] != 1:

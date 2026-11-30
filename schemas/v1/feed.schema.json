@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/feed.schema.json",
+  "title": "NABD feed v1",
+  "type": "object",
+  "properties": {
+    "generatedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timezone": {
+      "const": "Asia/Riyadh"
+    },
+    "newItems": {
+      "type": "integer"
+    },
+    "rankNote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "news",
+              "project"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "region": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publishedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image": {
+            "type": "string"
+          },
+          "points": {
+            "type": "integer"
+          },
+          "comments": {
+            "type": "integer"
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ideaDomain": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hnUrl": {
+            "type": "string"
+          },
+          "imageSource": {
+            "type": "string"
+          },
+          "firstSeenAt": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number"
+          },
+          "avatar": {
+            "type": "string"
+          },
+          "stars": {
+            "type": "integer"
+          },
+          "forks": {
+            "type": "integer"
+          },
+          "language": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "repo": {
+            "type": "string"
+          },
+          "gallery": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "description",
+          "impact",
+          "url",
+          "source",
+          "category",
+          "region",
+          "publishedAt",
+          "image",
+          "metric",
+          "ideaDomain",
+          "score"
+        ]
+      }
+    }
+  },
+  "required": [
+    "generatedAt",
+    "timezone",
+    "newItems",
+    "rankNote",
+    "items"
+  ]
+}

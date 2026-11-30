@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/status.schema.json",
+  "title": "NABD status v1",
+  "type": "object",
+  "properties": {
+    "lastAttemptAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lastSuccessfulAt": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "state": {
+      "enum": [
+        "ok",
+        "partial",
+        "empty",
+        "error"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "enum": [
+              "ok",
+              "empty",
+              "error"
+            ]
+          },
+          "items": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          }
+        },
+        "required": [
+          "name",
+          "state",
+          "items"
+        ]
+      }
+    },
+    "collected": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "lastAttemptAt",
+    "lastSuccessfulAt",
+    "state",
+    "sources",
+    "collected"
+  ]
+}

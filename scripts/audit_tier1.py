@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
-    from . import editorial, update_feed, opportunities, news_inbox
+    from . import editorial, update_feed, opportunities, news_inbox, schema_contract
 except ImportError:
-    import editorial, update_feed, opportunities, news_inbox
+    import editorial, update_feed, opportunities, news_inbox, schema_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status"}
@@ -62,6 +62,7 @@ def audit(root=ROOT):
     docs = {p.relative_to(data).as_posix(): strict_json(p) for p in paths}
     require(set(docs) == {name + ".json" for name in EXPECTED}, "published dataset inventory changed; add explicit validator before merging")
     require(all(isinstance(doc, (dict, list)) for doc in docs.values()), "invalid published JSON root")
+    for name, doc in docs.items(): schema_contract.contract(Path(name).stem,doc,root)
     feed, ed, index, seen = (docs[x+".json"] for x in ("feed", "editorial", "editorial-index", "seen"))
     rows = feed["items"]
     require(isinstance(rows, list), "feed.items is not an array")

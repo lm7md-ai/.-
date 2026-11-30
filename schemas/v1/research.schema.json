@@ -1,0 +1,337 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/research.schema.json",
+  "title": "NABD research v1",
+  "type": "object",
+  "properties": {
+    "reviewed": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verified": {
+            "type": "string",
+            "minLength": 1
+          },
+          "audited": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ]
+            }
+          },
+          "improvements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "problem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "approach": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stack": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "difficulty": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "risks": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 3,
+                  "maxItems": 12
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://[^\\s]+$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "url"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                },
+                "proposalId": {
+                  "type": "string",
+                  "pattern": "^p[0-9a-f]{24}$"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "title",
+                "problem",
+                "approach",
+                "stack",
+                "metric",
+                "difficulty",
+                "risks",
+                "steps",
+                "sources"
+              ]
+            }
+          },
+          "spinoffs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "problem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "approach": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stack": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "difficulty": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "risks": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 3,
+                  "maxItems": 12
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://[^\\s]+$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "url"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                },
+                "proposalId": {
+                  "type": "string",
+                  "pattern": "^p[0-9a-f]{24}$"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "title",
+                "problem",
+                "approach",
+                "stack",
+                "metric",
+                "difficulty",
+                "risks",
+                "steps",
+                "sources"
+              ]
+            }
+          },
+          "religious": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "problem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "approach": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "stack": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "metric": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "difficulty": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "risks": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 3,
+                  "maxItems": 12
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "title": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "url": {
+                        "type": "string",
+                        "pattern": "^https://[^\\s]+$"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "url"
+                    ]
+                  },
+                  "minItems": 1,
+                  "maxItems": 20
+                },
+                "proposalId": {
+                  "type": "string",
+                  "pattern": "^p[0-9a-f]{24}$"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "title",
+                "problem",
+                "approach",
+                "stack",
+                "metric",
+                "difficulty",
+                "risks",
+                "steps",
+                "sources"
+              ]
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "verified",
+          "audited",
+          "sources",
+          "improvements",
+          "spinoffs",
+          "religious"
+        ]
+      }
+    },
+    "genericReligious": {
+      "type": "object"
+    },
+    "genericSteps": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "reviewed",
+    "genericReligious",
+    "genericSteps"
+  ]
+}

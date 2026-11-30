@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/coverage-queue.schema.json",
+  "title": "NABD coverage-queue v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "feedGeneratedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "kind": {
+            "enum": [
+              "news",
+              "project"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "publishedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "enrichmentState": {
+            "enum": [
+              "MISSING",
+              "URL_MISMATCH"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "url",
+          "kind",
+          "title",
+          "publishedAt",
+          "enrichmentState"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "feedGeneratedAt",
+    "items"
+  ]
+}
