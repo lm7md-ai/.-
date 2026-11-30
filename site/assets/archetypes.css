@@ -305,3 +305,89 @@
   .search-preview dt { color: var(--nabd-dim); }
   .search-preview dd { margin: 0; font-variant-numeric: tabular-nums; }
 }
+
+/* ---------- Reading Sheet: RTL slide-over with Zen mode ------------------- */
+/* The Reader glides in from the inline start on desktop and rises as a bottom
+   sheet on narrow screens. It is 100% opaque from the first frame; the blur sits
+   on the overlay behind it, so no text is ever half-transparent while sliding. */
+@media (min-width: 48rem) {
+  .detail-wrap { place-items: stretch start; padding: 0; }
+  .detail-panel {
+    inline-size: min(46rem, 92vw); max-block-size: 100dvh; block-size: 100dvh;
+    border-radius: 0 20px 20px 0;
+    border-inline-start: 0;
+    /* RTL: the sheet enters from the reader's left edge */
+    transform: translateX(-100%);
+    opacity: 1;
+    transition: transform 300ms var(--ease-out-expo);
+    box-shadow: 24px 0 60px -30px color-mix(in oklab, #00231a 46%, transparent);
+  }
+  .detail-wrap:not([hidden]) .detail-panel { transform: translateX(0); }
+}
+@media (max-width: 47.99rem) {
+  .detail-wrap { place-items: end stretch; padding: 0; }
+  .detail-panel {
+    inline-size: 100%; max-block-size: 92dvh; block-size: 92dvh;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+    transition: transform 300ms var(--ease-out-expo);
+  }
+  .detail-wrap:not([hidden]) .detail-panel { transform: translateY(0); }
+}
+/* The sheet's own scroll body is inset inside the rounded shell so the scrollbar
+   can never square off a corner. */
+.detail-panel { overflow: hidden; display: grid; grid-template-rows: auto auto minmax(0,1fr); }
+#detailContent { overflow-y: auto; overscroll-behavior: contain; min-block-size: 0; }
+
+/* scroll-linked reading progress, pinned to the sheet's leading edge */
+.detail-progress {
+  position: relative; block-size: 3px; inline-size: 100%;
+  background: color-mix(in oklab, var(--nabd-accent) 12%, transparent);
+  overflow: hidden;
+}
+.detail-progress i {
+  display: block; block-size: 100%; inline-size: 100%;
+  transform: scaleX(0); transform-origin: right center;
+  background: linear-gradient(90deg, var(--nabd-accent), var(--nabd-gold));
+  transition: transform 90ms linear;
+}
+
+/* section index: a sticky rail of the sheet's own headings */
+.reader-rail {
+  display: flex; gap: .35rem; flex-wrap: nowrap; overflow-x: auto;
+  padding: .45rem clamp(1rem, 3vw, 2rem); margin: 0;
+  border-block-end: 1px solid var(--line);
+  background: var(--nabd-surface-modal);
+  position: sticky; top: 0; z-index: 1;
+}
+.reader-rail:empty { display: none; }
+.reader-rail a {
+  flex: none; display: inline-flex; align-items: center; min-height: 34px;
+  padding-inline: .7rem; border-radius: 999px;
+  font-size: .8rem; text-decoration: none; color: var(--dim);
+  border: 1px solid transparent;
+  transition: background var(--nabd-motion), color var(--nabd-motion), border-color var(--nabd-motion);
+}
+.reader-rail a[aria-current="true"] {
+  color: var(--nabd-accent); border-color: var(--nabd-line-strong);
+  background: color-mix(in oklab, var(--nabd-accent) 10%, transparent);
+  font-weight: 600;
+}
+
+/* Zen mode: a wider measure, dimmed periphery, larger type. */
+.detail-panel[data-zen="true"] { inline-size: min(52rem, 96vw); }
+.detail-panel[data-zen="true"] #detailContent {
+  padding-inline: clamp(1.4rem, 6vw, 4.5rem);
+  font-size: 1.08rem;
+}
+.detail-panel[data-zen="true"] #detailContent p { line-height: 2; }
+.detail-panel[data-zen="true"] .detail-top,
+.detail-panel[data-zen="true"] .reader-rail { opacity: .32; transition: opacity 260ms var(--ease-out-expo); }
+.detail-panel[data-zen="true"] .detail-top:hover,
+.detail-panel[data-zen="true"] .detail-top:focus-within { opacity: 1; }
+#zenToggle[aria-pressed="true"] { background: var(--nabd-accent); color: var(--nabd-on-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel, .detail-panel .detail-top, .reader-rail a { transition-duration: 1ms; }
+}
+:root[data-motion="off"] .detail-panel { transition-duration: 1ms; }

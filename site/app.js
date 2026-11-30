@@ -540,6 +540,59 @@
     render();
     return favoriteExists(id);
   }
+  /* Reader sheet: the progress bar, the sticky section rail and Zen mode all
+     read the same panel, so they are wired once per open rather than per item. */
+  let sheetAbort=null;
+  function initReaderSheet(){
+    const panel=document.querySelector('.detail-panel');
+    const body=$('detailContent');
+    const fill=$('detailProgressFill');
+    const rail=$('readerRail');
+    if(!panel||!body)return;
+    sheetAbort?.abort();
+    sheetAbort=new AbortController();
+    const signal=sheetAbort.signal;
+
+    /* Section rail: every renderable heading becomes a chip. The current chip is
+       the last heading whose top has passed the reading line. */
+    const headings=[...body.querySelectorAll('h3')].filter(h=>h.textContent.trim());
+    rail.replaceChildren();
+    headings.forEach((heading,index)=>{
+      if(!heading.id)heading.id='reader-section-'+index;
+      const link=document.createElement('a');
+      link.href='#'+heading.id;
+      link.textContent=heading.textContent.trim().slice(0,26);
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        heading.scrollIntoView({behavior:'smooth',block:'start'});
+        heading.setAttribute('tabindex','-1');
+        heading.focus({preventScroll:true});
+      },{signal});
+      rail.append(link);
+    });
+
+    const progress=()=>{
+      const max=body.scrollHeight-body.clientHeight;
+      const done=max>8?Math.min(1,Math.max(0,body.scrollTop/max)):0;
+      if(fill)fill.style.transform=`scaleX(${done.toFixed(3)})`;
+      /* The rail highlight follows the same scroll position. */
+      const line=body.getBoundingClientRect().top+96;
+      let current=-1;
+      headings.forEach((heading,index)=>{if(heading.getBoundingClientRect().top<=line)current=index;});
+      [...rail.children].forEach((link,index)=>link.setAttribute('aria-current',String(index===current)));
+    };
+    body.addEventListener('scroll',progress,{passive:true,signal});
+    progress();
+  }
+  function toggleZen(force){
+    const panel=document.querySelector('.detail-panel');
+    const button=$('zenToggle');
+    if(!panel||!button)return;
+    const next=typeof force==='boolean'?force:panel.dataset.zen!=='true';
+    panel.dataset.zen=String(next);
+    button.setAttribute('aria-pressed',String(next));
+    button.textContent=next?'وضع التركيز مفعّل':'وضع التركيز';
+  }
   function openDetail(id){
     let item=state.items.find(x=>x.id===id) || state.library.find(x=>x.id===id);
     if(!item&&/^(idea|religious):/.test(id))item=allItems().find(x=>x.id===id);
@@ -558,6 +611,7 @@
     ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}" data-reader-title="${heading}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
     $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${descriptionMarkup(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(item.id)?'محفوظ':'احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
+    initReaderSheet();
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const choice=choices[+b.dataset.gallery],img=$('detailContent').querySelector('.detail-picture img');if(img&&choice){img.hidden=false;img.alt=choice.alt;img.src=choice.src;const figure=img.closest('figure');figure.classList.remove('has-avatar');const caption=figure.querySelector('figcaption');caption.textContent=choice.caption;if(choice.rights){const a=document.createElement('a');a.href=choice.rights;a.target='_blank';a.rel='noopener noreferrer';a.textContent=' حقوق الاستخدام';caption.append(a);}}}));
     $('shareItem').addEventListener('click',copyDetailLink);
@@ -609,6 +663,7 @@
     });
   }
   function closeDetail(){
+    toggleZen(false);
     detailRequest++;
     if($('detailWrap').hidden)return;
     history.replaceState(null,'',location.pathname+location.search);
@@ -884,6 +939,7 @@
     $('refreshButton').addEventListener('click',()=>fetchFeed(true));
     $('overlay').addEventListener('click',closeDetail);
     $('closeDetail').addEventListener('click',closeDetail);
+    $('zenToggle')?.addEventListener('click',()=>toggleZen());
     document.addEventListener('click',e=>{
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
       const button=e.target.closest('[data-open],[data-save]');

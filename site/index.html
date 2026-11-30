@@ -170,7 +170,15 @@
   <div class="overlay" id="overlay" hidden></div>
   <div class="detail-wrap" id="detailWrap" hidden>
     <section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1">
-      <div class="detail-top"><span class="detail-eyebrow">قارئ نَبض</span><button class="detail-close" id="closeDetail" aria-label="إغلاق التفاصيل" type="button"><span class="close-mark" aria-hidden="true"></span></button></div>
+      <div class="detail-top">
+        <span class="detail-eyebrow">قارئ نَبض</span>
+        <div class="detail-top-actions">
+          <button type="button" id="zenToggle" aria-pressed="false" aria-label="وضع التركيز">وضع التركيز</button>
+          <button class="detail-close" id="closeDetail" aria-label="إغلاق التفاصيل" type="button"><span class="close-mark" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="detail-progress" aria-hidden="true"><i id="detailProgressFill"></i></div>
+      <nav class="reader-rail" id="readerRail" aria-label="أقسام المقال"></nav>
       <div id="detailContent"></div>
     </section>
   </div>
