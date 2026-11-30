@@ -25,12 +25,12 @@ class EngineeringAuditTests(unittest.TestCase):
     def test_duplicate_and_incomplete(self):
         with self.assertRaises(ValueError): tier.unique(["x","x"],"ids")
         with self.assertRaises(ValueError):
-            scores.derive([{"event":"CLEAN_RUN","event_id":"x","utc":"2026-11-30T02:00:00Z","discovering_model":"A","audited_model":"B","audited_cycle":"c","tier1_complete":True,"tier2_complete":False}])
+            scores.derive([{"event":"INITIALIZATION","event_id":"init","utc":"2026-11-30T02:00:00Z"},{"event":"CLEAN_RUN","event_id":"x","utc":"2026-11-30T02:00:00Z","discovering_model":"A","audited_model":"B","audited_cycle":"c","tier1_complete":True,"tier2_complete":False}])
 
     def test_image_source_contract(self):
         for value in ("", "صورة المصدر الأصلي", "https://example.com/source"):
             self.assertTrue(tier.image_source(value))
-        for value in (None, 42, "unknown", "http://example.com", "https://"):
+        for value in (None, 42, "unknown", "http://example.com", "https://", "https://example.com:444/source", "https://example.com:bad/source"):
             self.assertFalse(tier.image_source(value))
 
     def test_publication_outcome(self):

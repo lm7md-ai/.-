@@ -4,6 +4,7 @@ import argparse
 import datetime as dt
 import json
 import re
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,10 +134,27 @@ def markdown(scores, existing, events):
         history+="| "+" | ".join(str(v).replace("|","/").replace("\n"," ") for v in values)+" |\n"
     return prefix+"\n"+separator+history
 
+def check_history(base, root=ROOT):
+    check(re.fullmatch(r"[0-9a-f]{40}", base) is not None, "pinned base SHA required")
+    def previous(path):
+        return subprocess.check_output(["git","show",base+":"+path],cwd=root).decode("utf-8")
+    log="audit_issues_log.md"
+    check((root/log).read_text(encoding="utf-8").startswith(previous(log)), "audit log must be append-only")
+    md="models_scoreboard.md"
+    sep="## Append-only run history\n"
+    prior=previous(md).split(sep,1)[1]
+    current=(root/md).read_text(encoding="utf-8").split(sep,1)[1]
+    check(current.startswith(prior), "scoreboard run history must be append-only")
+    old=json.loads(previous("models_scoreboard.json"))
+    new=json.loads((root/"models_scoreboard.json").read_text(encoding="utf-8"))
+    check(set(old["models"]) <= set(new["models"]), "previous model missing from scoreboard")
+
 def main():
     p=argparse.ArgumentParser(description=__doc__); mode=p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check",action="store_true"); mode.add_argument("--write",action="store_true")
+    p.add_argument("--base-sha", help="verify append-only history against pinned Git base")
     args=p.parse_args()
+    if args.base_sha: check_history(args.base_sha)
     events=read_events((ROOT/"audit_issues_log.md").read_text(encoding="utf-8"))
     result=derive(events); jp=ROOT/"models_scoreboard.json"; mp=ROOT/"models_scoreboard.md"
     if args.check:

@@ -6,9 +6,9 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
-    from . import editorial, update_feed, opportunities
+    from . import editorial, update_feed, opportunities, news_inbox
 except ImportError:
-    import editorial, update_feed, opportunities
+    import editorial, update_feed, opportunities, news_inbox
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status"}
@@ -29,12 +29,13 @@ def url(value):
         return False
     try:
         p = urlsplit(value)
+        port = p.port  # rejects malformed/out-of-range ports
         return p.scheme == "https" and bool(p.hostname) and not p.username and not p.password
     except ValueError:
         return False
 
 def image_source(value):
-    return isinstance(value, str) and (value in ("", "صورة المصدر الأصلي") or url(value))
+    return isinstance(value, str) and (value in ("", "صورة المصدر الأصلي") or news_inbox.https(value))
 
 def timestamp(value):
     if not isinstance(value, str):
@@ -96,9 +97,30 @@ def audit(root=ROOT):
     unique([x["repository"] for x in library["entries"]], "library repositories")
     for entry in library["entries"]:
         require(url(entry.get("url")), "invalid library URL")
+        for key in ("repository", "overviewShort", "classification", "licenseSummary", "reviewBasis"):
+            editorial.text(entry.get(key), f"library.{key}")
+        editorial.sources(entry.get("sources"))
+        require(type(entry.get("archived")) is bool, "invalid library archive flag")
     research = docs["research.json"]
     for key in ("reviewed", "genericReligious", "genericSteps"):
         require(isinstance(research.get(key), dict), f"research.{key}: expected object")
+    for key, entry in research["reviewed"].items():
+        require(isinstance(entry, dict) and isinstance(entry.get("audited"), bool), f"research {key}: invalid record")
+        editorial.text(entry.get("summary"), "research.summary")
+        editorial.text(entry.get("verified"), "research.verified")
+        editorial.sources(entry.get("sources"))
+        for field in ("improvements", "spinoffs", "religious"):
+            proposals = entry[field]
+            require(isinstance(proposals, list) and len(proposals) <= 10, "invalid research ideas")
+            unique([x["title"] for x in proposals], f"research {key}/{field}")
+            for proposal in proposals:
+                for prop in editorial.PROPOSAL_FIELDS:
+                    editorial.text(proposal.get(prop), prop)
+                steps = proposal.get("steps")
+                require(isinstance(steps, list) and 3 <= len(steps) <= 12, "invalid research steps")
+                for step in steps:
+                    editorial.text(step, "research step")
+                editorial.sources(proposal.get("sources"))
     opp = docs["opportunities.json"]
     require(opp.get("schemaVersion") == 1 and opp.get("timeZone") == "Asia/Riyadh", "invalid opportunities envelope")
     require(isinstance(opp.get("items"), list) and isinstance(opp.get("sources"), list), "invalid opportunity arrays")
@@ -112,6 +134,8 @@ def audit(root=ROOT):
     status = docs["status.json"]
     require(status.get("state") in ("ok", "partial", "empty", "error"), "invalid collector state")
     require(isinstance(status.get("sources"), list), "invalid collector sources")
+    for row in status["sources"]:
+        require(isinstance(row.get("name"), str) and row.get("state") in ("ok", "empty", "error") and type(row.get("items")) is int, "invalid collector source state")
     # Recursively verify syntactic URLs in named link fields; repeated references are allowed.
     def scan(value, path):
         if isinstance(value, list):

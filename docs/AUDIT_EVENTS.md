@@ -47,3 +47,6 @@ At main 954219079052e628a2ec4e627060d20fbabc13b8: 802 feed records, 82 use exact
 ## Production outcome checkpoints
 
 The publisher writes attempt events outside the disposable git checkout, records base SHA and actual content changes, and uploads the outcome artifact even on failure (90-day retention). A rerun regenerates from latest main and immutable inbox batches. The artifact describes publication, not the editorial agent's completed research or public rendering. A deployment action success is not independent browser verification. All-source outages report FAILED_SOURCE_FETCH even when independent imported content deploys. SUCCESS_NO_ELIGIBLE_CONTENT here means no new or updated publisher records; editorial agents must still prove full research and audits before using that outcome for themselves. The git-backed per-task draft checkpoints are validated in CI and on publication; persist actual candidate batches alongside them. No bypass of Tier 2 or exact-head CI.
+
+
+CI also verifies the audit log and Markdown run history are exact append-only extensions of the pinned PR base and that all prior model identities remain. The known collector imageSource label is the only non-URL, nonempty attribution accepted; URL attribution uses the news-inbox validator itself.
