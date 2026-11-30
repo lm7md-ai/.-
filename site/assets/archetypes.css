@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Nabdh card archetypes
+   Five purposeful card architectures instead of one rectangle. Every rule is
+   scoped to the grid's section, so a News card cannot inherit a Library spine
+   and each section reads as its own publication. All geometry is drawn with
+   borders, radii, clip-path and gradients — no images, no data: URIs — so the
+   CSP stays strict.
+   ========================================================================== */
+
+/* Shared tactile base: tactile depth, hairline layering and a lift that only
+   touches transform and shadow. */
+.article-card {
+  --card-accent: var(--nabd-accent);
+  position: relative;
+  border-radius: 14px;
+  transition: transform 320ms var(--ease-out-expo), box-shadow 320ms var(--ease-out-expo),
+              border-color 320ms var(--ease-out-expo);
+  box-shadow: var(--nabd-shadow-1);
+}
+.article-card::before {
+  /* inner highlight in dark, mineral hairline in light */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 60%, transparent);
+  z-index: 2;
+}
+:root[data-theme="dark"] .article-card::before {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 9%, transparent);
+}
+@media (hover: hover) {
+  .article-card:hover { transform: translateY(-5px); box-shadow: var(--nabd-shadow-2); }
+}
+
+/* ---------- 1. الأخبار — editorial bento with a chamfered accent ---------- */
+[data-section="all"] .article-card,
+[data-section="saved"] .article-card {
+  border-radius: 4px 16px 4px 16px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+/* the emerald/gold corner accent that marks an editorial card */
+[data-section="all"] .article-card::after,
+[data-section="saved"] .article-card::after {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  inset-block-start: 0; inset-inline-end: 0;
+  inline-size: 18px; block-size: 18px;
+  background: linear-gradient(225deg,
+    var(--nabd-gold) 0 46%, transparent 46% 100%);
+  opacity: .9;
+}
+[data-section="all"] .article-card .card-image,
+[data-section="saved"] .article-card .card-image { aspect-ratio: 1.9; }
+/* the first card of the news grid gets the wider editorial slot */
+@media (min-width: 60rem) {
+  [data-section="all"]:not(.reading-list) .article-card:first-child {
+    grid-column: span 2;
+  }
+  [data-section="all"]:not(.reading-list) .article-card:first-child .card-image { aspect-ratio: 2.9; }
+  [data-section="all"]:not(.reading-list) .article-card:first-child .card-content h3 { font-size: 1.3rem; }
+}
+
+/* ---------- 2. المشاريع — technical spec sheet ---------------------------- */
+[data-section="مفتوح المصدر"] .article-card {
+  border-radius: 12px;
+  border-color: var(--nabd-line-strong);
+  background: var(--nabd-surface);
+}
+/* a framed logo header rather than a bleeding photo */
+[data-section="مفتوح المصدر"] .article-card .card-image {
+  aspect-ratio: 2.6;
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--nabd-accent) 6%, transparent), transparent 72%),
+    var(--nabd-surface-sunken, var(--nabd-tint));
+  border-block-end: 1px solid var(--nabd-line);
+}
+[data-section="مفتوح المصدر"] .article-card .card-image img { object-fit: contain; padding: 1.1rem; }
+[data-section="مفتوح المصدر"] .article-card .card-image.is-logo img { max-inline-size: 54%; max-block-size: 58%; padding: 0; }
+/* the metadata bar reads like a datasheet: aligned, tabular, hairline-ruled */
+[data-section="مفتوح المصدر"] .article-card .card-bottom {
+  border-block-start: 1px solid var(--nabd-line);
+  padding-block-start: .55rem;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-section="مفتوح المصدر"] .article-card .card-meta {
+  font-size: .8rem; letter-spacing: .01em;
+  border-block-end: 1px solid var(--nabd-line);
+  padding-block-end: .4rem;
+}
+
+/* ---------- 3. الفرص السعودية — event ticket ----------------------------- */
+[data-section="الفرص السعودية"] .article-card,
+.ticket-card {
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--nabd-gold) 34%, var(--nabd-line));
+  background:
+    radial-gradient(circle at 0 50%, transparent 0 9px, var(--nabd-surface) 9px) left center / 18px 100% no-repeat,
+    var(--nabd-surface);
+  position: relative;
+}
+/* the perforated divider that separates organisation metadata from the date */
+.ticket-perf, [data-section="الفرص السعودية"] .card-bottom::before {
+  content: ""; display: block;
+  block-size: 1px; margin-block: .6rem;
+  background-image: linear-gradient(90deg,
+    var(--nabd-line-strong) 0 6px, transparent 6px 12px);
+  background-size: 12px 1px; background-repeat: repeat-x;
+}
+
+/* ---------- 4. المكتبة — book spine -------------------------------------- */
+[data-section="library"] .article-card {
+  --spine: var(--nabd-accent);
+  border-radius: 3px 12px 12px 3px;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+  background: var(--nabd-surface);
+  box-shadow: var(--nabd-shadow-1), inset 6px 0 0 0 var(--spine);
+}
+:root[dir="rtl"] [data-section="library"] .article-card,
+[dir="rtl"] [data-section="library"] .article-card {
+  border-radius: 12px 3px 3px 12px;
+  box-shadow: var(--nabd-shadow-1), inset -6px 0 0 0 var(--spine);
+}
+[data-section="library"] .article-card[data-language="python"] { --spine: #3f7ea8; }
+[data-section="library"] .article-card[data-language="typescript"] { --spine: #3178c6; }
+[data-section="library"] .article-card[data-language="javascript"] { --spine: #b8960b; }
+[data-section="library"] .article-card[data-language="rust"] { --spine: #a3542a; }
+[data-section="library"] .article-card[data-language="go"] { --spine: #2b8fa8; }
+[data-section="library"] .article-card[data-language="c\\+\\+"] { --spine: #7a4a9c; }
+[data-section="library"] .article-card .card-content h3 { font-family: var(--nabd-display); letter-spacing: 0; }
+/* the catalogue index reads as a printed reference number */
+[data-section="library"] .article-card .card-meta::before {
+  content: attr(data-ref); font-variant-numeric: tabular-nums;
+  color: var(--nabd-dim); font-size: .78rem; letter-spacing: .04em;
+}
+
+/* ---------- 5. الأفكار + استخدامات دينية — blueprint ---------------------- */
+[data-section="ideas"] .article-card,
+[data-section="religious"] .article-card {
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--nabd-accent) 26%, var(--nabd-line));
+  background-color: var(--nabd-surface);
+  /* ultra-low-opacity architectural dot grid, pointer-transparent */
+  background-image: radial-gradient(circle at 1px 1px,
+    color-mix(in oklab, var(--nabd-accent) 32%, transparent) 1px, transparent 0);
+  background-size: 14px 14px;
+  background-position: 0 0;
+}
+:root[data-theme="dark"] [data-section="ideas"] .article-card,
+:root[data-theme="dark"] [data-section="religious"] .article-card {
+  background-image: radial-gradient(circle at 1px 1px,
+    color-mix(in oklab, var(--nabd-accent) 22%, transparent) 1px, transparent 0);
+}
+[data-section="religious"] .article-card {
+  border-color: color-mix(in oklab, var(--nabd-gold) 34%, var(--nabd-line));
+  background-color: color-mix(in oklab, var(--nabd-gold) 4%, var(--nabd-surface));
+}
+/* A distinct badge treatment so a religious use never reads as a project idea. */
+[data-section="religious"] .article-card .card-meta .tag {
+  background: color-mix(in oklab, var(--nabd-gold) 22%, transparent);
+  color: color-mix(in oklab, var(--nabd-gold) 62%, var(--nabd-ink));
+  border: 1px solid color-mix(in oklab, var(--nabd-gold) 45%, transparent);
+}
+
+/* ---------- reduced motion ------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .article-card { transition-duration: 1ms; }
+  .article-card:hover { transform: none; }
+}
+:root[data-motion="off"] .article-card { transition-duration: 1ms; }
+:root[data-motion="off"] .article-card:hover { transform: none; }

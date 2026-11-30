@@ -358,7 +358,11 @@
     const title=displayTitle(item);
     /* The whole card is the open target; the title button keeps keyboard and
        screen-reader semantics while the card body delegates the click. */
-    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}" tabindex="0" role="group" aria-label="${esc(title)}">
+    /* Language and catalogue index are on the card so the Library spine colour
+       and the printed reference number can be styled without extra JS. */
+    const langAttr=item.language?` data-language="${esc(String(item.language).toLowerCase())}"`:'';
+    const refAttr=item.library?` data-ref="${esc(String(item.repo||item.title).slice(0,18))}"`:'';
+    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" role="group" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
         <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${item.source?`<bdi dir="auto">${esc(item.source)}</bdi>`:''}${date}${quality?`<span>${quality}</span>`:''}</div>
@@ -459,6 +463,9 @@
     document.querySelectorAll('[data-nav]').forEach(b=>{if(b.dataset.nav===state.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     document.querySelectorAll('[data-topic],[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===state.topic||b.dataset.layout===state.layout)));
     $('feedGrid').classList.toggle('reading-list',state.layout==='list');
+    /* Each section has its own card architecture, so the grid carries the
+       section as a data attribute and the stylesheet keys off it. */
+    $('feedGrid').dataset.section=state.view;
     const canRender=state.loaded||state.view==='library';
     const waiting=state.view===pendingStudies||state.view==='library'&&libraryRequest&&!state.library.length;
     $('feedGrid').setAttribute('aria-busy',String((!canRender&&!feedUnavailable)||!!waiting));
