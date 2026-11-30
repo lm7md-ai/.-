@@ -743,7 +743,7 @@
     // Capture before application handlers replace a saved card or its button.
     document.addEventListener('click', event => {
       const control = event.target.closest?.(
-        '[data-save], [data-copy], #theme, .trace-button, .cta, .edition-lead-wrap a[href]');
+        '[data-save], [data-copy], [data-note-save], [data-idea-save], #theme, .trace-button, .cta, .edition-lead-wrap a[href]');
       if (!control || !allow()) return;
       motion.sparks?.(control, { x: event.clientX, y: event.clientY });
     }, { capture: true, passive: true });

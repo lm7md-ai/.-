@@ -65,6 +65,8 @@ jobs:
         env:
           NABD_SCREENSHOTS: /tmp/nabd-regression
         run: NABD_AXE="$RUNNER_TEMP/nabd-axe/node_modules/axe-core/axe.min.js" python tests/browser_smoke.py
+      - name: Verify personal notes and thirty idea slots
+        run: python tests/browser_personal.py
       - name: Verify snapshot cache and individual detail loading
         run: python tests/browser_snapshot.py
       - name: Preserve local Chromium screenshots
