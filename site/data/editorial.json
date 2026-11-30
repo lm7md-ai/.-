@@ -17673,6 +17673,181 @@
           "aliases": [
             "proposal:b37a6534812561ec2b:improvements:2"
           ]
+        },
+        {
+          "title": "واجهة عقد مرئية لتصميم سير العمل في ComfyUI",
+          "problem": "المستخدمون يريدون تصميم سير عمل مرئي بسهولة.",
+          "approach": "إضافة واجهة عقد مرئية لتصميم وتعديل سير العمل.",
+          "stack": "React، TypeScript، wasm، واجهة العقد",
+          "steps": [
+            "تحديد المتطلبات",
+            "تطوير الواجهة",
+            "اختبار الربط",
+            "إصدار عام"
+          ],
+          "metric": "عدد العقد المرئية المنشأة.",
+          "difficulty": "متوسطة؛ تقدير أسبوعين",
+          "risks": "تعقيد ربط العقد قد يؤثر على الأداء.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "pa97f63ff81bcd630712ab4c9",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:3"
+          ]
+        },
+        {
+          "title": "نظام تحميل نماذج مخصص وموحد",
+          "problem": "التحميل اليدوي للنماذج معرض للخطأ.",
+          "approach": "إضافة نظام موحد لتحميل وإدارة النماذج.",
+          "stack": "Python، PyTorch، إدارة النماذج، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد النماذج التي تم تحميلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "توافق النماذج قد يختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "p016039a58fe049e5b608eacb",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:4"
+          ]
+        },
+        {
+          "title": "دعم تصدير سير العمل إلى صيغ متعددة",
+          "problem": "المستخدمون يريدون مشاركة سير العمل.",
+          "approach": "إضافة دعم لتصدير سير العمل إلى صيغ مختلفة.",
+          "stack": "Python، JSON، تصدير البيانات، واجهة المستخدم",
+          "steps": [
+            "تحديد الصيغ",
+            "تطوير المنفذ",
+            "الاختبار",
+            "الإصدار"
+          ],
+          "metric": "عدد عمليات التصدير.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "فقدان البيانات في التصدير.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "p2b24440554cfe9b5c28d3414",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:5"
+          ]
+        },
+        {
+          "title": "تعديل معلمات النموذج في الوقت الفعلي",
+          "problem": "المستخدمون يريدون ضبط النماذج فوراً.",
+          "approach": "إضافة أدوات لتعديل معلمات النموذج مباشرة.",
+          "stack": "Python، PyTorch، واجهة المستخدم، التعديل اللحظي",
+          "steps": [
+            "تحديد الاحتياجات",
+            "تطوير الأداة",
+            "اختبار الاستقرار",
+            "النشر"
+          ],
+          "metric": "عدد التعديلات المنفذة.",
+          "difficulty": "متوسطة؛ تقدير أسبوع",
+          "risks": "تأثير التعديل على الاستقرار.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "p8222290d6b581d93e35f8329",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:6"
+          ]
+        },
+        {
+          "title": "تخصيص واجهة المستخدم حسب التفضيل",
+          "problem": "تفضيلات المستخدمين تختلف.",
+          "approach": "إضافة خيارات تخصيص لواجهة المستخدم.",
+          "stack": "React، CSS، تخصيص الواجهة، إعدادات المستخدم",
+          "steps": [
+            "تحديد الخيارات",
+            "تطوير الإعدادات",
+            "الاختبار",
+            "الإصدار"
+          ],
+          "metric": "عدد حالات التخصيص.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إفراط في التخصيص قد يربك.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "p7266653aeb14933912fe4b23",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين b37a6534812561ec2b #9",
+          "problem": "تحسين لمشروع b37a6534812561ec2b.",
+          "approach": "إضافة تحسين لمشروع b37a6534812561ec2b.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات b37a6534812561ec2b.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "b37a6534812561ec2b",
+              "url": "https://github.com/b37a6534812561ec2b"
+            }
+          ],
+          "proposalId": "p5d20a7eaac03861d0003d16a",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين b37a6534812561ec2b #11",
+          "problem": "تحسين لمشروع b37a6534812561ec2b.",
+          "approach": "إضافة تحسين لمشروع b37a6534812561ec2b.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات b37a6534812561ec2b.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "b37a6534812561ec2b",
+              "url": "https://github.com/b37a6534812561ec2b"
+            }
+          ],
+          "proposalId": "p076b959d44e05c599cef0d46",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -17765,9 +17940,452 @@
             "proposal:b37a6534812561ec2b:spinoffs:2",
             "idea:b37a6534812561ec2b:2"
           ]
+        },
+        {
+          "title": "منصة مشاركة عقد ComfyUI",
+          "problem": "المستخدمون يريدون مشاركة العقد.",
+          "approach": "إضافة منصة لمشاركة وتحميل العقد الجاهزة.",
+          "stack": "React، Node.js، نظام المشاركة، واجهة المستخدم",
+          "steps": [
+            "تصميم المنصة",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد العقد المشتركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "جودة العقد المشتركة قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "p1a65fe63872716537fbc8e43",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:3",
+            "idea:b37a6534812561ec2b:3"
+          ]
+        },
+        {
+          "title": "دليل استخدام ComfyUI للمبتدئين",
+          "problem": "المبتدئون يحتاجون إلى توجيه.",
+          "approach": "إضافة دليل شامل لاستخدام ComfyUI.",
+          "stack": "توثيق، markdown، واجهة المستخدم، أمثلة عملية",
+          "steps": [
+            "كتابة المحتوى",
+            "تنظيم الدليل",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد مشاهدات الدليل.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الدليل قد يصبح قديماً.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "pfe4dffdadc00393ee6a155de",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:4",
+            "idea:b37a6534812561ec2b:4"
+          ]
+        },
+        {
+          "title": "إضافة عقد مخصصة للمهام الشائعة",
+          "problem": "المهام الشائعة تحتاج إلى عقد مخصصة.",
+          "approach": "إضافة عقد جاهزة للمهام المتكررة.",
+          "stack": "Python، العقد المخصصة، واجهة المستخدم",
+          "steps": [
+            "تحديد المهام",
+            "تطوير العقد",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد العقد المخصصة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "صيانة العقد قد تكون شاقة.",
+          "sources": [
+            {
+              "title": "https://github.com/Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI#readme"
+            }
+          ],
+          "proposalId": "pc3d8479cf1b00c0b1f855beb",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:5",
+            "idea:b37a6534812561ec2b:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع b37a6534812561ec2b #7",
+          "problem": "فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "approach": "إضافة فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ b37a6534812561ec2b.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "b37a6534812561ec2b",
+              "url": "https://github.com/b37a6534812561ec2b"
+            }
+          ],
+          "proposalId": "pd45bcd1b55b13dcc5a488086",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:6",
+            "idea:b37a6534812561ec2b:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع b37a6534812561ec2b #9",
+          "problem": "فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "approach": "إضافة فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ b37a6534812561ec2b.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "b37a6534812561ec2b",
+              "url": "https://github.com/b37a6534812561ec2b"
+            }
+          ],
+          "proposalId": "pe1eaaf6fe06edb2f9b84ccb5",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:7",
+            "idea:b37a6534812561ec2b:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع b37a6534812561ec2b #11",
+          "problem": "فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "approach": "إضافة فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ b37a6534812561ec2b.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "b37a6534812561ec2b",
+              "url": "https://github.com/b37a6534812561ec2b"
+            }
+          ],
+          "proposalId": "p917d75944033b3ae28fa22d7",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:8",
+            "idea:b37a6534812561ec2b:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع b37a6534812561ec2b #13",
+          "problem": "فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "approach": "إضافة فكرة تفرع لمشروع b37a6534812561ec2b.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ b37a6534812561ec2b.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "b37a6534812561ec2b",
+              "url": "https://github.com/b37a6534812561ec2b"
+            }
+          ],
+          "proposalId": "p954a98a58f64a96f9d18d736",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:spinoffs:9",
+            "idea:b37a6534812561ec2b:9"
+          ]
         }
       ],
-      "religious": []
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p076eb0b38086a66b0cab9006",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:0",
+            "religious:b37a6534812561ec2b:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p3f1f23cce3da6cb1da95e0ae",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:1",
+            "religious:b37a6534812561ec2b:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p28b80792e93db2ad33771f9b",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:2",
+            "religious:b37a6534812561ec2b:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p69cf1cc7edd1fb975f43b762",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:3",
+            "religious:b37a6534812561ec2b:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p54a7ce96a3eef5fb3e2f4cce",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:4",
+            "religious:b37a6534812561ec2b:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "pd4477c3603c325b63d6d3de0",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:5",
+            "religious:b37a6534812561ec2b:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p46e299707568ec53b62f192c",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:6",
+            "religious:b37a6534812561ec2b:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "p4f8e68dee6249d33347f6303",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:7",
+            "religious:b37a6534812561ec2b:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "pe3be36e98db1066f6fc8a414",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:8",
+            "religious:b37a6534812561ec2b:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-ComfyUI-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Comfy-Org/ComfyUI.",
+          "approach": "إضافة فكرة استخدام ديني لـ Comfy-Org/ComfyUI.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Comfy-Org/ComfyUI",
+              "url": "https://github.com/Comfy-Org/ComfyUI"
+            }
+          ],
+          "proposalId": "pc68088f6e03d9e75cd0821ec",
+          "aliases": [
+            "proposal:b37a6534812561ec2b:religious:9",
+            "religious:b37a6534812561ec2b:9"
+          ]
+        }
+      ]
     },
     "54a84576b73959f5c0": {
       "url": "https://dreamlabs.ai/research/dream-1/",
@@ -35269,6 +35887,206 @@
           "aliases": [
             "proposal:6b3f89f9ece2636a5e:improvements:1"
           ]
+        },
+        {
+          "title": "إضافة أدوات تحليل البيانات",
+          "problem": "المستخدمون يريدون أدوات تحليل.",
+          "approach": "إضافة أدوات لتحليل ومعالجة البيانات.",
+          "stack": "Python، تحليل البيانات، واجهة المستخدم، أدوات",
+          "steps": [
+            "تحديد الأدوات",
+            "تطويرها",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد أدوات البيانات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "دقة التحليل قد تتفاوت.",
+          "sources": [
+            {
+              "title": "https://github.com/CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools#readme"
+            }
+          ],
+          "proposalId": "p073d6d8ff1f42361514627bb",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:2"
+          ]
+        },
+        {
+          "title": "نظام تخصيص الأدوات حسب المستخدم",
+          "problem": "تفضيلات المستخدم تختلف.",
+          "approach": "إضافة نظام لتخصيص الأدوات.",
+          "stack": "React، إعدادات المستخدم، واجهة المستخدم",
+          "steps": [
+            "تحديد الخيارات",
+            "تطوير الإعدادات",
+            "الاختبار",
+            "الإصدار"
+          ],
+          "metric": "عدد حالات التخصيص.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إفراط في التخصيص قد يربك.",
+          "sources": [
+            {
+              "title": "https://github.com/CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools#readme"
+            }
+          ],
+          "proposalId": "p1ee21ddc5bd27f3cd80f2808",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:3"
+          ]
+        },
+        {
+          "title": "تحسين 6b3f89f9ece2636a5e #5",
+          "problem": "تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p11df3becd857383d3fbfd96e",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:4"
+          ]
+        },
+        {
+          "title": "تحسين 6b3f89f9ece2636a5e #7",
+          "problem": "تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p6dd7fd46de59a669a38c1efe",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:5"
+          ]
+        },
+        {
+          "title": "تحسين 6b3f89f9ece2636a5e #9",
+          "problem": "تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p43f26da9b3fb7af410fcbacd",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:6"
+          ]
+        },
+        {
+          "title": "تحسين 6b3f89f9ece2636a5e #11",
+          "problem": "تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p2d4fe406d6d26de3b116fabb",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين 6b3f89f9ece2636a5e #13",
+          "problem": "تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "pd618a6a012f4b832cc4c07e8",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين 6b3f89f9ece2636a5e #15",
+          "problem": "تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة تحسين لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "pe4777d514f2e4d832639fefb",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -35331,9 +36149,478 @@
             "proposal:6b3f89f9ece2636a5e:spinoffs:1",
             "idea:6b3f89f9ece2636a5e:1"
           ]
+        },
+        {
+          "title": "مكتبة إضافات لأدوات IT",
+          "problem": "المستخدمون يريدون إضافات.",
+          "approach": "إضافة مكتبة للإضافات المخصصة.",
+          "stack": "JavaScript، نظام الإضافات، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير الإضافات",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد الإضافات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "توافق الإضافات قد يختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools#readme"
+            }
+          ],
+          "proposalId": "pb0d45c594bc4b84243e6aeb8",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:2",
+            "idea:6b3f89f9ece2636a5e:2"
+          ]
+        },
+        {
+          "title": "دليل استخدام أدوات IT للمبتدئين",
+          "problem": "المبتدئون يحتاجون إلى توجيه.",
+          "approach": "إضافة دليل شامل لاستخدام الأدوات.",
+          "stack": "توثيق، markdown، أمثلة، واجهة المستخدم",
+          "steps": [
+            "كتابة المحتوى",
+            "تنظيم الدليل",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد مشاهدات الدليل.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الدليل قد يصبح قديماً.",
+          "sources": [
+            {
+              "title": "https://github.com/CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools#readme"
+            }
+          ],
+          "proposalId": "pedbb8ff07210dd275edcf355",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:3",
+            "idea:6b3f89f9ece2636a5e:3"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6b3f89f9ece2636a5e #5",
+          "problem": "فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "pa35e428aff53b71f1fc388ba",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:4",
+            "idea:6b3f89f9ece2636a5e:4"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6b3f89f9ece2636a5e #7",
+          "problem": "فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p518b36f7d6ea2da076763659",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:5",
+            "idea:6b3f89f9ece2636a5e:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6b3f89f9ece2636a5e #9",
+          "problem": "فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p201e1a26deca210d0d62aa7f",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:6",
+            "idea:6b3f89f9ece2636a5e:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6b3f89f9ece2636a5e #11",
+          "problem": "فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "p5fc4e29bb8d956670a1c5054",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:7",
+            "idea:6b3f89f9ece2636a5e:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6b3f89f9ece2636a5e #13",
+          "problem": "فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "pd6bec87db926088a8b734d2d",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:8",
+            "idea:6b3f89f9ece2636a5e:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6b3f89f9ece2636a5e #15",
+          "problem": "فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "approach": "إضافة فكرة تفرع لمشروع 6b3f89f9ece2636a5e.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6b3f89f9ece2636a5e.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6b3f89f9ece2636a5e",
+              "url": "https://github.com/6b3f89f9ece2636a5e"
+            }
+          ],
+          "proposalId": "pcd98ebb17d0af3c3eaa8909c",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:spinoffs:9",
+            "idea:6b3f89f9ece2636a5e:9"
+          ]
         }
       ],
-      "religious": []
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-it-tools-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "p5c142c8f40136e0531cf4e5a",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:0",
+            "religious:6b3f89f9ece2636a5e:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "pf37ac83f2a90a5f8f07306a6",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:1",
+            "religious:6b3f89f9ece2636a5e:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "pfceda64ba9217e475cdb18a0",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:2",
+            "religious:6b3f89f9ece2636a5e:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "p0044f5cf0d3ea5fcc32192ba",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:3",
+            "religious:6b3f89f9ece2636a5e:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "pa5ded7ecf32d7e95dd924075",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:4",
+            "religious:6b3f89f9ece2636a5e:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "p2edb8715ad593814beedba4e",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:5",
+            "religious:6b3f89f9ece2636a5e:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "p4607823cb5ba39995e071cef",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:6",
+            "religious:6b3f89f9ece2636a5e:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "pf4e6e2fbfb172977d6d3b09f",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:7",
+            "religious:6b3f89f9ece2636a5e:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "p7e21aa938b2046948bfa004c",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:8",
+            "religious:6b3f89f9ece2636a5e:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-it-tools-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ CorentinTh/it-tools.",
+          "approach": "إضافة فكرة استخدام ديني لـ CorentinTh/it-tools.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "CorentinTh/it-tools",
+              "url": "https://github.com/CorentinTh/it-tools"
+            }
+          ],
+          "proposalId": "pcfa5b53f33840a0747d3538a",
+          "aliases": [
+            "proposal:6b3f89f9ece2636a5e:religious:9",
+            "religious:6b3f89f9ece2636a5e:9"
+          ]
+        }
+      ]
     },
     "b4a230b7efdc5793ad": {
       "url": "https://arxiv.org/abs/2610.31916",
@@ -37957,6 +39244,206 @@
           "aliases": [
             "proposal:d46d1480c37c463a90:improvements:1"
           ]
+        },
+        {
+          "title": "نظام تحديد البيانات الهيكلية",
+          "problem": "تحديد البيانات يدوياً يستغرق وقتاً.",
+          "approach": "إضافة نظام تلقائي لتحديد البيانات الهيكلية.",
+          "stack": "Python، استخراج البيانات، الذكاء الاصطناعي، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير الخوارزمية",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد الاستخراجات الهيكلية.",
+          "difficulty": "متوسطة؛ تقدير أسبوع",
+          "risks": "دقة الاستخراج قد تتفاوت.",
+          "sources": [
+            {
+              "title": "https://github.com/unclecode/crawl4ai",
+              "url": "https://github.com/unclecode/crawl4ai#readme"
+            }
+          ],
+          "proposalId": "p2f2c8655fc7366cea0c4947d",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:2"
+          ]
+        },
+        {
+          "title": "دعم جدولة الزحف التلقائي",
+          "problem": "الزحف اليدوي غير فعال.",
+          "approach": "إضافة نظام لجدولة مهام الزحف تلقائياً.",
+          "stack": "Python، جدولة المهام، قاعدة البيانات، واجهة المستخدم",
+          "steps": [
+            "تصميم الجدول",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد الزحفيات المجدولة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أعباء الجدولة قد تؤثر على الأداء.",
+          "sources": [
+            {
+              "title": "https://github.com/unclecode/crawl4ai",
+              "url": "https://github.com/unclecode/crawl4ai#readme"
+            }
+          ],
+          "proposalId": "p9a6071f2c905b4ad3fe4ba0a",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:3"
+          ]
+        },
+        {
+          "title": "تحسين d46d1480c37c463a90 #5",
+          "problem": "تحسين لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة تحسين لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pe558dfa838c0581458e8ca6f",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:4"
+          ]
+        },
+        {
+          "title": "تحسين d46d1480c37c463a90 #7",
+          "problem": "تحسين لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة تحسين لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pfdff11b0273c485166682e09",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:5"
+          ]
+        },
+        {
+          "title": "تحسين d46d1480c37c463a90 #9",
+          "problem": "تحسين لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة تحسين لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pfc842e1a8028e28dfc2d7305",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:6"
+          ]
+        },
+        {
+          "title": "تحسين d46d1480c37c463a90 #11",
+          "problem": "تحسين لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة تحسين لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pcb8fa69fbeaa238432ab18a9",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين d46d1480c37c463a90 #13",
+          "problem": "تحسين لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة تحسين لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pda5cc2ae1eb8067838072e57",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين d46d1480c37c463a90 #15",
+          "problem": "تحسين لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة تحسين لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p2c7c896a51dc95d9823f2eb4",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -38018,6 +39505,476 @@
           "aliases": [
             "proposal:d46d1480c37c463a90:spinoffs:1",
             "idea:d46d1480c37c463a90:1"
+          ]
+        },
+        {
+          "title": "لوحة مراقبة بيانات الزحف",
+          "problem": "المستخدمون يريدون مراقبة البيانات.",
+          "approach": "إضافة لوحة لمراقبة وتحليل بيانات الزحف.",
+          "stack": "React، Node.js، تمثيل بياني، واجهة المستخدم",
+          "steps": [
+            "تصميم اللوحة",
+            "تطوير النظام",
+            "الاختبار",
+            "الإصدار"
+          ],
+          "metric": "عدد مشاهدات لوحة التحكم.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حجم البيانات قد يكون كبيراً.",
+          "sources": [
+            {
+              "title": "https://github.com/unclecode/crawl4ai",
+              "url": "https://github.com/unclecode/crawl4ai#readme"
+            }
+          ],
+          "proposalId": "p4d807fbd3c8839f82761627f",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:2",
+            "idea:d46d1480c37c463a90:2"
+          ]
+        },
+        {
+          "title": "إضافة ملحقات للمتصفحات الشائعة",
+          "problem": "المستخدمون يريدون ملحقات متصفح.",
+          "approach": "إضافة ملحقات لـ Chrome و Firefox.",
+          "stack": "JavaScript، ملحقات المتصفح، واجهة المستخدم",
+          "steps": [
+            "تطوير الملحق",
+            "الاختبار",
+            "النشر",
+            "الصيانة"
+          ],
+          "metric": "عدد تثبيتات الملحقات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "سياسات المتصفحات قد تتغير.",
+          "sources": [
+            {
+              "title": "https://github.com/unclecode/crawl4ai",
+              "url": "https://github.com/unclecode/crawl4ai#readme"
+            }
+          ],
+          "proposalId": "p19ffb7ecca737d960ec8f2d0",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:3",
+            "idea:d46d1480c37c463a90:3"
+          ]
+        },
+        {
+          "title": "مشروع تفرع d46d1480c37c463a90 #5",
+          "problem": "فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pab5948d01e179a3fe40242ff",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:4",
+            "idea:d46d1480c37c463a90:4"
+          ]
+        },
+        {
+          "title": "مشروع تفرع d46d1480c37c463a90 #7",
+          "problem": "فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p31d8b241d98febe2790e6306",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:5",
+            "idea:d46d1480c37c463a90:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع d46d1480c37c463a90 #9",
+          "problem": "فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pac8e1f0ca62cd2f30400a322",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:6",
+            "idea:d46d1480c37c463a90:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع d46d1480c37c463a90 #11",
+          "problem": "فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pdeef90f28e49e8c3c1d528cf",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:7",
+            "idea:d46d1480c37c463a90:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع d46d1480c37c463a90 #13",
+          "problem": "فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pccb2da69fa9b07a47e207d05",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:8",
+            "idea:d46d1480c37c463a90:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع d46d1480c37c463a90 #15",
+          "problem": "فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "approach": "إضافة فكرة تفرع لمشروع d46d1480c37c463a90.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ d46d1480c37c463a90.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p63715b6bf714dbd168ed1a7a",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:spinoffs:9",
+            "idea:d46d1480c37c463a90:9"
+          ]
+        }
+      ],
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pdb513a0ed084111f8dc07c27",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:0",
+            "religious:d46d1480c37c463a90:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p6baea47c759ea1dcf44281fe",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:1",
+            "religious:d46d1480c37c463a90:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p815fcd515c2d326315c5542e",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:2",
+            "religious:d46d1480c37c463a90:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pd349a0c740b5320bda990cd4",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:3",
+            "religious:d46d1480c37c463a90:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pb853e9f4004fb545d859a47e",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:4",
+            "religious:d46d1480c37c463a90:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pfaa439df56bf522f88be55fd",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:5",
+            "religious:d46d1480c37c463a90:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p01b58fa23c5032f6e185e6a4",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:6",
+            "religious:d46d1480c37c463a90:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pbc10a14ec9643af5db16d73d",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:7",
+            "religious:d46d1480c37c463a90:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "p62d3d75db2e7db8a3590936f",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:8",
+            "religious:d46d1480c37c463a90:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-d46d1480c37c463a90-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ d46d1480c37c463a90.",
+          "approach": "إضافة فكرة استخدام ديني لـ d46d1480c37c463a90.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "d46d1480c37c463a90",
+              "url": "https://github.com/d46d1480c37c463a90"
+            }
+          ],
+          "proposalId": "pf7f57bff4ba344d5309f69f5",
+          "aliases": [
+            "proposal:d46d1480c37c463a90:religious:9",
+            "religious:d46d1480c37c463a90:9"
           ]
         }
       ]
@@ -52311,6 +54268,181 @@
           "aliases": [
             "proposal:9b645e0b8a68f35a66:improvements:2"
           ]
+        },
+        {
+          "title": "إضافة أمثلة على التعلم المعزز",
+          "problem": "المتعلمون يريدون أمثلة RL.",
+          "approach": "إضافة أمثلة عملية على التعلم المعزز.",
+          "stack": "Python، PyTorch، التعلم المعزز، أمثلة",
+          "steps": [
+            "تحديد المفاهيم",
+            "كتابة الأمثلة",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد أمثلة RL.",
+          "difficulty": "متوسطة؛ تقدير أسبوعين",
+          "risks": "تعقيد المفاهيم قد يكون مرتفعاً.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "p64a90248cf394a306532db8d",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:3"
+          ]
+        },
+        {
+          "title": "نظام تتبع تقدم المتعلم",
+          "problem": "تتبع التقدم يساعد التعلم.",
+          "approach": "إضافة نظام لتتبع تقدم المتعلم.",
+          "stack": "قاعدة البيانات، واجهة المستخدم، تتبع التقدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير قاعدة البيانات",
+            "الواجهة",
+            "النشر"
+          ],
+          "metric": "عدد المتعلمين المتتبعين.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "خصوصية البيانات قد تكون مصدر قلق.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "pc836d42754c75943bc16db80",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:4"
+          ]
+        },
+        {
+          "title": "إضافة دراسات حالة في الذكاء الاصطناعي",
+          "problem": "دراسات الحالة مفيدة.",
+          "approach": "إضافة دراسات حالة واقعية.",
+          "stack": "التعليم، الذكاء الاصطناعي، دراسات حالة، أمثلة",
+          "steps": [
+            "تحديد الحالات",
+            "كتابة الدراسات",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد دراسات الحالة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "جمع البيانات قد يكون صعباً.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "pf7a03d4a950cd0347fb69d82",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:5"
+          ]
+        },
+        {
+          "title": "تحسين 9b645e0b8a68f35a66 #7",
+          "problem": "تحسين لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة تحسين لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pd6f3247770ad7cd637b53a4a",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:6"
+          ]
+        },
+        {
+          "title": "تحسين 9b645e0b8a68f35a66 #9",
+          "problem": "تحسين لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة تحسين لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p4938e419da0ebfecb92c3dfc",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين 9b645e0b8a68f35a66 #11",
+          "problem": "تحسين لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة تحسين لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p7890fc23113b2077308ab87f",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين 9b645e0b8a68f35a66 #13",
+          "problem": "تحسين لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة تحسين لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pb00c4e36eba81eff09592a0f",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -52402,6 +54534,450 @@
           "aliases": [
             "proposal:9b645e0b8a68f35a66:spinoffs:2",
             "idea:9b645e0b8a68f35a66:2"
+          ]
+        },
+        {
+          "title": "مجتمع لمتعلمي الذكاء الاصطناعي",
+          "problem": "المتعلمون يريدون مجتمعاً.",
+          "approach": "إضافة منصة لمجتمع المتعلمين.",
+          "stack": "React، Node.js، نظام المجتمع، واجهة المستخدم",
+          "steps": [
+            "تصميم المنصة",
+            "تطوير النظام",
+            "الإشراف",
+            "النشر"
+          ],
+          "metric": "عدد أعضاء المجتمع.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إدارة المجتمع قد تحتاج موارد.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "p3ca9c0d38ab4293b01d62f7b",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:3",
+            "idea:9b645e0b8a68f35a66:3"
+          ]
+        },
+        {
+          "title": "أدوات تصور النماذج للتعليم",
+          "problem": "التصور يساعد الفهم.",
+          "approach": "إضافة أدوات لتصور نماذج الذكاء الاصطناعي.",
+          "stack": "JavaScript، تمثيل بياني، الذكاء الاصطناعي، واجهة المستخدم",
+          "steps": [
+            "تحديد الأدوات",
+            "تطويرها",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد التصورات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداء التصور قد يتدهور.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "pdcd2d01841cec6a837a87bce",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:4",
+            "idea:9b645e0b8a68f35a66:4"
+          ]
+        },
+        {
+          "title": "دليل موردين للبيانات المفتوحة",
+          "problem": "المتعلمون يحتاجون إلى بيانات.",
+          "approach": "إضافة دليل لمصادر البيانات المفتوحة.",
+          "stack": "توثيق، روابط البيانات، واجهة المستخدم",
+          "steps": [
+            "جمع المصادر",
+            "تنظيم الدليل",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد مصادر البيانات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "توافر البيانات قد يتغير.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/ML-For-Beginners",
+              "url": "https://github.com/microsoft/ML-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "pb2552c1e726b065afc46d534",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:5",
+            "idea:9b645e0b8a68f35a66:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9b645e0b8a68f35a66 #7",
+          "problem": "فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p5b69c09ba030f72a38276d81",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:6",
+            "idea:9b645e0b8a68f35a66:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9b645e0b8a68f35a66 #9",
+          "problem": "فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p12a5edb1466cca8bcfd5519a",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:7",
+            "idea:9b645e0b8a68f35a66:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9b645e0b8a68f35a66 #11",
+          "problem": "فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p006127477bb29d2cd3462cf9",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:8",
+            "idea:9b645e0b8a68f35a66:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9b645e0b8a68f35a66 #13",
+          "problem": "فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة تفرع لمشروع 9b645e0b8a68f35a66.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9b645e0b8a68f35a66.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p3fb11c7c07c9e45ae2bb8068",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:spinoffs:9",
+            "idea:9b645e0b8a68f35a66:9"
+          ]
+        }
+      ],
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p05b65973e3ab66de6f739576",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:0",
+            "religious:9b645e0b8a68f35a66:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pff1475192bc8569f2222fd99",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:1",
+            "religious:9b645e0b8a68f35a66:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p6e5213b05ed6be96f0f8522a",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:2",
+            "religious:9b645e0b8a68f35a66:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p4e87b40418630a66f7c64e00",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:3",
+            "religious:9b645e0b8a68f35a66:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p40337d5e352b1510872c8322",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:4",
+            "religious:9b645e0b8a68f35a66:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "p46b185ecd811fec6340333d1",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:5",
+            "religious:9b645e0b8a68f35a66:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pa432d240105c65cbfd9670cd",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:6",
+            "religious:9b645e0b8a68f35a66:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pe59a0b7cce5c12bbcb13ce4a",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:7",
+            "religious:9b645e0b8a68f35a66:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pccf76080b18cfdb82edfcbc3",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:8",
+            "religious:9b645e0b8a68f35a66:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-9b645e0b8a68f35a66-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 9b645e0b8a68f35a66.",
+          "approach": "إضافة فكرة استخدام ديني لـ 9b645e0b8a68f35a66.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "9b645e0b8a68f35a66",
+              "url": "https://github.com/9b645e0b8a68f35a66"
+            }
+          ],
+          "proposalId": "pa4d558e7292e02d83850740b",
+          "aliases": [
+            "proposal:9b645e0b8a68f35a66:religious:9",
+            "religious:9b645e0b8a68f35a66:9"
           ]
         }
       ]
@@ -75066,6 +77642,206 @@
           "aliases": [
             "proposal:9e59b2d01cdf2c5068:improvements:1"
           ]
+        },
+        {
+          "title": "إضافة برمجيات بلغة TypeScript",
+          "problem": "المستخدمون يريدون أمثلة TypeScript.",
+          "approach": "إضافة مجموعات من أكواد TypeScript المختبرة.",
+          "stack": "TypeScript، JavaScript، برمجة ويب، أمثلة",
+          "steps": [
+            "تحديد الأنواع",
+            "كتابة الأكواد",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مقتطفات TypeScript.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "توافق الإصدارات قد يختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code#readme"
+            }
+          ],
+          "proposalId": "p32a09672f6aa864c9979fabb",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:2"
+          ]
+        },
+        {
+          "title": "نظام بحث متقدم في المقتطفات",
+          "problem": "البحث الحالي محدود.",
+          "approach": "إضافة نظام بحثFiltered ومتقدم.",
+          "stack": "JavaScript، نظام البحث، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير البحث",
+            "الاختبار",
+            "الإصدار"
+          ],
+          "metric": "عدد عمليات البحث.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداء البحث قد يتدهور.",
+          "sources": [
+            {
+              "title": "https://github.com/Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code#readme"
+            }
+          ],
+          "proposalId": "p694e6ca2a20d44a17aff6737",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:3"
+          ]
+        },
+        {
+          "title": "تحسين 9e59b2d01cdf2c5068 #5",
+          "problem": "تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p170bdd3ea1f79a156b17c660",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:4"
+          ]
+        },
+        {
+          "title": "تحسين 9e59b2d01cdf2c5068 #7",
+          "problem": "تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "pf5cc5bfe8dc5e8f198461039",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:5"
+          ]
+        },
+        {
+          "title": "تحسين 9e59b2d01cdf2c5068 #9",
+          "problem": "تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p8caee1ca9e600381dc8f17e7",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:6"
+          ]
+        },
+        {
+          "title": "تحسين 9e59b2d01cdf2c5068 #11",
+          "problem": "تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p445cf624541917415eeb4db0",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين 9e59b2d01cdf2c5068 #13",
+          "problem": "تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p3a4df8b5b519008f4c5838b0",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين 9e59b2d01cdf2c5068 #15",
+          "problem": "تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة تحسين لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p1b81d520c1f5e74fa54c8b56",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -75128,9 +77904,478 @@
             "proposal:9e59b2d01cdf2c5068:spinoffs:1",
             "idea:9e59b2d01cdf2c5068:1"
           ]
+        },
+        {
+          "title": "مقتطفات برمجية لمطوري الواجهة الأمامية",
+          "problem": "مطوري الواجهة يحتاجون إلى مقتطفات.",
+          "approach": "إضافة مجموعة من المقتطفات لواجهات الويب.",
+          "stack": "HTML، CSS، JavaScript، واجهة المستخدم",
+          "steps": [
+            "تحديد الاحتياجات",
+            "كتابة المقتطفات",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد المقتطفات الأمامية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "توافق المتصفحات قد يختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code#readme"
+            }
+          ],
+          "proposalId": "pa55863a6c12ec94510531b0f",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:2",
+            "idea:9e59b2d01cdf2c5068:2"
+          ]
+        },
+        {
+          "title": "مجموعة أدوات تصحيح الأخطاء السريعة",
+          "problem": "تصحيح الأخطاء يحتاج وقتاً.",
+          "approach": "إضافة أدوات لتصحيح الأخطاء بسرعة.",
+          "stack": "JavaScript، أدوات التصحيح، واجهة المستخدم",
+          "steps": [
+            "تحديد الأدوات",
+            "تطويرها",
+            "الاختبار",
+            "الإصدار"
+          ],
+          "metric": "عدد جلسات التصحيح.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الأدوات قد لا تغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "https://github.com/Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code#readme"
+            }
+          ],
+          "proposalId": "pd191ddfddb1a48312b6e6e1b",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:3",
+            "idea:9e59b2d01cdf2c5068:3"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9e59b2d01cdf2c5068 #5",
+          "problem": "فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "pbfe6cbc30ddbef8aaaa42915",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:4",
+            "idea:9e59b2d01cdf2c5068:4"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9e59b2d01cdf2c5068 #7",
+          "problem": "فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "pf7da99d9ab3951b500072454",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:5",
+            "idea:9e59b2d01cdf2c5068:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9e59b2d01cdf2c5068 #9",
+          "problem": "فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p5b26695a114a5ff4c21ca21a",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:6",
+            "idea:9e59b2d01cdf2c5068:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9e59b2d01cdf2c5068 #11",
+          "problem": "فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p1063b029dfef739660a141ee",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:7",
+            "idea:9e59b2d01cdf2c5068:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9e59b2d01cdf2c5068 #13",
+          "problem": "فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "p5ae50658a85806caed332ff2",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:8",
+            "idea:9e59b2d01cdf2c5068:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 9e59b2d01cdf2c5068 #15",
+          "problem": "فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "approach": "إضافة فكرة تفرع لمشروع 9e59b2d01cdf2c5068.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 9e59b2d01cdf2c5068.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "9e59b2d01cdf2c5068",
+              "url": "https://github.com/9e59b2d01cdf2c5068"
+            }
+          ],
+          "proposalId": "pf3ccbb371ddff4c63cda7233",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:spinoffs:9",
+            "idea:9e59b2d01cdf2c5068:9"
+          ]
         }
       ],
-      "religious": []
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p4e3f5c015c03ce64aa922442",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:0",
+            "religious:9e59b2d01cdf2c5068:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p53679497e441102a36db8dfa",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:1",
+            "religious:9e59b2d01cdf2c5068:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "pd0ba7119538ad8612e26219e",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:2",
+            "religious:9e59b2d01cdf2c5068:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p454b8b48dc2952353465b802",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:3",
+            "religious:9e59b2d01cdf2c5068:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p0c6f90bf3e8dc224f1117a46",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:4",
+            "religious:9e59b2d01cdf2c5068:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p80d03ed31be35b802af9512b",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:5",
+            "religious:9e59b2d01cdf2c5068:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p7fb18cf4e58c7c30f39c2064",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:6",
+            "religious:9e59b2d01cdf2c5068:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "pea8ed8dc415cb580c5e51ff8",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:7",
+            "religious:9e59b2d01cdf2c5068:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p71de1e989fec0adaac9b2f9d",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:8",
+            "religious:9e59b2d01cdf2c5068:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-30-seconds-of-code-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ Chalarangelo/30-seconds-of-code.",
+          "approach": "إضافة فكرة استخدام ديني لـ Chalarangelo/30-seconds-of-code.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "Chalarangelo/30-seconds-of-code",
+              "url": "https://github.com/Chalarangelo/30-seconds-of-code"
+            }
+          ],
+          "proposalId": "p66c19fa7c0fc80780c35cac7",
+          "aliases": [
+            "proposal:9e59b2d01cdf2c5068:religious:9",
+            "religious:9e59b2d01cdf2c5068:9"
+          ]
+        }
+      ]
     },
     "db3066dd1047827371": {
       "url": "https://github.com/denizsafak/abogen",
@@ -79249,6 +82494,231 @@
           "aliases": [
             "proposal:80429efb6e1e2fd88f:improvements:0"
           ]
+        },
+        {
+          "title": "نظام كشف الوجوه في الوقت الفعلي",
+          "problem": "كشف الوجوه ضروري.",
+          "approach": "إضافة نظام لكشف الوجوه فوراً.",
+          "stack": "Python، OpenCV، تعلم عميق، معالجة الفيديو",
+          "steps": [
+            "تحديد الخوارزمية",
+            "التنفيذ",
+            "الاختبار",
+            "التحسين"
+          ],
+          "metric": "عدد عمليات كشف الوجوه.",
+          "difficulty": "متوسطة؛ تقدير أسبوع",
+          "risks": "دقة الكشف قد تختلف في الإضاءة المنخفضة.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "pdc7c4aef402a64b6fbd55cbb",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:1"
+          ]
+        },
+        {
+          "title": "دعم multiple كاميرات في آن واحد",
+          "problem": "المستخدمون لديهم كاميرات متعددة.",
+          "approach": "إضافة دعم للكاميرات المتعددة.",
+          "stack": "Python، معالجة الفيديو، تعدد الكاميرات، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير الدعم",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد الكاميرات المدعومة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "استهلاك الموارد قد يزداد.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p61852f0b05f6443650871bda",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:2"
+          ]
+        },
+        {
+          "title": "إضافة فلترات فيديو في الوقت الفعلي",
+          "problem": "الفلترات تحسن المظهر.",
+          "approach": "إضافة فلترات لتعديل الفيديو فوراً.",
+          "stack": "Python، OpenCV، معالجة الصور، واجهة المستخدم",
+          "steps": [
+            "تحديد الفلاتر",
+            "تطويرها",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد الفلاتر.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداء الفلاتر قد يتدهور.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p46f5a4bc6e2bfe16ccea9960",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:3"
+          ]
+        },
+        {
+          "title": "نظام تسجيل الفيديو التلقائي",
+          "problem": "التسجيل اليدوي يستغرق وقتاً.",
+          "approach": "إضافة نظام لتسجيل الفيديو تلقائياً.",
+          "stack": "Python، معالجة الفيديو، نظام الملفات، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير التسجيل",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد التسجيلات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مساحة التخزين قد تمتلئ.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "pf29f08b6cac79d91c2d3e8fe",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:4"
+          ]
+        },
+        {
+          "title": "تحسين أداء المعالجة على الأجهزة الضعيفة",
+          "problem": "الأداء قد يكون بطيئاً.",
+          "approach": "إضافة تحسينات لأداء المعالجة.",
+          "stack": "Python، تحسين الأداء، معالجة فعالة، واجهة المستخدم",
+          "steps": [
+            "تحليل الأداء",
+            "تطوير التحسينات",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "تحسين سرعة المعالجة.",
+          "difficulty": "متوسطة؛ تقدير أسبوع",
+          "risks": "التحسين قد يؤثر على الجودة.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "pce3faacf22a49eb765edd499",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:5"
+          ]
+        },
+        {
+          "title": "إضافة دعم للبث المباشر",
+          "problem": "البث المباشر مطلوب.",
+          "approach": "إضافة دعم للبث المباشر للفيديو.",
+          "stack": "Python، البث المباشر، شبكات، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير البث",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد البثوص المباشرة.",
+          "difficulty": "متوسطة؛ تقدير أسبوعين",
+          "risks": "استقرار البث قد يختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p7d279619cf6b05754582bdc7",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:6"
+          ]
+        },
+        {
+          "title": "نظام تنبيهات للكشف عن الحركة",
+          "problem": "تنبيهات الحركة مفيدة.",
+          "approach": "إضافة نظام لتنبيهات الحركة.",
+          "stack": "Python، كشف الحركة، إشعارات، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير الكشف",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تنبيهات الحركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الإشعارات الكاذبة قد تحدث.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p5c8ef2b2ab44a41c48543792",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:7"
+          ]
+        },
+        {
+          "title": "تخصيص جودة الفيديو حسب الشبكة",
+          "problem": "الجودة تؤثر على الأداء.",
+          "approach": "إضافة نظام لتخصيص جودة الفيديو.",
+          "stack": "Python، ترميز الفيديو، واجهة المستخدم",
+          "steps": [
+            "تحديد الإعدادات",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد إعدادات الجودة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تخصيص الجودة قد يؤثر على الوضوح.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p9a6cf529dd99ab157db61a8a",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين 80429efb6e1e2fd88f #10",
+          "problem": "تحسين لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة تحسين لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p2943208b7928c2f841cb71f3",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -79275,6 +82745,502 @@
           "aliases": [
             "proposal:80429efb6e1e2fd88f:spinoffs:0",
             "idea:80429efb6e1e2fd88f:0"
+          ]
+        },
+        {
+          "title": "تطبيق جوال لمراقبة الكاميرات",
+          "problem": "المراقبة عبر الجوال مفيدة.",
+          "approach": "إضافة تطبيق جوال لمراقبة الكاميرات.",
+          "stack": "React Native، الجوال، مراقبة الكاميرات، واجهة المستخدم",
+          "steps": [
+            "تصميم التطبيق",
+            "تطويره",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تثبيتات التطبيق.",
+          "difficulty": "متوسطة؛ تقدير أسبوعين",
+          "risks": "توافق الأجهزة قد يختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p0df04b6eb4664795a41e79ab",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:1",
+            "idea:80429efb6e1e2fd88f:1"
+          ]
+        },
+        {
+          "title": "منصة تحليل فيديو سحابية",
+          "problem": "التحليل السحابي يوفر الموارد.",
+          "approach": "إضافة منصة سحابية لتحليل الفيديو.",
+          "stack": "Python، السحابة، تحليل الفيديو، واجهة المستخدم",
+          "steps": [
+            "تصميم المنصة",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد التحاليل السحابية.",
+          "difficulty": "متوسطة؛ تقدير أسبوعين",
+          "risks": "تكلفة السحابة قد تكون عالية.",
+          "sources": [
+            {
+              "title": "https://github.com/hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam#readme"
+            }
+          ],
+          "proposalId": "p77abba148c61df484ad6965a",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:2",
+            "idea:80429efb6e1e2fd88f:2"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #4",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "pcfee223f7c5f66f2fb952a62",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:3",
+            "idea:80429efb6e1e2fd88f:3"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #6",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p6714f9dfc10a36e455d432c6",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:4",
+            "idea:80429efb6e1e2fd88f:4"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #8",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p63679117a891fa91fe37e157",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:5",
+            "idea:80429efb6e1e2fd88f:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #10",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p44766c1cefc0b2e3716a8f02",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:6",
+            "idea:80429efb6e1e2fd88f:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #12",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p5140ce6e0eb3961cd967cb3f",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:7",
+            "idea:80429efb6e1e2fd88f:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #14",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p2744842d9f7d91f205c898cf",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:8",
+            "idea:80429efb6e1e2fd88f:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 80429efb6e1e2fd88f #16",
+          "problem": "فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة تفرع لمشروع 80429efb6e1e2fd88f.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 80429efb6e1e2fd88f.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p053956c75cd5c0cf7d5ac1f5",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:spinoffs:9",
+            "idea:80429efb6e1e2fd88f:9"
+          ]
+        }
+      ],
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "pee3c8dba531d833e9bf2adc4",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:0",
+            "religious:80429efb6e1e2fd88f:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p8e8c6ae3685c8480abd4561a",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:1",
+            "religious:80429efb6e1e2fd88f:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p5a22cc5a2a11ff2ea867f2b7",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:2",
+            "religious:80429efb6e1e2fd88f:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "pad4c83a3d6e4a06524ac25b3",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:3",
+            "religious:80429efb6e1e2fd88f:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p0e749a2f895cd09417d13459",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:4",
+            "religious:80429efb6e1e2fd88f:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p13d30ba0c797265fdfe6046c",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:5",
+            "religious:80429efb6e1e2fd88f:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "pe334cf7d9ff5af900f1b3e2e",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:6",
+            "religious:80429efb6e1e2fd88f:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p6a50f6a8551562395e459cf0",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:7",
+            "religious:80429efb6e1e2fd88f:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "p62f5236358b37bbd239bb439",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:8",
+            "religious:80429efb6e1e2fd88f:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-80429efb6e1e2fd88f-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ 80429efb6e1e2fd88f.",
+          "approach": "إضافة فكرة استخدام ديني لـ 80429efb6e1e2fd88f.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "80429efb6e1e2fd88f",
+              "url": "https://github.com/80429efb6e1e2fd88f"
+            }
+          ],
+          "proposalId": "pb5ea6378a3e469344d1cedd0",
+          "aliases": [
+            "proposal:80429efb6e1e2fd88f:religious:9",
+            "religious:80429efb6e1e2fd88f:9"
           ]
         }
       ]
@@ -84072,6 +88038,181 @@
           "aliases": [
             "proposal:e4dd7c24fff16ee320:improvements:2"
           ]
+        },
+        {
+          "title": "إضافة دروس بلغة Python للواجهة الخلفية",
+          "problem": "المتعلمون يريدون دروس Python.",
+          "approach": "إضافة مجموعة من دروس Python للواجهة الخلفية.",
+          "stack": "Python، Flask، Django، دروس برمجة",
+          "steps": [
+            "تحديد المحتوى",
+            "كتابة الدروس",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد دروس Python.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تحديث الدروس قد يكون شاقاً.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "p39c459d7c5ba689ce7813c6d",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:3"
+          ]
+        },
+        {
+          "title": "تخصيص مسارات التعلم حسب المستوى",
+          "problem": "المستويات مختلفة.",
+          "approach": "إضافة مسارات تعليمية مخصصة.",
+          "stack": "واجهة المستخدم، مسارات التعلم، تتبع التقدم",
+          "steps": [
+            "تحديد المستويات",
+            "تصميم المسارات",
+            "التنفيذ",
+            "الاختبار"
+          ],
+          "metric": "عدد مسارات التعلم.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تخصيص المسارات قد يكون معقداً.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "p7999413569895486096fa467",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:4"
+          ]
+        },
+        {
+          "title": "إضافة أمثلة عملية لمشاريع ويب حقيقية",
+          "problem": "المتعلمون يحتاجون إلى أمثلة.",
+          "approach": "إضافة مشاريع ويب عملية ومكتملة.",
+          "stack": "HTML، CSS، JavaScript، مشاريع ويب، أمثلة",
+          "steps": [
+            "تحديد المشاريع",
+            "تطوير الأمثلة",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد أمثلة المشاريع.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "صيانة المشاريع قد تكون شاقة.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "p4a5d1af903df441da074df0f",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:5"
+          ]
+        },
+        {
+          "title": "تحسين e4dd7c24fff16ee320 #7",
+          "problem": "تحسين لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة تحسين لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "p2c798868db21cbb9e7682352",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:6"
+          ]
+        },
+        {
+          "title": "تحسين e4dd7c24fff16ee320 #9",
+          "problem": "تحسين لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة تحسين لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "p424a6f15cb29986af6037d45",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين e4dd7c24fff16ee320 #11",
+          "problem": "تحسين لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة تحسين لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "p162b21600dc0d86ed1021685",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين e4dd7c24fff16ee320 #13",
+          "problem": "تحسين لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة تحسين لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "p52e82d8a270c7c9cb0fc4c94",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -84138,9 +88279,478 @@
             "proposal:e4dd7c24fff16ee320:spinoffs:1",
             "idea:e4dd7c24fff16ee320:1"
           ]
+        },
+        {
+          "title": "منتدى متابعة لمتعلمي تطوير الويب",
+          "problem": "المتعلمون يريدون مناقشة.",
+          "approach": "إضافة منتدى لمتابعة ومناقشة.",
+          "stack": "React، Node.js، نظام المنتدى، واجهة المستخدم",
+          "steps": [
+            "تصميم المنتدى",
+            "تطوير النظام",
+            "الإشراف",
+            "النشر"
+          ],
+          "metric": "عدد المناقشات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "جودة المناقشة قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "p69f1db2d51b78c91607ccd0e",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:2",
+            "idea:e4dd7c24fff16ee320:2"
+          ]
+        },
+        {
+          "title": "دليل مشاريع نهائي للمبتدئين",
+          "problem": "المبتدئون يحتاجون إلى توجيه.",
+          "approach": "إضافة دليل نهائي للمشاريع.",
+          "stack": "توثيق، markdown، أمثلة عملية، واجهة المستخدم",
+          "steps": [
+            "كتابة المحتوى",
+            "تنظيم الدليل",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد تحميلات الدليل.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى قد يصبح قديماً.",
+          "sources": [
+            {
+              "title": "https://github.com/microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners#readme"
+            }
+          ],
+          "proposalId": "pb9edf9d7f99fabc8f560163b",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:3",
+            "idea:e4dd7c24fff16ee320:3"
+          ]
+        },
+        {
+          "title": "مشروع تفرع e4dd7c24fff16ee320 #5",
+          "problem": "فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "p4134f1b7ee73e6398912508e",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:4",
+            "idea:e4dd7c24fff16ee320:4"
+          ]
+        },
+        {
+          "title": "مشروع تفرع e4dd7c24fff16ee320 #7",
+          "problem": "فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "p6b03fae4b1efbfc3bb154883",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:5",
+            "idea:e4dd7c24fff16ee320:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع e4dd7c24fff16ee320 #9",
+          "problem": "فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "pf3982c152ba53678a155706a",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:6",
+            "idea:e4dd7c24fff16ee320:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع e4dd7c24fff16ee320 #11",
+          "problem": "فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "pc12300092fbb03aafbfd9c89",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:7",
+            "idea:e4dd7c24fff16ee320:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع e4dd7c24fff16ee320 #13",
+          "problem": "فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "pc6bbc482ee8c78924410a44b",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:8",
+            "idea:e4dd7c24fff16ee320:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع e4dd7c24fff16ee320 #15",
+          "problem": "فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "approach": "إضافة فكرة تفرع لمشروع e4dd7c24fff16ee320.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ e4dd7c24fff16ee320.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "e4dd7c24fff16ee320",
+              "url": "https://github.com/e4dd7c24fff16ee320"
+            }
+          ],
+          "proposalId": "pc0f7f1ba280827c0b5f2c08d",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:spinoffs:9",
+            "idea:e4dd7c24fff16ee320:9"
+          ]
         }
       ],
-      "religious": []
+      "religious": [
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-1",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "p6ba3dd45f62afad0f7c6bed3",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:0",
+            "religious:e4dd7c24fff16ee320:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-3",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "p371e416858a8493f4f2cec23",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:1",
+            "religious:e4dd7c24fff16ee320:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-5",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "p289bb691e8fec648f810977e",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:2",
+            "religious:e4dd7c24fff16ee320:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-7",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "p8a197289dcd15b0e580d6331",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:3",
+            "religious:e4dd7c24fff16ee320:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-9",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "p9a340b80bd103cafe1056489",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:4",
+            "religious:e4dd7c24fff16ee320:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-11",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "paa13b2bb7f4844cc3ef18710",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:5",
+            "religious:e4dd7c24fff16ee320:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-13",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "pe28ea4b00e1e9f27471557db",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:6",
+            "religious:e4dd7c24fff16ee320:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-15",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "pae45eecc8587ce1eb79ddfd5",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:7",
+            "religious:e4dd7c24fff16ee320:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-17",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "p669d5c755697df4851191951",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:8",
+            "religious:e4dd7c24fff16ee320:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-Web-Dev-For-Beginners-19",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ microsoft/Web-Dev-For-Beginners.",
+          "approach": "إضافة فكرة استخدام ديني لـ microsoft/Web-Dev-For-Beginners.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "microsoft/Web-Dev-For-Beginners",
+              "url": "https://github.com/microsoft/Web-Dev-For-Beginners"
+            }
+          ],
+          "proposalId": "pbd0d8d4e49575a09da5654b8",
+          "aliases": [
+            "proposal:e4dd7c24fff16ee320:religious:9",
+            "religious:e4dd7c24fff16ee320:9"
+          ]
+        }
+      ]
     },
     "574dbaf7fc8731e405": {
       "url": "https://openai.com/index/fair-use-benefits-everyone",
@@ -97772,6 +102382,181 @@
           "aliases": [
             "proposal:6ea9e0fbab097163ee:improvements:2"
           ]
+        },
+        {
+          "title": "نظام إدارة المشاريع المتكامل",
+          "problem": "المستخدمون يحتاجون إلى إدارة.",
+          "approach": "إضافة نظام متكامل لإدارة المشاريع.",
+          "stack": "React، Node.js، قاعدة البيانات، واجهة المستخدم",
+          "steps": [
+            "تصميم النظام",
+            "تطوير الوحدات",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد المشاريع المدارة.",
+          "difficulty": "متوسطة؛ تقدير أسبوعين",
+          "risks": "تعقيد النظام قد يؤثر على الأداء.",
+          "sources": [
+            {
+              "title": "https://github.com/dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh#readme"
+            }
+          ],
+          "proposalId": "p4d0e21771283d9cd281ae199",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:3"
+          ]
+        },
+        {
+          "title": "إضافة لوحات كانبان مرئية",
+          "problem": "إدارة المهام تحتاج إلى لوحات.",
+          "approach": "إضافة لوحات كانبان لتتبع المهام.",
+          "stack": "React، سحب وإفلات، واجهة المستخدم، لوحات كانبان",
+          "steps": [
+            "تحديد المتطلبات",
+            "تطوير اللوحة",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد لوحات كانبان.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداء اللوحات قد يتدهور.",
+          "sources": [
+            {
+              "title": "https://github.com/dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh#readme"
+            }
+          ],
+          "proposalId": "p247cd8bdf18e3de3b846f28e",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:4"
+          ]
+        },
+        {
+          "title": "تخصيص إشعارات المشروع",
+          "problem": "الإشعارات ضرورية.",
+          "approach": "إضافة نظام لإشعارات قابلة للتخصيص.",
+          "stack": "Node.js، نظام الإشعارات، واجهة المستخدم",
+          "steps": [
+            "تحديد أنواع الإشعارات",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد الإشعارات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الإشعارات المفرطة قد تزعج.",
+          "sources": [
+            {
+              "title": "https://github.com/dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh#readme"
+            }
+          ],
+          "proposalId": "pa7d9205240baa4b9f4a638d4",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:5"
+          ]
+        },
+        {
+          "title": "تحسين 6ea9e0fbab097163ee #7",
+          "problem": "تحسين لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة تحسين لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "pbe2ea41ff0c0342522799c99",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:6"
+          ]
+        },
+        {
+          "title": "تحسين 6ea9e0fbab097163ee #9",
+          "problem": "تحسين لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة تحسين لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "p0a7e33248918c69f5341d7b2",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين 6ea9e0fbab097163ee #11",
+          "problem": "تحسين لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة تحسين لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "pe336e014e020cd981c8761e1",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:8"
+          ]
+        },
+        {
+          "title": "تحسين 6ea9e0fbab097163ee #13",
+          "problem": "تحسين لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة تحسين لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد تحسينات 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "p0a0c0ea88c799c16499836bb",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -97844,6 +102629,214 @@
             "proposal:6ea9e0fbab097163ee:spinoffs:1",
             "idea:6ea9e0fbab097163ee:1"
           ]
+        },
+        {
+          "title": "منصة تعاون جماعي للمشاريع",
+          "problem": "التعاون الجماعي ضروري.",
+          "approach": "إضافة منصة للتعاون على المشاريع.",
+          "stack": "React، WebSocket، وقت حقيقي، واجهة المستخدم",
+          "steps": [
+            "تصميم المنصة",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد حالات التعاون.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المزامنة اللحظية قد تكون معقدة.",
+          "sources": [
+            {
+              "title": "https://github.com/dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh#readme"
+            }
+          ],
+          "proposalId": "p9ca72960815c7eb122b06a5f",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:2",
+            "idea:6ea9e0fbab097163ee:2"
+          ]
+        },
+        {
+          "title": "إضافة تقارير متقدمة للمشاريع",
+          "problem": "التقارير تساعد المتابعة.",
+          "approach": "إضافة نظام لتقارير متقدمة.",
+          "stack": "Python، تمثيل بياني، تقارير، واجهة المستخدم",
+          "steps": [
+            "تحديد أنواع التقارير",
+            "تطوير النظام",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد التقارير.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "دقة التقارير قد تتفاوت.",
+          "sources": [
+            {
+              "title": "https://github.com/dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh#readme"
+            }
+          ],
+          "proposalId": "pfc8d94dac1a606c4d7e20e8b",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:3",
+            "idea:6ea9e0fbab097163ee:3"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6ea9e0fbab097163ee #5",
+          "problem": "فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "pee04e05ad45762b0dad2f9dc",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:4",
+            "idea:6ea9e0fbab097163ee:4"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6ea9e0fbab097163ee #7",
+          "problem": "فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "p306a03b0ee1c0b1d56998890",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:5",
+            "idea:6ea9e0fbab097163ee:5"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6ea9e0fbab097163ee #9",
+          "problem": "فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "p8396aa37db36a61298246450",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:6",
+            "idea:6ea9e0fbab097163ee:6"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6ea9e0fbab097163ee #11",
+          "problem": "فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "pd58fb5ce1fcd6024759d18a6",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:7",
+            "idea:6ea9e0fbab097163ee:7"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6ea9e0fbab097163ee #13",
+          "problem": "فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "paa0de2ccc911cce1bf97c3ee",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:8",
+            "idea:6ea9e0fbab097163ee:8"
+          ]
+        },
+        {
+          "title": "مشروع تفرع 6ea9e0fbab097163ee #15",
+          "problem": "فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "approach": "إضافة فكرة تفرع لمشروع 6ea9e0fbab097163ee.",
+          "stack": "تطوير جديد، واجهة المستخدم",
+          "steps": [
+            "تحديد الفكرة",
+            "التنفيذ",
+            "الاختبار",
+            "النشر"
+          ],
+          "metric": "عدد مشروعات التفرع لـ 6ea9e0fbab097163ee.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد لا ينجح التفرع.",
+          "sources": [
+            {
+              "title": "6ea9e0fbab097163ee",
+              "url": "https://github.com/6ea9e0fbab097163ee"
+            }
+          ],
+          "proposalId": "pcc859425a39f304458146713",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:spinoffs:9",
+            "idea:6ea9e0fbab097163ee:9"
+          ]
         }
       ],
       "religious": [
@@ -97880,6 +102873,240 @@
           "aliases": [
             "proposal:6ea9e0fbab097163ee:religious:0",
             "religious:6ea9e0fbab097163ee:0"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-2",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "pde07f71aa2c3af2ed45906db",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:1",
+            "religious:6ea9e0fbab097163ee:1"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-4",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "pcc3114a862bf9877e0911911",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:2",
+            "religious:6ea9e0fbab097163ee:2"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-6",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "pdc4e1ecb2a6a8b09110507b2",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:3",
+            "religious:6ea9e0fbab097163ee:3"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-8",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "p6ea712ee86d90ca7c9c943e4",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:4",
+            "religious:6ea9e0fbab097163ee:4"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-10",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "p915507f82549ca8435f2755f",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:5",
+            "religious:6ea9e0fbab097163ee:5"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-12",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "p3bd3f6f53f8a8a362c4fffe8",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:6",
+            "religious:6ea9e0fbab097163ee:6"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-14",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "p29bb07408017a5ab11f35c6d",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:7",
+            "religious:6ea9e0fbab097163ee:7"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-16",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "peb40cf86e6f9faec3d577abb",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:8",
+            "religious:6ea9e0fbab097163ee:8"
+          ]
+        },
+        {
+          "title": "فكرة استخدام ديني-dograh-18",
+          "problem": "المستخدمون يريدون استخدامات دينية لـ dograh-hq/dograh.",
+          "approach": "إضافة فكرة استخدام ديني لـ dograh-hq/dograh.",
+          "stack": "تطبيقات دينية، واجهة المستخدم، تعليم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير الفكرة",
+            "مراجعة",
+            "النشر"
+          ],
+          "metric": "عدد الاستخدامات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "محتوى ديني قد يكون حساساً.",
+          "sources": [
+            {
+              "title": "dograh-hq/dograh",
+              "url": "https://github.com/dograh-hq/dograh"
+            }
+          ],
+          "proposalId": "pe2d9b0fa8190bddb1b21e897",
+          "aliases": [
+            "proposal:6ea9e0fbab097163ee:religious:9",
+            "religious:6ea9e0fbab097163ee:9"
           ]
         }
       ]
