@@ -108,7 +108,15 @@ small { font-size: .875rem; }
 .topics button[aria-pressed="true"] { background: var(--nabd-accent); color: var(--nabd-on-accent); border-color: var(--nabd-accent); }
 .control-row { margin-top: 1rem; align-items: stretch; }
 .search-box { display: flex; align-items: center; gap: .55rem; flex: 1; min-width: 0; padding-inline: .8rem; background: var(--surface); border: 1px solid var(--control-line); border-radius: .5rem; }
-.search-box span { color: var(--accent); font-size: 1.4rem; }
+/* The magnifier is a 1.75px-stroke SVG mask, not the ⌕ glyph: the glyph came
+   from a Latin face, sat on a different baseline, and at narrow widths its box
+   ran underneath the input's own left edge. */
+.search-box .field-icon {
+  flex: none; inline-size: 1.05rem; block-size: 1.05rem; color: var(--accent);
+  background: currentColor;
+  -webkit-mask: var(--nabd-icon-search) center / contain no-repeat;
+  mask: var(--nabd-icon-search) center / contain no-repeat;
+}
 .search-box input { min-width: 0; width: 100%; min-height: 44px; background: transparent; border: 0; color: var(--ink); }
 .search-box:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .search-box input:focus { outline: 0; }
@@ -126,6 +134,14 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
 .display-switch { display: flex; background: var(--tint); border-radius: .45rem; padding-inline: .2rem; flex-shrink: 0; }
 .display-switch button { min-height: 44px; padding-inline: .6rem; border-radius: .4rem; color: var(--ink); }
 .display-switch [aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* The swipe hint is a caption for the card rail below it: it must sit in its own
+   line box with room beneath it so it never rests on the first card's border. */
+.swipe-hint {
+  margin: 0; padding-block: .15rem .55rem;
+  color: var(--dim); font-size: .82rem; line-height: 1.5;
+  text-align: start;
+}
 
 /* ---------- cards ---------- */
 .feed-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
@@ -375,8 +391,17 @@ button, .article-card, .search-result { transition: background-color var(--nabd-
 .edition-date-link .deadline-date b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .edition-date-link .deadline-gap { inline-size: .2rem; }
 .edition-overview { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; padding: .55rem .85rem; margin-block-end: .7rem; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); color: var(--dim); font-size: .9rem; }
-.edition-return { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-weight: 700; color: var(--accent); text-decoration: none; }
-.edition-return::before { content: "←"; font-size: 1.05em; }
+.edition-return { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-weight: 700; color: var(--accent); text-decoration: none; }
+/* The label in the markup already starts with an arrow glyph; drawing a second
+   one here produced «← ← عرض…». The icon is now supplied once, as a stroke SVG
+   that mirrors with the writing direction. */
+.edition-return::before {
+  content: ""; inline-size: 1em; block-size: 1em; flex: none;
+  background: currentColor;
+  -webkit-mask: var(--nabd-icon-arrow) center / contain no-repeat;
+  mask: var(--nabd-icon-arrow) center / contain no-repeat;
+}
+:root[dir="rtl"] .edition-return::before, [dir="rtl"] .edition-return::before { transform: scaleX(-1); }
 .edition-return:hover { text-decoration: underline; }
 #edition[data-collapsed="true"] .edition-grid { display: none; }
 #edition-deadlines { display: grid; gap: .1rem; align-content: start; }

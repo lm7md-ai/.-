@@ -54,6 +54,10 @@
   --nabd-font: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", "Tahoma",
                "Geeza Pro", "Dubai", system-ui, -apple-system, sans-serif;
   --nabd-display: "Noto Naskh Arabic", "Traditional Arabic", "Amiri", var(--nabd-font);
+  /* Iconography is served as local SVG masks, never an inline data: URI and
+     never a glyph, so CSP stays strict and the marks stay crisp at any size. */
+  --nabd-icon-arrow: url("../assets/icons/arrow.svg");
+  --nabd-icon-search: url("../assets/icons/search.svg");
 
   /* motion: transform/opacity only, editorial spring feel */
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
