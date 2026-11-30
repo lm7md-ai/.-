@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Offline structural audit. Live source evidence is a separate mandatory gate."""
 import argparse
+import datetime as dt
 import json
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
-    from . import editorial, update_feed
+    from . import editorial, update_feed, opportunities
 except ImportError:
-    import editorial, update_feed
+    import editorial, update_feed, opportunities
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status"}
@@ -32,6 +33,17 @@ def url(value):
     except ValueError:
         return False
 
+def image_source(value):
+    return isinstance(value, str) and (value in ("", "صورة المصدر الأصلي") or url(value))
+
+def timestamp(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        return dt.datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is not None
+    except ValueError:
+        return False
+
 def strict_json(path):
     def pairs(entries):
         out = {}
@@ -47,7 +59,7 @@ def audit(root=ROOT):
     data = root / "site/data"
     paths = sorted(data.rglob("*.json"))
     docs = {p.relative_to(data).as_posix(): strict_json(p) for p in paths}
-    require(EXPECTED <= {p.stem for p in paths if p.parent == data}, "published dataset missing")
+    require(set(docs) == {name + ".json" for name in EXPECTED}, "published dataset inventory changed; add explicit validator before merging")
     require(all(isinstance(doc, (dict, list)) for doc in docs.values()), "invalid published JSON root")
     feed, ed, index, seen = (docs[x+".json"] for x in ("feed", "editorial", "editorial-index", "seen"))
     rows = feed["items"]
@@ -55,9 +67,16 @@ def audit(root=ROOT):
     for item in rows:
         require(isinstance(item, dict) and item.get("kind") in ("news", "project"), "invalid feed kind")
         require(url(item.get("url")), "invalid feed URL")
-        for key in ("title", "description", "source", "category", "publishedAt"):
+        for key in ("title", "description", "impact", "source", "category", "region", "metric", "ideaDomain"):
             require(isinstance(item.get(key), str), f"feed {item.get('id')}: invalid {key}")
-        for key in ("image", "avatar", "hnUrl", "imageSource"):
+        legacy = (item["id"], item["kind"], item["url"]) == ("b37a6534812561ec2b", "project", "https://github.com/Comfy-Org/ComfyUI")
+        require(timestamp(item.get("publishedAt")) or (legacy and item.get("publishedAt") is None), f"feed {item['id']}: invalid publishedAt")
+        require(timestamp(item.get("firstSeenAt")) or (legacy and "firstSeenAt" not in item), f"feed {item['id']}: invalid firstSeenAt")
+        require(isinstance(item.get("image"), str), "feed image must be a string")
+        require(type(item.get("score")) in (int, float), "invalid feed score")
+        if "imageSource" in item:
+            require(image_source(item["imageSource"]), f"feed {item['id']}: invalid imageSource")
+        for key in ("image", "avatar", "hnUrl"):
             if item.get(key):
                 require(url(item[key]), f"feed {item.get('id')}: invalid {key}")
         for image in item.get("gallery", []):
@@ -84,6 +103,12 @@ def audit(root=ROOT):
     require(opp.get("schemaVersion") == 1 and opp.get("timeZone") == "Asia/Riyadh", "invalid opportunities envelope")
     require(isinstance(opp.get("items"), list) and isinstance(opp.get("sources"), list), "invalid opportunity arrays")
     unique([x["id"] for x in opp["items"]], "opportunity IDs")
+    catalog = strict_json(root / "editorial/opportunity-sources.json")
+    hosts = {host for entry in catalog for host in entry["hosts"]}
+    require(len(catalog) >= 20, "registered Saudi opportunity sources missing")
+    for record in opp["items"]:
+        opportunities.validate(record, hosts)
+    unique([json.dumps(opportunities.identity(x), ensure_ascii=False) for x in opp["items"]], "opportunity identities")
     status = docs["status.json"]
     require(status.get("state") in ("ok", "partial", "empty", "error"), "invalid collector state")
     require(isinstance(status.get("sources"), list), "invalid collector sources")

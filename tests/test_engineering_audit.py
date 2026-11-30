@@ -27,6 +27,12 @@ class EngineeringAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             scores.derive([{"event":"CLEAN_RUN","event_id":"x","utc":"2026-11-30T02:00:00Z","discovering_model":"A","audited_model":"B","audited_cycle":"c","tier1_complete":True,"tier2_complete":False}])
 
+    def test_image_source_contract(self):
+        for value in ("", "صورة المصدر الأصلي", "https://example.com/source"):
+            self.assertTrue(tier.image_source(value))
+        for value in (None, 42, "unknown", "http://example.com", "https://"):
+            self.assertFalse(tier.image_source(value))
+
     def test_checkpoint(self):
         doc={"version":1,"units":{}}; sha="a"*40
         checkpoints.update(doc,"news:one","prepared",sha,"source")
