@@ -102,6 +102,29 @@
     }, { passive: true });
   }
   motion.setupPointerFx = setupPointerFx;
+
+  /* Scroll state for the glass masthead: one passive scroll listener toggles a
+     single root attribute past a small threshold, and CSS does the rest. */
+  function setupScrollState() {
+    if (scrollStateReady) return;
+    scrollStateReady = true;
+    let ticking = false;
+    const apply = () => {
+      ticking = false;
+      const scrolled = window.scrollY > 12;
+      if (String(scrolled) !== root.dataset.scrolled) root.dataset.scrolled = String(scrolled);
+    };
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(apply);
+    }, { passive: true });
+    apply();
+  }
+  let scrollStateReady = false;
+  motion.setupScrollState = setupScrollState;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupScrollState, { once: true });
+  else setupScrollState();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPointerFx, { once: true });
   else setupPointerFx();
 

@@ -166,8 +166,16 @@
         <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
       </div>
       <p id="site-search-status" role="status"></p>
+      <div class="search-keyhints" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> تنقّل</span>
+        <span><kbd>↵</kbd> افتح</span>
+        <span><kbd>Esc</kbd> إغلاق</span>
+      </div>
     </div>
-    <div id="site-search-results"></div>
+    <div class="search-body">
+      <div id="site-search-results"></div>
+      <aside class="search-preview" id="site-search-preview" aria-live="polite" hidden></aside>
+    </div>
   </dialog>
   <script type="module" src="../site-search.mjs"></script>
   <p id="announcement" class="sr" role="status"></p>

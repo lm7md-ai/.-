@@ -71,10 +71,17 @@ async function render() {
   for(const item of matches.slice(0,12)){
     const link=document.createElement('a'),heading=document.createElement('bdi'), type=document.createElement('small');
     link.className='search-result';link.href=item.href;heading.textContent=item.title;type.textContent=item.type;
+    /* row data for the preview pane, so both views read the same entry */
+    link.dataset.kind=item.type||'';
+    link.dataset.date=item.dateLabel||'';
+    link.dataset.summary=item.summary||'';
     link.append(heading,type);
     link.addEventListener('click',()=>{dialog.close();});
     result.append(link);
   }
+  /* the first row is the default selection, so the preview is populated as soon
+     as results exist rather than waiting for a focus event */
+  previewResult(result.querySelector('a'));
   if(matches.length&&animatedSearchType!==searchType){
     animatedSearchType=searchType;
     window.NabdMotion?.reveal(result.children);
@@ -120,6 +127,36 @@ dialog.addEventListener('keydown',event=>{
   const step=event.key==='ArrowDown'?1:-1;
   const next=current<0&&step<0?links.length-1:current+step;
   (links[next]||query).focus();
+});
+
+/* The preview pane mirrors whichever result the keyboard is on. It renders on
+   wide screens only (the CSS hides it below 60rem), so the same row data drives
+   both the list and the panel without a second fetch. */
+function previewResult(link){
+  const preview=$('site-search-preview');
+  if(!preview)return;
+  if(!link){preview.hidden=true;preview.replaceChildren();return;}
+  const title=link.querySelector('strong')?.textContent||link.textContent.trim();
+  const meta=link.querySelector('span')?.textContent||'';
+  preview.replaceChildren();
+  const h=document.createElement('h3');h.textContent=title;
+  const p=document.createElement('p');p.textContent=link.dataset.summary||meta||'افتح النتيجة لقراءة التفاصيل في قارئ نَبض.';
+  const dl=document.createElement('dl');
+  for(const [k,v] of [['النوع',link.dataset.kind||'—'],['التاريخ',link.dataset.date||'—']]){
+    const dt=document.createElement('dt');dt.textContent=k;
+    const dd=document.createElement('dd');dd.textContent=v;
+    dl.append(dt,dd);
+  }
+  preview.append(h,p,dl);
+  preview.hidden=false;
+}
+dialog.addEventListener('focusin',event=>{
+  const link=event.target.closest?.('#site-search-results a');
+  if(link)previewResult(link);
+});
+$('site-search-results')?.addEventListener('pointerover',event=>{
+  const link=event.target.closest('a');
+  if(link)previewResult(link);
 });
 document.addEventListener('keydown',event=>{
   const reader=$('detailWrap');
