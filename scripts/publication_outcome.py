@@ -50,6 +50,7 @@ def main():
     p.add_argument("command",choices=["start","attempt","phase","compare","finish"])
     p.add_argument("value",nargs="?",default="")
     p.add_argument("--root",type=Path,default=ROOT)
+    p.add_argument("--public-audit",choices=["not-run","success","failure"],default="not-run")
     a=p.parse_args()
     path=a.file
     if a.command=="start":
@@ -76,13 +77,15 @@ def main():
             deployed=a.value=="success"
             doc["outcome"]=classify(doc["phase"],deployed,doc["changes"],doc["source_failed"])
             doc["deployment_confirmed"]=deployed
-            doc["public_rendering_verified"]=False
+            doc["public_rendering_verified"]=deployed and a.public_audit=="success"
+            doc["public_audit"]=a.public_audit
+            if deployed and a.public_audit=="failure":doc["outcome"]="FAILED_DEPLOYMENT"
             print(json.dumps(doc,ensure_ascii=False))
             summary=os.getenv("GITHUB_STEP_SUMMARY")
             if summary:
                 with open(summary,"a",encoding="utf-8") as f:
                     f.write("## Publication outcome\n\n**"+doc["outcome"]+"**\n\n")
-                    f.write("Changes: "+json.dumps(doc["changes"])+"\n\nDeployment action: "+str(deployed)+"; public rendering and editorial Tier 2 require separate verification.\n")
+                    f.write("Changes: "+json.dumps(doc["changes"])+"\n\nDeployment action: "+str(deployed)+"; public rendering verified: "+str(doc["public_rendering_verified"])+"; editorial Tier 2 requires separate verification.\n")
             write(path,doc)
             if doc["outcome"].startswith("FAILED_"):
                 raise SystemExit(1)

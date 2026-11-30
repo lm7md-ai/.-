@@ -1,5 +1,5 @@
 """Chromium network assertions on the actual generated snapshot and exact detail shards."""
-import functools,json,threading
+import functools,json,threading,hashlib
 from pathlib import Path
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright,expect
@@ -37,10 +37,18 @@ try:
             assert any(x.endswith("/editorial-details/"+manifest["details"][row["id"]]+".json") for x in hits),hits
             assert not any(x.endswith("/data/editorial.json") for x in hits),hits
             page.locator("#closeDetail").click()
+        # Simulate exactly one updated dataset and a new manifest, leaving all other hashes unchanged.
+        changed=json.loads((data/"status.json").read_text());changed["lastAttemptAt"]="2026-11-30T04:00:00Z"
+        raw=json.dumps(changed,ensure_ascii=False).encode();new_manifest=json.loads(json.dumps(manifest));new_manifest["files"]["status"]=hashlib.sha256(raw).hexdigest();new_manifest["snapshot"]="f"*64
+        page.route("**/snapshot.json",lambda r:r.fulfill(json=new_manifest))
+        page.route("**/data/status.json",lambda r:r.fulfill(status=200,content_type="application/json",body=raw))
+        prior=len([x for x in hits if "/data/" in x]);page.locator("#refreshButton").click();expect(page.locator("#refreshButton")).to_be_enabled()
+        page.evaluate("NabdSnapshots.get('status')")
+        assert len([x for x in hits if "/data/" in x])==prior+1,hits
         page.locator('[data-nav="ideas"]').click()
         expect(page.locator(".article-card").first).to_be_visible()
         assert any(x.endswith("/data/editorial.json") for x in hits),hits
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
-        print(json.dumps({"unchangedRefreshDatasetRequests":0,"initialDatasetRequests":count,"individualDetails":2,"aggregateIdeasFullFallback":True}))
+        print(json.dumps({"unchangedRefreshDatasetRequests":0,"initialDatasetRequests":count,"changedRefreshDatasetRequests":1,"individualDetails":2,"aggregateIdeasFullFallback":True}))
         browser.close()
 finally:server.shutdown()
