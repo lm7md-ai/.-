@@ -16735,6 +16735,36 @@
           "aliases": [
             "proposal:8e773aa72402b28ae1:improvements:8"
           ]
+        },
+        {
+          "title": "إضافة نماذج للتعلم المعزز",
+          "problem": "المكتبة لا تحتوي على نماذج للتعلم المعزز.",
+          "approach": "إضافة نماذج للتعلم المعزز مع دعم للبيئات المختلفة.",
+          "stack": "Python، SciPy، التعلم المعزز، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد النماذج المضافة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التعلم المعزز قد يتطلب موارد حوسبة كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/scikit-learn/scikit-learn/blob/main/README.md",
+              "url": "https://github.com/scikit-learn/scikit-learn/blob/main/README.md"
+            },
+            {
+              "title": "https://scikit-learn.org",
+              "url": "https://scikit-learn.org"
+            }
+          ],
+          "proposalId": "pef2a2be0df97832215095532",
+          "aliases": [
+            "proposal:8e773aa72402b28ae1:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -17021,6 +17051,37 @@
           "aliases": [
             "proposal:8e773aa72402b28ae1:spinoffs:8",
             "idea:8e773aa72402b28ae1:8"
+          ]
+        },
+        {
+          "title": "أداة تصور مرئي لأنماط تعلم الآلة",
+          "problem": "المستخدمون يريدون تصور أنماط تعلم الآلة بشكل مرئي.",
+          "approach": "إضافة أداة تصور مرئي لأنماط تعلم الآلة والنتائج.",
+          "stack": "React، Python، تصور البيانات، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التصورات التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التصور المرئي قد لا يمثل جميع التعقيدات.",
+          "sources": [
+            {
+              "title": "https://github.com/scikit-learn/scikit-learn/blob/main/README.md",
+              "url": "https://github.com/scikit-learn/scikit-learn/blob/main/README.md"
+            },
+            {
+              "title": "https://scikit-learn.org",
+              "url": "https://scikit-learn.org"
+            }
+          ],
+          "proposalId": "p45aaef9926f2902d7aaa6618",
+          "aliases": [
+            "proposal:8e773aa72402b28ae1:spinoffs:9",
+            "idea:8e773aa72402b28ae1:9"
           ]
         }
       ],
@@ -17346,7 +17407,7 @@
           ]
         }
       ],
-      "reviewedAt": "2026-11-30T12:20:00Z",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "repository": "scikit-learn",
       "costs": "",
       "feedId": "8e773aa72402b28ae1",
@@ -17658,6 +17719,36 @@
           "aliases": [
             "proposal:48c31e1ffa04c91de3:improvements:8"
           ]
+        },
+        {
+          "title": "دعم تسجيل الجلسات وإعادة تشغيلها",
+          "problem": "لا يوجد طريقة لتسجيل جلسات المتصفح وإعادة تشغيلها لاحقاً للتصحيح.",
+          "approach": "إضافة أداة تسجل أحداث المتصفح وتسمح بإعادة تشغيل الجلسة المسجلة.",
+          "stack": "Node.js، Puppeteer، تخزين الجلسات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الجلسات المسجلة والمستعادة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تسجيل الجلسات قد يستهلك مساحة تخزين كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/puppeteer/puppeteer",
+              "url": "https://github.com/puppeteer/puppeteer"
+            },
+            {
+              "title": "https://pptr.dev/",
+              "url": "https://pptr.dev/"
+            }
+          ],
+          "proposalId": "pf29da16fc18dd6aabda1659c",
+          "aliases": [
+            "proposal:48c31e1ffa04c91de3:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -17944,6 +18035,37 @@
           "aliases": [
             "proposal:48c31e1ffa04c91de3:spinoffs:8",
             "idea:48c31e1ffa04c91de3:8"
+          ]
+        },
+        {
+          "title": "أداة اختبار تلقائي لواجهات الويب",
+          "problem": "المطورون يريدون اختبار واجهات الويب تلقائياً دون كتابة كود.",
+          "approach": "بناء أداة تنشئ اختبارات تلقائية من خلال تسجيل التفاعل مع المتصفح.",
+          "stack": "Puppeteer، Node.js، إنشاء الاختبارات، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الاختبارات التي تم إنشاؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "الاختبارات المسجلة قد تحتاج إلى صيانة عند تغيير الواجهة.",
+          "sources": [
+            {
+              "title": "https://github.com/puppeteer/puppeteer",
+              "url": "https://github.com/puppeteer/puppeteer"
+            },
+            {
+              "title": "https://pptr.dev/",
+              "url": "https://pptr.dev/"
+            }
+          ],
+          "proposalId": "p8a4a74b6330ed135f650210e",
+          "aliases": [
+            "proposal:48c31e1ffa04c91de3:spinoffs:9",
+            "idea:48c31e1ffa04c91de3:9"
           ]
         }
       ],
@@ -18269,7 +18391,7 @@
           ]
         }
       ],
-      "reviewedAt": "2026-11-30T12:20:00Z",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "repository": "puppeteer",
       "costs": "",
       "feedId": "48c31e1ffa04c91de3",
@@ -34496,7 +34618,7 @@
         "راقب الملفات التي يعدلها المثبّت في إعدادات الوكلاء قبل اعتماده."
       ],
       "limitations": "لم أثبت الأداة أو أتحقق من عدد الأدوات واللغات المعلن تجريبيًا. الرسوم علاقات ثابتة وليست أثر تنفيذ حي. Lens في نسخة beta وقد تتطلب WebGPU ونموذجًا محليًا؛ التثبيت يمكن أن يعدّل إعدادات الوكلاء.",
-      "reviewedAt": "2026-10-26T20:42:41+03:00",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -34599,6 +34721,216 @@
           "aliases": [
             "proposal:f74d5b6b78b8a1a444:improvements:2"
           ]
+        },
+        {
+          "title": "إضافة دعم لأكثر من 164 لغة برمجة",
+          "problem": "المToolkit يدعم 164 لغة حالياً ولكن هناك لغات إضافية يمكن دعمها.",
+          "approach": "إضافة دعم للغات برمجة إضافية مع قواعد نحوية مدمجة.",
+          "stack": "C، قواعد نحوية، تحليل الكود، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد اللغات المدعومة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "إضافة لغات جديدة قد يتطلب صيانة لقواعد نحوية جديدة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pcda21d4eaed86e0ce6cba747",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:3"
+          ]
+        },
+        {
+          "title": "نظام مراقبة تأثير التغييرات على الاختبارات",
+          "problem": "المطورون يريدون معرفة أي اختبار تأثر بتغيير الكود.",
+          "approach": "إضافة نظام يراقب تأثير التغييرات على الاختبارات ويحيل إلى الاختبارات المتأثرة.",
+          "stack": "C، Python، تحليل التغطية، نظام الاختبارات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الاختبارات التي تأثرت بالتغييرات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "مراقبة التأثير قد تضيف أعباء على نظام البناء.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pdc968bcd1946181ac4d91d28",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:4"
+          ]
+        },
+        {
+          "title": "إضافة دعم لقواعد البنية التحتية ككود (IaC)",
+          "problem": "الأداة لا تحلل ملفات البنية التحتية ككود مثل Terraform.",
+          "approach": "إضافة دعم لتحليل ملفات Terraform و OpenTofu و Ansible.",
+          "stack": "C، Python، تحليل IaC، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد ملفات IaC التي تم تحليلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض ملفات IaC قد تستخدم صيغاً غير مدعومة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p63d84dc816539f65764961a5",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:5"
+          ]
+        },
+        {
+          "title": "نظام أرشفة لصور الرسم البياني للمعرفة",
+          "problem": "المستخدمون يريدون أرشفة صور الرسم البياني للمعرفة.",
+          "approach": "إضافة نظام أرشفة لصور الرسم البياني مع تصنيف حسب التاريخ والموضوع.",
+          "stack": "React، Python، نظام الأرشفة، تخزين الصور",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الصور المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الصور قد تستغرق مساحة تخزين كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pa90ff85315eba211074ba5ca",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:6"
+          ]
+        },
+        {
+          "title": "إضافة دعم لاستكشاف الكود دون اتصال",
+          "problem": "المستخدمون يريدون استكشاف الكود دون اتصال بالإنترنت.",
+          "approach": "إضافة دعم لاستكشاف الكود محلياً دون الحاجة إلى خادم خارجي.",
+          "stack": "C، Python، تخزين غير متصل، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الجلسات غير المتصلة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الاستكشاف دون اتصال قد لا يتضمن تحديثات الكود الأخيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pe12150518a0dbbda13a05f2e",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:7"
+          ]
+        },
+        {
+          "title": "أداة تحليل تبعيات المشاريع الكبيرة",
+          "problem": "المشاريع الكبيرة تحتوي على تبعيات معقدة يصعب تتبعها.",
+          "approach": "إضافة أداة تتبع التبعيات بين ملفات المشروع والخدمات.",
+          "stack": "C، Python، تحليل التبعيات، رسم بياني",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد التبعيات التي تم تحليلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحليل التبعيات قد يكون معقداً في المشاريع الضخمة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p7267e791b58c7c89ae451942",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:8"
+          ]
+        },
+        {
+          "title": "نظام إشعارات للتغييرات في الكود",
+          "problem": "المطورون يريدون إشعارات عند تغيير أجزاء من الكود.",
+          "approach": "إضافة نظام إشعارات يُnotify المطورين عند تغيير أجزاء من الكود.",
+          "stack": "React، Node.js، نظام الإشعارات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مطورين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الإشعارات التي تم إرسالها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الإشعارات المتكررة قد تسبب الإزعاج.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pf1cbd7ed1572d8d2c23bcc83",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -34690,6 +35022,550 @@
           "aliases": [
             "proposal:f74d5b6b78b8a1a444:spinoffs:2",
             "idea:f74d5b6b78b8a1a444:2"
+          ]
+        },
+        {
+          "title": "مكوّن إضافي لمحررات الأكواد الشهيرة",
+          "problem": "المطورون يريدون استخدام الأداة داخل محررات الأكواد الشهيرة.",
+          "approach": "إضافة مكون إضافي لـ VS Code و Vim و Emacs لدمج الأداة.",
+          "stack": "TypeScript، Python، مكون إضافي، واجهة المحرر",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التثبيتات للمكونات الإضافية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التوافق مع إصدارات مختلفة من المحررات قد يكون تحدياً.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "paaa7c2dad0f0e0aba76549a7",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:3",
+            "idea:f74d5b6b78b8a1a444:3"
+          ]
+        },
+        {
+          "title": "أداة تصور مرئي للرسم البياني للمعرفة",
+          "problem": "المستخدمون يريدون تصور الرسم البياني للمعرفة بشكل مرئي.",
+          "approach": "إضافة أداة تصور مرئي للعقد والحواف في الرسم البياني.",
+          "stack": "React، Python، تصور الرسم البياني، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التصورات التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التصور المرئي للبيانات الكبيرة قد يكون بطيئاً.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p0c548ba5769fd8e0ca290bdc",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:4",
+            "idea:f74d5b6b78b8a1a444:4"
+          ]
+        },
+        {
+          "title": "نظام مشاركة مخططات المعمارية بين الفرق",
+          "problem": "الفرق تريد مشاركة مخططات المعمارية مع بعضها.",
+          "approach": "إضافة نظام لمشاركة مخططات المعمارية والتعليقات عليها.",
+          "stack": "React، Node.js، نظام المشاركة، التعليقات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد مخططات المعمارية التي تمت مشاركتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المخططات المشتركة قد تحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p8e879c1f25d70dcfcdc12cae",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:5",
+            "idea:f74d5b6b78b8a1a444:5"
+          ]
+        },
+        {
+          "title": "أداة توليد وثائق تلقائية من الكود",
+          "problem": "المطورون يريدون توليد وثائق تلقائية من الكود.",
+          "approach": "إضافة أداة تولد وثائق تلقائية من تحليل الكود.",
+          "stack": "Python، NLP، توليد الوثائق، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي تم توليدها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الوثائق التلقائية قد لا تكون دقيقة دائماً.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p92cff0e61a6169483af02d0f",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:6",
+            "idea:f74d5b6b78b8a1a444:6"
+          ]
+        },
+        {
+          "title": "نظام إدارة ملفات تكوين الوكلاء",
+          "problem": "الوكلاء يحتاجون إلى ملفات تكوين مختلفة لكل بيئة.",
+          "approach": "إضافة نظام لإدارة ملفات تكوين الوكلاء عبر البيئات.",
+          "stack": "React، Python، نظام التكوين، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد ملفات التكوين التي تم إدارتها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إدارة التكوينات قد تكون معقدة في البيئات المتعددة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p800444a8564daddb07b0fa74",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:7",
+            "idea:f74d5b6b78b8a1a444:7"
+          ]
+        },
+        {
+          "title": "أداة تحليل أداء الاستعلامات على الرسم البياني",
+          "problem": "المستخدمون يريدون تحليل أداء استعلامات الرسم البياني.",
+          "approach": "إضافة أداة تحلل أداء الاستعلامات وتقترح تحسينات.",
+          "stack": "C، Python، تحليل الأداء، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الاستعلامات التي تم تحليلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحليل الأداء قد يضيف أعباء على النظام.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p7ccea86bd5cf95e65f203e08",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:8",
+            "idea:f74d5b6b78b8a1a444:8"
+          ]
+        },
+        {
+          "title": "نظام تدريب نماذج محلية على الكود",
+          "problem": "المطورون يريدون تدريب نماذج محلية على كودهم.",
+          "approach": "إضافة نظام لتدريب نماذج محلية على كود المشروع.",
+          "stack": "Python، تدريب النماذج، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد النماذج التي تم تدريبها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تدريب النماذج قد يتطلب موارد حوسبة كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pca50eccf00ec872897cafda2",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:spinoffs:9",
+            "idea:f74d5b6b78b8a1a444:9"
+          ]
+        }
+      ],
+      "repository": "codebase-memory-mcp",
+      "costs": "",
+      "feedId": "f74d5b6b78b8a1a444",
+      "metrics": {},
+      "testStatus": "not_run",
+      "religious": [
+        {
+          "title": "أداة تقدير تكلفة تشغيل النماذج للمؤسسات الخيرية",
+          "problem": "المؤسسات الخيرية الإسلامية لديها ميزانيات محدودة.",
+          "approach": "بناء أداة تقدر تكلفة تشغيل النماذج للمهام الخيرية.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف التشغيل قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p2c24ffcbe8f51100dcdfed75",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:0",
+            "religious:f74d5b6b78b8a1a444:0"
+          ]
+        },
+        {
+          "title": "نظام تصنيف نتائج النماذج حسب القيم الإسلامية",
+          "problem": "نتائج النماذج قد لا تتوافق مع القيم الإسلامية.",
+          "approach": "إضافة نظام تصنيف يراقب النتائج.",
+          "stack": "React، Python، تصنيف المحتوى، مراجعة القيم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد النتائج المصنفة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تصنيف القيم قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p19ae46a10ff9e7e657d5580d",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:1",
+            "religious:f74d5b6b78b8a1a444:1"
+          ]
+        },
+        {
+          "title": "أداة تقارير الزكاة للإيرادات من النماذج",
+          "problem": "الإيرادات من النماذج تحتاج إلى حسابات زكاة.",
+          "approach": "إضافة أداة تحسب الزكاة على الإيرادات.",
+          "stack": "React، Python، حساب الزكاة، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تقارير الزكاة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حساب الزكاة قد يحتاج إلى مراجعة من أهل العلم.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p8f54bdf0018283ca9e41aff5",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:2",
+            "religious:f74d5b6b78b8a1a444:2"
+          ]
+        },
+        {
+          "title": "نظام أرشفة المستندات الخاصة بالنماذج",
+          "problem": "المستندات الخاصة بالنماذج تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للمستندات مع تصنيف حسب النوع والموضوع.",
+          "stack": "React، Python، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستندات المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض المستندات قد تكون قديمة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p124f8081fa39b40b6b30b212",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:3",
+            "religious:f74d5b6b78b8a1a444:3"
+          ]
+        },
+        {
+          "title": "أداة مراقبة إنفاق المحتوى الديني المحسوب بالنماذج",
+          "problem": "المؤسسات الإسلامية تريد مراقبة إنفاق المحتوى الديني.",
+          "approach": "إضافة نظام يراقب الإنفاق وينبه عند تجاوز الحدود.",
+          "stack": "React، Python، مراقبة الإنفاق، تنبيهات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات التي تم تفعيلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مراقبة الإنفاق قد تضيف أعباء.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p317adbdbed1214b0bc5a9b4f",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:4",
+            "religious:f74d5b6b78b8a1a444:4"
+          ]
+        },
+        {
+          "title": "نظام مشاركة تجارب المؤسسات الإسلامية في استخدام النماذج",
+          "problem": "المؤسسات الإسلامية لا تشارك تجاربها.",
+          "approach": "بناء منصة لمشاركة دراسات الحالة.",
+          "stack": "React، Node.js، نظام المقالات، التصويت، التعليقات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد دراسات الحالة المشتركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p685681945e0cf88147848158",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:5",
+            "religious:f74d5b6b78b8a1a444:5"
+          ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تطوير المحتوى الديني الرقمي",
+          "problem": "المؤسسات الإسلامية تريد معرفة تكلفة تطوير المحتوى.",
+          "approach": "بناء أداة تقدر تكلفة التطوير.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف التطوير قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "pc01c32298477b1fcd77f7da6",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:6",
+            "religious:f74d5b6b78b8a1a444:6"
+          ]
+        },
+        {
+          "title": "أداة تحسين مخرجات النماذج للمحتوى العربي الإسلامي",
+          "problem": "مخرجات النماذج للعربية في السياق الديني قد تكون غير دقيقة.",
+          "approach": "بناء أداة تحسن مخرجات النماذج.",
+          "stack": "React، Python، معالجة النصوص العربية، التحقق من المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسين في دقة المخرجات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التصحيح التلقائي قد يغير المعنى.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p09cf0f763a17acb2188eb71a",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:7",
+            "religious:f74d5b6b78b8a1a444:7"
+          ]
+        },
+        {
+          "title": "نظام مراجعة بشرية للمحتوى الديني المحسوب بالنماذج",
+          "problem": "المحتوى الديني المحسوب بالنماذج قد يحتوي على أخطاء.",
+          "approach": "إضافة نظام مراجعة بشرية لأهل العلم.",
+          "stack": "React، Node.js، واجهة المراجعة، نظام المصادقة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد العناصر التي تم مراجعتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "توفير مراجعين مؤهلين قد يكون تحدياً.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p8c88087939e480e850afa72a",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:8",
+            "religious:f74d5b6b78b8a1a444:8"
+          ]
+        },
+        {
+          "title": "أداة تصنيف مهام النماذج الدينية حسب الموضوع",
+          "problem": "مهام النماذج الدينية تحتاج إلى تصنيف.",
+          "approach": "إضافة نظام تصنيف لمهام النماذج.",
+          "stack": "React، Python، تصنيف المحتوى، البحث، تخزين",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المهام المصنفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف المهام قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp",
+              "url": "https://github.com/DeusData/codebase-memory-mcp"
+            },
+            {
+              "title": "https://github.com/DeusData/codebase-memory-mcp#readme",
+              "url": "https://github.com/DeusData/codebase-memory-mcp#readme"
+            }
+          ],
+          "proposalId": "p8aaf94b6a3a060cab7b898e2",
+          "aliases": [
+            "proposal:f74d5b6b78b8a1a444:religious:9",
+            "religious:f74d5b6b78b8a1a444:9"
           ]
         }
       ]
@@ -39892,7 +40768,7 @@
       "requirements": "تحدد pyproject.toml الحالي Python >=3.12 و<3.14. تحتاج البيئة تثبيت PyTorch المناسب للعتاد، وقد تحتاج cmake وsox، وflac لبعض الوصفات. يمكن تجاوز تثبيت Kaldi عند استخدام ESPnet2 في كثير من المسارات؛ التدريب يحتاج extras وتبعيات أكثر من inference. الشيفرة Apache-2.0، لكن أوزان النماذج والبيانات قد تحمل تراخيص مختلفة. التشغيل المحلي ممكن، وGPU مفيد للتدريب والنماذج الكبيرة؛ السحابة اختيارية ومدفوعة بحسب الموارد.",
       "quickStart": "وفق README الحالي، يوجد مسار inference سريع: أنشئ بيئة Python متوافقة، وثبّت PyTorch الملائم ثم `python -m pip install espnet`، وبعدها اتبع مثال `espnet asr audio.wav` على ملف WAV تجريبي. للتجارب الكاملة راجع دليل التثبيت، وثبّت متطلبات النظام، واستخدم extras المناسبة مثل `pip install -e \".[asr]\"` أو `pip install -e \".[asr,train]\"` عند التدريب. لم أنفذ الأوامر.",
       "limitations": "راجعت README وpyproject.toml وdoc/installation.md وLICENSE دون تثبيت أو تشغيل. يحتاج المشروع بيئة Python حديثة وتبعيات نظام، وقد يكون تدريب النماذج مكلفًا. لا تفترض أن كل نموذج يدعم العربية أو أن ترخيص الشيفرة يغطي الأوزان والبيانات. لقطة GitHub عند 2026-10-27T06:19:28+03:00: 9,995 نجمة تراكمية، وآخر دفع 2026-10-26T15:52:50Z.",
-      "reviewedAt": "2026-10-27T06:19:28+03:00",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -40002,6 +40878,216 @@
           "aliases": [
             "proposal:047dfb5b10d52e5eb6:improvements:2"
           ]
+        },
+        {
+          "title": "إضافة دعم لمزيد من لغات التحويل من نص إلى كلام",
+          "problem": "الأداة تدعم لغات محدودة للتحويل من نص إلى كلام.",
+          "approach": "إضافة دعم لمزيد من اللغات في نموذج التحويل من نص إلى كلام.",
+          "stack": "Python، PyTorch، نماذج الكلام، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد اللغات المدعومة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "دعم لغات جديدة قد يتطلب بيانات تدريب إضافية.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p678af130df847e68fa8a2598",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:3"
+          ]
+        },
+        {
+          "title": "نظام تحسين جودة التعرف على الكلام في البيئات الصاخبة",
+          "problem": "دقة التعرف على الكلام تنخفض في البيئات الصاخبة.",
+          "approach": "إضافة نظام يحسن دقة التعرف على الكلام في البيئات الصاخبة.",
+          "stack": "Python، PyTorch، معالجة الإشارات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسن في دقة التعرف.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحسين الجودة قد يزيد من وقت المعالجة.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p5f2cc501babc110f22803756",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:4"
+          ]
+        },
+        {
+          "title": "إضافة دعم للترجمة الفورية للكلام",
+          "problem": "المستخدمون يريدون ترجمة الكلام فوراً.",
+          "approach": "إضافة دعم للترجمة الفورية للكلام بين اللغات.",
+          "stack": "Python، PyTorch، ترجمة الكلام، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد مهام الترجمة الفورية التي تم تنفيذها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "الترجمة الفورية قد تتأخر في الاتصالات البطيئة.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pa5e0596563f6746ab5c0a506",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:5"
+          ]
+        },
+        {
+          "title": "أداة تحليل المشاعر من نبرة الصوت",
+          "problem": "المستخدمون يريدون تحليل المشاعر من نبرة الصوت.",
+          "approach": "إضافة أداة تحلل المشاعر من نبرة الصوت واللغة.",
+          "stack": "Python، PyTorch، تحليل المشاعر، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد التحليلات التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تحليل المشاعر قد يكون غير دقيق في بعض الحالات.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p2f822043ee45892569017db3",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:6"
+          ]
+        },
+        {
+          "title": "نظام ضغط نماذج الكلام للنشر على الأجهزة الحافة",
+          "problem": "نماذج الكلام كبيرة الحجم يصعب نشرها على الأجهزة الحافة.",
+          "approach": "إضافة نظام يضغط النماذج للنشر على الأجهزة الحافة.",
+          "stack": "Python، PyTorch، ضغط النماذج، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد النماذج المضغوطة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "ضغط النماذج قد يقلل من الدقة.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p620c59d577db6af5e4338669",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:7"
+          ]
+        },
+        {
+          "title": "إضافة دعم للتعرف علىspeaker،",
+          "problem": "الأداة لا تدعم التعرف على هوية المتحدث.",
+          "approach": "إضافة دعم للتعرف على هوية المتحدث في التسجيلات.",
+          "stack": "Python، PyTorch، التعرف على المتحدث، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المتحدثين الذين تم التعرف عليهم.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "دقة التعرف على المتحدث قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pf51164fa132f1664f69ee0a6",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:8"
+          ]
+        },
+        {
+          "title": "أداة توليد بيانات تدريب اصطناعية لنماذج الكلام",
+          "problem": "بيانات التدريب الحقيقية نادرة لبعض اللغات.",
+          "approach": "إضافة أداة تولد بيانات تدريب اصطناعية لنماذج الكلام.",
+          "stack": "Python، PyTorch، توليد البيانات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد العينات الاصطناعية التي تم توليدها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "البيانات الاصطناعية قد لا تمثل التباين الحقيقي.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pa9ea64f3d857c6c35ada56ec",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -40097,6 +41183,223 @@
             "proposal:047dfb5b10d52e5eb6:spinoffs:2",
             "idea:047dfb5b10d52e5eb6:2"
           ]
+        },
+        {
+          "title": "تطبيق جوال للتحويل من نص إلى كلام",
+          "problem": "المستخدمون يريدون استخدام التحويل من نص إلى كلام على الأجهزة المحمولة.",
+          "approach": "بناء تطبيق جوال يتيح التحويل من نص إلى كلام دون اتصال.",
+          "stack": "React Native، Python، نماذج الكلام، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تحميلات تطبيق الجوال.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تشغيل النماذج على الأجهزة المحمولة قد يستهلك بطارية كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p8242d42ac5dbdf93cda466ad",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:3",
+            "idea:047dfb5b10d52e5eb6:3"
+          ]
+        },
+        {
+          "title": "أداة نسخ اجتماعات العمل إلى نص",
+          "problem": "المستخدمون يريدون نسخ اجتماعات العمل إلى نص.",
+          "approach": "إضافة أداة تنسخ اجتماعات العمل إلى نص مع تحديد المتحدثين.",
+          "stack": "React، Python، نسخ الكلام، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد ساعات الاجتماعات التي تم نسخها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "دقة النسخ قد تتأثر بجودة الصوت.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pa9f1a37452807cfec96a3f06",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:4",
+            "idea:047dfb5b10d52e5eb6:4"
+          ]
+        },
+        {
+          "title": "نظام ترجمة الأفلام والفيديوهات",
+          "problem": "المستخدمون يريدون ترجمة الأفلام والفيديوهات إلى لغات متعددة.",
+          "approach": "إضافة نظام يترجم الأفلام والفيديوهات إلى لغات متعددة.",
+          "stack": "React، Python، ترجمة الفيديو، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفيديوهات التي تم ترجمتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "ترجمة الفيديو قد لا تناسب جميع الثقافات.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p05bd2869a0ce090d40215bec",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:5",
+            "idea:047dfb5b10d52e5eb6:5"
+          ]
+        },
+        {
+          "title": "أداة تحليل نبرات الصوت للأغراض العلاجية",
+          "problem": "المعالجون يريدون تحليل نبرات الصوت للأغراض العلاجية.",
+          "approach": "إضافة أداة تحلل نبرات الصوت للأغراض العلاجية.",
+          "stack": "Python، PyTorch، تحليل الصوت، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تحليلات الصوت التي تم إجراؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحليل الصوت قد لا يكون بديلاً عن التقييم الطبي.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pe3619c5a24404f15570422b7",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:6",
+            "idea:047dfb5b10d52e5eb6:6"
+          ]
+        },
+        {
+          "title": "نظام تعليم اللغات باستخدام التعرف على الكلام",
+          "problem": "المتعلمون يريدون تعلم اللغات باستخدام التعرف على الكلام.",
+          "approach": "إضافة نظام لتعليم اللغات باستخدام التعرف على الكلام.",
+          "stack": "React، Python، تعليم اللغات، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد دروس اللغات التي تم إكمالها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "دقة التعرف قد تؤثر على تجربة التعلم.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p9577ac75c0e5fa7f3d8bb957",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:7",
+            "idea:047dfb5b10d52e5eb6:7"
+          ]
+        },
+        {
+          "title": "أداة إنتاج بودكاست تلقائي من النصوص",
+          "problem": "المستخدمون يريدون إنتاج بودكاست تلقائي من النصوص.",
+          "approach": "إضافة أداة تنتج بودكاست تلقائي من النصوص.",
+          "stack": "React، Python، إنتاج الصوت، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد حلقات البودكاست التي تم إنتاجها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "جودة الصوت المولدة قد لا تساوي جودة الاستوديو.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p7fae00e88012b38a805a0784",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:8",
+            "idea:047dfb5b10d52e5eb6:8"
+          ]
+        },
+        {
+          "title": "نظام تحليل لهجات الكلام الإقليمية",
+          "problem": "لهجات الكلام الإقليمية تحتاج إلى تحليل.",
+          "approach": "إضافة نظام يحلل لهجات الكلام الإقليمية.",
+          "stack": "Python، PyTorch، تحليل اللهجات، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد اللهجات التي تم تحليلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بعض اللهجات قد لا تكون ممثلة بشكل كافٍ في البيانات.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pa36d9d46aa6fa0475ca6a7c4",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:spinoffs:9",
+            "idea:047dfb5b10d52e5eb6:9"
+          ]
         }
       ],
       "religious": [
@@ -40134,8 +41437,301 @@
             "proposal:047dfb5b10d52e5eb6:religious:0",
             "religious:047dfb5b10d52e5eb6:0"
           ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تشغيل نماذج الكلام للمؤسسات الخيرية",
+          "problem": "المؤسسات الخيرية الإسلامية لديها ميزانيات محدودة لتشغيل النماذج.",
+          "approach": "بناء أداة تقدر تكلفة تشغيل نماذج الكلام للمهام الخيرية.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف التشغيل قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p0769d7b1b829cc23ef94b860",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:1",
+            "religious:047dfb5b10d52e5eb6:1"
+          ]
+        },
+        {
+          "title": "نظام تصنيف نتائج نماذج الكلام حسب القيم الإسلامية",
+          "problem": "نتائج نماذج الكلام قد لا تتوافق مع القيم الإسلامية.",
+          "approach": "إضافة نظام تصنيف يراقب النتائج.",
+          "stack": "React، Python، تصنيف المحتوى، مراجعة القيم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد النتائج المصنفة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تصنيف القيم قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p60579f081291c246ddd1ec27",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:2",
+            "religious:047dfb5b10d52e5eb6:2"
+          ]
+        },
+        {
+          "title": "أداة تقارير الزكاة للإيرادات من نماذج الكلام",
+          "problem": "الإيرادات من نماذج الكلام تحتاج إلى حسابات زكاة.",
+          "approach": "إضافة أداة تحسب الزكاة على الإيرادات.",
+          "stack": "React، Python، حساب الزكاة، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تقارير الزكاة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حساب الزكاة قد يحتاج إلى مراجعة من أهل العلم.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p7422cc280d5ba4990f7306aa",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:3",
+            "religious:047dfb5b10d52e5eb6:3"
+          ]
+        },
+        {
+          "title": "نظام أرشفة المستندات الخاصة بنماذج الكلام",
+          "problem": "المستندات الخاصة بنماذج الكلام تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للمستندات مع تصنيف حسب النوع والموضوع.",
+          "stack": "React، Python، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستندات المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض المستندات قد تكون قديمة.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pde4d5f245d878e6619cc9c21",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:4",
+            "religious:047dfb5b10d52e5eb6:4"
+          ]
+        },
+        {
+          "title": "أداة مراقبة إنفاق المحتوى الديني المحسوب بنماذج الكلام",
+          "problem": "المؤسسات الإسلامية تريد مراقبة إنفاق المحتوى الديني.",
+          "approach": "إضافة نظام يراقب الإنفاق وينبه عند تجاوز الحدود.",
+          "stack": "React، Python، مراقبة الإنفاق، تنبيهات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات التي تم تفعيلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مراقبة الإنفاق قد تضيف أعباء.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "paa8f181c1681475da579ddbf",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:5",
+            "religious:047dfb5b10d52e5eb6:5"
+          ]
+        },
+        {
+          "title": "نظام مشاركة تجارب المؤسسات الإسلامية في استخدام نماذج الكلام",
+          "problem": "المؤسسات الإسلامية لا تشارك تجاربها.",
+          "approach": "بناء منصة لمشاركة دراسات الحالة.",
+          "stack": "React، Node.js، نظام المقالات، التصويت، التعليقات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد دراسات الحالة المشتركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pf7be55997c7e98f631dcc144",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:6",
+            "religious:047dfb5b10d52e5eb6:6"
+          ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تطوير المحتوى الديني الرقمي باستخدام الكلام",
+          "problem": "المؤسسات الإسلامية تريد معرفة تكلفة تطوير المحتوى.",
+          "approach": "بناء أداة تقدر تكلفة التطوير.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف التطوير قد تختلف.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pf3a2d33bb848ddc6364d2f75",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:7",
+            "religious:047dfb5b10d52e5eb6:7"
+          ]
+        },
+        {
+          "title": "أداة تحسين مخرجات نماذج الكلام للمحتوى العربي الإسلامي",
+          "problem": "مخرجات نماذج الكلام للعربية في السياق الديني قد تكون غير دقيقة.",
+          "approach": "بناء أداة تحسن مخرجات النماذج.",
+          "stack": "React، Python، معالجة النصوص العربية، التحقق من المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسين في دقة المخرجات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التصحيح التلقائي قد يغير المعنى.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "p2686fcc761341a4522f4cbe2",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:8",
+            "religious:047dfb5b10d52e5eb6:8"
+          ]
+        },
+        {
+          "title": "نظام مراجعة بشرية للمحتوى الديني المحسوب بنماذج الكلام",
+          "problem": "المحتوى الديني المحسوب بنماذج الكلام قد يحتوي على أخطاء.",
+          "approach": "إضافة نظام مراجعة بشرية لأهل العلم.",
+          "stack": "React، Node.js، واجهة المراجعة، نظام المصادقة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد العناصر التي تم مراجعتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "توفير مراجعين مؤهلين قد يكون تحدياً.",
+          "sources": [
+            {
+              "title": "https://github.com/espnet/espnet",
+              "url": "https://github.com/espnet/espnet"
+            },
+            {
+              "title": "https://espnet.github.io/",
+              "url": "https://espnet.github.io/"
+            }
+          ],
+          "proposalId": "pa772c699cac14eee8f917796",
+          "aliases": [
+            "proposal:047dfb5b10d52e5eb6:religious:9",
+            "religious:047dfb5b10d52e5eb6:9"
+          ]
         }
-      ]
+      ],
+      "repository": "espnet",
+      "costs": "",
+      "feedId": "047dfb5b10d52e5eb6",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "bd4ba96621a9190602": {
       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYjlBMTNtWUdoSFE2bUFsMnB4SlRjWV9xTTlMVlJhS1ZVaHp2SEgzZ054b3lWM2RRTnEtODFBVXBtV0lLNWNzNDBJSmk4elBSZ3BKYTk1SVAxVmRZUTBGRHBFMm1ySnk4RUJKRVduUXp2YUhYOFdDYUttaUdxVDlNMzZvM3l5YVNuRXVQU21TTzgzRDR2ZXU2cFFJVDZCVW1ORzFPOVQ1c1k5bE9Sa0V0UnJNdVRuSjA5azF4WVRYTjA3VVM1?oc=5",
@@ -54611,7 +56207,7 @@
         "ابدأ بالمعاينة الأساسية، وثبّت الأدوات الاختيارية فقط عندما تحتاج إلى معاينة PDF أو الفيديو أو البحث المتقدم."
       ],
       "limitations": "المشروع محلي ومجاني، لكن بعض المعاينات تعتمد على أدوات اختيارية مثل ffmpeg و7-Zip وjq وpoppler. عدد النجوم تراكمي ومؤرخ بوقت القياس، وليس مقياسًا مستقلًا للجودة. لم يُشغّل نَبض البرنامج.",
-      "reviewedAt": "2026-11-30T12:20:00Z",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "basis": "readme",
       "overview": "مدير ملفات للطرفية يركز على السرعة والتخصيص والمعاينة، ويستخدم Rust وعمليات غير متزامنة. مناسب للتنقل في شجرة الملفات وإدارة ملفات المشاريع دون الاعتماد على خدمة سحابية. للمقارنة قبل الاختيار: ranger (GPL-3.0)، lf (MIT)، nnn (BSD-2-Clause)، وxplr (MIT). تختلف في لغة التنفيذ والاختصارات والتبعيات؛ قارن الترخيص والميزات التي تحتاجها بدل اعتبار عدد النجوم معيار جودة.",
       "requirements": "الترخيص MIT. يتوفر عبر حزم وبنائيات موثقة؛ البناء من المصدر قد يتطلب سلسلة أدوات Rust. المتطلب الأساسي في دليل التثبيت هو أداة file. ميزات المعاينة اختيارية وقد تحتاج ffmpeg للفيديو و7-Zip للأرشيف وjq لـJSON وpoppler لـPDF وfd/rg/fzf للبحث والتنقل. بيانات GitHub عند القياس: 43,091 نجمة، 1,051 fork، آخر push 2026-10-28T14:14:09Z، والمستودع غير مؤرشف. بدائل موثقة للمقارنة: ranger (GPL-3.0؛ 17,442 نجمة)، lf (MIT؛ 9,579)، nnn (BSD-2-Clause؛ 22,098)، وxplr (MIT؛ 4,846). قيست هذه الأرقام في دفعة GitHub API بتاريخ 2026-10-28T23:59:00Z؛ وهي تراكمية وليست مؤشر جودة.",
@@ -54881,6 +56477,36 @@
           "proposalId": "pce09150192dccfd21cb25f1e",
           "aliases": [
             "proposal:c7d21c81942f9a6ade:improvements:8"
+          ]
+        },
+        {
+          "title": "دعم بروتوكولات صور إضافية في واجهة المحطة",
+          "problem": "واجهة المحطة تدعم بروتوكولات صور محدودة.",
+          "approach": "إضافة دعم لبروتوكولات صور إضافية مثل kitty و iterm2.",
+          "stack": "Rust، async I/O، بروتوكولات الصور، واجهة المحطة",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد بروتوكولات الصور المدعومة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض البروتوكولات قد لا تعمل على جميع المحطات.",
+          "sources": [
+            {
+              "title": "https://github.com/sxyazi/yazi",
+              "url": "https://github.com/sxyazi/yazi"
+            },
+            {
+              "title": "https://yazi-rs.github.io/",
+              "url": "https://yazi-rs.github.io/"
+            }
+          ],
+          "proposalId": "pbabc6fa5bfadf41b1fd62a95",
+          "aliases": [
+            "proposal:c7d21c81942f9a6ade:improvements:9"
           ]
         }
       ],
@@ -55158,6 +56784,37 @@
           "aliases": [
             "proposal:c7d21c81942f9a6ade:spinoffs:8",
             "idea:c7d21c81942f9a6ade:8"
+          ]
+        },
+        {
+          "title": "إضافة مكون إضافي لإدارة الملفات السحابية",
+          "problem": "المستخدمون يريدون إدارة الملفات على الخدمات السحابية من داخل yazi.",
+          "approach": "إضافة مكون إضافي يربط yazi بخدمات التخزين السحابي.",
+          "stack": "Rust، API السحابة، مكون إضافي، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الخدمات السحابية المربوطة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "إدارة الملفات السحابية قد تضيف تأخيراً في الاستجابة.",
+          "sources": [
+            {
+              "title": "https://github.com/sxyazi/yazi",
+              "url": "https://github.com/sxyazi/yazi"
+            },
+            {
+              "title": "https://yazi-rs.github.io/",
+              "url": "https://yazi-rs.github.io/"
+            }
+          ],
+          "proposalId": "pd6fa1a1f40e67f4910aa9ef3",
+          "aliases": [
+            "proposal:c7d21c81942f9a6ade:spinoffs:9",
+            "idea:c7d21c81942f9a6ade:9"
           ]
         }
       ],
@@ -60623,7 +62280,7 @@
       "requirements": "ملف pyproject.toml يطلب Python >=3.10 و<3.11، وFFmpeg/ffprobe في PATH، وuv لإدارة البيئة؛ قد تحتاج بعض الأنظمة إلى libsndfile. تسريع NVIDIA اختياري ويتطلب توافق CUDA/cuDNN المذكور في README. التشغيل المحلي يعتمد على العتاد وتنزيل النماذج ومساحة التخزين، أما القنوات السحابية فقد تتطلب مفاتيح API وفوترة وترسل الصوت أو النص إلى المزود. لم أجد requirements.txt؛ ملف pyproject.toml هو مرجع التبعيات الذي راجعته.",
       "quickStart": "على Windows 10/11 يمكن مراجعة الإصدار المعبأ في صفحة Releases. للتطوير، استخدم Python 3.10، وثبّت FFmpeg وuv، ثم استنسخ المستودع وشغّل `uv sync` وبعدها `uv run sp.py`. خيار WebUI يحتاج `uv sync --extra webui` ثم `uv run webui.py`. لا تثبت كل القنوات الاختيارية إلا إذا احتجتها، وراجع سياسة الخصوصية ومزود كل قناة قبل إدخال ملفات خاصة. لم تُنفذ هذه الخطوات.",
       "limitations": "لم يُشغّل المشروع ولم تُختبر جودة الترجمة أو المزامنة. هناك فرق بين شرط Python الدقيق في pyproject.toml وصياغة README؛ ثبّت Python 3.10 لتقليل مشاكل التبعيات. بعض القنوات ترسل الوسائط أو النصوص إلى مزودين خارجيين، كما أن حقوق الفيديو والصوت وحقوق الأصوات المستنسخة يجب مراجعتها قبل النشر.",
-      "reviewedAt": "2026-11-30T12:20:00Z",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -60921,6 +62578,36 @@
           "aliases": [
             "proposal:b98f0560cd5ec2475d:improvements:8"
           ]
+        },
+        {
+          "title": "دعم ترجمة التعليقات التوضيحية إلى لغات إضافية",
+          "problem": "الأداة تدعم ترجمات محدودة للغات التعليقات التوضيحية.",
+          "approach": "إضافة دعم لترجمة التعليقات التوضيحية إلى لغات إضافية باستخدام نماذج الذكاء الاصطناعي.",
+          "stack": "Python، FFmpeg، نماذج翻译، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد اللغات المدعومة للترجمة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "ترجمات غير دقيقة قد تغير معنى المحتوى.",
+          "sources": [
+            {
+              "title": "https://github.com/jianchang512/pyvideotrans",
+              "url": "https://github.com/jianchang512/pyvideotrans"
+            },
+            {
+              "title": "https://github.com/jianchang512/pyvideotrans#readme",
+              "url": "https://github.com/jianchang512/pyvideotrans#readme"
+            }
+          ],
+          "proposalId": "p6cb47310dd84d73673b5fc21",
+          "aliases": [
+            "proposal:b98f0560cd5ec2475d:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -61202,6 +62889,37 @@
           "aliases": [
             "proposal:b98f0560cd5ec2475d:spinoffs:8",
             "idea:b98f0560cd5ec2475d:8"
+          ]
+        },
+        {
+          "title": "أداة نسخ صوتي للفيديوهات الطويلة",
+          "problem": "المستخدمون يريدون نسخ الصوت من الفيديوهات الطويلة إلى نص.",
+          "approach": "إضافة أداة تنسخ الصوت من الفيديوهات إلى نص مع تحديد التوقيت.",
+          "stack": "Python، FFmpeg، نسخ الكلام، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد ساعات الصوت التي تم نسخها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "دقة النسخ قد تتأثر بجودة الصوت.",
+          "sources": [
+            {
+              "title": "https://github.com/jianchang512/pyvideotrans",
+              "url": "https://github.com/jianchang512/pyvideotrans"
+            },
+            {
+              "title": "https://github.com/jianchang512/pyvideotrans#readme",
+              "url": "https://github.com/jianchang512/pyvideotrans#readme"
+            }
+          ],
+          "proposalId": "paaedbeb79e75c72c0176d378",
+          "aliases": [
+            "proposal:b98f0560cd5ec2475d:spinoffs:9",
+            "idea:b98f0560cd5ec2475d:9"
           ]
         }
       ],
@@ -66950,7 +68668,7 @@
         "سجّل إصدار Python والاعتماديات ومزود النموذج وأي تكلفة قبل تجربة أمثلة الاتصال الخارجي."
       ],
       "limitations": "المستودع كتاب تعليمي مع تجارب فصلية وليس إطارًا موحدًا جاهزًا للإنتاج. يذكر README الصيني 109 تجارب بينما تذكر الترجمة العربية 93؛ يجب إبقاء العددين منسوبين إلى نسختيهما. تختلف الاعتماديات ومتطلبات النظام بين الفصول، وقد تحتاج بعض التجارب إلى API Key وتكلفة استخدام أو GPU. offline-demo يعيد مسارًا محفوظًا ولا يثبت صحة اتصال حي. لم تُشغّل التجارب ضمن هذه المراجعة.",
-      "reviewedAt": "2026-11-30T12:20:00Z",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -67504,6 +69222,68 @@
           "aliases": [
             "proposal:2e2562d0bda4e0975e:spinoffs:7",
             "idea:2e2562d0bda4e0975e:7"
+          ]
+        },
+        {
+          "title": "مختبر تفاعلي لتجارب الوكلاء الذكية",
+          "problem": "المتعلمون يريدون تجربة الوكلاء الذكية بشكل تفاعلي.",
+          "approach": "إضافة مختبر تفاعلي يسمح بتجربة الوكلاء ومشاهدة نتائجهم.",
+          "stack": "React، Python، مختبر تفاعلي، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التجارب التفاعلية التي تم إجراؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تجارب المختبر قد لا تمثل الحالات الواقعية.",
+          "sources": [
+            {
+              "title": "https://github.com/bojieli/ai-agent-book/blob/main/README.md",
+              "url": "https://github.com/bojieli/ai-agent-book/blob/main/README.md"
+            },
+            {
+              "title": "https://bojieli.github.io/ai-agent-book/astro/",
+              "url": "https://bojieli.github.io/ai-agent-book/astro/"
+            }
+          ],
+          "proposalId": "p63cce4a0f523b73cf93feb9f",
+          "aliases": [
+            "proposal:2e2562d0bda4e0975e:spinoffs:8",
+            "idea:2e2562d0bda4e0975e:8"
+          ]
+        },
+        {
+          "title": "منصة مشاركة قوالب الوكلاء بين المطورين",
+          "problem": "المطورون يريدون مشاركة قوالب الوكلاء مع بعضهم.",
+          "approach": "إضافة منصة لمشاركة قوالب الوكلاء والتعليقات عليها.",
+          "stack": "React، Node.js، نظام المشاركة، التعليقات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد قوالب الوكلاء التي تمت مشاركتها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "القوالب المشتركة قد تحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/bojieli/ai-agent-book/blob/main/README.md",
+              "url": "https://github.com/bojieli/ai-agent-book/blob/main/README.md"
+            },
+            {
+              "title": "https://bojieli.github.io/ai-agent-book/astro/",
+              "url": "https://bojieli.github.io/ai-agent-book/astro/"
+            }
+          ],
+          "proposalId": "p4f374edd47ffdebfd84139c4",
+          "aliases": [
+            "proposal:2e2562d0bda4e0975e:spinoffs:9",
+            "idea:2e2562d0bda4e0975e:9"
           ]
         }
       ],
@@ -76392,7 +78172,7 @@
         "راجع MPL-2.0 وملفات حقوق التوثيق قبل إعادة توزيع docsets أو تعديلها."
       ],
       "limitations": "README يوضح أن DevDocs يركز على مرجع API وليس الدروس أو البحث العام، وأن الوثائق من جهات خارجية. لا توجد آلية تحديث تلقائي موحدة في التثبيت اليدوي؛ يلزم git pull ثم thor docs:download --installed. README يذكر أن المشروع يبحث عن maintainers، ما يستدعي الانتباه لاستمرارية الصيانة. توجد ملاحظة توافق تستحق الفحص: Gemfile يثبت Ruby 4.0.9 بينما Dockerfile الحالي يبدأ من ruby:4.0.8. لم نشغّل المشروع أو نختبر بناء الصورة في هذه المراجعة.",
-      "reviewedAt": "2026-11-30T12:20:00Z",
+      "reviewedAt": "2026-11-30T12:35:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -77024,6 +78804,37 @@
           "aliases": [
             "proposal:0eeaaf4c87a4398c95:spinoffs:8",
             "idea:0eeaaf4c87a4398c95:8"
+          ]
+        },
+        {
+          "title": "أداة مقارنة توثيق واجهات البرمجة بين الإصدارات",
+          "problem": "المطورون يريدون مقارنة التوثيق بين إصدارات مختلفة.",
+          "approach": "إضافة أداة تقارن بين توثيق واجهات البرمجة في إصدارات مختلفة.",
+          "stack": "React، Python، مقارنة التوثيق، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المقارنات التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مقارنة التوثيق الكبير قد تكون بطيئة.",
+          "sources": [
+            {
+              "title": "https://github.com/freeCodeCamp/devdocs",
+              "url": "https://github.com/freeCodeCamp/devdocs"
+            },
+            {
+              "title": "https://devdocs.io/",
+              "url": "https://devdocs.io/"
+            }
+          ],
+          "proposalId": "p4231c5915cb2a776ec1dbe43",
+          "aliases": [
+            "proposal:0eeaaf4c87a4398c95:spinoffs:9",
+            "idea:0eeaaf4c87a4398c95:9"
           ]
         }
       ],
