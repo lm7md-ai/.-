@@ -27,7 +27,10 @@
       visible.push(target);
     }
     motion.reveal(visible);
-  }, { threshold: .12 }) : null;
+    /* A 100px bottom margin starts the entrance before the card reaches the
+       fold and a 1% threshold counts it as seen as soon as any sliver shows, so
+       nothing waits below the viewport while the reader is already looking. */
+  }, { rootMargin: '0px 0px 100px 0px', threshold: .01 }) : null;
 
   motion.watchCards = (container, view) => {
     if (!container) return;
@@ -249,6 +252,9 @@
     if (!element?.isConnected || !allow()) return;
     motion.animate(element, [{ transform: 'scale(.96)' }, { transform: 'scale(1.1)', offset: .46 }, { transform: 'scale(1)' }],
       { duration: 380, easing: 'cubic-bezier(0.34,1.56,0.64,1)' });
+    /* The pop is the tactile half of the confirmation; the ring is the visible
+       one. Both fire from the control that was pressed. */
+    motion.ringBurst?.(element.closest('button') || element);
   };
 
   function setupAmbient() {
@@ -442,6 +448,209 @@
     }, { passive: true });
   }
 
+  /* ---------- Section-change motion ---------------------------------------- */
+  /* A section switch is one gesture and should read as one: the masthead ribbon
+     sweeps, the Sadu band re-lights, and the grid slides in from the reading
+     direction. Everything here is transform/opacity only, and the whole block
+     is skipped when motion is off or reduced. */
+  let ribbon, ribbonTimer, ribbonFrame;
+
+  function playSectionRibbon() {
+    if (!allow() || !ribbon) return;
+    cancelAnimationFrame(ribbonFrame);
+    ribbon.classList.remove('is-sweeping');
+    /* Force the animation to restart on a repeated switch: reading offsetWidth
+       would force a synchronous layout, and a rAF boundary is free. */
+    ribbonFrame = requestAnimationFrame(() => {
+      ribbonFrame = requestAnimationFrame(() => ribbon.classList.add('is-sweeping'));
+    });
+    clearTimeout(ribbonTimer);
+    ribbonTimer = setTimeout(() => ribbon.classList.remove('is-sweeping'), 820);
+  }
+
+  /* The Sadu band carries a gold-emerald sheen on every section change. The
+     stylesheet owns the keyframes; this only re-arms the animation. */
+  function relightSadu() {
+    const band = document.querySelector('.sadu-band');
+    if (!band || !allow()) return;
+    band.classList.remove('is-relit');
+    requestAnimationFrame(() => requestAnimationFrame(() => band.classList.add('is-relit')));
+  }
+
+  function slideGrid(direction) {
+    const grid = document.getElementById('feedGrid');
+    if (!grid || !allow()) return;
+    grid.classList.remove('is-switching');
+    grid.dataset.switchDir = direction;
+    requestAnimationFrame(() => {
+      grid.classList.add('is-switching');
+      setTimeout(() => grid.classList.remove('is-switching'), 260);
+    });
+  }
+
+  /* Called by the app on every setView. Direction is derived from the order of
+     the sections in the nav, so moving right in the rail always slides the same
+     way and the movement carries meaning rather than decoration. */
+  motion.sectionSwitch = function sectionSwitch(from, to) {
+    const rail = [...document.querySelectorAll('.primary-nav [data-nav]')];
+    const order = rail.map(b => b.dataset.nav);
+    const a = order.indexOf(from), b = order.indexOf(to);
+    /* In RTL the next section sits to the left, so it enters from the left. */
+    const direction = a === -1 || b === -1 || a === b ? 'forward' : (b > a ? 'forward' : 'back');
+    playSectionRibbon();
+    relightSadu();
+    slideGrid(direction);
+  };
+
+  function setupRibbon() {
+    if (ribbon) return;
+    const mast = document.querySelector('.masthead');
+    if (!mast) return;
+    ribbon = mast.querySelector('.nav-progress-ribbon');
+    if (!ribbon) {
+      ribbon = document.createElement('span');
+      ribbon.className = 'nav-progress-ribbon';
+      ribbon.setAttribute('aria-hidden', 'true');
+      mast.append(ribbon);
+    }
+  }
+
+  /* ---------- Click and press feedback ------------------------------------- */
+  /* A ripple is one injected span per activation, removed on animationend. It
+     expands from the exact pointer coordinates through --rx/--ry so the shape
+     grows out of the finger rather than the middle of the button. */
+  function setupPressFeedback() {
+    if (!document.documentElement.dataset.pressReady) document.documentElement.dataset.pressReady = '';
+    document.addEventListener('pointerdown', event => {
+      const target = event.target.closest?.(
+        'button, [role="tab"], .chip, .nav-link, .tag, .views button, .topics button, [data-save], [data-copy], [data-open]');
+      if (!target || !allow()) return;
+      if (target.disabled || target.getAttribute('aria-disabled') === 'true') return;
+      const rect = target.getBoundingClientRect();
+      if (rect.width < 8 || rect.height < 8) return;
+      const ink = document.createElement('span');
+      ink.className = 'nabd-ripple';
+      ink.setAttribute('aria-hidden', 'true');
+      ink.style.setProperty('--rx', `${Math.round(event.clientX - rect.left)}px`);
+      ink.style.setProperty('--ry', `${Math.round(event.clientY - rect.top)}px`);
+      ink.addEventListener('animationend', () => ink.remove(), { once: true });
+      /* A press that never animates (reduced motion mid-session, a detached
+         node) must not leave the span behind. */
+      setTimeout(() => ink.remove(), 600);
+      if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
+      target.append(ink);
+    }, { passive: true });
+  }
+
+  /* ---------- Bookmark / copy ring burst ----------------------------------- */
+  /* A ring expands around the icon of the control that was just activated, so
+     the confirmation is attached to the thing that was pressed. */
+  motion.ringBurst = function ringBurst(control) {
+    if (!control || !allow()) return;
+    const host = control.querySelector('.nabd-icon') || control;
+    const ring = document.createElement('span');
+    ring.className = 'nabd-ring';
+    ring.setAttribute('aria-hidden', 'true');
+    ring.addEventListener('animationend', () => ring.remove(), { once: true });
+    setTimeout(() => ring.remove(), 700);
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    host.append(ring);
+  };
+
+  /* ---------- Desktop micro-tilt + magnetic CTAs --------------------------- */
+  /* Both effects are pure decoration: they run only for a fine pointer with
+     hover, they are one rAF per frame, and they reset on leave so a card can
+     never be left stranded at an angle. */
+  /* Tests and embedded contexts sometimes report a coarse pointer even though a
+     mouse is driving the page. Exposing the two setups lets the caller re-arm
+     them after correcting the capability probe; it is inert in normal use. */
+  motion.__forcePointer = () => {
+    pointerFxReady = false;
+    setupPointerFx();
+    setupMicroTilt();
+    setupMagnetic();
+  };
+
+  function setupMicroTilt() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const tiltable = '.article-card, .opportunity-card, .edition-digest, .library-card';
+    let host = null, frame = 0, sample = null;
+
+    const paint = () => {
+      frame = 0;
+      if (!host || !host.isConnected) return;
+      if (!allow()) { reset(); return; }
+      const rect = host.getBoundingClientRect();
+      const px = (sample[0] - rect.left) / Math.max(1, rect.width);
+      const py = (sample[1] - rect.top) / Math.max(1, rect.height);
+      /* ±2.5deg is the whole budget: enough to feel alive, never enough to
+         break a line of text out of alignment with its neighbour. */
+      const ry = (px - .5) * 5;
+      const rx = (py - .5) * -5;
+      host.style.setProperty('--tilt-x', `${rx.toFixed(2)}deg`);
+      host.style.setProperty('--tilt-y', `${ry.toFixed(2)}deg`);
+      host.classList.add('is-tilting');
+    };
+
+    const reset = () => {
+      if (!host) return;
+      host.classList.remove('is-tilting');
+      host.style.removeProperty('--tilt-x');
+      host.style.removeProperty('--tilt-y');
+    };
+
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !allow()) return;
+      const next = event.target.closest?.(tiltable) || null;
+      if (next !== host) { reset(); host = next; }
+      if (!host) return;
+      sample = [event.clientX, event.clientY];
+      if (!frame) frame = requestAnimationFrame(paint);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', reset, { passive: true });
+    document.addEventListener('pointerout', event => {
+      if (!event.relatedTarget && host) reset();
+    }, { passive: true });
+  }
+
+  function setupMagnetic() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const magnets = '#theme, #global-search, .edition-lead-wrap a[href], .cta, [data-magnetic], .detail-links a[href]:first-child';
+    let host = null, frame = 0, sample = null;
+
+    const paint = () => {
+      frame = 0;
+      if (!host || !host.isConnected) return;
+      if (!allow()) { relax(); return; }
+      const rect = host.getBoundingClientRect();
+      /* 2–4px, clamped: a magnet that moves further reads as a glitch. */
+      const dx = Math.max(-4, Math.min(4, ((sample[0] - rect.left) / Math.max(1, rect.width) - .5) * 8));
+      const dy = Math.max(-4, Math.min(4, ((sample[1] - rect.top) / Math.max(1, rect.height) - .5) * 8));
+      host.style.setProperty('--mag-x', `${dx.toFixed(1)}px`);
+      host.style.setProperty('--mag-y', `${dy.toFixed(1)}px`);
+      host.classList.add('is-magnetic');
+    };
+
+    const relax = () => {
+      if (!host) return;
+      host.classList.remove('is-magnetic');
+      host.style.removeProperty('--mag-x');
+      host.style.removeProperty('--mag-y');
+    };
+
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !allow()) return;
+      const next = event.target.closest?.(magnets) || null;
+      if (next !== host) { relax(); host = next; }
+      if (!host) return;
+      sample = [event.clientX, event.clientY];
+      if (!frame) frame = requestAnimationFrame(paint);
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', relax, { passive: true });
+  }
+
   function setupSwipe() {
     let gesture = null, openCard = null, suppressedCard = null, suppressUntil = 0;
     function close(restoreFocus = false) {
@@ -547,6 +756,10 @@
     setupDialogs();
     setupNavMotion();
     setupPointerGlow();
+    setupRibbon();
+    setupPressFeedback();
+    setupMicroTilt();
+    setupMagnetic();
     setupSwipe();
     motion.watchReveal?.(document);
   });

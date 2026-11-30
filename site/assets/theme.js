@@ -62,12 +62,15 @@
   }
 
   /* GPU-only entrance: translate + opacity, capped so lists never feel slow. */
+  /* 220ms with a 25ms stagger capped at five cards. A longer entrance or a
+     wider stagger left the lower cards visibly dim while the reader had already
+     scrolled past them. */
   function reveal(elements, direction = 1) {
     for (const [index, element] of Array.from(elements || []).slice(0, 8).entries()) {
       animate(element, [
         { opacity: 0, transform: `translateY(${direction * 14}px)` },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 380, delay: Math.min(index, 7) * 42, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
+      ], { duration: 220, delay: Math.min(index, 4) * 25, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
     }
   }
 
@@ -160,6 +163,7 @@
       element.dataset.copiedLabel = label;
       element.textContent = '✓ تم النسخ';
       animate(element, [{ transform: 'scale(.96)' }, { transform: 'scale(1.05)', offset: .5 }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(0.34,1.56,0.64,1)' });
+      window.NabdMotion?.ringBurst?.(element);
       setTimeout(() => { if (element.isConnected) element.textContent = label; }, 1800);
     }
   };

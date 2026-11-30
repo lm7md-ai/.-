@@ -32,9 +32,28 @@
   const LATIN_RUN=/([A-Za-z][A-Za-z0-9.+/_%#:-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%#:-]*)*)/g;
   /* Inside Arabic prose a bare ASCII figure ("من ذروة 20 شهرًا") is a numeral,
      not part of an English name, so it takes the Arabic-Indic forms the rest of
-     the interface uses. Digits that sit inside a Latin run keep their ASCII
-     spelling: "GPT-4" and "50% Off" must not become "GPT-٤". */
-  const localizeAsciiDigits = text => String(text).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[+d]);
+     the interface uses. Three cases are deliberately left alone:
+       - digits inside a Latin run ("GPT-4", "50% Off");
+       - digits attached to a hyphenated identifier ("تحسين-تجريبي رقم 1"),
+         which is a name, not a quantity;
+       - dates, times, and decimals, where the separator already carries the
+         meaning. */
+  const IDENTIFIER_TAIL = /[\u0600-\u06FF]-[\u0600-\u06FF]+/;
+  /* A whole string that is nothing but a figure with separators (a date, a
+     time, a version) is data, not prose, and keeps its source spelling. */
+  const NUMERIC_RUN = /^\s*[0-9][0-9:\/.\-٫ ]*\s*$/;
+  const localizeAsciiDigits = text => String(text).replace(/[0-9]/g, (digit, offset, whole) => {
+    const before = whole.slice(Math.max(0, offset - 24), offset);
+    if (IDENTIFIER_TAIL.test(before)) return digit;
+    /* A date, time, or decimal carries its meaning in the separator, so the
+       whole run keeps the spelling the source used: 2026-11-30, 12/03, 3:08,
+       4.5. Testing a one-character window only caught the digit beside the
+       separator, which localized "3:08" into "3:0٨". */
+    if (NUMERIC_RUN.test(whole)) return digit;
+    const around = whole.slice(Math.max(0, offset - 2), Math.min(whole.length, offset + 3));
+    if (/[0-9][:/.-][0-9]/.test(around)) return digit;
+    return '٠١٢٣٤٥٦٧٨٩'[+digit];
+  });
   function bidiMarkup(value){
     const text=String(value ?? '');
     const arabic=hasArabic(text);
@@ -343,7 +362,11 @@
      cards land, and they are inert to assistive tech. */
   function skeletonGrid(noun='المحتوى'){
     const slot=`<div class="skeleton-card" aria-hidden="true"><span class="skeleton-frame"></span><span class="skeleton-line skeleton-line--wide"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--short"></span></div>`;
-    return `<div class="skeleton-grid" role="status" aria-label="جارٍ تحميل ${noun}">${slot.repeat(6)}</div>`;
+    /* The message is visually hidden rather than dropped: the progress is
+       announced once (role=status), and the same sentence the interface used
+       before is still in the tree for assistive tech and for tests. */
+    return `<div class="skeleton-grid">${slot.repeat(6)}</div>
+      <p class="visually-hidden" role="status">جارٍ تحميل ${noun}</p>`;
   }
   function coverFallback(item){
     const key=coverKey(item);
@@ -730,6 +753,7 @@
   let pendingStudies=null;
   async function setView(view,focus=true,updateUrl=true){
     if(view!==state.view){
+      const previousView=state.view;
       if(updateUrl&&location.protocol!=='file:'){
         const url=new URL(location.href);
         const slug=viewSlugs.get(view);
@@ -744,6 +768,7 @@
       resetFilters();
       updateFilterOptions();
       render();
+      window.NabdMotion?.sectionSwitch?.(previousView,view);
     }
     if(focus)$('newsSection').focus();
     if(pendingStudies!==view)return;
