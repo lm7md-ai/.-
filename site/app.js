@@ -215,7 +215,7 @@
   function loadSaved(){try{state.saved=new Set(JSON.parse(localStorage.getItem('nabdh-saved')||'[]').filter(id=>typeof id==='string').slice(0,700))}catch{state.saved=new Set()}}
   function persistSaved(){try{localStorage.setItem('nabdh-saved',JSON.stringify([...state.saved].slice(0,700)))}catch{}}
   const religiousLabels = {improvements:'تطوير المشروع الأصلي',spinoffs:'مشروع مستقل جديد',religious:'خدمة دينية باستخدام المشروع'};
-  function projectById(id){ return [...state.items,...state.library].find(x=>x.kind==='project'&&x.id===id) }
+  function projectById(id){ return [...state.items,...state.library].find(x=>(x.kind==='project'||x.kind==='news')&&x.id===id) }
   function studyFor(project){
     if(project.library)return {reviewed:false,summary:'بطاقة مرجعية من بيانات المستودع؛ ليست مراجعة README أو تجربة تشغيل.',verified:'تاريخ التقاط البيانات: '+dateTime(project.publishedAt,true),improvements:[],spinoffs:[],religious:[]};
     if(studyCache.has(project.id))return studyCache.get(project.id);
@@ -270,7 +270,8 @@
     }
     return ideas;
   }
-  function allItems(){const projects=state.items.filter(x=>x.kind==='project');const items=[...state.items,...state.library,...makeIdeas(projects),...makeReligionIdeas(projects)];
+  function studiedItems(){const out=[];for(const x of state.items){if(x.kind!=='project'&&x.kind!=='news')continue;const e=editorialFor(x);if(e&&['improvements','spinoffs','religious'].some(k=>Array.isArray(e[k])&&e[k].length>0))out.push(x);}return out;}
+  function allItems(){const studied=studiedItems();const items=[...state.items,...state.library,...makeIdeas(studied),...makeReligionIdeas(studied)];
     for(const id of state.saved){if(!id.startsWith('proposal:'))continue;const target=proposalTarget(id);if(!target)continue;const {parent,type,index,idea}=target;if(items.some(x=>x.parentId===parent.id&&x.proposalType===type&&x.proposalIndex===index))continue;items.push({id,kind:'idea',title:idea.title,description:idea.problem,parentId:parent.id,proposalType:type,proposalIndex:index,url:parent.url,parentName:parent.title,publishedAt:parent.publishedAt,score:parent.score,source:'فكرة محفوظة'});}
     return items;
   }
@@ -409,8 +410,8 @@
     if(state.view==='saved')return allItems().filter(x=>favoriteExists(x.id));
     if(state.view==='library')return state.library;
     const projects=state.items.filter(x=>x.kind==='project');
-    if(state.view==='ideas')return makeIdeas(projects);
-    if(state.view==='religious')return makeReligionIdeas(projects);
+    if(state.view==='ideas')return makeIdeas(studiedItems());
+    if(state.view==='religious')return makeReligionIdeas(studiedItems());
     if(state.view==='مفتوح المصدر')return projects;
     return state.items.filter(x=>x.kind==='news'&&(state.topic==='all'||x.category===state.topic||state.topic==='السعودية'&&x.region==='السعودية'));
   }
@@ -607,7 +608,12 @@
     history.replaceState(null,'','#item='+encodeURIComponent(id));
     if(item.kind==='idea' && item.parentId){const parent=projectById(item.parentId);if(parent){showProposal(parent,item.proposalType,item.proposalIndex);return true;}}
     const isIdea=item.kind==='idea',isProj=item.kind==='project',url=safeUrl(item.url);
-    const ideas=isProj?studyFor(item):null;
+    /* main added editorial studies for news items as well as projects, so the
+       study panel opens for either; the spec bar below stays project-only, with
+       its drawn star icon and LTR-isolated figure. */
+    const editorial=editorialFor(item);
+    const hasStudy=editorial&&['improvements','spinoffs','religious'].some(k=>Array.isArray(editorial[k])&&editorial[k].length>0);
+    const ideas=(isProj||hasStudy)?studyFor(item):null;
     const spec=isProj?`<div class="project-specs"><div><span>النجوم</span><b><span class="nabd-icon nabd-icon--star inline-icon" aria-hidden="true"></span> <bdi dir="ltr">${arNumber(item.stars)}</bdi></b></div><div><span>لغة البرمجة</span><b>${esc(item.language||'غير محدد')}</b></div><div><span>الرخصة</span><b>${esc(item.license||'غير محدد')}</b></div></div>`:'';
     const choices=mediaChoices(item);
     const gallery=choices.length>1?choices.map((choice,i)=>`<button type="button" data-gallery="${i}" aria-label="عرض صورة ${i+1}: ${esc(choice.caption)}"><img src="${esc(choice.src)}" loading="lazy" alt="${esc(choice.alt)}" referrerpolicy="no-referrer"></button>`).join(''):'';
@@ -754,7 +760,10 @@
         editorial.textContent='جارٍ تحميل الشرح المخصص…';
         if(!editorialFor(direct))await indexRequest;
         if(editorialFor(direct))await loadDetailEditorial(direct);
-        if(ticket===detailRequest&&editorial.isConnected)editorial.innerHTML=renderEditorial(direct);
+        if(ticket===detailRequest&&editorial.isConnected){
+          editorial.innerHTML=renderEditorial(direct);
+          openDetail(id);
+        }
       }
       return opened;
     }

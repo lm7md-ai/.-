@@ -71,6 +71,12 @@
           },
           "imageSource": {
             "type": "string"
+          },
+          "backfill": {
+            "type": "boolean"
+          },
+          "historical": {
+            "type": "boolean"
           }
         },
         "required": [
