@@ -33,6 +33,27 @@
   -webkit-mask: url("./icons/chevron.svg") center / contain no-repeat;
   mask: url("./icons/chevron.svg") center / contain no-repeat;
 }
+.nabd-icon--bookmark {
+  -webkit-mask: url("./icons/bookmark.svg") center / contain no-repeat;
+  mask: url("./icons/bookmark.svg") center / contain no-repeat;
+}
+.nabd-icon--star {
+  -webkit-mask: url("./icons/star.svg") center / contain no-repeat;
+  mask: url("./icons/star.svg") center / contain no-repeat;
+}
+.nabd-icon--dot {
+  -webkit-mask: url("./icons/dot.svg") center / contain no-repeat;
+  mask: url("./icons/dot.svg") center / contain no-repeat;
+}
+.nabd-icon--pending {
+  -webkit-mask: url("./icons/circle-outline.svg") center / contain no-repeat;
+  mask: url("./icons/circle-outline.svg") center / contain no-repeat;
+}
+/* A saved bookmark fills with the same silhouette, drawn as a solid accent
+   block behind the stroke icon, so the state reads at a glance without a glyph. */
+.button-icon { inline-size: 1rem; block-size: 1rem; vertical-align: -.14em; margin-inline-end: .28rem; }
+.inline-icon { inline-size: .85em; block-size: .85em; vertical-align: -.08em; margin-inline-end: .2rem; }
+[data-save][aria-pressed="true"] .nabd-icon--bookmark { background: var(--nabd-accent); }
 /* The two icons that decorate existing elements are declared here for the same
    reason, so every icon URL lives in one stylesheet next to the files. */
 .edition-return::before {
