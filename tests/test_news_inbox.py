@@ -46,6 +46,78 @@ class TestNewsInbox(unittest.TestCase):
         self.assertIn("score",rows[0])
         self.assertEqual(rows[0]["firstSeenAt"],NOW.isoformat())
 
+    def test_explicit_backfill_flags_accept_old_article_and_keep_original_date(self):
+        for flag in ("backfill", "historical"):
+            with self.subTest(flag=flag):
+                row = item("https://example.org/archive/" + flag, "Landmark historical report " + flag)
+                original_date = (NOW - dt.timedelta(days=90)).isoformat()
+                row["publishedAt"] = original_date
+                row[flag] = True
+                self.pairs = {row["id"]:pair(row)}
+                rows, skipped = self.plan([row])
+                self.assertEqual(len(rows), 1)
+                self.assertEqual(skipped, [])
+                self.assertEqual(rows[0]["publishedAt"], original_date)
+                self.assertNotIn("backfill", rows[0])
+                self.assertNotIn("historical", rows[0])
+
+    def test_non_backfill_still_obeys_21_day_window(self):
+        old = dict(self.row, publishedAt=(NOW - dt.timedelta(days=22)).isoformat())
+        with self.assertRaisesRegex(ValueError, "21-day freshness window"):
+            self.plan([old])
+        rows, skipped = self.plan([old], strict=False)
+        self.assertEqual(rows, [])
+        self.assertEqual(skipped, [(old["id"], "expired during publication queue")])
+        old["backfill"] = False
+        with self.assertRaisesRegex(ValueError, "21-day freshness window"):
+            self.plan([old])
+
+    def test_backfill_flag_does_not_bypass_feed_or_seen_duplicates(self):
+        row = item("https://example.org/archive/duplicate", "Old duplicate report")
+        row["publishedAt"] = (NOW - dt.timedelta(days=90)).isoformat()
+        row["backfill"] = True
+        self.pairs = {row["id"]:pair(row)}
+
+        self.feed["items"] = [dict(row, id="legacy", url=row["url"] + "?utm_source=old")]
+        with self.assertRaisesRegex(ValueError, "already known"):
+            self.plan([row])
+
+        self.feed["items"] = []
+        self.seen["ids"] = [row["id"]]
+        with self.assertRaisesRegex(ValueError, "already known"):
+            self.plan([row])
+
+        self.seen["ids"] = []
+        self.seen["titles"] = [collector.title_fingerprint(row["title"])]
+        with self.assertRaisesRegex(ValueError, "already known"):
+            self.plan([row])
+
+    def test_backfill_does_not_bypass_original_source_review(self):
+        row = item("https://example.org/archive/unverified", "Old unverified report")
+        row["publishedAt"] = (NOW - dt.timedelta(days=90)).isoformat()
+        row["backfill"] = True
+        bad_pair = pair(row)
+        bad_pair["basis"] = "metadata"
+        self.pairs = {row["id"]:bad_pair}
+        with self.assertRaisesRegex(ValueError, "original article review and exact source"):
+            self.plan([row])
+
+        bad_pair = pair(row)
+        bad_pair["sources"] = [{"title":"Different page", "url":"https://example.org/other"}]
+        self.pairs = {row["id"]:bad_pair}
+        with self.assertRaisesRegex(ValueError, "original article review and exact source"):
+            self.plan([row])
+
+    def test_backfill_flags_must_be_booleans_and_do_not_allow_future_dates(self):
+        for value in (1, "true", None):
+            with self.subTest(value=value):
+                row = dict(self.row, backfill=value)
+                with self.assertRaisesRegex(ValueError, "expected boolean"):
+                    self.plan([row])
+        future = dict(self.row, publishedAt=(NOW + dt.timedelta(days=1)).isoformat(), historical=True)
+        with self.assertRaisesRegex(ValueError, "outside the 21-day freshness window"):
+            self.plan([future])
+
     def test_active_and_seen_duplicate_rejected(self):
         self.feed["items"] = [self.row]
         with self.assertRaisesRegex(ValueError,"already known"):
@@ -109,6 +181,31 @@ class TestNewsInbox(unittest.TestCase):
             with patch.object(collector,"MAX_NEWS",1), patch.object(collector,"MAX_INBOX_NEWS",1):
                 merged,_=collector.merge([],updated["items"],{self.row["id"]})
             self.assertEqual({x["id"] for x in merged},{prior["id"],self.row["id"]})
+
+    def test_import_backfill_flag_is_inbox_only(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            feed, seen = root/"feed.json",root/"seen.json"
+            pending, archive, pairs = root/"news-inbox",root/"news-archive",root/"inbox"
+            pending.mkdir(); pairs.mkdir()
+            old = item("https://example.org/archive/landmark", "Landmark historical report")
+            original_date = (NOW - dt.timedelta(days=365)).isoformat()
+            old["publishedAt"] = original_date
+            old["historical"] = True
+            paired = pair(old)
+            feed.write_text(json.dumps({"items":[],"timezone":"Asia/Riyadh","rankNote":"existing"}))
+            seen.write_text(json.dumps({"ids":[],"titles":[]}))
+            (pending/NAME).write_text(json.dumps(batch(old)))
+            (pairs/"pair.json").write_text(json.dumps({"version":1,"items":{old["id"]:paired}}))
+            kwargs=dict(feed_path=feed,seen_path=seen,inbox=pending,archive=archive,
+                        editorial_inbox=pairs,now=NOW)
+            self.assertEqual(inbox.run("validate",**kwargs),(1,0))
+            self.assertEqual(inbox.run("import",**kwargs),(1,0))
+            published=json.loads(feed.read_text())["items"][0]
+            self.assertEqual(published["publishedAt"],original_date)
+            self.assertNotIn("backfill",published)
+            self.assertNotIn("historical",published)
+            self.assertIn(old["id"],json.loads(seen.read_text())["ids"])
 
     def test_invalid_batch_does_not_write(self):
         with tempfile.TemporaryDirectory() as temp:
