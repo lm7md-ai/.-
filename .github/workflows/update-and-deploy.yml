@@ -48,6 +48,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Start publication checkpoint
+        run: python scripts/publication_outcome.py "$RUNNER_TEMP/nabdh-publication/outcome.json" start
+
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
 
@@ -55,6 +58,9 @@ jobs:
         run: |
           python scripts/editorial.py validate
           python scripts/editorial.py validate-inbox
+          python scripts/audit_tier1.py
+          python scripts/audit_scoreboard.py --check
+          python scripts/editorial_checkpoint.py validate
 
       - name: Check opportunity data and browser scripts
         run: |
@@ -68,6 +74,7 @@ jobs:
           REFRESH_NEWS: ${{ (github.event_name == 'schedule' && github.event.schedule == '*/10 * * * *') || (github.event_name == 'workflow_dispatch' && inputs.refresh_feed != false) }}
           REFRESH_OPPORTUNITIES: ${{ (github.event_name == 'schedule' && github.event.schedule == '17 */3 * * *') || github.event_name == 'workflow_dispatch' }}
         run: |
+          outcome="$RUNNER_TEMP/nabdh-publication/outcome.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
@@ -76,17 +83,28 @@ jobs:
             git reset --hard origin/main
             git pull --rebase origin main
             base=$(git rev-parse HEAD)
+            python scripts/publication_outcome.py "$outcome" attempt "$base"
+            source_failed=false
             python scripts/news_inbox.py import
             python scripts/editorial.py import-inbox
             if [ "$REFRESH_NEWS" = true ]; then
+              python scripts/publication_outcome.py "$outcome" phase source
               python scripts/update_feed.py
+              if python -c 'import json,sys; sys.exit(json.load(open("site/data/status.json"))["state"] != "error")'; then source_failed=true; fi
             fi
             if [ "$REFRESH_OPPORTUNITIES" = true ]; then
+              python scripts/publication_outcome.py "$outcome" phase source
               python scripts/opportunities.py refresh
+              if python -c 'import json,sys; s=json.load(open("site/data/opportunities.json"))["sources"]; sys.exit(not s or not all(x["state"]=="error" for x in s))'; then source_failed=true; fi
             fi
+            python scripts/publication_outcome.py "$outcome" phase validation
             python scripts/editorial.py validate
             python scripts/opportunities.py build
             python scripts/editorial.py index
+            python scripts/audit_tier1.py
+            flag=ok
+            if [ "$source_failed" = true ]; then flag=source_failed; fi
+            python scripts/publication_outcome.py "$outcome" compare "$flag"
             git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive
             if ! git diff --cached --quiet; then
               git commit -m 'data: import news and refresh Nabdh snapshots'
@@ -98,6 +116,7 @@ jobs:
               continue
             fi
             if git pull --rebase origin main && [ "$(git rev-parse origin/main)" = "$base" ] && git push origin HEAD:main; then
+              python scripts/publication_outcome.py "$outcome" phase deployment
               exit 0
             fi
             git rebase --abort || true
@@ -115,3 +134,28 @@ jobs:
       - name: Deploy static website
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Record explicit publication outcome
+        if: always()
+        env:
+          DEPLOYMENT: ${{ steps.deployment.outcome }}
+        run: |
+          outcome="$RUNNER_TEMP/nabdh-publication/outcome.json"
+          if [ ! -f "$outcome" ]; then
+            mkdir -p "$(dirname "$outcome")"
+            printf '{"outcome":"FAILED_VALIDATION","deployment_confirmed":false,"reason":"checkpoint initialization failed"}\n' > "$outcome"
+            exit 1
+          fi
+          if [ "$DEPLOYMENT" = success ]; then
+            python scripts/publication_outcome.py "$outcome" phase published
+          fi
+          python scripts/publication_outcome.py "$outcome" finish "$DEPLOYMENT"
+
+      - name: Retain publication checkpoint and outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nabdh-publication-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/nabdh-publication/outcome.json
+          if-no-files-found: error
+          retention-days: 90

@@ -51,6 +51,7 @@ def read_events(log):
     return events
 
 def derive(events):
+    check(bool(events) and events[0]["event"]=="INITIALIZATION", "initialization must be first")
     models = {name: dict.fromkeys(FIELDS,0) | {"last_run":BASELINE} for name in SLOTS}
     ids, defects, issues, disputes, resolved, clean, overturned = set(),set(),{}, {},set(),set(),set()
     last = BASELINE
@@ -117,7 +118,9 @@ def markdown(scores, existing, events):
     # Preserve the entire prior run-history section byte-for-byte.
     separator="## Append-only run history\n"
     check(separator in existing,"missing Markdown history")
-    history=existing.split(separator,1)[1].rstrip()+"\n"
+    history=existing.split(separator,1)[1]
+    if not history.endswith("\n"):
+        history+="\n"
     prefix="# NABD model performance & audit statistics\n\nLast updated (UTC): "+scores["last_updated"]+"\n\nStable labels are task slots, not necessarily separate LLMs. Initial timestamps are baseline values.\n\n"
     prefix+="| Model/task | Score | Critical found | Minor found | Critical caused | Minor caused | Repeat offenses | Clean runs | False flags | Last run (UTC) |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|---|\n"
     for name,m in sorted(scores["models"].items()):
@@ -138,8 +141,14 @@ def main():
     result=derive(events); jp=ROOT/"models_scoreboard.json"; mp=ROOT/"models_scoreboard.md"
     if args.check:
         check(json.loads(jp.read_text(encoding="utf-8"))==result,"scoreboard differs from log")
-        # Legacy Markdown remains intact until the next actual run.
-        print("Scoreboard JSON matches immutable event history")
+        md=mp.read_text(encoding="utf-8")
+        for name,m in result["models"].items():
+            row="| "+" | ".join([name]+[str(m[k]) for k in FIELDS]+[m["last_run"]])
+            check(any(line.startswith(row+" |") or line.startswith(row+" (baseline) |") for line in md.splitlines()), "Markdown scoreboard differs: "+name)
+        for event in events:
+            if event["event_id"] != "clean-134-task00":
+                check(event["event_id"] in md, "missing Markdown history event "+event["event_id"])
+        print("Scoreboard JSON and Markdown match immutable event history")
     else:
         text=markdown(result,mp.read_text(encoding="utf-8"),events)
         for path,content in ((jp,json.dumps(result,ensure_ascii=False,indent=2)+"\n"),(mp,text)):

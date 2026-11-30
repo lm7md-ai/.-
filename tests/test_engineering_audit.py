@@ -1,5 +1,5 @@
 import unittest
-from scripts import audit_scoreboard as scores, editorial_checkpoint as checkpoints, audit_tier1 as tier
+from scripts import audit_scoreboard as scores, editorial_checkpoint as checkpoints, audit_tier1 as tier, publication_outcome as pub
 
 class EngineeringAuditTests(unittest.TestCase):
     def test_legacy_scoreboard(self):
@@ -33,6 +33,14 @@ class EngineeringAuditTests(unittest.TestCase):
         for value in (None, 42, "unknown", "http://example.com", "https://"):
             self.assertFalse(tier.image_source(value))
 
+    def test_publication_outcome(self):
+        for phase, expected in pub.FAILURES.items():
+            self.assertEqual(pub.classify(phase, False, {}), expected)
+        self.assertEqual(pub.classify("published", True, {"feed_new":0}), "SUCCESS_NO_ELIGIBLE_CONTENT")
+        self.assertEqual(pub.classify("published", True, {"editorial_updated":1}), "SUCCESS_WITH_NEW_CONTENT")
+        self.assertEqual(pub.classify("published", False, {"feed_new":2}), "FAILED_DEPLOYMENT")
+        self.assertEqual(pub.classify("published", True, {"feed_new":2}, True), "FAILED_SOURCE_FETCH")
+
     def test_checkpoint(self):
         doc={"version":1,"units":{}}; sha="a"*40
         checkpoints.update(doc,"news:one","prepared",sha,"source")
@@ -42,5 +50,6 @@ class EngineeringAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError): checkpoints.update(doc,"news:one","deployed",sha,"not verified")
         checkpoints.update(doc,"news:one","blocked",sha,"source unavailable")
         checkpoints.update(doc,"news:one","retry",sha,"retry")
+        checkpoints.validate(doc)
 
 if __name__=="__main__": unittest.main()

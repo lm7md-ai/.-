@@ -42,3 +42,8 @@ The original rules above are normative. The structured event contract and Python
 ## Compatibility evidence
 
 At main 954219079052e628a2ec4e627060d20fbabc13b8: 802 feed records, 82 use exact collector attribution `صورة المصدر الأصلي`, 720 omit imageSource. The image URL is separate. Inbox allows empty or HTTPS attribution. ComfyUI b37a6534812561ec2b is the sole known legacy project with null publishedAt and absent firstSeenAt. Existing seen IDs need not be hex. No production data changes.
+
+
+## Production outcome checkpoints
+
+The publisher writes attempt events outside the disposable git checkout, records base SHA and actual content changes, and uploads the outcome artifact even on failure (90-day retention). A rerun regenerates from latest main and immutable inbox batches. The artifact describes publication, not the editorial agent's completed research or public rendering. A deployment action success is not independent browser verification. All-source outages report FAILED_SOURCE_FETCH even when independent imported content deploys. SUCCESS_NO_ELIGIBLE_CONTENT here means no new or updated publisher records; editorial agents must still prove full research and audits before using that outcome for themselves. The git-backed per-task draft checkpoints are validated in CI and on publication; persist actual candidate batches alongside them. No bypass of Tier 2 or exact-head CI.
