@@ -563,12 +563,14 @@ def merge(new_items, prior, inbox_ids=()):
             if fresh["kind"] == "project":
                 # Keep updated metrics, but retain initial discovery ID.
                 first_seen = old.get("firstSeenAt", NOW.isoformat(timespec="seconds"))
-                retained_images = old.get("gallery") or []
+                retained_images = list(old.get("gallery") or [])
+                retained_cover = old.get("image") or ""
                 retained_id = old["id"]
                 old.update(fresh); old["firstSeenAt"] = first_seen; old["id"] = retained_id
-                if retained_images and not fresh.get("gallery"):
-                    old["gallery"] = retained_images
-                    old["image"] = retained_images[0]
+                if retained_images or fresh.get("gallery"):
+                    old["gallery"] = list(dict.fromkeys(retained_images + (fresh.get("gallery") or [])))
+                if retained_cover:
+                    old["image"] = retained_cover
             else:
                 # Higher-quality RSS summary wins over generic HN text.
                 if len(fresh.get("description", "")) > len(old.get("description", "")):

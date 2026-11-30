@@ -35,6 +35,7 @@ jobs:
           python scripts/editorial.py coverage-queue /tmp/nabd-coverage.json
           python scripts/editorial.py validate
           python scripts/editorial.py index
+          python scripts/media_pipeline.py plan
           python scripts/audit_tier1.py
       - run: python scripts/opportunities.py validate && python scripts/opportunities.py build
       - run: node --test tests/opportunities.test.mjs
@@ -44,4 +45,19 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify stable and legacy proposal links in Chromium
         run: python tests/browser_proposal_aliases.py
+      - name: Verify media loading and failures in Chromium
+        run: python tests/browser_media.py
       - run: find site -type f \( -name '*.js' -o -name '*.mjs' \) -exec node --check {} \;
+
+      - name: Read-only live source and media probe (record restrictions and unknowns)
+        run: |
+          python scripts/opportunities.py refresh
+          python -c 'import json; print(json.dumps(json.load(open("site/data/opportunities.json"))["sources"],ensure_ascii=False))'
+          python scripts/media_pipeline.py refresh --limit 3 --id 0ab6c1bbc0598b62ac --id 6e18aa23e1f0d14413 --id c2bd7953104652e48b
+      - name: Preserve live probe evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-opportunity-probe
+          path: |
+            site/data/opportunities.json
+            editorial/queues/media-repair-v1.json
