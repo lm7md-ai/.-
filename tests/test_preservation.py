@@ -74,7 +74,7 @@ class PreservationTests(unittest.TestCase):
 
     def test_full_tier1_contracts(self):
         from scripts import audit_tier1
-        self.assertEqual(audit_tier1.audit()["parsed"],8)
+        self.assertEqual(audit_tier1.audit()["parsed"],9)
 
     def test_migration_does_not_count_as_new_content(self):
         from scripts import publication_outcome as pub

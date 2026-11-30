@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NABD media v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "itemUrl": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "itemUrl": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                },
+                "sourceUrl": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                },
+                "kind": {
+                  "enum": [
+                    "project-screenshot",
+                    "official-news-image"
+                  ]
+                },
+                "attribution": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rightsUrl": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                },
+                "rightsBasis": {
+                  "enum": [
+                    "explicit-permission",
+                    "licensed",
+                    "public-domain"
+                  ]
+                },
+                "reviewedAt": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "altAr": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visualReview": {
+                  "const": true
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "finalUrl": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                },
+                "mime": {
+                  "enum": [
+                    "image/png",
+                    "image/jpeg",
+                    "image/gif",
+                    "image/webp"
+                  ]
+                },
+                "bytes": {
+                  "type": "integer"
+                },
+                "redirects": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^https://[^\\s]+$"
+                  }
+                },
+                "verifiedAt": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "id",
+                "itemUrl",
+                "url",
+                "sourceUrl",
+                "kind",
+                "attribution",
+                "rightsUrl",
+                "rightsBasis",
+                "reviewedAt",
+                "reviewer",
+                "altAr",
+                "visualReview",
+                "sha256",
+                "finalUrl",
+                "mime",
+                "bytes",
+                "redirects",
+                "verifiedAt"
+              ]
+            }
+          }
+        },
+        "required": [
+          "itemUrl",
+          "images"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "items"
+  ]
+}

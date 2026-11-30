@@ -13,6 +13,12 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit, urlunsplit, urljoin
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+try:
+    from . import public_http
+    from .connectors import opportunities as connectors
+except ImportError:
+    import public_http
+    from connectors import opportunities as connectors
 
 ROOT = Path(__file__).resolve().parents[1]
 INCOMING = ROOT / "editorial/opportunities"
@@ -175,15 +181,12 @@ class OrganizerRedirects(HTTPRedirectHandler):
 
 
 def fetch(url, hosts):
-    opener=build_opener(OrganizerRedirects(hosts))
-    request=Request(url,headers={"User-Agent":"Nabd Saudi opportunities/1.0","Accept":"text/html, application/json"})
     for attempt in range(2):
         try:
-            with opener.open(request,timeout=8) as response:
-                body=response.read(1_500_001)
-                if len(body)>1_500_000:
-                    raise ValueError("source response exceeds limit")
-                return body.decode("utf8",errors="replace")
+            response=public_http.fetch(url,hosts=hosts,limit=1500000,accept="text/html,application/json")
+            if response.mime not in ("text/html","application/xhtml+xml","application/json"):
+                raise ValueError("unexpected source MIME")
+            return response.body.decode("utf8",errors="replace")
         except (URLError,TimeoutError) as exc:
             if attempt or isinstance(exc,HTTPError) and exc.code not in {429,500,502,503,504}:
                 raise
@@ -309,6 +312,9 @@ def collect_source(config, stamp):
     records=[]
     errors=0
     examined=0
+    reasons=[]
+    discovered_links=[]
+    adapter=connectors.profile(config)
     pattern=re.compile(config["detailPath"]) if config.get("detailPath") else None
     while pages and len(visited)<5:
         url=pages.pop(0)
@@ -317,15 +323,22 @@ def collect_source(config, stamp):
         visited.add(url)
         try:
             parser=EventPage()
-            parser.feed(fetch(url,hosts))
+            markup=fetch(url,hosts)
+            parser.feed(markup)
             examined+=1
-            for event in event_objects(parser.data):
+            structured=list(event_objects(parser.data))
+            events=structured or connectors.extract(config,markup,url)
+            for event in events:
                 try:
                     item=event_record(event,url,config,stamp)
                     if item:
                         records.append(item)
                 except (ValueError,TypeError,AttributeError):
                     errors+=1
+            if url==root:
+                discovered_links=connectors.links(config,markup,url)
+                for target in discovered_links:
+                    if target not in pages:pages.append(target)
             if pattern and url==root:
                 for href in parser.links:
                     candidate=urljoin(root,href)
@@ -336,9 +349,10 @@ def collect_source(config, stamp):
                             pages.append(target)
         except (URLError,TimeoutError,ValueError) as exc:
             print(f"{config['organizer']}: {type(exc).__name__}: {exc}",file=sys.stderr)
+            reasons.append({"url":url,"type":type(exc).__name__,"message":str(exc)[:220]})
             errors+=1
     state = "partial" if errors and examined else "error" if errors else "ok" if records else "unstructured"
-    return records,{"organizer":config["organizer"],"url":root,"state":state,"pages":examined,"items":len(records),"errors":errors,"checkedAt":stamp}
+    return records,{"organizer":config["organizer"],"url":root,"state":state,"pages":examined,"items":len(records),"errors":errors,"checkedAt":stamp,"connector":adapter[0] if adapter else "json-ld","candidateLinks":discovered_links[:30],"errorDetails":reasons}
 
 
 def identity(record):
@@ -406,7 +420,7 @@ def capture_history(previous, records, stamp):
     )
     by_day = {row["date"]: row for row in previous}
     by_day[current_day] = {"date":current_day, "active":active, "total":len(records)}
-    return [by_day[day] for day in sorted(by_day)[-365:]]
+    return [by_day[day] for day in sorted(by_day)]
 
 
 def write_data(path, data):

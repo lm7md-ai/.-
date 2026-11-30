@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
-    from . import editorial, update_feed, opportunities, news_inbox, schema_contract
+    from . import editorial, update_feed, opportunities, news_inbox, schema_contract, media_pipeline
 except ImportError:
-    import editorial, update_feed, opportunities, news_inbox, schema_contract
+    import editorial, update_feed, opportunities, news_inbox, schema_contract, media_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status"}
+EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status", "media"}
 
 def require(ok, message):
     if not ok:
@@ -137,6 +137,10 @@ def audit(root=ROOT):
     require(isinstance(status.get("sources"), list), "invalid collector sources")
     for row in status["sources"]:
         require(isinstance(row.get("name"), str) and row.get("state") in ("ok", "empty", "error") and type(row.get("items")) is int, "invalid collector source state")
+    for ident, record in docs["media.json"]["items"].items():
+        for image in record["images"]:
+            media_pipeline.validate_approval(image)
+            require(image["id"]==ident and image["itemUrl"]==record["itemUrl"],"media identity mismatch")
     # Recursively verify syntactic URLs in named link fields; repeated references are allowed.
     def scan(value, path):
         if isinstance(value, list):

@@ -35,6 +35,7 @@ jobs:
           python scripts/editorial.py coverage-queue /tmp/nabd-coverage.json
           python scripts/editorial.py validate
           python scripts/editorial.py index
+          python scripts/media_pipeline.py plan
           python scripts/audit_tier1.py
       - run: python scripts/opportunities.py validate && python scripts/opportunities.py build
       - run: node --test tests/opportunities.test.mjs

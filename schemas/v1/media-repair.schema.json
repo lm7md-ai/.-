@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NABD media-repair v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "itemUrl": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "kind": {
+            "enum": [
+              "project",
+              "news"
+            ]
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "verified",
+              "needs-review",
+              "no-candidate",
+              "retry"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "legacyUrls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^https://[^\\s]+$"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "itemUrl",
+          "kind",
+          "attempts",
+          "candidates",
+          "status",
+          "active",
+          "legacyUrls"
+        ]
+      }
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "items",
+    "history"
+  ]
+}
