@@ -5,6 +5,10 @@ import datetime as dt
 import json
 import os
 from pathlib import Path
+try:
+    from . import editorial_preservation as preservation
+except ImportError:
+    import editorial_preservation as preservation
 
 ROOT=Path(__file__).resolve().parents[1]
 FAILURES={"validation":"FAILED_VALIDATION","import":"FAILED_IMPORT","source":"FAILED_SOURCE_FETCH","deployment":"FAILED_DEPLOYMENT"}
@@ -24,7 +28,9 @@ def counts(before,after):
     result={}
     for name,rows in after.items():
         result[name+"_new"]=len(rows.keys()-before[name].keys())
-        if name!="feed":
+        if name=="editorial":
+            result[name+"_updated"]=sum(preservation.normalize_entry(k,before[name][k])!=preservation.normalize_entry(k,rows[k]) for k in rows.keys()&before[name].keys())
+        elif name!="feed":
             result[name+"_updated"]=sum(before[name][k]!=rows[k] for k in rows.keys()&before[name].keys())
     return result
 def classify(phase, deployed, changes, source_failed=False):
@@ -55,12 +61,15 @@ def main():
             write(path.with_name("before.json"),snapshot(a.root))
             doc["base_sha"]=a.value
             doc["changes"]={}
+            doc["migration_only_records"]=0
             doc["source_failed"]=False
             event(doc,"import",base_sha=a.value)
         elif a.command=="phase":
             event(doc,a.value)
         elif a.command=="compare":
-            doc["changes"]=counts(load(path.with_name("before.json")),snapshot(a.root))
+            before,after=load(path.with_name("before.json")),snapshot(a.root)
+            doc["changes"]=counts(before,after)
+            doc["migration_only_records"]=sum(before["editorial"][k]!=after["editorial"][k] and preservation.normalize_entry(k,before["editorial"][k])==preservation.normalize_entry(k,after["editorial"][k]) for k in before["editorial"].keys()&after["editorial"].keys())
             doc["source_failed"]=a.value=="source_failed"
             event(doc,"import",changes=doc["changes"],source_failed=doc["source_failed"])
         elif a.command=="finish":

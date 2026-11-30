@@ -178,7 +178,7 @@
     return ideas;
   }
   function allItems(){const projects=state.items.filter(x=>x.kind==='project');const items=[...state.items,...state.library,...makeIdeas(projects),...makeReligionIdeas(projects)];
-    for(const id of state.saved){if(!id.startsWith('proposal:'))continue;const target=proposalTarget(id);if(!target)continue;const {parent,type,index,idea}=target;if(items.some(x=>proposalKeys(x.id).includes(id)))continue;items.push({id,kind:'idea',title:idea.title,description:idea.problem,parentId:parent.id,proposalType:type,proposalIndex:index,url:parent.url,parentName:parent.title,publishedAt:parent.publishedAt,score:parent.score,source:'فكرة محفوظة'});}
+    for(const id of state.saved){if(!id.startsWith('proposal:'))continue;const target=proposalTarget(id);if(!target)continue;const {parent,type,index,idea}=target;if(items.some(x=>x.parentId===parent.id&&x.proposalType===type&&x.proposalIndex===index))continue;items.push({id,kind:'idea',title:idea.title,description:idea.problem,parentId:parent.id,proposalType:type,proposalIndex:index,url:parent.url,parentName:parent.title,publishedAt:parent.publishedAt,score:parent.score,source:'فكرة محفوظة'});}
     return items;
   }
   function proposalTarget(id){

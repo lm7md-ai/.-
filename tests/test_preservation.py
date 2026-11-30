@@ -57,11 +57,44 @@ class PreservationTests(unittest.TestCase):
             n=normalized["items"][key]
             self.assertEqual(e["url"],n["url"])
             self.assertTrue(set(e)<=set(n))
+            for field,value in e.items():
+                if field not in (*p.GROUPS,"alternatives","license","testEvidence"):
+                    self.assertEqual(value,n[field],(key,field))
+            if "alternatives" in e:
+                values=e["alternatives"] if isinstance(e["alternatives"],list) else [e["alternatives"]]
+                self.assertEqual(n["alternatives"],[{"text":v} if isinstance(v,str) else v for v in values])
+            if "license" in e: self.assertEqual(n["license"],{"text":e["license"]} if isinstance(e["license"],str) else e["license"])
+            if "testEvidence" in e: self.assertEqual(n["testEvidence"],[e["testEvidence"]] if isinstance(e["testEvidence"],str) else e["testEvidence"])
             for group in p.GROUPS:
                 self.assertEqual([x["title"] for x in e.get(group,[])],[x["title"] for x in n.get(group,[])])
+                for before,after in zip(e.get(group,[]),n.get(group,[])):
+                    self.assertEqual(before,{k:after[k] for k in before})
         sc.contract("editorial-normalized",normalized)
         self.assertEqual(normalized,p.normalize_document(normalized))
 
     def test_full_tier1_contracts(self):
         from scripts import audit_tier1
         self.assertEqual(audit_tier1.audit()["parsed"],8)
+
+    def test_migration_does_not_count_as_new_content(self):
+        from scripts import publication_outcome as pub
+        old={**entry(),"license":"MIT","spinoffs":[idea("old")]}
+        normalized=p.normalize_entry("n",old)
+        self.assertEqual(pub.counts({"editorial":{"n":old}},{"editorial":{"n":normalized}}),{"editorial_new":0,"editorial_updated":0})
+        updated={**normalized,"nextSteps":["خطوة"]}
+        self.assertEqual(pub.counts({"editorial":{"n":old}},{"editorial":{"n":updated}})["editorial_updated"],1)
+
+    def test_inbox_failure_keeps_all_batches(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); inbox=root/"inbox"; inbox.mkdir(); archive=root/"archive"
+            feed=root/"feed.json"; editorial_file=root/"editorial.json"
+            feed.write_text(json.dumps({"items":[{"id":"n","url":"https://example.com/a"}]}))
+            original={"version":1,"items":{"n":entry()}}
+            editorial_file.write_text(json.dumps(original))
+            (inbox/"a.json").write_text(json.dumps({"version":1,"items":{"n":{**entry(stamp="2026-01-02T00:00:00Z"),"nextSteps":["new"]}}}))
+            (inbox/"b.json").write_text(json.dumps({"version":1,"items":{"n":{**entry(stamp="2026-01-02T00:00:00Z"),"titleAr":"conflicting"}}}))
+            with self.assertRaises(ValueError):
+                editorial.import_inbox(editorial_file,feed,inbox,archive)
+            self.assertEqual(json.loads(editorial_file.read_text()),original)
+            self.assertEqual(len(list(inbox.glob("*.json"))),2)
+            self.assertFalse(archive.exists())

@@ -227,7 +227,9 @@ def main():
         rows=coverage_queue(feed,editorial,args.kind)
         result={'version':1,'feedGeneratedAt':feed.get('generatedAt'),'items':[{k:x[k] for k in ('id','url','kind','title','publishedAt','enrichmentState')} for x in rows]}
         schema_contract.contract('coverage-queue',result)
-        if args.file: write_document(args.file,result)
+        if args.file:
+            write_document(args.file,result)
+            print(f'Coverage queue: {len(rows)} exact-unmatched records written to {args.file}')
         else: print(json.dumps(result,ensure_ascii=False,indent=2))
     elif args.command == 'index':
         data = reading_index(json.loads(FEED.read_text(encoding='utf-8')), validate(json.loads(EDITORIAL.read_text(encoding='utf-8'))))
