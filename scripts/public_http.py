@@ -59,18 +59,8 @@ def raw_fetch(url, *, hosts=None, limit=1500000, timeout=6, redirects=4, accept=
         addresses=public_addresses(p.hostname)
         conn=None
         response=None
-        path=quote(p.path or "/",safe="/%:@!        conn=PinnedHTTPS(p.hostname,addresses[0],timeout)
-        try:
-            path=p.path or "/"
-            if p.query: path+="?"+p.query
-            conn.request("GET",path,headers={"User-Agent":AGENT,"Accept":accept,"Accept-Encoding":"identity","Connection":"close"})
-            response=conn.getresponse()'()*+,;=-._~")
-        if p.query: path+="?"+quote(p.query,safe="%:/?@!        conn=PinnedHTTPS(p.hostname,addresses[0],timeout)
-        try:
-            path=p.path or "/"
-            if p.query: path+="?"+p.query
-            conn.request("GET",path,headers={"User-Agent":AGENT,"Accept":accept,"Accept-Encoding":"identity","Connection":"close"})
-            response=conn.getresponse()'()*+,;=-._~")
+        path=quote(p.path or "/",safe="/%:@!$&'()*+,;=-._~")
+        if p.query: path+="?"+quote(p.query,safe="%:/?@!$&'()*+,;=-._~")
         last=None
         for ip in addresses[:3]:
             candidate=PinnedHTTPS(p.hostname,ip,timeout)
