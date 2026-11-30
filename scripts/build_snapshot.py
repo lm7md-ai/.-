@@ -13,7 +13,9 @@ def encode(value):return (json.dumps(value,ensure_ascii=False,sort_keys=True,sep
 def read(path):return json.loads(path.read_text(encoding="utf-8"))
 def expected(site):
     data=site/"data"
-    assert {p.stem for p in data.glob("*.json")}==set(NAMES),"unknown dataset"
+    # shell.json is the build-time source for the header/footer (consumed by
+    # build_shell.py), not a client snapshot, so it is excluded from the check.
+    assert {p.stem for p in data.glob("*.json")}-{"shell"}==set(NAMES),"unknown dataset"
     versions={name:digest((data/(name+".json")).read_bytes()) for name in NAMES}
     feed=read(data/"feed.json")["items"]
     editorial=read(data/"editorial.json")["items"]

@@ -98,6 +98,34 @@ class Stripper(HTMLParser):
     def handle_data(self, data): self.parts.append(data)
 
 
+SOURCE_ALIASES = {
+    "https://alsaudi.news/": "السعودية نيوز",
+    "https://www.alsaudi.news/": "السعودية نيوز",
+    "alsaudi.news": "السعودية نيوز",
+    "https://capsulah.com/": "كبسولة",
+    "capsulah.com": "كبسولة",
+    "https://emirates24.net/": "الإمارات 24",
+    "https://www.elzmannews.com/": "الزمان",
+}
+
+
+def source_label(value, url=""):
+    """Publish a readable publisher name, never a raw URL or a feed query string."""
+    label = clean_text(value, 55)
+    if label in SOURCE_ALIASES:
+        return SOURCE_ALIASES[label]
+    if valid_url(label) or "://" in label:
+        host = urlparse(label if "://" in label else "https://" + label).hostname or ""
+        if label in SOURCE_ALIASES:
+            return SOURCE_ALIASES[label]
+        if host in SOURCE_ALIASES:
+            return SOURCE_ALIASES[host]
+        return " ".join(part.capitalize() for part in host.removeprefix("www.").split(".")[:1] if part) or "مصدر خارجي"
+    if any(token in label for token in ("language:", "topic:", "stars:>", "pushed:>")):
+        return "GitHub · اكتشاف مستودعات"
+    return label
+
+
 def clean_text(value, limit=650):
     if not value: return ""
     stripper = Stripper()
@@ -395,7 +423,9 @@ def collect_one_rss(feed):
             detected_source = source
             if "news.google.com" in domain:
                 gsource = next((c.text for c in item if local(c.tag) == "source" and c.text), "")
-                detected_source = clean_text(gsource, 55) or "Google News"
+                detected_source = source_label(gsource, link) or "Google News"
+            else:
+                detected_source = source_label(detected_source, link) or "مصدر خارجي"
             out.append({
                 "id": stable_id(link), "kind": "news", "title": title,
                 "description": summary or "تفاصيل الخبر في المصدر الأصلي؛ لم يتوفر ملخص موسّع في التغذية.",

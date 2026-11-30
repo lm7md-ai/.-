@@ -61,7 +61,8 @@
       "activityClass": "active",
       "licenseSummary": "GPL-2.0 WITH Linux-syscall-note",
       "licenseStatus": "verified_from_upstream_COPYING",
-      "licenseSource": "https://github.com/torvalds/linux/blob/master/COPYING"
+      "licenseSource": "https://github.com/torvalds/linux/blob/master/COPYING",
+      "language": "C"
     },
     {
       "priority": 2,
@@ -77,7 +78,7 @@
       "pushedActivityMustBeChecked": false,
       "reviewBasis": "GitHub REST repository metadata plus the upstream license file or GitHub's detected SPDX license; README and runtime were not re-audited in this metrics refresh.",
       "overviewShort": "محرر الشيفرة وإضافاته",
-      "proposedResearchOrBuild": "إضافة فحوص جودة مشاريع Python",
+      "proposedResearchOrBuild": "إضافة سياق مكتبة نبض إلى المحرر لتشغيل فحوص الجودة من داخل الشيفرة",
       "inCurrentFeed": false,
       "feedId": null,
       "siteVisibility": "not_visible_until_website_support_is_added",
@@ -103,7 +104,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/microsoft/vscode"
+      "licenseSource": "https://api.github.com/repos/microsoft/vscode",
+      "language": "TypeScript"
     },
     {
       "priority": 3,
@@ -145,7 +147,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/vuejs/core"
+      "licenseSource": "https://api.github.com/repos/vuejs/core",
+      "language": "TypeScript"
     },
     {
       "priority": 4,
@@ -187,7 +190,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT (with separately licensed third-party components)",
       "licenseStatus": "verified_from_upstream_LICENSE",
-      "licenseSource": "https://github.com/nodejs/node/blob/main/LICENSE"
+      "licenseSource": "https://github.com/nodejs/node/blob/main/LICENSE",
+      "language": "JavaScript"
     },
     {
       "priority": 5,
@@ -229,7 +233,8 @@
       "activityClass": "active",
       "licenseSummary": "PSF-2.0 (with bundled third-party notices)",
       "licenseStatus": "verified_from_upstream_LICENSE",
-      "licenseSource": "https://github.com/python/cpython/blob/main/LICENSE"
+      "licenseSource": "https://github.com/python/cpython/blob/main/LICENSE",
+      "language": "Python"
     },
     {
       "priority": 6,
@@ -271,7 +276,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT OR Apache-2.0",
       "licenseStatus": "verified_from_upstream_LICENSE_files",
-      "licenseSource": "https://github.com/rust-lang/rust/tree/main"
+      "licenseSource": "https://github.com/rust-lang/rust/tree/main",
+      "language": "Rust"
     },
     {
       "priority": 7,
@@ -313,7 +319,8 @@
       "activityClass": "active",
       "licenseSummary": "BSD-3-Clause",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/golang/go"
+      "licenseSource": "https://api.github.com/repos/golang/go",
+      "language": "Go"
     },
     {
       "priority": 8,
@@ -355,7 +362,8 @@
       "activityClass": "active",
       "licenseSummary": "Apache-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/kubernetes/kubernetes"
+      "licenseSource": "https://api.github.com/repos/kubernetes/kubernetes",
+      "language": "Go"
     },
     {
       "priority": 9,
@@ -397,7 +405,8 @@
       "activityClass": "active",
       "licenseSummary": "PostgreSQL License (permissive, BSD-style)",
       "licenseStatus": "verified_from_upstream_COPYRIGHT",
-      "licenseSource": "https://github.com/postgres/postgres/blob/master/COPYRIGHT"
+      "licenseSource": "https://github.com/postgres/postgres/blob/master/COPYRIGHT",
+      "language": "C"
     },
     {
       "priority": 10,
@@ -439,7 +448,8 @@
       "activityClass": "active",
       "licenseSummary": "Apache-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/tensorflow/tensorflow"
+      "licenseSource": "https://api.github.com/repos/tensorflow/tensorflow",
+      "language": "C++"
     },
     {
       "priority": 11,
@@ -481,7 +491,8 @@
       "activityClass": "active",
       "licenseSummary": "BSD-3-Clause (check bundled third-party notices)",
       "licenseStatus": "verified_from_upstream_LICENSE",
-      "licenseSource": "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+      "licenseSource": "https://github.com/pytorch/pytorch/blob/main/LICENSE",
+      "language": "Python"
     },
     {
       "priority": 12,
@@ -523,7 +534,8 @@
       "activityClass": "active",
       "licenseSummary": "Apache-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/huggingface/transformers"
+      "licenseSource": "https://api.github.com/repos/huggingface/transformers",
+      "language": "Python"
     },
     {
       "priority": 13,
@@ -565,7 +577,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/ollama/ollama"
+      "licenseSource": "https://api.github.com/repos/ollama/ollama",
+      "language": "Go"
     },
     {
       "priority": 14,
@@ -607,7 +620,8 @@
       "activityClass": "active",
       "licenseSummary": "Sustainable Use License; .ee components require a separate Enterprise License; not OSI open source",
       "licenseStatus": "verified_from_upstream_LICENSE_and_LICENSE_EE",
-      "licenseSource": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md"
+      "licenseSource": "https://github.com/n8n-io/n8n/blob/master/LICENSE.md",
+      "language": "TypeScript"
     },
     {
       "priority": 15,
@@ -649,7 +663,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/langchain-ai/langchain"
+      "licenseSource": "https://api.github.com/repos/langchain-ai/langchain",
+      "language": "Python"
     },
     {
       "priority": 16,
@@ -691,7 +706,8 @@
       "activityClass": "active",
       "licenseSummary": "Apache-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/home-assistant/core"
+      "licenseSource": "https://api.github.com/repos/home-assistant/core",
+      "language": "Python"
     },
     {
       "priority": 17,
@@ -733,7 +749,8 @@
       "activityClass": "active",
       "licenseSummary": "GPL-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/obsproject/obs-studio"
+      "licenseSource": "https://api.github.com/repos/obsproject/obs-studio",
+      "language": "C++"
     },
     {
       "priority": 18,
@@ -775,7 +792,8 @@
       "activityClass": "active",
       "licenseSummary": "GPL-2.0-or-later",
       "licenseStatus": "verified_from_upstream_COPYING_and_GPL_license",
-      "licenseSource": "https://github.com/blender/blender/blob/main/COPYING"
+      "licenseSource": "https://github.com/blender/blender/blob/main/COPYING",
+      "language": "C++"
     },
     {
       "priority": 19,
@@ -817,7 +835,8 @@
       "activityClass": "active",
       "licenseSummary": "GPL-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/jellyfin/jellyfin"
+      "licenseSource": "https://api.github.com/repos/jellyfin/jellyfin",
+      "language": "C#"
     },
     {
       "priority": 20,
@@ -859,7 +878,8 @@
       "activityClass": "active",
       "licenseSummary": "AGPL-3.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/immich-app/immich"
+      "licenseSource": "https://api.github.com/repos/immich-app/immich",
+      "language": "TypeScript"
     },
     {
       "priority": 21,
@@ -901,7 +921,8 @@
       "activityClass": "active",
       "licenseSummary": "GPL-3.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/paperless-ngx/paperless-ngx"
+      "licenseSource": "https://api.github.com/repos/paperless-ngx/paperless-ngx",
+      "language": "Python"
     },
     {
       "priority": 22,
@@ -943,7 +964,8 @@
       "activityClass": "active",
       "licenseSummary": "AGPL-3.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/grafana/grafana"
+      "licenseSource": "https://api.github.com/repos/grafana/grafana",
+      "language": "TypeScript"
     },
     {
       "priority": 23,
@@ -985,7 +1007,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/godotengine/godot"
+      "licenseSource": "https://api.github.com/repos/godotengine/godot",
+      "language": "C++"
     },
     {
       "priority": 24,
@@ -1027,7 +1050,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/fastapi/fastapi"
+      "licenseSource": "https://api.github.com/repos/fastapi/fastapi",
+      "language": "Python"
     },
     {
       "priority": 25,
@@ -1069,7 +1093,8 @@
       "activityClass": "active",
       "licenseSummary": "MIT",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/sveltejs/svelte"
+      "licenseSource": "https://api.github.com/repos/sveltejs/svelte",
+      "language": "JavaScript"
     },
     {
       "priority": 26,
@@ -1111,7 +1136,8 @@
       "activityClass": "active",
       "licenseSummary": "BSD-3-Clause",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/django/django"
+      "licenseSource": "https://api.github.com/repos/django/django",
+      "language": "Python"
     },
     {
       "priority": 27,
@@ -1153,7 +1179,8 @@
       "activityClass": "active",
       "licenseSummary": "Apache-2.0 with portions under the Vim license",
       "licenseStatus": "verified_from_upstream_LICENSE",
-      "licenseSource": "https://github.com/neovim/neovim/blob/master/LICENSE.txt"
+      "licenseSource": "https://github.com/neovim/neovim/blob/master/LICENSE.txt",
+      "language": "C"
     },
     {
       "priority": 28,
@@ -1195,7 +1222,8 @@
       "activityClass": "active",
       "licenseSummary": "LGPL-2.1-or-later; GPL components may change the build's license",
       "licenseStatus": "verified_from_upstream_README_and_COPYING",
-      "licenseSource": "https://github.com/FFmpeg/FFmpeg/blob/master/README.md"
+      "licenseSource": "https://github.com/FFmpeg/FFmpeg/blob/master/README.md",
+      "language": "C"
     },
     {
       "priority": 29,
@@ -1254,7 +1282,8 @@
           "url": "https://github.com/pulsar-edit/pulsar",
           "reason": "تفرع مجتمعي يستمر في تطوير تجربة قريبة من Atom"
         }
-      ]
+      ],
+      "language": "JavaScript"
     },
     {
       "priority": 30,
@@ -1313,7 +1342,8 @@
           "url": "https://github.com/sveltejs/svelte",
           "reason": "بديل حديث ضمن الكتالوج"
         }
-      ]
+      ],
+      "language": "JavaScript"
     },
     {
       "priority": 31,
@@ -1355,7 +1385,8 @@
       "activityClass": "active",
       "licenseSummary": "Apache-2.0",
       "licenseStatus": "verified_from_GitHub_license_metadata",
-      "licenseSource": "https://api.github.com/repos/microsoft/TypeScript"
+      "licenseSource": "https://api.github.com/repos/microsoft/TypeScript",
+      "language": "TypeScript"
     }
   ]
 }

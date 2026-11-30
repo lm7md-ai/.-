@@ -7,7 +7,7 @@ const requests=new Map();
 function json(name) {
   if(window.NabdSnapshots)return window.NabdSnapshots.get(name);
   if(!requests.has(name)){
-    const request=fetch('./data/'+name+'.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)})
+    const request=fetch(DATA_ROOT+name+'.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)})
       .then(response=>{
         if(!response.ok)throw Error(name);
         return response.json();
@@ -17,14 +17,17 @@ function json(name) {
   }
   return requests.get(name);
 }
+const DATA_ROOT=new URL('./data/',document.baseURI).href;
 const opportunityItems=()=>json('opportunities').then(data=>data.items??[]);
 let opportunities=opportunityItems().catch(()=>[]);
 let renderVersion=0;
 let searchType='all';
 let animatedSearchType;
-const details=id=>'#item='+encodeURIComponent(id);
-const opportunity=id=>'./opportunities/#op='+encodeURIComponent(id);
-const deadlineDay=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric',month:'short'});
+const HOME=new URL('./',document.baseURI).href;
+const details=id=>HOME+'#item='+encodeURIComponent(id);
+const opportunity=id=>new URL('opportunities/',HOME).href+'#op='+encodeURIComponent(id);
+const NUMERALS='ar-SA';
+const deadlineDay=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric',month:'short'});
 
 function index(type) {
   const feeds=['all','مشروع','خبر'].includes(type);
@@ -63,7 +66,8 @@ async function render() {
   const words=raw.split(/\s+/);
   const matches=entries.filter(entry=>(searchType==='all'||entry.type===searchType)&&words.every(word=>entry.search.includes(word)))
     .sort((a,b)=>Number(b.primary.includes(raw))-Number(a.primary.includes(raw)));
-  message.textContent=matches.length?`${matches.length} نتيجة · عرض ${Math.min(12,matches.length)}`:'لا توجد نتائج مطابقة.';
+  const nf=new Intl.NumberFormat(NUMERALS);
+  message.textContent=matches.length?`${nf.format(matches.length)} نتيجة · عرض ${nf.format(Math.min(12,matches.length))}`:'لا توجد نتائج مطابقة.';
   for(const item of matches.slice(0,12)){
     const link=document.createElement('a'),heading=document.createElement('bdi'), type=document.createElement('small');
     link.className='search-result';link.href=item.href;heading.textContent=item.title;type.textContent=item.type;
@@ -77,17 +81,18 @@ async function render() {
   }
 }
 function openSearch() {
-  if(dialog.open||!$('detailWrap').hidden)return;
+  if(!dialog||dialog.open)return;
+  const reader=$('detailWrap');
+  if(reader&&!reader.hidden)return;
   dialog.showModal();
   animatedSearchType=undefined;
   query.focus();
   render();
 }
-$('global-search').disabled=false;
-$('global-search').addEventListener('click',openSearch);
-$('close-search').addEventListener('click',()=>dialog.close());
-query.addEventListener('input',render);
-for(const control of dialog.querySelectorAll('[data-search-type]')){
+$('global-search')?.addEventListener('click',openSearch);
+$('close-search')?.addEventListener('click',()=>dialog.close());
+query?.addEventListener('input',render);
+for(const control of dialog?.querySelectorAll('[data-search-type]')??[]){
   control.addEventListener('click',()=>{
     searchType=control.dataset.searchType;
     dialog.querySelectorAll('[data-search-type]').forEach(button=>button.setAttribute('aria-pressed',String(button===control)));
@@ -111,28 +116,49 @@ dialog.addEventListener('keydown',event=>{
   (links[next]||query).focus();
 });
 document.addEventListener('keydown',event=>{
-  if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&$('detailWrap').hidden){
+  const reader=$('detailWrap');
+  if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&(!reader||reader.hidden)){
     event.preventDefault();openSearch();
   }
 });
-function updateAvailability(){opportunities.then(items=>{
+function updateAvailability(){
+  /* the count strip only exists on the home page; the module is shared. */
+  if(!$('edition-availability'))return;
+  opportunities.then(items=>{
   document.querySelectorAll('.edition-date-link').forEach(row=>row.remove());
   const now=Date.now();
   const available=items.filter(item=>['today','soon','open'].includes(registrationState(item,now)));
   const upcoming=available.filter(item=>item.registrationDeadline)
     .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true)).slice(0,3);
+  const dayOnly=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric'});
+  const monthOnly=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',month:'short'});
   const count=$('edition-availability');
   if(!items.length)count.textContent='مواعيد التسجيل غير متاحة حاليًا.';
   else if(!available.length)count.textContent='لا توجد فرص مفتوحة حاليًا.';
-  else count.textContent=`مفتوحة للتسجيل · ${new Intl.NumberFormat('ar-SA').format(available.length)}`;
+  else count.textContent=`مفتوحة للتسجيل · ${new Intl.NumberFormat(NUMERALS).format(available.length)} فرصة`;
   for(const item of upcoming.reverse()){
+    const when=timestamp(item.registrationDeadline,true);
     const row=document.createElement('a');
     const date=document.createElement('time');
+    const dayCell=document.createElement('b');
+    const monthCell=document.createElement('span');
     const title=document.createElement('span');
+    const gap=document.createElement('span');
     row.className='edition-date-link';
     row.href=opportunity(item.id);
+    date.className='deadline-date';
     date.dateTime=item.registrationDeadline;
-    date.textContent=deadlineDay.format(timestamp(item.registrationDeadline,true));
+    date.setAttribute('aria-label','ينتهي التسجيل في '+deadlineDay.format(when));
+    dayCell.textContent=dayOnly.format(when);
+    monthCell.textContent=monthOnly.format(when);
+    /* two separate boxes with an explicit space between them: the number can
+       never fuse with the month name like "٣٠ نوفمبر" becoming one token. */
+    date.append(dayCell,gap,monthCell);
+    row.setAttribute('aria-label', deadlineDay.format(when)+' — '+item.titleAr);
+    gap.className='deadline-gap';
+    gap.textContent=' ';
+    gap.setAttribute('aria-hidden','true');
+    title.className='deadline-title';
     title.textContent=item.titleAr;
     row.append(date,title);
     count.after(row);

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "note": "Single source of truth for the global header and footer. scripts/build_shell.py injects these fragments between the nabdh:shell markers in site/index.html and site/opportunities/index.html. Edit here, then run `python3 scripts/build_shell.py` (CI runs it with --check).",
+  "nav": [
+    {"label": "الأخبار", "href": "./", "nav": "all"},
+    {"label": "المشاريع", "href": "?section=projects", "nav": "مفتوح المصدر"},
+    {"label": "الفرص السعودية", "href": "./opportunities/", "nav": null},
+    {"label": "المكتبة", "href": "?section=library", "nav": "library"},
+    {"label": "الأفكار", "href": "?section=ideas", "nav": "ideas"},
+    {"label": "استخدامات دينية", "href": "?section=religious", "nav": "religious"},
+    {"label": "المحفوظات", "href": "?section=saved", "nav": "saved", "counter": true}
+  ],
+  "footer": {
+    "copyright": "نَبض © <span id=\"currentYear\"></span> · حقوق المحتوى للناشرين",
+    "timezone": "التوقيت حسب الرياض",
+    "review": "راجع إعلان الجهة قبل التسجيل"
+  },
+  "schedule": {
+    "newsMinutes": 10,
+    "opportunitiesHours": 3
+  }
+}
