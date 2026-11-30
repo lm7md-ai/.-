@@ -91,7 +91,8 @@ SCRIPT = r"""
     || el.classList.contains('media-fallback') || el.classList.contains('sadu-band')
     || (el.tagName === 'IMG' && getComputedStyle(el).objectFit === 'cover');
   const clipped = [...document.querySelectorAll('body *')].filter(el => {
-    if (decorative(el)) return false;
+    // The marquee intentionally clips its moving track within its viewport.
+    if (decorative(el) || el.closest('.live-ticker-viewport')) return false;
     const cs = getComputedStyle(el);
     if (['auto', 'scroll'].includes(cs.overflowX) || ['absolute', 'fixed'].includes(cs.position)) return false;
     const r = el.getBoundingClientRect();

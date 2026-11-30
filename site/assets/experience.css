@@ -211,7 +211,11 @@ body {
 .source-action:hover { background: var(--nabd-tint); }
 .reader-outline {
   flex: 1 0 100%; min-inline-size: 0; display: flex; gap: .28rem; overflow-x: auto;
-  padding: .18rem .12rem .36rem; scrollbar-width: thin; position: relative;
+  /* No `scrollbar-width` here: in Chromium and Safari it would disable the
+     custom ::-webkit-scrollbar pill defined in controls.css and reinstate the
+     platform arrows. The standard property lives inside the @supports guard
+     there, for Firefox only. */
+  padding: .18rem .12rem .36rem; position: relative;
 }
 .reader-outline button {
   flex: none; min-block-size: 44px; padding: .18rem .72rem; border-radius: .45rem; line-height: 1.3;

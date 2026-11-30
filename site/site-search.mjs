@@ -215,11 +215,12 @@ updateAvailability();
 const savedSection=$('saved-opportunities');
 let visibleView='all';
 async function showSavedOpportunities(){
+  if(!savedSection)return;
   const rows=await opportunities;
   let selected=[];
   try{
-    const ids=JSON.parse(localStorage.getItem('nabd-op-saved')||'[]');
-    if(Array.isArray(ids))selected=rows.filter(item=>ids.includes(item.id));
+    const ids=JSON.parse(localStorage.getItem('nabdh-saved')||'[]');
+    if(Array.isArray(ids))selected=rows.filter(item=>ids.includes('op:'+item.id));
   }catch{}
   savedSection.hidden=visibleView!=='saved';
   const list=$('saved-opportunities-list');
@@ -236,6 +237,7 @@ async function showSavedOpportunities(){
   }
 }
 window.addEventListener('nabdh:view',event=>{visibleView=event.detail;showSavedOpportunities();});
-window.addEventListener('storage',event=>{if(event.key==='nabd-op-saved')showSavedOpportunities();});
+window.addEventListener('storage',event=>{if(event.key==='nabdh-saved')showSavedOpportunities();});
+window.addEventListener('nabdh:saved-change',showSavedOpportunities);
 
 window.addEventListener('nabdh:snapshot',()=>{requests.clear();opportunities=opportunityItems().catch(()=>[]);updateAvailability();if(visibleView==='saved')showSavedOpportunities();if(dialog.open)render();});

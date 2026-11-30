@@ -2,6 +2,18 @@
    Loaded synchronously in <head> so the first paint already has the right
    theme; never blocks data fetching. */
 (() => {
+  // Migrate the old opportunity-only favorites exactly once, preserving both
+  // kinds of saves in the shared store. Remove the old key only after writing.
+  try {
+    const legacy = JSON.parse(localStorage.getItem('nabd-op-saved') || 'null');
+    if (Array.isArray(legacy)) {
+      const existing = JSON.parse(localStorage.getItem('nabdh-saved') || '[]');
+      const merged = [...new Set([...(Array.isArray(existing) ? existing : []),
+        ...legacy.filter(id => typeof id === 'string').map(id => 'op:' + id)])].slice(0, 700);
+      localStorage.setItem('nabdh-saved', JSON.stringify(merged));
+      localStorage.removeItem('nabd-op-saved');
+    }
+  } catch { /* storage can be unavailable */ }
   const storageKey = 'nabdh-theme';
   const sizeKey = 'nabdh-reading-size';
   const motionKey = 'nabdh-motion';
@@ -147,24 +159,30 @@
       const text = document.createElement('span');
       text.textContent = message;
       notice.append(icon, text);
-      /* The Reading Sheet is a fixed layer at z-index 3, not a <dialog>, so a
-         toast appended to <body> painted underneath it and never showed. Any
-         open overlay becomes the host, with the sheet's panel as the fallback. */
-      const host = document.querySelector('dialog[open]')
-        || document.querySelector('.detail-panel')
-        || document.body;
-      host.append(notice);
+      /* Mount on <body> and promote with the popover API where it exists. That
+         puts the toast in the top layer above the Reading Sheet and above any
+         <dialog>, so it is never clipped by a panel's overflow and never loses
+         a stacking-context fight. The z-index above is the fallback. */
+      document.body.append(notice);
+      if (typeof notice.showPopover === 'function') {
+        try { notice.setAttribute('popover', 'manual'); notice.showPopover(); } catch { /* older engine */ }
+      }
       setTimeout(() => notice.remove(), timeout);
       return notice;
     },
+    /* Swap the label to a confirmed state and put it back after 2s. The original
+       label is read once and remembered, so a second activation inside the
+       window cannot capture "✓ تم النسخ" as the label to restore. */
     copied(element) {
       if (!element) return;
-      const label = element.dataset.copiedLabel || element.textContent;
-      element.dataset.copiedLabel = label;
+      if (!element.dataset.copiedLabel) element.dataset.copiedLabel = element.textContent.trim();
+      const label = element.dataset.copiedLabel;
       element.textContent = '✓ تم النسخ';
       animate(element, [{ transform: 'scale(.96)' }, { transform: 'scale(1.05)', offset: .5 }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(0.34,1.56,0.64,1)' });
       window.NabdMotion?.ringBurst?.(element);
-      setTimeout(() => { if (element.isConnected) element.textContent = label; }, 1800);
+      window.NabdMotion?.sparks?.(element);
+      clearTimeout(element._copiedTimer);
+      element._copiedTimer = setTimeout(() => { if (element.isConnected) element.textContent = label; }, 2000);
     }
   };
 
@@ -244,6 +262,22 @@
     document.getElementById('theme')?.addEventListener('click', toggleTheme);
   });
   reducedMotion.addEventListener('change', () => applyMotion(motionMode));
+  /* Publish the masthead's measured height as a token. It is taller when the
+     nav wraps on a narrow screen and shorter once the sticky bar compresses on
+     scroll, so a hard-coded offset would clip headings at some widths only. */
+  const syncMastheadHeight = () => {
+    const mast = document.querySelector('.masthead');
+    if (!mast) return;
+    const h = mast.getBoundingClientRect().height;
+    if (h > 0) document.documentElement.style.setProperty('--masthead-h', `${h.toFixed(1)}px`);
+  };
+  syncMastheadHeight();
+  if ('ResizeObserver' in window) {
+    const mast = document.querySelector('.masthead');
+    if (mast) new ResizeObserver(syncMastheadHeight).observe(mast);
+  }
+  window.addEventListener('resize', syncMastheadHeight, { passive: true });
+
   window.addEventListener('storage', event => {
     if (event.key === sizeKey) applySize(event.newValue);
     if (event.key === motionKey) applyMotion(event.newValue);

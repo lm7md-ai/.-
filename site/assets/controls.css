@@ -75,9 +75,17 @@
    track is transparent and the thumb is an emerald mix, never the grey slab.
    ::-webkit-scrollbar-button is hidden because some platforms otherwise paint
    a pair of arrow squares at the ends of the track. */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--nabd-accent) 55%, transparent) transparent;
+/* The standard properties are scoped to engines that have NOT adopted the
+   WebKit pseudo-elements. Chromium 121+ and Safari honour the pseudo-elements,
+   and applying `scrollbar-width` there disables them, which is what brought the
+   platform's arrow buttons back inside panels. Declaring the standard pair only
+   where `::-webkit-scrollbar` is unsupported keeps Firefox on a thin scrollbar
+   and leaves Chromium/Edge/Safari on the custom pill below. */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--nabd-accent) 55%, transparent) transparent;
+  }
 }
 /* Physical width/height are set alongside the logical pair: WebKit honours the
    physical properties on some engine builds, and a missed logical alias there
@@ -416,11 +424,18 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
 /* ---------- 5. Floating RTL toast ---------------------------------------- */
 /* Slides in from the reading-left corner, carries its own auto-dismiss progress
    bar along its bottom edge, and never blocks the page. */
+/* The toast lives in the top layer. The Reading Sheet is `position: fixed` at
+   z-index 3 and the Ctrl K / preferences surfaces are <dialog>s, which paint in
+   the top layer — a toast mounted inside the sheet was clipped by the panel's
+   own overflow, and one at z-index 60 on <body> could still lose to a dialog.
+   Hoisting it with popover puts it above every overlay regardless of host. */
 .motion-notice {
   position: fixed;
+  margin: 0;
+  inset: auto;
   inset-block-end: 1.15rem;
   inset-inline-start: 1.15rem;
-  z-index: 60;
+  z-index: 2147483000;
   display: flex; align-items: center; gap: .55rem;
   max-inline-size: min(26rem, calc(100vw - 2.3rem));
   padding: .7rem 1rem .85rem;
@@ -432,6 +447,8 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
   font-size: .9rem; line-height: 1.5;
   overflow: hidden;
 }
+.motion-notice:popover-open { inset: auto; inset-block-end: 1.15rem; inset-inline-start: 1.15rem; margin: 0; }
+.motion-notice::backdrop { background: none; }
 .motion-notice[data-tone="success"] { border-color: color-mix(in oklab, var(--nabd-accent) 46%, var(--nabd-line)); }
 .motion-notice .motion-notice-icon {
   inline-size: 1.05rem; block-size: 1.05rem; flex: none;
@@ -456,6 +473,42 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
   .motion-notice { animation: none !important; }
   .motion-notice::after { animation: none !important; transform: scaleX(1); }
 }
+
+/* ---------- 4a. Sticky-masthead scroll offset ----------------------------- */
+/* The masthead is sticky, so anything scrolled into view landed underneath it
+   and the first line of every section heading was clipped. The offset is read
+   from a live token that theme.js keeps in sync with the masthead's real
+   height, so it stays correct when the bar shrinks on scroll or the nav wraps.
+   `scroll-padding` covers programmatic scrolling, `scroll-margin` the element
+   itself. */
+:root { --masthead-h: 3.6rem; }
+html { scroll-padding-block-start: calc(var(--masthead-h) + .5rem); }
+:is(#sectionTitle, #edition-title, .section-title, .detail-section > h3,
+    .article-card > .card-content > h3, .edition h1, .edition h2,
+    .masthead, [data-reader-title], #briefTitle) {
+  scroll-margin-block-start: calc(var(--masthead-h) + .5rem);
+}
+
+/* ---------- 4b. Opaque select popups ------------------------------------- */
+/* The trigger is drawn by our own frame, but the *popup list* is painted by the
+   platform. Leaving the options transparent made Chromium open a white list
+   with near-white text in Dark Mode. Opaque colours on the control, its options
+   and the group labels cost nothing and fix that in every theme. */
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+select {
+  background-color: var(--nabd-surface-raised);
+  color: var(--nabd-ink);
+}
+select option,
+select optgroup {
+  background-color: var(--nabd-surface-raised);
+  color: var(--nabd-ink);
+}
+select optgroup { font-weight: 700; }
+/* The framed variants keep their transparent trigger — the popup colours above
+   still apply, because those are set on the option elements themselves. */
+.nabdh-select > select { background: transparent; }
 
 /* ---------- 5b. Full-surface toggle targets ------------------------------- */
 /* The theme control carries a label span and a masked glyph span. Both are

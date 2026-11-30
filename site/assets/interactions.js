@@ -557,6 +557,40 @@
     host.append(ring);
   };
 
+  /* ---------- Click sparks ------------------------------------------------- */
+  /* 6-8 tiny geometric rays bursting from the exact pointer position over
+     360ms. Each one is a composited span (transform + opacity only); the whole
+     cluster is a single host node removed on the last animationend. */
+  motion.sparks = function sparks(control, point) {
+    if (!control || !allow()) return;
+    const rect = control.getBoundingClientRect();
+    if (rect.width < 8 || rect.height < 8) return;
+    const x = point && (point.x || point.y) ? point.x : rect.left + rect.width / 2;
+    const y = point && (point.x || point.y) ? point.y : rect.top + rect.height / 2;
+    const count = 7;
+    const host = document.createElement('span');
+    host.className = 'nabd-sparks';
+    host.setAttribute('aria-hidden', 'true');
+    host.style.setProperty('--sx', `${Math.round(x)}px`);
+    host.style.setProperty('--sy', `${Math.round(y)}px`);
+    let live = count;
+    const retire = () => { if (--live <= 0) host.remove(); };
+    for (let i = 0; i < count; i++) {
+      const ray = document.createElement('i');
+      /* Even fan with a slight jitter so the burst reads as a spark, not a
+         mechanical cog. Gold and emerald alternate, diamonds every third. */
+      const angle = (360 / count) * i + (i % 2 ? 9 : -7);
+      ray.style.setProperty('--a', `${angle}deg`);
+      ray.style.setProperty('--d', `${18 + (i % 3) * 5}px`);
+      ray.dataset.shape = i % 3 === 0 ? 'diamond' : 'ray';
+      ray.dataset.tone = i % 2 === 0 ? 'gold' : 'emerald';
+      ray.addEventListener('animationend', retire, { once: true });
+      host.append(ray);
+    }
+    setTimeout(() => host.remove(), 700);
+    document.body.append(host);
+  };
+
   /* ---------- Desktop micro-tilt + magnetic CTAs --------------------------- */
   /* Both effects are pure decoration: they run only for a fine pointer with
      hover, they are one rAF per frame, and they reset on leave so a card can
@@ -649,6 +683,168 @@
     }, { passive: true });
 
     document.addEventListener('pointerleave', relax, { passive: true });
+  }
+
+  /* ---------- Signature motion wiring ------------------------------------- */
+
+  /* 1+2. Beam and glow classes.
+     The beam goes on the featured hero and the most urgent opportunity; the
+     glow is attached to every card that can be hovered. Both are class-only
+     here — the paint lives in motion.css. */
+  function setupSurfaceEffects(scope) {
+    const root = scope || document;
+    for (const card of root.querySelectorAll('[data-motion-card]:not(.glow-edge)'))
+      card.classList.add('glow-edge');
+    const hero = root.getElementById?.('edition-lead') || (root.querySelector ? root.querySelector('#edition-lead') : null);
+    if (hero && !hero.classList.contains('beam-ring')) hero.classList.add('beam-ring');
+    const lead = (root.querySelector ? root.querySelector('#edition-lead-content') : null);
+    if (lead && !lead.classList.contains('beam-ring')) lead.classList.add('beam-ring');
+  }
+  motion.setupSurfaceEffects = setupSurfaceEffects;
+
+  /* 2. Cursor-tracking glow.
+     One passive listener for the whole document, one rAF per frame, and the
+     angle is derived with Math.atan2 from the pointer to the card's centre so
+     the lit arc always faces the cursor. */
+  function setupGlowTracking() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    let host = null, frame = 0, sample = null;
+    const paint = () => {
+      frame = 0;
+      if (!host || !host.isConnected) return;
+      if (!allow()) { host.classList.remove('is-glowing'); return; }
+      const rect = host.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      /* atan2 gives the direction from the card centre to the pointer. The
+         conic gradient starts at 12 o'clock and runs clockwise, so convert
+         screen coordinates into that frame. */
+      const angle = (Math.atan2(sample[0] - cx, -(sample[1] - cy)) * 180 / Math.PI + 360) % 360;
+      host.style.setProperty('--glow-angle', `${angle.toFixed(1)}deg`);
+      host.classList.add('is-glowing');
+    };
+    const clear = () => {
+      if (host) host.classList.remove('is-glowing');
+    };
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !allow()) return;
+      const next = event.target.closest?.('.glow-edge') || null;
+      if (next !== host) { clear(); host = next; }
+      if (!host) return;
+      sample = [event.clientX, event.clientY];
+      if (!frame) frame = requestAnimationFrame(paint);
+    }, { passive: true });
+    document.addEventListener('pointerleave', clear, { passive: true });
+  }
+
+  /* 3. Sparks on the high-signal actions.
+     A single delegated listener, so a thousand cards cost one registration. */
+  function setupSparks() {
+    // Capture before application handlers replace a saved card or its button.
+    document.addEventListener('click', event => {
+      const control = event.target.closest?.(
+        '[data-save], [data-copy], #theme, .trace-button, .cta, .edition-lead-wrap a[href]');
+      if (!control || !allow()) return;
+      motion.sparks?.(control, { x: event.clientX, y: event.clientY });
+    }, { capture: true, passive: true });
+  }
+
+  /* 4. Live ticker.
+     The track is built once from the lead headlines and the soonest deadlines,
+     duplicated exactly, and the CSS animation translates the pair by 50% for a
+     seamless RTL loop. Under reduced motion it is a plain horizontal scroller. */
+  function buildTicker(items) {
+    const host = document.getElementById('live-ticker');
+    const track = host?.querySelector('.live-ticker-track');
+    if (!host || !track) return;
+    if (!items || !items.length) { host.hidden = true; return; }
+    const make = (duplicate = false) => {
+      const frag = document.createDocumentFragment();
+      for (const item of items) {
+        const a = document.createElement('a');
+        a.className = 'live-ticker-item';
+        if (duplicate) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; a.dataset.duplicate = ''; }
+        a.dataset.kind = item.kind || 'news';
+        if (item.id) a.dataset.open = item.id;
+        a.href = item.href || '#';
+        a.textContent = item.label;
+        if (item.kind === 'opportunity') a.dataset.kind = 'opportunity';
+        frag.append(a);
+      }
+      return frag;
+    };
+    track.replaceChildren(make(), make(true));
+    /* Pace the loop to the content so a long list does not crawl. */
+    const seconds = Math.max(26, Math.min(70, items.length * 5.5));
+    host.style.setProperty('--ticker-duration', `${seconds}s`);
+    host.hidden = false;
+  }
+  motion.buildTicker = buildTicker;
+
+  /* 5. Pulse beam markup for the content-status module.
+     Drawn as an inline SVG path (no data: URL, no CSP exception). */
+  function setupPulseBeams(scope) {
+    const root = scope || document;
+    for (const host of root.querySelectorAll('[data-pulse-beam]:not([data-beam-ready]), .sadu-band:not(.sadu-band-footer):not([data-beam-ready])')) {
+      host.dataset.beamReady = '';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'pulse-beam');
+      svg.setAttribute('viewBox', '0 0 240 40');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      /* One heartbeat line: a flat baseline with a QRS spike. */
+      const d = 'M0 30 H62 l9 -18 l7 26 l8 -22 l6 14 H240';
+      for (const cls of ['beam-rail', 'beam-head']) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', cls);
+        path.setAttribute('pathLength', '426');
+        svg.append(path);
+      }
+      host.append(svg);
+    }
+  }
+  motion.setupPulseBeams = setupPulseBeams;
+
+  /* 6. Scroll progress fallback for engines without scroll-driven animations.
+     When the CSS timeline is supported the bar is driven by the compositor and
+     this listener is not installed at all. */
+  function setupProgressFallback() {
+    const supported = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
+    const bar = document.querySelector('.page-progress');
+    if (!bar || supported) return;
+    let ticking = false;
+    const apply = () => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      bar.style.setProperty('--page-progress', ratio.toFixed(4));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
+    apply();
+  }
+
+  /* 7. Trace buttons get their arrow wrapped so it can glide. */
+  function setupTraceButtons(scope) {
+    const root = scope || document;
+    for (const button of root.querySelectorAll('.trace-button')) {
+      if (button.dataset.traceReady) continue;
+      button.dataset.traceReady = '';
+      for (const node of button.childNodes) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const match = node.nodeValue.match(/[←→‹›<>»«]/);
+        if (!match) continue;
+        const span = document.createElement('span');
+        span.className = 'trace-arrow';
+        span.textContent = match[0];
+        const before = node.nodeValue.slice(0, match.index);
+        const after = node.nodeValue.slice(match.index + 1);
+        node.nodeValue = before;
+        button.insertBefore(span, node);
+        node.nodeValue = after;
+      }
+    }
   }
 
   function setupSwipe() {
@@ -751,8 +947,10 @@
     document.addEventListener('nabdh:dialog-open', event => motion.openPanel(event.target));
     setupAmbient();
     setupPanelProgress();
-    new MutationObserver(() => { setupPanelProgress(); setupNavMotion(); setupDialogs(); })
-      .observe(document.body, { subtree: true, childList: true });
+    new MutationObserver(() => {
+      setupPanelProgress(); setupNavMotion(); setupDialogs();
+      setupSurfaceEffects(); setupPulseBeams(); setupTraceButtons();
+    }).observe(document.body, { subtree: true, childList: true });
     setupDialogs();
     setupNavMotion();
     setupPointerGlow();
@@ -760,6 +958,12 @@
     setupPressFeedback();
     setupMicroTilt();
     setupMagnetic();
+    setupSurfaceEffects();
+    setupGlowTracking();
+    setupSparks();
+    setupPulseBeams();
+    setupProgressFallback();
+    setupTraceButtons();
     setupSwipe();
     motion.watchReveal?.(document);
   });

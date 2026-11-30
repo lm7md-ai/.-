@@ -540,3 +540,398 @@ dialog[open]::backdrop { animation: nabd-enter-backdrop 220ms linear both; }
 :root[data-motion="off"] :is(.article-card, .opportunity-card, .edition-digest, .library-card).is-tilting,
 :root[data-motion="off"] :is(#theme, #global-search, .cta, [data-magnetic]).is-magnetic { transform: none; }
 :root[data-motion="off"] #feedGrid.is-switching { animation: none; opacity: 1; transform: none; }
+
+/* ==========================================================================
+   Signature motion — seven effects.
+   Rules for the whole block:
+     * only transform / opacity / clip-path / registered angles are animated,
+       so each one stays on the compositor;
+     * every effect is gated on prefers-reduced-motion: no-preference AND on
+       :root:not([data-motion="off"]), so the in-product motion switch and the
+       OS preference both silence it;
+     * pointer-driven effects add the (hover: hover) and (pointer: fine) gate;
+     * nothing is hidden when an effect is unavailable — the resting state is
+       always the finished look.
+   ========================================================================== */
+
+/* Registered angles. Without @property an angle cannot interpolate, so the
+   beam would step around the ring instead of travelling; registering it keeps
+   the sweep smooth and lets the browser composite it. */
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --trace-progress {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* ---------- 1. Border beam ------------------------------------------------ */
+/* A conic emerald-to-gold sweep masked down to a 1.5px ring with
+   mask-composite: exclude. The ring is drawn by a ::after so the card's own
+   border and background are untouched. */
+.beam-ring { position: relative; }
+.beam-ring::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--beam-inset, 0px));
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(from var(--beam-angle),
+    transparent 0turn,
+    transparent .70turn,
+    color-mix(in oklab, var(--nabd-accent) 92%, #d8b56a) .80turn,
+    #e8c777 .855turn,
+    color-mix(in oklab, var(--nabd-accent) 60%, #d8b56a) .91turn,
+    transparent 1turn);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .beam-ring::after {
+    opacity: 1;
+    animation: nabd-beam-travel 5200ms linear infinite;
+  }
+}
+@keyframes nabd-beam-travel {
+  from { --beam-angle: 0deg; }
+  to   { --beam-angle: 360deg; }
+}
+/* Reduced motion: the ring still exists, parked so the card keeps its edge. */
+@media (prefers-reduced-motion: reduce) {
+  .beam-ring::after { opacity: 1; background: color-mix(in oklab, var(--nabd-accent) 55%, #d8b56a); }
+}
+
+/* ---------- 2. Pointer-reactive glowing border ---------------------------- */
+/* --glow-angle is written by JS from Math.atan2 in one rAF listener. The same
+   ring mask is used, but the lit arc is short so it reads as a highlight
+   tracking the cursor rather than a rotating beam. */
+.glow-edge { position: relative; }
+.glow-edge::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(from var(--glow-angle),
+    transparent 0turn,
+    color-mix(in oklab, var(--nabd-accent) 85%, #d8b56a) .015turn,
+    #efd08a .045turn,
+    color-mix(in oklab, var(--nabd-accent) 70%, #d8b56a) .075turn,
+    transparent .12turn,
+    transparent 1turn);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out-expo);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .glow-edge.is-glowing::before {
+    opacity: 1;
+    transition: opacity 160ms var(--ease-out-expo);
+  }
+  :root:not([data-motion="off"]) .glow-edge.is-glowing {
+    transition: box-shadow 200ms var(--ease-out-expo);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--nabd-accent) 22%, transparent),
+                0 14px 34px -24px color-mix(in oklab, #00231a 78%, transparent);
+  }
+}
+
+/* ---------- 3. Click sparks ----------------------------------------------- */
+/* 6-8 geometric rays bursting from --sx/--sy. The host is a single span; each
+   ray is one element animated on transform + opacity only. */
+.nabd-sparks {
+  position: fixed;
+  top: var(--sy, 50%);
+  left: var(--sx, 50%);
+  inline-size: 0; block-size: 0;
+  pointer-events: none; z-index: 2147483647;
+}
+.nabd-sparks > i {
+  position: absolute;
+  inset-block-start: 0; inset-inline-start: 0;
+  display: block;
+  transform: rotate(var(--a, 0deg)) translateX(0);
+  opacity: 0;
+}
+.nabd-sparks > i[data-shape="ray"] {
+  inline-size: 2px; block-size: 7px;
+  margin: -3.5px 0 0 -1px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, currentColor, transparent);
+}
+.nabd-sparks > i[data-shape="diamond"] {
+  inline-size: 4px; block-size: 4px;
+  margin: -2px 0 0 -2px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.nabd-sparks > i[data-tone="gold"] { color: #e8c777; }
+.nabd-sparks > i[data-tone="emerald"] { color: var(--nabd-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .nabd-sparks > i {
+    animation: nabd-spark-fly 360ms var(--ease-out-expo) both;
+  }
+}
+@keyframes nabd-spark-fly {
+  0%   { opacity: 0; transform: rotate(var(--a, 0deg)) translateX(2px) scale(.4); }
+  22%  { opacity: 1; transform: rotate(var(--a, 0deg)) translateX(6px) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a, 0deg)) translateX(var(--d, 24px)) scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) { .nabd-sparks { display: none; } }
+:root[data-motion="off"] .nabd-sparks { display: none; }
+
+/* ---------- 4. Live «نَبض مباشر» marquee ticker ---------------------------- */
+/* A slim strip under the masthead. Two identical tracks sit side by side and
+   the pair translate by exactly -50%, so the loop is seamless. Pausing uses
+   animation-play-state, which costs no layout and cannot drop a frame. */
+.live-ticker {
+  position: relative;
+  display: flex; align-items: stretch;
+  block-size: 38px;
+  overflow: hidden;
+  border-block-end: 1px solid var(--nabd-line);
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--nabd-accent) 8%, var(--nabd-surface)),
+    var(--nabd-surface) 42%,
+    color-mix(in oklab, #d8b56a 9%, var(--nabd-surface)));
+  /* soft fades at both ends so items enter and leave instead of appearing */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 3.5rem, #000 calc(100% - 3.5rem), transparent);
+  color: var(--nabd-ink);
+}
+.live-ticker[hidden] { display: none; }
+.live-ticker-badge {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: .38rem;
+  flex: none; padding-inline: .85rem .8rem;
+  font-size: .72rem; font-weight: 800; letter-spacing: .01em;
+  background: color-mix(in oklab, var(--nabd-accent) 14%, var(--nabd-surface));
+  border-inline-end: 1px solid color-mix(in oklab, var(--nabd-accent) 26%, var(--nabd-line));
+  color: color-mix(in oklab, var(--nabd-accent) 72%, var(--nabd-ink));
+}
+.live-ticker-dot {
+  inline-size: .4rem; block-size: .4rem; flex: none; border-radius: 999px;
+  background: var(--nabd-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .live-ticker-dot { animation: nabd-live-pulse 1600ms ease-in-out infinite; }
+}
+@keyframes nabd-live-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.55); opacity: .55; }
+}
+.live-ticker-viewport { position: relative; flex: 1 1 auto; min-inline-size: 0; overflow: hidden; }
+.live-ticker-track {
+  display: flex; align-items: center; gap: 0;
+  inline-size: max-content;
+  block-size: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .live-ticker-track {
+    animation: nabd-ticker-roll var(--ticker-duration, 48s) linear infinite;
+    will-change: transform;
+  }
+  /* Pause on hover and on keyboard focus inside the strip. */
+  .live-ticker:hover .live-ticker-track,
+  .live-ticker:focus-within .live-ticker-track { animation-play-state: paused; }
+}
+@keyframes nabd-ticker-roll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(50%); } /* RTL: the pair flows to the right */
+}
+.live-ticker-item {
+  display: inline-flex; align-items: center; gap: .45rem;
+  flex: none; max-inline-size: min(34rem, 70vw);
+  padding-inline: .95rem;
+  border: 0; background: none; color: inherit;
+  font: inherit; font-size: .82rem; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.live-ticker-item:hover, .live-ticker-item:focus-visible { color: var(--nabd-accent); }
+.live-ticker-item::after {
+  content: ""; flex: none;
+  inline-size: 3px; block-size: 3px; border-radius: 999px;
+  background: color-mix(in oklab, var(--nabd-accent) 60%, var(--nabd-line));
+  margin-inline-start: .95rem;
+}
+.live-ticker-item[data-kind="opportunity"] { color: color-mix(in oklab, #a8761f 65%, var(--nabd-ink)); font-weight: 650; }
+/* Reduced motion: the strip stops and becomes a horizontal scroller. */
+@media (prefers-reduced-motion: reduce) {
+  .live-ticker-viewport { overflow-x: auto; overscroll-behavior-inline: contain; }
+  .live-ticker-track { inline-size: max-content; }
+  .live-ticker-item[data-duplicate] { display: none; }
+}
+:root[data-motion="off"] .live-ticker-viewport { overflow-x: auto; }
+:root[data-motion="off"] .live-ticker-item[data-duplicate] { display: none; }
+
+/* ---------- 5. Animated SVG pulse beam ------------------------------------ */
+/* A drawn path with a travelling dash. stroke-dashoffset is a paint property,
+   but the path is a single stroked line in a tiny SVG, so the repaint area is
+   the line's bounding box and the compositor handles the rest. */
+.pulse-beam { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; overflow: visible; }
+.pulse-beam path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pulse-beam .beam-rail { stroke: color-mix(in oklab, var(--nabd-accent) 22%, transparent); stroke-width: 1.5; }
+.pulse-beam .beam-head {
+  stroke: var(--nabd-accent); stroke-width: 2.4;
+  stroke-dasharray: 26 400;
+  filter: drop-shadow(0 0 3px color-mix(in oklab, var(--nabd-accent) 70%, transparent));
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .pulse-beam .beam-head {
+    animation: nabd-beam-run 3400ms cubic-bezier(.55,.1,.45,.9) infinite;
+  }
+}
+@keyframes nabd-beam-run {
+  from { stroke-dashoffset: 426; }
+  to   { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .pulse-beam .beam-head { stroke-dasharray: none; opacity: .5; } }
+
+/* ---------- 6. Scroll-driven animations ----------------------------------- */
+/* Only inside the @supports gate, and animation-timeline is declared after the
+   animation shorthand so the shorthand cannot reset it. Where scroll-driven
+   animations are unavailable the IntersectionObserver path in interactions.js
+   drives the same reveal. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="off"]) #feedGrid [data-motion-card] {
+      animation: nabd-scroll-unveil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+  /* A 2.5px page progress bar bound to the root scroller. */
+  :root:not([data-motion="off"]) .page-progress {
+    animation: nabd-page-progress linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0% 100%;
+  }
+  /* Hero media parallax: the frame drifts as the page scrolls past it. */
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-motion="off"]) .edition-lead-wrap .lead-media {
+      animation: nabd-hero-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes nabd-scroll-unveil {
+  from { opacity: .25; transform: translateY(18px) scale(.98); }
+  to   { opacity: 1;   transform: none; }
+}
+@keyframes nabd-page-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes nabd-hero-parallax {
+  from { transform: translateY(-14px); }
+  to   { transform: translateY(14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-progress { display: none; }
+}
+
+.page-progress {
+  position: fixed;
+  inset-block-start: 0; inset-inline: 0;
+  block-size: 2.5px;
+  z-index: 2147482000;
+  pointer-events: none;
+  transform-origin: right center;
+  background: linear-gradient(90deg,
+    var(--nabd-accent) 0%,
+    color-mix(in oklab, var(--nabd-accent) 55%, #b78a3f) 60%,
+    #e8c777 100%);
+}
+/* Without scroll-driven support the bar falls back to a scroll listener that
+   writes --page-progress; the transform is the same. */
+@supports not ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  .page-progress { transform: scaleX(var(--page-progress, 0)); }
+}
+
+/* ---------- 7. Clip-path dual-state button trace -------------------------- */
+/* A border trace that runs slowly while idle and fast on hover/focus, paired
+   with a 2px lift and a directional arrow glide. The trace is a conic gradient
+   revealed through a masked ring, so the button keeps its own background. */
+.trace-button { position: relative; isolation: isolate; }
+.trace-button::after {
+  content: "";
+  position: absolute; inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: -1;
+  background: conic-gradient(from var(--trace-angle, 0deg),
+    transparent 0turn,
+    color-mix(in oklab, var(--nabd-accent) 80%, #d8b56a) .06turn,
+    #efd08a .12turn,
+    transparent .26turn,
+    transparent 1turn);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: .55;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .trace-button::after {
+    animation: nabd-trace-idle 7200ms linear infinite;
+  }
+  :root:not([data-motion="off"]) .trace-button:hover::after,
+  :root:not([data-motion="off"]) .trace-button:focus-visible::after {
+    animation-duration: 1400ms;
+    opacity: 1;
+  }
+  :root:not([data-motion="off"]) .trace-button {
+    transition: transform 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+  }
+  :root:not([data-motion="off"]) .trace-button:hover,
+  :root:not([data-motion="off"]) .trace-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -18px color-mix(in oklab, #00231a 80%, transparent);
+  }
+  /* The arrow glides in the reading direction. */
+  :root:not([data-motion="off"]) .trace-button .trace-arrow {
+    display: inline-block;
+    transition: transform 180ms var(--ease-out-expo);
+  }
+  :root:not([data-motion="off"]) .trace-button:hover .trace-arrow,
+  :root:not([data-motion="off"]) .trace-button:focus-visible .trace-arrow {
+    transform: translateX(-5px);
+  }
+}
+@property --trace-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes nabd-trace-idle {
+  from { --trace-angle: 0deg; }
+  to   { --trace-angle: 360deg; }
+}
+/* Reduced motion / motion off: the trace is a still hairline, the lift and the
+   arrow glide never happen. */
+@media (prefers-reduced-motion: reduce) {
+  .trace-button::after { opacity: .5; }
+  .trace-button:hover, .trace-button:focus-visible { transform: none; }
+}
+:root[data-motion="off"] .trace-button::after { opacity: .5; }
