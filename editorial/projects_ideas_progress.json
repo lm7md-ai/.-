@@ -8,7 +8,8 @@
     "preserveExistingFieldsSourcesIdeasAndIds": true,
     "reviewedAtLeftUntouched": true,
     "inboxOnly_noDirectEditorialEdit": true,
-    "pilotReviewGate_noAutoMerge": true
+    "pilotReviewGate_noAutoMerge": false,
+    "phase2_autoMergeOnGreenCI": true
   },
   "baseline": {
     "mainSha": "aa474efabb1c171e537912c8a3d6187f61c23960",
@@ -21,14 +22,14 @@
       "52e56654b91f24a09a"
     ]
   },
-  "selectionRule": "First five incomplete projects in feed.json order, skipping any project already at 10/10/10.",
+  "selectionRule": "First N (5–10) incomplete projects in feed.json order, skipping any project already at 10/10/10; refresh main before each batch.",
   "batches": [
     {
       "batch": "arena-projects-batch-01",
       "inboxFile": "editorial/inbox/2026-11-30-0749Z-arena-projects-batch-01.json",
       "inboxSha256": "9b20d1b31baddc2a6bd4a066b188e07ace87a9fca139c86f9089d58aeacd568d",
       "preparedAt": "2026-11-30T07:49:10Z",
-      "status": "validated_pending_review_merge",
+      "status": "merged_pr_156_squash_7bc93ea",
       "ideasAppended": 121,
       "projects": {
         "53d940334a2a5afd27": {
@@ -127,6 +128,112 @@
           }
         }
       }
+    },
+    {
+      "batch": "arena-projects-batch-02",
+      "inboxFile": "editorial/inbox/2026-11-30-0819Z-arena-projects-batch-02.json",
+      "inboxSha256": "71e021ada226f4e1654770ba41355998623d49b398d085ef87f2db7242a11d9a",
+      "preparedAt": "2026-11-30T08:19:20Z",
+      "baseMainSha": "b5e9756",
+      "status": "validated_pending_ci_auto_merge",
+      "ideasAppended": 123,
+      "projects": {
+        "e9dbf459bd01dca311": {
+          "repo": "firecrawl/firecrawl",
+          "url": "https://github.com/firecrawl/firecrawl",
+          "before": {
+            "improvements": 3,
+            "spinoffs": 3,
+            "religious": 0
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 7,
+            "spinoffs": 7,
+            "religious": 10
+          }
+        },
+        "24684c1ecca249c03e": {
+          "repo": "google-gemini/gemini-cli",
+          "url": "https://github.com/google-gemini/gemini-cli",
+          "before": {
+            "improvements": 3,
+            "spinoffs": 2,
+            "religious": 1
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 7,
+            "spinoffs": 8,
+            "religious": 9
+          }
+        },
+        "fae31da6c227cfdebd": {
+          "repo": "Shubhamsaboo/awesome-llm-apps",
+          "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+          "before": {
+            "improvements": 3,
+            "spinoffs": 2,
+            "religious": 0
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 7,
+            "spinoffs": 8,
+            "religious": 10
+          }
+        },
+        "853c63f738f0cecf3b": {
+          "repo": "thedotmack/claude-mem",
+          "url": "https://github.com/thedotmack/claude-mem",
+          "before": {
+            "improvements": 2,
+            "spinoffs": 2,
+            "religious": 0
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 8,
+            "spinoffs": 8,
+            "religious": 10
+          }
+        },
+        "100e6a5a6a69719857": {
+          "repo": "cheaper-inference/OmniRoute",
+          "url": "https://github.com/cheaper-inference/OmniRoute",
+          "before": {
+            "improvements": 3,
+            "spinoffs": 3,
+            "religious": 0
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 7,
+            "spinoffs": 7,
+            "religious": 10
+          }
+        }
+      }
     }
   ],
   "completedIds": [
@@ -134,55 +241,21 @@
     "6ee2c2a30826817dae",
     "0a8884baa5f55aa660",
     "c1af6b58492f9bf434",
-    "da8ac24508773f981b"
+    "da8ac24508773f981b",
+    "e9dbf459bd01dca311",
+    "24684c1ecca249c03e",
+    "fae31da6c227cfdebd",
+    "853c63f738f0cecf3b",
+    "100e6a5a6a69719857"
   ],
   "summary": {
     "activeProjects": 100,
-    "completeNow": 7,
-    "remainingIncompleteProjects": 93,
-    "ideasAppendedThisBatch": 121
+    "completeNow": 12,
+    "remainingIncompleteProjects": 88,
+    "ideasAppendedThisBatch": 123,
+    "ideasAppendedCumulative": 244
   },
   "remainingIncomplete": [
-    {
-      "id": "e9dbf459bd01dca311",
-      "repo": "firecrawl/firecrawl",
-      "url": "https://github.com/firecrawl/firecrawl",
-      "improvements": 3,
-      "spinoffs": 3,
-      "religious": 0
-    },
-    {
-      "id": "24684c1ecca249c03e",
-      "repo": "google-gemini/gemini-cli",
-      "url": "https://github.com/google-gemini/gemini-cli",
-      "improvements": 3,
-      "spinoffs": 2,
-      "religious": 1
-    },
-    {
-      "id": "fae31da6c227cfdebd",
-      "repo": "Shubhamsaboo/awesome-llm-apps",
-      "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
-      "improvements": 3,
-      "spinoffs": 2,
-      "religious": 0
-    },
-    {
-      "id": "853c63f738f0cecf3b",
-      "repo": "thedotmack/claude-mem",
-      "url": "https://github.com/thedotmack/claude-mem",
-      "improvements": 2,
-      "spinoffs": 2,
-      "religious": 0
-    },
-    {
-      "id": "100e6a5a6a69719857",
-      "repo": "cheaper-inference/OmniRoute",
-      "url": "https://github.com/cheaper-inference/OmniRoute",
-      "improvements": 3,
-      "spinoffs": 3,
-      "religious": 0
-    },
     {
       "id": "6e18aa23e1f0d14413",
       "repo": "heygen-com/hyperframes",
@@ -665,7 +738,7 @@
     },
     {
       "id": "b37a6534812561ec2b",
-      "repo": "ComfyUI",
+      "repo": "Comfy-Org/ComfyUI",
       "url": "https://github.com/Comfy-Org/ComfyUI",
       "improvements": 3,
       "spinoffs": 3,
