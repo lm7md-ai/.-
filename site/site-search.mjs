@@ -136,8 +136,11 @@ function previewResult(link){
   const preview=$('site-search-preview');
   if(!preview)return;
   if(!link){preview.hidden=true;preview.replaceChildren();return;}
-  const title=link.querySelector('strong')?.textContent||link.textContent.trim();
-  const meta=link.querySelector('span')?.textContent||'';
+  /* The row is <bdi>title</bdi><small>type</small>. Reading link.textContent
+     concatenated the two with no separator, so the preview heading ran the
+     source straight into its badge ("...وكالة الأنباء السعوديةخبر"). */
+  const title=(link.querySelector('bdi')?.textContent||link.textContent).trim();
+  const meta=(link.querySelector('small')?.textContent||'').trim();
   preview.replaceChildren();
   const h=document.createElement('h3');h.textContent=title;
   const p=document.createElement('p');p.textContent=link.dataset.summary||meta||'افتح النتيجة لقراءة التفاصيل في قارئ نَبض.';
