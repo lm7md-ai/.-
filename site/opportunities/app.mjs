@@ -460,13 +460,15 @@ function renderHealth() {
   $('updated').textContent=state.feeds?.generatedAt?'آخر تحديث للبيانات · '+readableDate(state.feeds.generatedAt):'تاريخ التحديث غير معلن.';
   $('source-health').innerHTML=(state.feeds?.sources??[]).map(x=>`<li>${external(x.url,x.organizer)} · ${labels[x.state]??'غير معروف'}${x.items?` · ${number.format(x.items)}`:''}</li>`).join('')||'<li>لم يُسجَّل فحص آلي بعد.</li>';
 }
+let updating=false,lastRefresh=0;
+const REFRESH_MS=10*60*1000;
 async function update() {
+  if(updating)return;updating=true;
   try{
-    const response=await fetch('../data/opportunities.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)});
-    if(!response.ok)throw Error(response.status);
-    const data=await response.json();
+    await window.NabdSnapshots?.refresh();
+    const data=window.NabdSnapshots?await window.NabdSnapshots.get('opportunities'):await fetch('../data/opportunities.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json();});
     if(data.schemaVersion!==1||!Array.isArray(data.items))throw Error('schema');
-    const changed=data.generatedAt!==state.feeds?.generatedAt;
+    const changed=data!==state.feeds&&(data.generatedAt!==state.feeds?.generatedAt||JSON.stringify(data)!==JSON.stringify(state.feeds));
     state.feeds=data;state.items=data.items;state.error=false;state.loaded=true;
     if(changed){
       const ids=[...new Set(selectedComparison().map(item=>item.id))];
@@ -480,7 +482,7 @@ async function update() {
     }
   }catch{
     if(!state.loaded){state.error=true;$('updated').textContent='تعذّر تحميل بيانات الفرص.';render();}
-  }
+  }finally{updating=false;lastRefresh=Date.now();}
 }
 function tick() {
   if(document.hidden)return;
@@ -592,14 +594,14 @@ function bind() {
   $('dialog').querySelector('.dialog-head button').addEventListener('click',e=>{e.preventDefault();$('dialog').close();});
   document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.hidden=true;},true);
   window.addEventListener('hashchange',deepLink);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){update();tick();}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-lastRefresh>=REFRESH_MS)update();tick();}});
 }
 setupFilters();bind();renderFollows();render();
 if('serviceWorker' in navigator&&window.Notification?.permission==='granted'){
   navigator.serviceWorker.getRegistration('./').then(value=>{worker=value;}).catch(()=>{});
 }
-fetch('../data/library.json').then(r=>r.ok?r.json():null).then(data=>{
+(window.NabdSnapshots?window.NabdSnapshots.get('library'):fetch('../data/library.json').then(r=>r.ok?r.json():null)).then(data=>{
   state.library=new Map((data?.entries??[]).map(x=>[x.repository.toLowerCase(),x]));
   if(state.detail&&$('dialog').open)detail(find(state.detail),Date.now(),false);
 }).catch(()=>{});
-update();setInterval(tick,30000);setInterval(()=>{if(!document.hidden)update();},5*60*1000);
+update();setInterval(tick,30000);setInterval(()=>{if(!document.hidden)update();},REFRESH_MS);

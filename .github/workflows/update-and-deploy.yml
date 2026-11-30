@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   refresh-and-publish:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -65,7 +65,7 @@ jobs:
       - name: Check opportunity data and browser scripts
         run: |
           python scripts/opportunities.py validate
-          node --test tests/opportunities.test.mjs
+          node --test tests/*.test.mjs
           find site -type f \( -name '*.js' -o -name '*.mjs' \) -exec node --check {} \;
 
       - name: Import news and refresh snapshots with safe retry
@@ -132,6 +132,9 @@ jobs:
           done
           exit 1
 
+      - name: Build and verify exact deployment snapshot
+        run: python scripts/build_snapshot.py && python scripts/build_snapshot.py --verify
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
@@ -144,10 +147,49 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Detect interface change requiring public acceptance
+        id: public_gate
+        if: github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          PUSH_SHA: ${{ github.sha }}
+        run: |
+          if git diff --name-only "$BEFORE_SHA" "$PUSH_SHA" | grep -E '^(site/(app\.js|index\.html|styles\.css|assets/|opportunities/|site-search\.mjs)|scripts/build_snapshot\.py|tests/browser_public_audit\.py)'; then
+            echo "required=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "required=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Chromium for public interface acceptance
+        if: steps.public_gate.outputs.required == 'true'
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/nabd-axe" --no-save axe-core@4.10.3
+
+      - name: Verify actual public snapshot and browser rendering
+        id: public_browser
+        if: steps.public_gate.outputs.required == 'true'
+        env:
+          NABD_REQUIRE_PUBLIC: '1'
+          NABD_EXPECT_SNAPSHOT: site/snapshot.json
+          NABD_AUDIT_DIR: /tmp/nabd-public-audit
+        run: NABD_AXE="$RUNNER_TEMP/nabd-axe/node_modules/axe-core/axe.min.js" python tests/browser_public_audit.py
+
+      - name: Preserve post-deployment public browser evidence
+        if: always() && steps.public_gate.outputs.required == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-production-acceptance
+          path: /tmp/nabd-public-audit
+          if-no-files-found: error
+
       - name: Record explicit publication outcome
         if: always()
         env:
           DEPLOYMENT: ${{ steps.deployment.outcome }}
+          PUBLIC_REQUIRED: ${{ steps.public_gate.outputs.required }}
+          PUBLIC_RESULT: ${{ steps.public_browser.outcome }}
         run: |
           outcome="$RUNNER_TEMP/nabdh-publication/outcome.json"
           if [ ! -f "$outcome" ]; then
@@ -158,7 +200,12 @@ jobs:
           if [ "$DEPLOYMENT" = success ]; then
             python scripts/publication_outcome.py "$outcome" phase published
           fi
-          python scripts/publication_outcome.py "$outcome" finish "$DEPLOYMENT"
+          public_audit=not-run
+          if [ "$PUBLIC_REQUIRED" = true ]; then
+            public_audit=failure
+            if [ "$PUBLIC_RESULT" = success ]; then public_audit=success; fi
+          fi
+          python scripts/publication_outcome.py "$outcome" finish "$DEPLOYMENT" --public-audit "$public_audit"
 
       - name: Retain publication checkpoint and outcome
         if: always()

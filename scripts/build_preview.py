@@ -41,6 +41,7 @@ html = re.sub(r'<button id="global-search"[^>]*>.*?</button>', '', html)
 html = re.sub(r'<p id="edition-availability">.*?</p>', '', html)
 html = html.replace('href="./opportunities/', 'href="https://lm7md-ai.github.io/.-/opportunities/')
 html=html.replace('  <script defer src="./ideas.js"></script>','')
+html=html.replace('  <script defer src="./assets/snapshots.js"></script>','')
 html=html.replace('  <script defer src="./app.js"></script>','')
 html=html.replace('href="./assets/favicon.svg"','href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'16\' fill=\'%230c1521\'/%3E%3C/svg%3E"')
 extras = ''

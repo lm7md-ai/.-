@@ -59,6 +59,7 @@ def audit(page,name,results):
 def check_delayed_data(context, base):
     page=context.new_page()
     held={"library":[], "editorial":[]}
+    page.route("**/snapshot.json",lambda route:route.fulfill(status=404,body='legacy fixture'))
     page.route("**/data/library.json",lambda route:held["library"].append(route))
     page.route("**/data/editorial.json",lambda route:held["editorial"].append(route))
     try:
@@ -210,6 +211,7 @@ def run():
             context.grant_permissions(["clipboard-read","clipboard-write"])
         if server:
             page.route("**/*",lambda route:route.continue_() if urlsplit(route.request.url).netloc==origin else route.abort())
+            page.route("**/snapshot.json",lambda route:route.fulfill(status=404,body='legacy fixture'))
         page.add_init_script("""window.nabdCls=0; new PerformanceObserver(list=>{
           for(const entry of list.getEntries()) if(!entry.hadRecentInput) window.nabdCls+=entry.value;
         }).observe({type:'layout-shift',buffered:true});
