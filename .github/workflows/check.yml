@@ -43,6 +43,18 @@ jobs:
         run: |
           python -m pip install playwright==1.51.0
           python -m playwright install --with-deps chromium
+      - name: Install accessibility audit runtime
+        run: npm install --prefix "$RUNNER_TEMP/nabd-axe" --no-save axe-core@4.10.3
+      - name: Audit current public production in Chromium
+        env:
+          NABD_AUDIT_DIR: /tmp/nabd-public-audit
+        run: NABD_AXE="$RUNNER_TEMP/nabd-axe/node_modules/axe-core/axe.min.js" python tests/browser_public_audit.py
+      - name: Preserve public browser audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-browser-audit
+          path: /tmp/nabd-public-audit
       - name: Verify stable and legacy proposal links in Chromium
         run: python tests/browser_proposal_aliases.py
       - name: Verify media loading and failures in Chromium
