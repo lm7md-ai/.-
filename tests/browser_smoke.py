@@ -118,6 +118,7 @@ def check_motion(browser, base):
         expect(marker).to_have_attribute("style",re.compile("--nav-x:"))
         initial_marker=marker.get_attribute("style")
         page.locator('[data-nav="مفتوح المصدر"]').click()
+        expect(page).to_have_url(re.compile(r"\?section=projects$"))
         expect(marker).not_to_have_attribute("style",initial_marker)
         project=page.locator("#feedGrid .article-card").first
         assert project.evaluate("""el => new Promise(resolve=>{
@@ -146,6 +147,10 @@ def check_motion(browser, base):
         expect(page.locator("#search-dialog")).to_be_visible()
         assert page.locator("#search-dialog").evaluate("(el)=>getComputedStyle(el).animationName")=="nabd-enter-panel"
         page.keyboard.press("Escape")
+        page.reload(wait_until="domcontentloaded")
+        expect(page.locator("#sectionTitle")).to_have_text("مشاريع مفتوحة المصدر")
+        page.go_back(wait_until="domcontentloaded")
+        expect(page.locator("#sectionTitle")).to_have_text("أخبار التقنية")
 
         page.goto(base+"opportunities/",wait_until="domcontentloaded")
         expect(page.locator("#cards .card").first).to_be_visible()
@@ -322,6 +327,9 @@ def run():
         expect(page.locator('#preparation')).to_contain_text("تيليثون")
         page.locator('#preparation [data-analysis]').first.click()
         expect(page.locator('#analysis-section')).to_be_focused()
+        page.locator('#dialog .reader-outline').get_by_role("button",name="المصادر",exact=True).click()
+        expect(page.locator('#dialog [data-reader-title="المصادر"]')).to_be_focused()
+        expect(page.locator('#dialog .reader-outline').get_by_role("button",name="المصادر",exact=True)).to_have_attribute("aria-current","location")
         page.keyboard.press("Escape")
         page.locator('.views [data-view="all"]').click()
         page.locator("#query").fill("تيليثون")
@@ -396,12 +404,13 @@ def run():
             stories=[
                 {"id":"recent-english","kind":"news","category":"تقنيات","title":"Latest product deals",
                  "publishedAt":now.isoformat(),"url":"https://example.com/deals","image":"https://example.com/deals.webp"},
-                {"id":"recent-arabic","kind":"news","category":"برمجة","title":"إصدار جديد لأداة برمجية",
+                {"id":"recent-arabic","kind":"news","category":"برمجة","title":"إصدار جديد من FastAPI 2.0 للمطورين",
                  "publishedAt":(now-timedelta(minutes=5)).isoformat(),"url":"https://example.com/release"},
             ]
             page.route("**/data/feed.json",lambda route:route.fulfill(json={"items":stories}))
             page.goto(base)
-            expect(page.locator("#edition-lead h2")).to_have_text("إصدار جديد لأداة برمجية")
+            expect(page.locator("#edition-lead h2")).to_have_text("إصدار جديد من FastAPI 2.0 للمطورين")
+            expect(page.locator("#edition-lead h2 bdi")).to_have_text("FastAPI 2.0")
             check_delayed_data(context,base)
         assert not errors,errors
         check_motion(browser,base)

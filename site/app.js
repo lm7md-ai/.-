@@ -3,8 +3,23 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:9, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
-  const views=new Set(['all','مفتوح المصدر','library','ideas','religious','saved']);
+  const viewSlugs=new Map([['all',''],['مفتوح المصدر','projects'],['library','library'],['ideas','ideas'],['religious','religious'],['saved','saved']]);
+  function locationView(){
+    const slug=new URLSearchParams(location.search).get('section');
+    return [...viewSlugs].find(([,value])=>value===slug)?.[0]||'all';
+  }
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hasArabic=value=>/\p{Script=Arabic}/u.test(value);
+  function withoutSource(value,source){
+    const suffix=source?' - '+source:'';
+    return suffix&&value.endsWith(suffix)?value.slice(0,-suffix.length):value;
+  }
+  const displayTitle=item=>withoutSource(item.title,item.source);
+  function titleMarkup(value){
+    if(!hasArabic(value))return esc(value);
+    return value.split(/([A-Za-z0-9][A-Za-z0-9.+/_%-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%-]*)*)/g)
+      .map((piece,index)=>index%2?`<bdi class="latin-title" dir="ltr">${esc(piece)}</bdi>`:esc(piece)).join('');
+  }
   const safeUrl = (u) => {if(typeof u!=='string'||!u.trim())return '';try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:''}catch{return ''}};
   const arNumber = (n) => new Intl.NumberFormat('en-US').format(n||0);
   const compact = (n) => new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(n||0);
@@ -59,26 +74,29 @@
     const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
     const arabic=current.filter(item=>/\p{Script=Arabic}{3}/u.test(item.title));
     const candidates=arabic.length?arabic:current;
-    const lead=candidates.find(item=>item.region==='السعودية'&&safeUrl(item.image))||
-      candidates.find(item=>editorialFor(item))||
-      candidates.find(item=>safeUrl(item.image))||candidates[0]||recent[0];
+    const lead=candidates.find(item=>editorialFor(item))||
+      candidates.find(item=>item.region==='السعودية'&&item.category==='السعودية')||
+      candidates[0]||recent[0];
     const picks=[];
     for(const item of [...arabic,...recent]){
       if(item!==lead&&!picks.some(pick=>pick.category===item.category))picks.push(item);
       if(picks.length===4)break;
     }
     if(lead){
+      const title=displayTitle(lead), direction=hasArabic(title)?'rtl':'ltr';
+      const description=withoutSource(String(lead.description??'').trim(),lead.source);
+      const summary=description.startsWith(title)?description.slice(title.length).replace(/^[\s:–—.-]+/,''):description;
       $('edition-lead-content').innerHTML=`<article class="edition-lead">
         <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
-          <h2 dir="auto"><button type="button" data-open="${esc(lead.id)}">${esc(lead.title)}</button></h2>
-          ${lead.description?`<p dir="auto">${esc(trimmed(lead.description,160))}</p>`:''}
+          <h2><button type="button" dir="${direction}" data-open="${esc(lead.id)}">${titleMarkup(title)}</button></h2>
+          ${summary.length>=24?`<p dir="auto">${esc(trimmed(summary,160))}</p>`:''}
           <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow" aria-hidden="true"></span></button>
         </div></article>`;
     }else if(state.loaded){
       editionMessage('لا توجد أخبار متاحة الآن.');
     }
     $('edition-stories').innerHTML=picks.map(item=>`<button class="edition-story" type="button" data-open="${esc(item.id)}">
-      <span>${esc(item.category)} · ${esc(item.source)}</span><strong dir="auto">${esc(item.title)}</strong>
+      <span>${esc(item.category)} · ${esc(item.source)}</span><strong dir="auto">${titleMarkup(displayTitle(item))}</strong>
     </button>`).join('');
     $('edition-digest').hidden=state.loaded&&picks.length===0;
   }
@@ -181,7 +199,7 @@
     return `<article class="article-card" data-motion-card="${esc(item.id)}">${getCover(item)}
       <div class="card-content">
         <div class="card-meta"><span class="tag">${esc(label(item))}</span><bdi>${esc(item.source)}</bdi>${date}${quality?`<span>${quality}</span>`:''}</div>
-        <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${esc(item.title)}</button></h3>
+        <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${titleMarkup(displayTitle(item))}</button></h3>
         ${item.description?`<p dir="auto">${esc(trimmed(item.description,200))}</p>`:''}
         <div class="card-bottom"><span>${item.kind==='project'?esc(getMetric(item)):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
           <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span aria-hidden="true">${saved?'♥':'♡'}</span> ${saved?'محفوظ':'حفظ'}</button>
@@ -314,8 +332,9 @@
     const gallery=(item.gallery||[]).map((url,i)=>safeUrl(url)?`<button type="button" data-gallery="${i}" aria-label="عرض صورة المشروع ${i+1}"><img src="${esc(safeUrl(url))}" loading="lazy" alt="" referrerpolicy="no-referrer"></button>`:'').join('');
     const translation=!isProj&&!isIdea&&url?`<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">اقرأ المصدر بترجمة عربية آلية</a>`:'';
     const lists=ideas&&!item.library?`<section class="research-context"><strong>${ideas.reviewed?'◉ مقترحات خاصة بالمشروع':'◌ مقترحات تحتاج تدقيق المستودع'}</strong><p>${esc(ideas.summary)}</p><small>${esc(ideas.verified)}</small></section>
-    ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
-    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="auto">${esc(item.title)}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${esc(item.description)}</p></div><div class="detail-links">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}">${favoriteExists(item.id)?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(item.description)}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite">${renderEditorial(item)}</div>`}<section class="detail-section"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(item.impact||'اقرأ المصدر الأصلي للتفاصيل الكاملة.')}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
+    ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}" data-reader-title="${heading}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
+    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${esc(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}">${favoriteExists(item.id)?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(item.description)}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(item.impact||'اقرأ المصدر الأصلي للتفاصيل الكاملة.')}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
+    window.NabdMotion?.outlineReader?.($('detailContent'));
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const img=$('detailContent').querySelector('.detail-picture img');if(img){img.hidden=false;img.src=safeUrl(item.gallery[+b.dataset.gallery]);const caption=$('detailContent').querySelector('.picture-caption');if(caption)caption.textContent='صورة '+(+b.dataset.gallery+1)+' من README المشروع';}}));
     $('shareItem').addEventListener('click',copyDetailLink);
@@ -345,15 +364,16 @@
     history.replaceState(null,'','#item='+encodeURIComponent(proposalId));
     $('detailContent').innerHTML=`<div class="proposal-detail">
       <button type="button" class="proposal-back" id="backToProject">العودة إلى مشروع ${esc(project.title)}</button>
-      <div class="proposal-header"><span>${esc(religiousLabels[type])} · ${index+1}/${report[type].length}</span><h2 id="detailTitle" dir="auto">${esc(idea.title)}</h2><p>${esc(idea.problem)}</p></div>
+      <div class="proposal-header"><span>${esc(religiousLabels[type])} · ${index+1}/${report[type].length}</span><h2 id="detailTitle" dir="${hasArabic(idea.title)?'rtl':'ltr'}">${titleMarkup(idea.title)}</h2><p>${esc(idea.problem)}</p></div>
       <div class="proposal-status ${report.reviewed?'verified':'exploratory'}">${report.reviewed?'مقترح خاص بالمشروع؛ راجع نطاق المراجعة أدناه':'دراسة استكشافية غير مدققة على مستوى الكود'}</div>
-      <div class="proposal-columns"><section class="proposal-box"><h3>المشكلة والمستخدم المستفيد</h3><p>${esc(idea.problem)}</p></section><section class="proposal-box"><h3>الحل والنسخة الأولية MVP</h3><p>${esc(idea.approach)}</p></section>
+      <div class="proposal-columns" data-reader-title="تفاصيل المقترح"><section class="proposal-box"><h3>المشكلة والمستخدم المستفيد</h3><p>${esc(idea.problem)}</p></section><section class="proposal-box"><h3>الحل والنسخة الأولية MVP</h3><p>${esc(idea.approach)}</p></section>
       <section class="proposal-box"><h3>التقنيات والاعتماديات</h3><p>${esc(idea.stack)}</p></section><section class="proposal-box"><h3>مؤشر نجاح قابل للتحقق</h3><p>${esc(idea.metric)}</p></section>
       <section class="proposal-box"><h3>الصعوبة وتقدير الجهد</h3><p>${esc(idea.difficulty)}</p></section><section class="proposal-box"><h3>المخاطر والقيود</h3><p>${esc(idea.risks)}</p></section></div>
-      <section class="proposal-steps"><h3>خطة بدء التنفيذ والاختبار</h3><ol>${steps}</ol></section>
-      <section class="proposal-evidence"><h3>ما الذي تحققنا منه؟</h3><p>${esc(idea.confidence||report.verified)}</p><div class="proposal-links">${links}</div></section>
+      <section class="proposal-steps" data-reader-title="خطوات التنفيذ"><h3>خطة بدء التنفيذ والاختبار</h3><ol>${steps}</ol></section>
+      <section class="proposal-evidence" data-reader-title="المصادر"><h3>ما الذي تحققنا منه؟</h3><p>${esc(idea.confidence||report.verified)}</p><div class="proposal-links">${links}</div></section>
       ${type==='religious'?'<p class="religious-note">تنبيه: لا يُعد هذا المقترح فتوى، ولا يجوز اعتبار استنتاج نموذج ذكاء اصطناعي توثيقًا شرعيًا. اعرض النص الأصلي ومصدره وتحقق من حقوق استخدامه واستعن بمختص عند الحاجة.</p>':''}
       <div class="proposal-bottom"><button type="button" id="shareProposal">نسخ رابط الدراسة</button><button type="button" id="saveProposal" aria-pressed="${favoriteExists(proposalId)}">${favoriteExists(proposalId)?'♥ الفكرة محفوظة':'♡ حفظ هذه الفكرة'}</button><a href="${esc(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer">مستودع المشروع الملهم</a></div></div>`;
+    window.NabdMotion?.outlineReader?.($('detailContent'));
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');
     document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('backToProject').addEventListener('click',()=>{openDetail(project.id);const button=$(`study-${type}`)?.querySelector(`[data-proposal-index="${index}"]`);if(button)button.focus();});
@@ -373,13 +393,21 @@
     document.querySelector('.app-shell').inert=false;
     document.body.classList.remove('body-locked');
     $('detailContent').replaceChildren();
+    window.NabdMotion?.outlineReader?.($('detailContent'));
     const target=state.lastActive;
     const replacement=target?.dataset.open&&[...document.querySelectorAll('[data-open]')].find(b=>b.dataset.open===target.dataset.open);
     (target?.isConnected&&target!==document.body?target:replacement||$('newsSection')).focus({preventScroll:true});
   }
   let pendingStudies=null;
-  async function setView(view,focus=true){
+  async function setView(view,focus=true,updateUrl=true){
     if(view!==state.view){
+      if(updateUrl&&location.protocol!=='file:'){
+        const url=new URL(location.href);
+        const slug=viewSlugs.get(view);
+        if(slug)url.searchParams.set('section',slug);else url.searchParams.delete('section');
+        url.hash='';
+        history.pushState(null,'',url);
+      }
       state.view=view;
       const usesStudies=['ideas','religious'].includes(view)||
         (view==='saved'&&[...state.saved].some(id=>/^(idea|religious|proposal):/.test(id)));
@@ -543,8 +571,9 @@
       if(['grid','list'].includes(preference))state.layout=preference;
     }catch{}
     $('brandHome').addEventListener('click',e=>{e.preventDefault();setView('all',false);clearFilters();window.scrollTo(0,0)});
-    for(const button of document.querySelectorAll('[data-nav]'))button.addEventListener('click',()=>{
-      if(views.has(button.dataset.nav))setView(button.dataset.nav);
+    for(const link of document.querySelectorAll('[data-nav]'))link.addEventListener('click',event=>{
+      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+      if(viewSlugs.has(link.dataset.nav)){event.preventDefault();setView(link.dataset.nav);}
     });
     for(const button of document.querySelectorAll('[data-topic]'))button.addEventListener('click',()=>{
       state.topic=button.dataset.topic;
@@ -603,6 +632,7 @@
       const figure=image.closest('.detail-picture');
       if(figure)figure.querySelector('figcaption').textContent='تعذّر تحميل صورة المصدر';
     },true);
+    window.addEventListener('popstate',()=>setView(locationView(),false,false));
     window.addEventListener('hashchange',async()=>{
       const id=new URLSearchParams(location.hash.slice(1)).get('item');
       if(id&&state.loaded){
@@ -625,6 +655,7 @@
   bind();
   render();
   fetchFeed();
+  setView(locationView(),false,false);
   $('currentYear').textContent=String(new Date().getFullYear());
   if(!$('bootstrapData'))setInterval(()=>{if(!document.hidden)fetchFeed()},15*60*1000);
 })();

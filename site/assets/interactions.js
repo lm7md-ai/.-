@@ -8,6 +8,7 @@
   const pendingCards=new Map();
   const cardGroups=new WeakMap();
   const copiedButtons=new WeakMap();
+  const readerOutlines=new WeakMap();
   let notice;
 
   const cardObserver='IntersectionObserver' in window?new IntersectionObserver(entries=>{
@@ -69,6 +70,37 @@
         {transform:'translate(0px,0px) scale(1)',opacity:1}
       ],{duration:460,easing:'cubic-bezier(.17,.76,.22,1)'});
     }
+  };
+
+  motion.outlineReader=content=>{
+    const panel=content.closest('.detail-panel, dialog');
+    const header=panel?.querySelector('.detail-top, .dialog-head');
+    if(!header)return;
+    header.querySelector('.reader-outline')?.remove();
+    readerOutlines.delete(panel);
+    const sections=[...content.querySelectorAll('[data-reader-title]')];
+    if(sections.length<2)return;
+    const nav=document.createElement('nav');
+    nav.className='reader-outline';
+    nav.setAttribute('aria-label','أقسام التفاصيل');
+    const entries=sections.map((section,index)=>{
+      if(!section.id)section.id='reader-section-'+index;
+      section.tabIndex=-1;
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=section.dataset.readerTitle;
+      button.setAttribute('aria-controls',section.id);
+      button.addEventListener('click',()=>{
+        const top=section.getBoundingClientRect().top-panel.getBoundingClientRect().top+panel.scrollTop-header.offsetHeight-10;
+        panel.scrollTo({top,behavior:enabled()?'smooth':'auto'});
+        section.focus({preventScroll:true});
+      });
+      nav.append(button);
+      return {section,button};
+    });
+    entries[0].button.setAttribute('aria-current','location');
+    header.append(nav);
+    readerOutlines.set(panel,{entries,header});
   };
 
   motion.counter=(element,value)=>{
@@ -171,10 +203,19 @@
         if(frame)return;
         frame=requestAnimationFrame(()=>{
           frame=0;
-          if(!enabled())return;
           const distance=panel.scrollHeight-panel.clientHeight;
           const fraction=distance>0?Math.max(0,Math.min(1,panel.scrollTop/distance)):0;
-          meter.style.transform=`scaleX(${fraction})`;
+          if(enabled())meter.style.transform=`scaleX(${fraction})`;
+          const outline=readerOutlines.get(panel);
+          if(outline){
+            const bottom=outline.header.getBoundingClientRect().bottom+24;
+            const active=fraction>=.995?outline.entries.at(-1):outline.entries.reduce((selected,entry)=>
+              entry.section.getBoundingClientRect().top<=bottom?entry:selected,outline.entries[0]);
+            for(const entry of outline.entries){
+              if(entry===active)entry.button.setAttribute('aria-current','location');
+              else entry.button.removeAttribute('aria-current');
+            }
+          }
         });
       },{passive:true});
     }
