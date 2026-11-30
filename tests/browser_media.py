@@ -28,6 +28,7 @@ try:
                 else:r.fulfill(status=404,content_type="text/plain",body="missing")
             else:r.continue_()
         page.route("**/*",route)
+        page.route("**/snapshot.json",lambda r:r.fulfill(status=404,body="legacy fixture"))
         page.goto(base+"#item="+quote(project["id"]))
         expect(page.locator(".detail-picture figcaption")).to_contain_text("ليست لقطة للمنتج")
         expect(page.locator(".detail-picture img")).to_be_visible()

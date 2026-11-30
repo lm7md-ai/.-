@@ -5,6 +5,7 @@ const dialog = $('search-dialog');
 const query = $('site-query');
 const requests=new Map();
 function json(name) {
+  if(window.NabdSnapshots)return window.NabdSnapshots.get(name);
   if(!requests.has(name)){
     const request=fetch('./data/'+name+'.json',{cache:'no-cache',signal:globalThis.AbortSignal?.timeout?.(12000)})
       .then(response=>{
@@ -17,7 +18,7 @@ function json(name) {
   return requests.get(name);
 }
 const opportunityItems=()=>json('opportunities').then(data=>data.items??[]);
-const opportunities=opportunityItems().catch(()=>[]);
+let opportunities=opportunityItems().catch(()=>[]);
 let renderVersion=0;
 let searchType='all';
 let animatedSearchType;
@@ -114,7 +115,8 @@ document.addEventListener('keydown',event=>{
     event.preventDefault();openSearch();
   }
 });
-opportunities.then(items=>{
+function updateAvailability(){opportunities.then(items=>{
+  document.querySelectorAll('.edition-date-link').forEach(row=>row.remove());
   const now=Date.now();
   const available=items.filter(item=>['today','soon','open'].includes(registrationState(item,now)));
   const upcoming=available.filter(item=>item.registrationDeadline)
@@ -135,7 +137,8 @@ opportunities.then(items=>{
     row.append(date,title);
     count.after(row);
   }
-});
+});}
+updateAvailability();
 
 const savedSection=$('saved-opportunities');
 let visibleView='all';
@@ -162,3 +165,5 @@ async function showSavedOpportunities(){
 }
 window.addEventListener('nabdh:view',event=>{visibleView=event.detail;showSavedOpportunities();});
 window.addEventListener('storage',event=>{if(event.key==='nabd-op-saved')showSavedOpportunities();});
+
+window.addEventListener('nabdh:snapshot',()=>{requests.clear();opportunities=opportunityItems().catch(()=>[]);updateAvailability();if(visibleView==='saved')showSavedOpportunities();if(dialog.open)render();});

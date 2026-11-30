@@ -65,7 +65,7 @@ jobs:
       - name: Check opportunity data and browser scripts
         run: |
           python scripts/opportunities.py validate
-          node --test tests/opportunities.test.mjs
+          node --test tests/*.test.mjs
           find site -type f \( -name '*.js' -o -name '*.mjs' \) -exec node --check {} \;
 
       - name: Import news and refresh snapshots with safe retry
@@ -131,6 +131,9 @@ jobs:
             git rebase --abort || true
           done
           exit 1
+
+      - name: Build and verify exact deployment snapshot
+        run: python scripts/build_snapshot.py && python scripts/build_snapshot.py --verify
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
