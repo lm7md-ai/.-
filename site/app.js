@@ -59,7 +59,7 @@
     const arabic=hasArabic(text);
     if(!arabic||!/[A-Za-z]/.test(text))return esc(arabic?localizeAsciiDigits(text):text);
     return text.split(LATIN_RUN)
-      .map((piece,index)=>index%2?`<bdi class="latin-run" dir="ltr">${esc(piece)}</bdi>`
+      .map((piece,index)=>index%2?`<bdi class="latin-run" dir="ltr">${esc(piece.replace(/:$/,''))}</bdi>${piece.endsWith(':')?':':''}`
         :esc(localizeAsciiDigits(piece))).join('');
   }
   const titleMarkup=value=>bidiMarkup(value);
@@ -287,6 +287,7 @@
      else listening (including the opportunities counter) updates synchronously
      rather than waiting for a reload. */
   window.addEventListener('nabdh:saved-change',()=>{syncSavedCounter()});
+  window.addEventListener('nabdh:notes-change',()=>{if(state.view==='saved'&&notesOnly&&!document.activeElement?.closest('.personal-note'))render();});
   const religiousLabels = {improvements:'تطوير المشروع الأصلي',spinoffs:'مشروع مستقل جديد',religious:'خدمة دينية باستخدام المشروع'};
   function projectById(id){ return [...state.items,...state.library].find(x=>(x.kind==='project'||x.kind==='news')&&x.id===id) }
   function studyFor(project){
@@ -480,7 +481,7 @@
        and the printed reference number can be styled without extra JS. */
     const langAttr=item.language?` data-language="${esc(String(item.language).toLowerCase())}"`:'';
     const refAttr=item.library?` data-ref="${esc(String(item.repo||item.title).slice(0,18))}"`:'';
-    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" role="group" aria-label="${esc(title)}">
+    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
         <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${quality?`<span>${quality}</span>`:''}</div>
@@ -489,6 +490,7 @@
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
           <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${saved?'محفوظ':'حفظ'}</button>
         </div>
+        ${item.kind==='project'||item.kind==='idea'?window.NabdPersonal?.markup(item)||'':''}
       </div></article>`;
   }
   function emptyState(view){
@@ -498,9 +500,10 @@
   function countFilters(includeSearch=true){
     return [includeSearch&&!!state.q.trim(),state.days!=='all',state.period!==null,state.source!=='all',state.region!=='all',state.language!=='all',state.reviewedOnly,state.imagesOnly].filter(Boolean).length;
   }
+  let notesOnly=false;
   function viewItems(){
     if(state.view===pendingStudies)return [];
-    if(state.view==='saved')return allItems().filter(x=>favoriteExists(x.id));
+    if(state.view==='saved')return allItems().filter(x=>notesOnly?window.NabdPersonal?.has(x.id):favoriteExists(x.id));
     if(state.view==='library')return state.library;
     const projects=state.items.filter(x=>x.kind==='project');
     if(state.view==='ideas')return makeIdeas(studiedItems());
@@ -560,6 +563,8 @@
     const active=document.activeElement;
     const key=active?.dataset.save?'save':active?.dataset.open?'open':null;
     applyFilters();
+    const board=$('personal-ideas-board'); if(board)board.hidden=state.view!=='ideas';
+    const noteFilter=$('notes-filter'); if(noteFilter){noteFilter.hidden=state.view!=='saved';noteFilter.setAttribute('aria-pressed',String(notesOnly));}
     const [title,description]=sectionLabels[state.view];
     $('sectionTitle').textContent=title;
     $('sectionDescription').textContent=description;
@@ -717,7 +722,7 @@
     const translation=!isProj&&!isIdea&&url?`<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">اقرأ المصدر بترجمة عربية آلية</a>`:'';
     const lists=ideas&&!item.library?`<section class="research-context"><strong><span class="nabd-icon ${ideas.reviewed?'nabd-icon--dot':'nabd-icon--pending'} inline-icon" aria-hidden="true"></span> ${ideas.reviewed?'مقترحات خاصة بالمشروع':'مقترحات تحتاج تدقيق المستودع'}</strong><p>${esc(ideas.summary)}</p><small>${esc(ideas.verified)}</small></section>
     ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}" data-reader-title="${heading}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
-    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${descriptionMarkup(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(item.id)?'محفوظ':'احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
+    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${descriptionMarkup(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(item.id)?'محفوظ':'احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}${window.NabdPersonal?.markup(item,true)||''}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
     initReaderSheet();
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
@@ -762,6 +767,7 @@
     const links=(idea.sources||[]).filter(x=>safeUrl(x.url)).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join('');
     const steps=(idea.steps||[]).map(x=>`<li>${esc(x)}</li>`).join('');
     const proposalId=`proposal:${project.id}:${type}:${idea.proposalId||index}`;
+    const noteId=type==='spinoffs'?`idea:${project.id}:${index}`:type==='religious'?`religious:${project.id}:${index}`:proposalId;
     history.replaceState(null,'','#item='+encodeURIComponent(proposalId));
     $('detailContent').innerHTML=`<div class="proposal-detail">
       <button type="button" class="proposal-back" id="backToProject">العودة إلى مشروع ${esc(project.title)}</button>
@@ -773,6 +779,7 @@
       <section class="proposal-steps" data-reader-title="خطوات التنفيذ"><h3>خطة بدء التنفيذ والاختبار</h3><ol>${steps}</ol></section>
       <section class="proposal-evidence" data-reader-title="المصادر"><h3>ما الذي تحققنا منه؟</h3><p>${esc(idea.confidence||report.verified)}</p><div class="proposal-links">${links}</div></section>
       ${type==='religious'?'<p class="religious-note">تنبيه: لا يُعد هذا المقترح فتوى، ولا يجوز اعتبار استنتاج نموذج ذكاء اصطناعي توثيقًا شرعيًا. اعرض النص الأصلي ومصدره وتحقق من حقوق استخدامه واستعن بمختص عند الحاجة.</p>':''}
+      ${window.NabdPersonal?.markup({id:noteId,title:idea.title,kind:'idea'},true)||''}
       <div class="proposal-bottom"><button type="button" id="shareProposal">نسخ رابط الدراسة</button><button type="button" id="saveProposal" aria-pressed="${favoriteExists(proposalId)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(proposalId)?'الفكرة محفوظة':'حفظ هذه الفكرة'}</button><a href="${esc(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer">مستودع المشروع الملهم</a></div></div>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');
@@ -1081,6 +1088,8 @@
     $('closeDetail').addEventListener('click',closeDetail);
     $('zenToggle')?.addEventListener('click',()=>toggleZen());
     document.addEventListener('click',e=>{
+      if(e.target.closest('#notes-filter')){notesOnly=!notesOnly;state.shown=8;render();if(notesOnly&&!fullEditorial)loadFullEditorial().then(()=>{if(notesOnly&&state.view==='saved'){updateFilterOptions();render();}});return;}
+      if(e.target.closest('.personal-note'))return;
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
       const button=e.target.closest('[data-open],[data-save]');
       if(button?.dataset.open){if(button.classList.contains('live-ticker-item'))e.preventDefault();requestDetail(button.dataset.open);return}
@@ -1154,7 +1163,7 @@
       if(image.classList.contains('media-fallback'))return;
       image.hidden=true;image.removeAttribute('data-loaded');
       const card=image.closest('.card-image');
-      if(card){card.classList.add('is-fallback');card.hidden=false;card.removeAttribute('data-skeleton');}
+      if(card){card.classList.remove('has-photo');card.classList.add('is-fallback');card.hidden=false;card.removeAttribute('data-skeleton');}
       const thumb=image.closest('[data-gallery]');if(thumb){thumb.hidden=true;thumb.disabled=true;}
       const caption=image.closest('.detail-picture')?.querySelector('figcaption');
       if(caption)caption.textContent='تعذّر تحميل صورة المصدر';
