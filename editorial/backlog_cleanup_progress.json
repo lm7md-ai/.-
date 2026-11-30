@@ -2,13 +2,13 @@
   "version": 1,
   "repository": "lm7md-ai/.-",
   "baseline": {
-    "mainSha": "821539cd8bade877fc7db0e5a6e9abad066dd361",
+    "mainSha": "467cba49729a0a9763da0d4925d27bbc0f3891de",
     "feedBlobSha": "c4c9790941ae863aee575738a04b3d0adf1af515",
-    "editorialBlobSha": "f80a1c2e8d2d57dd521825e627f72c1e24bc4344",
-    "editorialIndexBlobSha": "7c268cc00cf315d2c9229cc1758a8312d96cb861",
-    "unenrichedQueueBlobSha": "51d446f13122032784c8484ca15a0e79a1ad27e6",
+    "editorialBlobSha": "9365ab93e93d43239bef444f370a91169c21b57c",
+    "editorialIndexBlobSha": "6c79afb56fc31809d64439c1742a1218f7ca5aff",
+    "unenrichedQueueBlobSha": "a9d1fb8d92cca43206574b5769dc6eb1b27d2bf6",
     "mediaBlobSha": "d95b347c452f14a5bb398d0ea53e9ca752305244",
-    "mediaRepairQueueBlobSha": "9bfa34a3c4bba09a484b5dba7c4affdbaff9bf24",
+    "mediaRepairQueueBlobSha": "172d4105c20288cb38466d812e598685f50fc929",
     "feedGeneratedAt": "2026-11-30T01:38:09+00:00",
     "readInFull": true,
     "readFiles": [
@@ -264,7 +264,18 @@
     "a3ee74726dfbe5f305",
     "e4821519187d7108a7",
     "4341f05a42901a68fb",
-    "40abd830cbee4d18dc"
+    "40abd830cbee4d18dc",
+    "e6dfdab97ad8f8d8b3",
+    "dee6b374d67d70808c",
+    "dbed9a636b860fea3c",
+    "dabdb931cb9936841d",
+    "d3ef94f62bb68f458e",
+    "d2c6e5a916a17c3de0",
+    "cc73ac3d59361d264c",
+    "c5b3b9c6d575dc7bd6",
+    "bb9da84a9c3c24b4f7",
+    "a1eadb3aa5551aa575",
+    "a17476e9d795515213"
   ],
   "completedContentIds": [
     "0604d6a7a7d7afd211",
@@ -486,7 +497,17 @@
     "a3ee74726dfbe5f305",
     "e4821519187d7108a7",
     "4341f05a42901a68fb",
-    "40abd830cbee4d18dc"
+    "40abd830cbee4d18dc",
+    "e6dfdab97ad8f8d8b3",
+    "dee6b374d67d70808c",
+    "dbed9a636b860fea3c",
+    "dabdb931cb9936841d",
+    "d3ef94f62bb68f458e",
+    "d2c6e5a916a17c3de0",
+    "cc73ac3d59361d264c",
+    "c5b3b9c6d575dc7bd6",
+    "bb9da84a9c3c24b4f7",
+    "a1eadb3aa5551aa575"
   ],
   "batchHistory": [
     {
@@ -964,6 +985,57 @@
       "reviewedAt": "2026-11-30T06:10:48Z",
       "imagesVerifiedAt": "2026-11-30T06:10:48Z",
       "status": "prepared_pending_pr"
+    },
+    {
+      "number": 6,
+      "file": "editorial/inbox/2026-11-30-0630Z-backlog-batch-06.json",
+      "baselineSha": "467cba49729a0a9763da0d4925d27bbc0f3891de",
+      "records": 11,
+      "newlyEnrichedNewsIds": [
+        "e6dfdab97ad8f8d8b3",
+        "dee6b374d67d70808c",
+        "dbed9a636b860fea3c",
+        "dabdb931cb9936841d",
+        "d3ef94f62bb68f458e",
+        "d2c6e5a916a17c3de0",
+        "cc73ac3d59361d264c",
+        "c5b3b9c6d575dc7bd6",
+        "bb9da84a9c3c24b4f7",
+        "a1eadb3aa5551aa575"
+      ],
+      "existingIncompleteRepairs": {},
+      "projectIdeaRepairs": {
+        "a17476e9d795515213": {
+          "appended": {
+            "improvements": 7,
+            "spinoffs": 7,
+            "religious": 10
+          },
+          "finalCounts": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          }
+        }
+      },
+      "imageVerifiedIds": [],
+      "imageApprovalsAdded": 0,
+      "noOfficialImageAvailableIds": [
+        "e6dfdab97ad8f8d8b3",
+        "dee6b374d67d70808c",
+        "dbed9a636b860fea3c",
+        "dabdb931cb9936841d",
+        "d3ef94f62bb68f458e",
+        "d2c6e5a916a17c3de0",
+        "cc73ac3d59361d264c",
+        "c5b3b9c6d575dc7bd6",
+        "bb9da84a9c3c24b4f7",
+        "a1eadb3aa5551aa575"
+      ],
+      "reviewedAt": "2026-11-30T06:25:23Z",
+      "imagesVerifiedAt": "2026-11-30T06:25:23Z",
+      "sourceMethod": "Reviewed accessible original arXiv abstracts; full text not reviewed, so basis=metadata and limitations state the boundary.",
+      "projectSource": "Official Hermes Agent README reviewed on GitHub."
     }
   ],
   "verifiedImageUrls": [
@@ -1758,6 +1830,76 @@
       "status": "no_official_image_available",
       "reason": "الصورة المنشورة تمثيل عام/لقطة حوار وليست واجهة وكيل سعودي متاح؛ التقرير يصف توجهًا غير مطلق ولم نعثر على صورة منتج رسمية.",
       "reviewedAt": "2026-11-30T06:08:51Z"
+    },
+    {
+      "id": "e6dfdab97ad8f8d8b3",
+      "url": "https://arxiv.org/abs/2611.33764",
+      "sourcePage": "https://arxiv.org/abs/2611.33764",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "dee6b374d67d70808c",
+      "url": "https://arxiv.org/abs/2611.33304",
+      "sourcePage": "https://arxiv.org/abs/2611.33304",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "dbed9a636b860fea3c",
+      "url": "https://arxiv.org/abs/2611.33745",
+      "sourcePage": "https://arxiv.org/abs/2611.33745",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "dabdb931cb9936841d",
+      "url": "https://arxiv.org/abs/2611.33707",
+      "sourcePage": "https://arxiv.org/abs/2611.33707",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "d3ef94f62bb68f458e",
+      "url": "https://arxiv.org/abs/2611.33715",
+      "sourcePage": "https://arxiv.org/abs/2611.33715",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "d2c6e5a916a17c3de0",
+      "url": "https://arxiv.org/abs/2611.33615",
+      "sourcePage": "https://arxiv.org/abs/2611.33615",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "cc73ac3d59361d264c",
+      "url": "https://arxiv.org/abs/2611.33712",
+      "sourcePage": "https://arxiv.org/abs/2611.33712",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "c5b3b9c6d575dc7bd6",
+      "url": "https://arxiv.org/abs/2611.33735",
+      "sourcePage": "https://arxiv.org/abs/2611.33735",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "bb9da84a9c3c24b4f7",
+      "url": "https://arxiv.org/abs/2611.33160",
+      "sourcePage": "https://arxiv.org/abs/2611.33160",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
+    },
+    {
+      "id": "a1eadb3aa5551aa575",
+      "url": "https://arxiv.org/abs/2611.33563",
+      "sourcePage": "https://arxiv.org/abs/2611.33563",
+      "status": "no_official_image_available",
+      "reason": "صفحة arXiv الأصلية تعرض العنوان والملخص وروابط النص/PDF ولا توفر غلافًا أو صورة ناشر مستقلة مناسبة لهذه الورقة؛ لم نستخدم شعار الموقع أو صفحة PDF الأولى كصورة."
     }
   ],
   "skippedSources": [
@@ -2001,19 +2143,29 @@
     }
   ],
   "remainingCounts": {
-    "exactIdAndUrlEnriched": 360,
+    "exactIdAndUrlEnriched": 370,
     "totalActive": 802,
-    "unenrichedActiveNews": 442,
+    "unenrichedActiveNews": 432,
     "incompleteExistingEnrichments": 0,
     "verifiedImageMappingsLogged": 45,
     "verifiedImagesCoverageDenominator": 802,
-    "noOfficialImageAvailable": 18,
+    "noOfficialImageAvailable": 28,
     "blankImageReferencesStillInFeed": 501,
-    "unreviewedBlankImageRecords": 438,
+    "unreviewedBlankImageRecords": 428,
     "imageMappingsPendingMediaIntegration": 45,
-    "uniqueRemainingBacklogRecords": 602,
+    "uniqueRemainingBacklogRecords": 592,
     "existingSummaryRepairsRemaining": 0,
-    "activeProjectIdeaRepairsRemaining": 0
+    "activeProjectIdeaRepairsRemaining": 99,
+    "activeProjectIdeaRecordsBelow10": {
+      "improvements": 99,
+      "spinoffs": 99,
+      "religious": 99
+    },
+    "activeProjectIdeaSlotsToTenDistinct": {
+      "improvements": 731,
+      "spinoffs": 749,
+      "religious": 957
+    }
   },
   "remainingQueueOrder": [
     "b1b1542da472edd249",
@@ -2169,16 +2321,6 @@
     "6f1d8f99cd22b98ffa",
     "22ea3cb4d405eea2fa",
     "b4484a96aa90c3f23e",
-    "e6dfdab97ad8f8d8b3",
-    "dee6b374d67d70808c",
-    "dbed9a636b860fea3c",
-    "dabdb931cb9936841d",
-    "d3ef94f62bb68f458e",
-    "d2c6e5a916a17c3de0",
-    "cc73ac3d59361d264c",
-    "c5b3b9c6d575dc7bd6",
-    "bb9da84a9c3c24b4f7",
-    "a1eadb3aa5551aa575",
     "8e4a93bbd7f2ae9f55",
     "8dbc15f55f707ce700",
     "8c99a37c1ea2cc3be8",
@@ -3575,76 +3717,6 @@
     {
       "id": "b4484a96aa90c3f23e",
       "needs": [
-        "image_review"
-      ]
-    },
-    {
-      "id": "e6dfdab97ad8f8d8b3",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "dee6b374d67d70808c",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "dbed9a636b860fea3c",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "dabdb931cb9936841d",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "d3ef94f62bb68f458e",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "d2c6e5a916a17c3de0",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "cc73ac3d59361d264c",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "c5b3b9c6d575dc7bd6",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "bb9da84a9c3c24b4f7",
-      "needs": [
-        "enrichment",
-        "image_review"
-      ]
-    },
-    {
-      "id": "a1eadb3aa5551aa575",
-      "needs": [
-        "enrichment",
         "image_review"
       ]
     },
@@ -6554,13 +6626,34 @@
     }
   ],
   "activeProjectIdeaChecks": {
-    "checkedAt": "2026-11-30T06:08:51Z",
+    "checkedAt": "2026-11-30T06:25:23Z",
     "activeProjects": 100,
-    "improvementsMissing": 0,
-    "spinoffsMissing": 0,
-    "religiousMissingOrEmpty": 71,
-    "religiousPolicy": "Add religious proposals only when suitable and substantive; empty values are not auto-filled with generic ideas.",
-    "repairedIds": [],
-    "repairedFields": []
+    "improvementsMissing": 99,
+    "spinoffsMissing": 99,
+    "religiousMissingOrEmpty": 99,
+    "religiousPolicy": "Strict mission target: append practical technology ideas up to ten per active project; do not generate Sharia rulings or fatwas.",
+    "repairedIds": [
+      "a17476e9d795515213"
+    ],
+    "repairedFields": [
+      "improvements",
+      "spinoffs",
+      "religious"
+    ],
+    "belowTenByCategory": {
+      "improvements": 99,
+      "spinoffs": 99,
+      "religious": 99
+    },
+    "ideaSlotsBeforeBatch": {
+      "improvements": 738,
+      "spinoffs": 756,
+      "religious": 967
+    },
+    "ideaSlotsAfterBatch": {
+      "improvements": 731,
+      "spinoffs": 749,
+      "religious": 957
+    }
   }
 }
