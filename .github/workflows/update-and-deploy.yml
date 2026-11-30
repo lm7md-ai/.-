@@ -18,6 +18,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: read
   id-token: write
 
 concurrency:
@@ -142,10 +143,35 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Confirm unique Pages artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            if count=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$ARTIFACT_NAME\" and .expired == false) | .id" | wc -l); then
+              if [ "$count" -eq 1 ]; then
+                echo "Unique Pages artifact is visible: $ARTIFACT_NAME"
+                exit 0
+              fi
+              if [ "$count" -gt 1 ]; then
+                echo "::error::Multiple artifacts with the same attempt-specific name"
+                exit 1
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata did not become visible"
+          exit 1
 
       - name: Deploy static website
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Detect interface change requiring public acceptance
         id: public_gate
@@ -154,7 +180,7 @@ jobs:
           BEFORE_SHA: ${{ github.event.before }}
           PUSH_SHA: ${{ github.sha }}
         run: |
-          if git diff --name-only "$BEFORE_SHA" "$PUSH_SHA" | grep -E '^(site/(app\.js|index\.html|styles\.css|assets/|opportunities/|site-search\.mjs)|scripts/build_snapshot\.py|tests/browser_public_audit\.py)'; then
+          if git diff --name-only "$BEFORE_SHA" "$PUSH_SHA" | grep -E '^(site/(app\.js|index\.html|styles\.css|assets/|opportunities/|site-search\.mjs)|scripts/build_snapshot\.py|tests/browser_public_audit\.py|\.github/workflows/update-and-deploy\.yml)'; then
             echo "required=true" >> "$GITHUB_OUTPUT"
           else
             echo "required=false" >> "$GITHUB_OUTPUT"
@@ -180,7 +206,7 @@ jobs:
         if: always() && steps.public_gate.outputs.required == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: public-production-acceptance
+          name: public-production-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/nabd-public-audit
           if-no-files-found: error
 

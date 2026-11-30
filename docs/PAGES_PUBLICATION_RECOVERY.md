@@ -1,0 +1,5 @@
+# Pages publication recovery
+
+PR #147 passed exact-head CI and merged as `ce4732c3db07c8669844c74643a9991d615a9123`. Its publisher run 46355123658 failed after successful import, indexing, snapshot verification and artifact upload: attempt 1 could not see the new artifact in Pages metadata; attempt 2 found two artifacts named github-pages. Both failures and outcome artifacts are retained.
+
+This recovery makes the Pages artifact name unique per run and attempt, waits for exactly one non-expired artifact in GitHub's read-only Actions API (bounded 12 attempts), and passes the identical name to deploy-pages. Publication workflow changes trigger the existing real public Chromium acceptance gate. The public screenshot artifact also uses an attempt-specific name. No schedule, editorial data, collection behavior or validation gate is changed; actions:read is the least privilege needed to confirm upload visibility. The existing outcome explicitly records failure if visibility, deployment or required public acceptance fails. No old artifacts are deleted.
