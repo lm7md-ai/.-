@@ -36,6 +36,8 @@
   const NUMERALS='ar-SA';
   const arNumber = (n) => Number.isFinite(Number(n))?new Intl.NumberFormat(NUMERALS).format(Number(n)):'0';
   const compact = (n) => new Intl.NumberFormat(NUMERALS,{notation:'compact',maximumFractionDigits:1}).format(Number(n)||0);
+  const hijriDate=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Riyadh',
+    day:'numeric',month:'long',year:'numeric'});
   const dateTime = (iso, withTime=false) => {if(!iso)return 'تاريخ غير متاح';try{return new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',year:'numeric',month:'short',day:'numeric', ...(withTime?{hour:'2-digit',minute:'2-digit',hour12:true}:{})}).format(new Date(iso))}catch{return 'تاريخ غير محدد'}};
   const dayKey = (iso) => {if(!iso)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso))}catch{return ''}};
   const hourKSA = (iso) => {if(!iso)return -1;try{return +new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Riyadh'}).format(new Date(iso))}catch{return -1}};
@@ -88,6 +90,19 @@
     $('freshnessMessage').textContent=message;
     $('freshnessMessage').classList.toggle('stale',age>8||state.demo||status?.state==='error');
     const states={ok:'متاح',empty:'لا نتائج جديدة',error:'تعذر الجمع'};
+    /* The masthead pulse reports the same health the footer does, in one line:
+       how many sources answered and when the last successful sync landed. */
+    const pulse=$('pulse-text');const dot=$('pulse-status');
+    if(pulse&&dot){
+      const okSources=(status?.sources||[]).filter(x=>x.state==='ok').length;
+      const total=(status?.sources||[]).length;
+      const stale=age>8||state.demo||status?.state==='error';
+      pulse.innerHTML=total
+        ? `<bdi dir="ltr">${esc(arNumber(okSources))}</bdi> من <bdi dir="ltr">${esc(arNumber(total))}</bdi> مصدرًا متاحًا · آخر مزامنة <bdi dir="ltr">${esc(dateTime(state.generatedAt,true))}</bdi>`
+        : 'بانتظار أول مزامنة للمصادر';
+      dot.dataset.state=stale?'stale':'live';
+      dot.setAttribute('aria-label',stale?'المصادر تحتاج تحديثًا':'المصادر متاحة');
+    }
     $('sourceHealth').innerHTML=status?.sources?.length?`<p>آخر محاولة: ${esc(dateTime(status.lastAttemptAt,true))} · النتائج تشمل المحتوى المحتفظ به من تشغيلات سابقة.</p><div class="source-health-grid">${status.sources.map(x=>`<div class="source-status ${x.state==='error'?'source-error':''}"><b>${esc(x.name)}</b><span>${esc(states[x.state]||'غير معروف')} · ${arNumber(x.items)}</span>${x.error?`<small>${esc(x.error)}</small>`:''}</div>`).join('')}</div>`:'ستظهر نتائج فحص المصادر بعد تشغيل المجمع المطوّر.';
   }
   let editionItems;
@@ -125,7 +140,11 @@
     if(collapsed||editionItems===state.items)return;
     editionItems=state.items;
     const now=Date.now();
-    $('edition-date').textContent=dateTime(new Date(now).toISOString());
+    $('edition-date').innerHTML=`<bdi dir="ltr">${dateTime(new Date(now).toISOString())}</bdi>`;
+    /* The masthead carries both calendars, as a printed daily edition does:
+       the Gregorian date for the record and the Hijri date for the reader. */
+    const hijri=$('edition-date-hijri');
+    if(hijri)hijri.innerHTML=`<bdi dir="ltr">${hijriDate.format(new Date(now))}</bdi>`;
     const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
     const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);

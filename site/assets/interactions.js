@@ -64,6 +64,47 @@
   }
   motion.rememberMedia = rememberMedia;
 
+  /* Cursor spotlight and hero coordinate grid.
+     One pointermove listener feeds two consumers: a card writes --mx/--my so its
+     border glow follows the pointer, and the edition hero writes --hero-x/
+     --hero-y so its architectural grid drifts a few pixels. Both are written in
+     a single rAF pass and read only by background-position / gradient stops, so
+     neither triggers layout. Nothing runs when motion is off or on touch. */
+  let spotFrame = 0, spotTarget = null, spotX = 0, spotY = 0;
+  let pointerFxReady = false;
+  function paintSpot() {
+    spotFrame = 0;
+    const host = spotTarget;
+    if (!host || !host.isConnected) return;
+    const rect = host.getBoundingClientRect();
+    host.style.setProperty('--mx', `${Math.round(spotX - rect.left)}px`);
+    host.style.setProperty('--my', `${Math.round(spotY - rect.top)}px`);
+  }
+  function setupPointerFx() {
+    if (pointerFxReady || !allow()) return;
+    pointerFxReady = true;
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.addEventListener('pointermove', event => {
+      const card = event.target.closest?.('.article-card, .opportunity-card');
+      if (card) {
+        spotTarget = card; spotX = event.clientX; spotY = event.clientY;
+        if (!spotFrame) spotFrame = requestAnimationFrame(paintSpot);
+      }
+      const edition = event.target.closest?.('.edition');
+      if (edition) {
+        const rect = edition.getBoundingClientRect();
+        /* a small, damped drift: the grid echoes the pointer, not chases it */
+        const dx = ((event.clientX - rect.left) / Math.max(1, rect.width) - .5) * 14;
+        const dy = ((event.clientY - rect.top) / Math.max(1, rect.height) - .5) * 10;
+        edition.style.setProperty('--hero-x', dx.toFixed(1));
+        edition.style.setProperty('--hero-y', dy.toFixed(1));
+      }
+    }, { passive: true });
+  }
+  motion.setupPointerFx = setupPointerFx;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPointerFx, { once: true });
+  else setupPointerFx();
+
   motion.captureCards = container => {
     if (!allow() || !container) return null;
     return new Map([...container.children].filter(element => element.dataset.motionCard).slice(0, 40)

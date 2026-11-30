@@ -57,8 +57,18 @@
     <main class="container">
       <section class="edition" id="edition" aria-labelledby="edition-title">
         <header class="edition-heading">
-          <div><h1 id="edition-title">اليوم في نَبض</h1><p id="edition-date"></p></div>
-          <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
+          <div class="edition-ident">
+            <h1 id="edition-title">اليوم في نَبض</h1>
+            <p id="edition-date"></p>
+            <p id="edition-date-hijri" class="edition-hijri" dir="rtl"></p>
+          </div>
+          <div class="edition-side">
+            <p class="pulse-status" id="pulse-status" role="status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="pulse-text">جارٍ فحص المصادر…</span>
+            </p>
+            <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
+          </div>
         </header>
         <div class="edition-overview" id="edition-overview" hidden>
           <a class="edition-return" href="./" data-return-overview>عرض «اليوم في نبض» كاملًا</a>

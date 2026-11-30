@@ -167,3 +167,61 @@
 }
 :root[data-motion="off"] .article-card { transition-duration: 1ms; }
 :root[data-motion="off"] .article-card:hover { transform: none; }
+
+/* ---------- Daily edition masthead --------------------------------------- */
+/* The masthead reads as the cover of a printed daily edition: the two calendars
+   set in a clear hierarchy, a live pulse that reports source health, and an
+   architectural coordinate grid behind the hero that tracks the pointer. */
+.edition-heading { align-items: flex-start; gap: 1rem; position: relative; }
+.edition-ident { display: grid; gap: .18rem; min-inline-size: 0; }
+.edition-ident h1 { margin: 0; }
+#edition-date { margin: 0; font-size: .82rem; color: var(--nabd-dim); font-variant-numeric: tabular-nums; }
+.edition-hijri { margin: 0; font-size: .8rem; color: color-mix(in oklab, var(--nabd-gold) 74%, var(--nabd-ink)); }
+.edition-hijri:empty { display: none; }
+.edition-side { display: grid; gap: .45rem; justify-items: end; }
+
+/* Pulse status: a breathing emerald dot that keeps breathing, so the masthead
+   reads as a live desk rather than a static banner. */
+.pulse-status {
+  display: inline-flex; align-items: center; gap: .45rem;
+  margin: 0; font-size: .78rem; color: var(--nabd-dim);
+  font-variant-numeric: tabular-nums;
+}
+.pulse-dot {
+  inline-size: .5rem; block-size: .5rem; border-radius: 999px; flex: none;
+  background: var(--nabd-accent);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--nabd-accent) 55%, transparent);
+  animation: nabdh-pulse 2.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+.pulse-status[data-state="stale"] .pulse-dot {
+  background: var(--nabd-gold); animation-duration: 4s;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--nabd-gold) 55%, transparent);
+}
+@keyframes nabdh-pulse {
+  0%   { transform: scale(1);   box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 0%, transparent); }
+  50%  { transform: scale(1.22); }
+  100% { transform: scale(1);   box-shadow: 0 0 0 .5rem transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .pulse-dot { animation: none; } }
+:root[data-motion="off"] .pulse-dot { animation: none; }
+
+/* Architectural coordinate grid behind the hero, shifted by --hero-x/--hero-y
+   which the motion layer writes in a rAF pass. Only a background-position and a
+   transform change, so it costs no layout. */
+.edition::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-radius: inherit; opacity: .5;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--nabd-accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--nabd-accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: calc(var(--hero-x, 0) * 1px) calc(var(--hero-y, 0) * 1px);
+  /* The mask anchors to the inline start, so in RTL it sits beside the title
+     rather than bleeding away from it on the wrong side. */
+  mask-image: radial-gradient(ellipse 62% 82% at 22% 0%, #000 0%, transparent 74%);
+  transition: background-position 240ms var(--ease-out-expo);
+}
+.edition { position: relative; }
+.edition > * { position: relative; z-index: 1; }
+:root[data-motion="off"] .edition::before { transition: none; }
+@media (prefers-reduced-motion: reduce) { .edition::before { transition: none; } }
