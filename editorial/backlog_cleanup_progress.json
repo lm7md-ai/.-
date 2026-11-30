@@ -15,12 +15,17 @@
     "activeProjects": 100,
     "exactIdAndUrlMatchedEnrichmentsBeforeBatch": 151,
     "unenrichedActiveNewsBeforeBatch": 651,
-    "incompleteExistingEnrichmentsBeforeBatch": 7,
+    "incompleteExistingEnrichmentsBeforeBatch": 10,
     "blankImageReferencesBeforeBatch": 501,
-    "uniqueBacklogRecordsBeforeBatch": 742,
+    "uniqueBacklogRecordsBeforeBatch": 743,
     "alreadyRepairedOnLatestMainBeforeThisBatch": [
       "6e18aa23e1f0d14413",
       "0ab6c1bbc0598b62ac"
+    ],
+    "additionalSummaryGapsDetectedDuringPostImportAudit": [
+      "d9330c307f7dbfb63c",
+      "1970f2aab6a882fb2b",
+      "4d243cef998a0bb0c8"
     ]
   },
   "completedIds": [
@@ -309,20 +314,35 @@
     "exactIdAndUrlEnriched": 164,
     "totalActive": 802,
     "unenrichedActiveNews": 638,
-    "incompleteExistingEnrichments": 0,
+    "incompleteExistingEnrichments": 3,
     "verifiedImageMappingsLogged": 15,
     "verifiedImagesCoverageDenominator": 802,
     "noOfficialImageAvailable": 2,
     "blankImageReferencesStillInFeed": 501,
     "unreviewedBlankImageRecords": 484,
     "imageMappingsPendingMediaIntegration": 15,
-    "uniqueRemainingBacklogRecords": 720
+    "uniqueRemainingBacklogRecords": 721,
+    "existingSummaryRepairsRemaining": 3
   },
   "remainingQueueOrder": "publishedAt descending from the pinned feed snapshot; recover each exact URL by looking up its id in the baseline feed blob.",
   "mediaSchemaNote": "No repository-owned media-repair schema or editorial image field was found. In keeping with the explicit scope, site/data/feed.json and site/data/editorial.json were not given image fields or modified; the verified id + original url + image URL mappings are recorded here for later supported media integration.",
+  "postImportQualityAudit": {
+    "auditedAt": "2026-11-30T03:23:36Z",
+    "additionalOneSentenceSummariesRemaining": [
+      "d9330c307f7dbfb63c",
+      "1970f2aab6a882fb2b",
+      "4d243cef998a0bb0c8"
+    ],
+    "criteria": [
+      "required fields present",
+      "summaryAr length at least 160 characters",
+      "at least two sentence-ending punctuation marks"
+    ],
+    "note": "Three existing summaries exceeded the initial length threshold but remained single-sentence introductions; retained in the queue for the next batch."
+  },
   "remainingQueue": [
     {"id":"b1b1542da472edd249","needs":["image_review"]},
-    {"id":"1970f2aab6a882fb2b","needs":["image_review"]},
+    {"id":"1970f2aab6a882fb2b","needs":["summary_repair","image_review"]},
     {"id":"a09988d0fb58ce67b6","needs":["image_review"]},
     {"id":"6df9999ebae1cac076","needs":["image_review"]},
     {"id":"da8ac24508773f981b","needs":["image_review"]},
@@ -332,8 +352,9 @@
     {"id":"047dfb5b10d52e5eb6","needs":["image_review"]},
     {"id":"b98f0560cd5ec2475d","needs":["image_review"]},
     {"id":"92022b258211b4ce35","needs":["image_review"]},
-    {"id":"4d243cef998a0bb0c8","needs":["image_review"]},
+    {"id":"4d243cef998a0bb0c8","needs":["summary_repair","image_review"]},
     {"id":"7b553354eb54440765","needs":["image_review"]},
+    {"id":"d9330c307f7dbfb63c","needs":["summary_repair"]},
     {"id":"04aa3744e1ae44cec6","needs":["image_review"]},
     {"id":"d97790555bfbf345e7","needs":["image_review"]},
     {"id":"55c5e35b9bbd92d15c","needs":["image_review"]},
