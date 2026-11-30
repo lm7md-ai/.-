@@ -26,12 +26,41 @@
      isolated unit instead of splitting into «FastAPI» and «2.0». A run never
      swallows a bare number that belongs to Arabic prose, because it must contain
      at least one Latin letter to match at all. */
-  const LATIN_RUN=/([A-Za-z][A-Za-z0-9.+/_%#-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%#-]*)*)/g;
+  /* One Latin run per English word or URL. The scheme separator and the host
+     must stay inside the isolate: split "https" from "://alsaudi.news/" and the
+     neutral colons are free to reorder, painting "alsaudi.news///:https". */
+  const LATIN_RUN=/([A-Za-z][A-Za-z0-9.+/_%#:-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%#:-]*)*)/g;
+  /* Inside Arabic prose a bare ASCII figure ("من ذروة 20 شهرًا") is a numeral,
+     not part of an English name, so it takes the Arabic-Indic forms the rest of
+     the interface uses. Three cases are deliberately left alone:
+       - digits inside a Latin run ("GPT-4", "50% Off");
+       - digits attached to a hyphenated identifier ("تحسين-تجريبي رقم 1"),
+         which is a name, not a quantity;
+       - dates, times, and decimals, where the separator already carries the
+         meaning. */
+  const IDENTIFIER_TAIL = /[\u0600-\u06FF]-[\u0600-\u06FF]+/;
+  /* A whole string that is nothing but a figure with separators (a date, a
+     time, a version) is data, not prose, and keeps its source spelling. */
+  const NUMERIC_RUN = /^\s*[0-9][0-9:\/.\-٫ ]*\s*$/;
+  const localizeAsciiDigits = text => String(text).replace(/[0-9]/g, (digit, offset, whole) => {
+    const before = whole.slice(Math.max(0, offset - 24), offset);
+    if (IDENTIFIER_TAIL.test(before)) return digit;
+    /* A date, time, or decimal carries its meaning in the separator, so the
+       whole run keeps the spelling the source used: 2026-11-30, 12/03, 3:08,
+       4.5. Testing a one-character window only caught the digit beside the
+       separator, which localized "3:08" into "3:0٨". */
+    if (NUMERIC_RUN.test(whole)) return digit;
+    const around = whole.slice(Math.max(0, offset - 2), Math.min(whole.length, offset + 3));
+    if (/[0-9][:/.-][0-9]/.test(around)) return digit;
+    return '٠١٢٣٤٥٦٧٨٩'[+digit];
+  });
   function bidiMarkup(value){
     const text=String(value ?? '');
-    if(!hasArabic(text)||!/[A-Za-z]/.test(text))return esc(text);
+    const arabic=hasArabic(text);
+    if(!arabic||!/[A-Za-z]/.test(text))return esc(arabic?localizeAsciiDigits(text):text);
     return text.split(LATIN_RUN)
-      .map((piece,index)=>index%2?`<bdi class="latin-run" dir="ltr">${esc(piece)}</bdi>`:esc(piece)).join('');
+      .map((piece,index)=>index%2?`<bdi class="latin-run" dir="ltr">${esc(piece)}</bdi>`
+        :esc(localizeAsciiDigits(piece))).join('');
   }
   const titleMarkup=value=>bidiMarkup(value);
   const descriptionMarkup=value=>bidiMarkup(value);
@@ -43,11 +72,13 @@
   const compact = (n) => new Intl.NumberFormat(NUMERALS,{notation:'compact',maximumFractionDigits:1}).format(Number(n)||0);
   const hijriDate=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Riyadh',
     day:'numeric',month:'long',year:'numeric'});
-  const dateTime = (iso, withTime=false) => {if(!iso)return 'تاريخ غير متاح';try{return new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',year:'numeric',month:'short',day:'numeric', ...(withTime?{hour:'2-digit',minute:'2-digit',hour12:true}:{})}).format(new Date(iso))}catch{return 'تاريخ غير محدد'}};
+  const dateTime = (iso, withTime=false) => {if(!iso)return 'تاريخ غير متاح';try{return new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',year:'numeric',month:'short',day:'numeric', ...(withTime?{hour:'numeric',minute:'2-digit',hour12:true}:{})}).format(new Date(iso))}catch{return 'تاريخ غير محدد'}};
   const dayKey = (iso) => {if(!iso)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso))}catch{return ''}};
   const hourKSA = (iso) => {if(!iso)return -1;try{return +new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Riyadh'}).format(new Date(iso))}catch{return -1}};
   const detectSlot = iso => Math.floor(hourKSA(iso)/6);
-  const label = item => item.library?(item.archived?'مكتبة · مؤرشف':'مكتبة المشاريع'):item.kind==='project'?'مفتوح المصدر': item.kind==='idea'?'فكرة مشروع':item.category||'تقنيات';
+  const label = item => item.library?(item.archived?'مكتبة · مؤرشف':'مكتبة المشاريع')
+    :item.source==='استخدامات دينية'||item.category==='تطبيقات دينية'?'استخدامات دينية'
+    :item.kind==='project'?'مفتوح المصدر': item.kind==='idea'?'فكرة مشروع':item.category||'تقنيات';
   /* Character-guarded, word-boundary truncation: a cut never lands mid-word. */
   const trimmed=(text,size=160)=>{
     const value=String(text||'').replace(/\s+/g,' ').trim();
@@ -91,7 +122,7 @@
   function renderHealth(){
     const age=state.generatedAt?(Date.now()-Date.parse(state.generatedAt))/3600000:Infinity;
     const status=state.health;
-    const message=state.demo?'هذه بيانات تعريفية أولية.':!Number.isFinite(age)?'وقت جمع المحتوى غير متاح.':`آخر جمع ناجح: ${dateTime(state.generatedAt,true)}. ${age>8?'المحتوى يحتاج تحديثًا؛ قد تتعطل بعض المصادر.':'فحص الأخبار مجدول كل 10 دقائق، وقد يتأخر.'}`;
+    const message=state.demo?'هذه بيانات تعريفية أولية.':!Number.isFinite(age)?'وقت جمع المحتوى غير متاح.':`آخر جمع ناجح: ${dateTime(state.generatedAt,true)}. ${age>8?'المحتوى يحتاج تحديثًا؛ قد تتعطل بعض المصادر.':`فحص الأخبار مجدول كل ${arNumber(10)} دقائق، وقد يتأخر.`}`;
     $('freshnessMessage').textContent=message;
     $('freshnessMessage').classList.toggle('stale',age>8||state.demo||status?.state==='error');
     const states={ok:'متاح',empty:'لا نتائج جديدة',error:'تعذر الجمع'};
@@ -326,6 +357,17 @@
     if(/دين|شرع|قرآن|islam|religious/.test(text))return 'religious';
     return 'default';
   }
+  /* Shimmer skeletons for a section whose data is still in flight. They carry
+     the same aspect slot as a real cover so the grid does not jump when the
+     cards land, and they are inert to assistive tech. */
+  function skeletonGrid(noun='المحتوى'){
+    const slot=`<div class="skeleton-card" aria-hidden="true"><span class="skeleton-frame"></span><span class="skeleton-line skeleton-line--wide"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--short"></span></div>`;
+    /* The message is visually hidden rather than dropped: the progress is
+       announced once (role=status), and the same sentence the interface used
+       before is still in the tree for assistive tech and for tests. */
+    return `<div class="skeleton-grid">${slot.repeat(6)}</div>
+      <p class="visually-hidden" role="status">جارٍ تحميل ${noun}</p>`;
+  }
   function coverFallback(item){
     const key=coverKey(item);
     return `<img class="media-fallback cover-art" src="./assets/covers/${COVER_FILES[key]||'default'}.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" data-cover="${key}">`;
@@ -392,7 +434,7 @@
       <div class="card-content">
         <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${item.source?`<bdi dir="auto">${esc(item.source)}</bdi>`:''}${date}${quality?`<span>${quality}</span>`:''}</div>
         <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${titleMarkup(title)}</button></h3>
-        ${summary?`<p dir="auto">${esc(summary)}</p>`:''}
+        ${summary?`<p dir="auto">${descriptionMarkup(summary)}</p>`:''}
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
           <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${saved?'محفوظ':'حفظ'}</button>
         </div>
@@ -492,7 +534,12 @@
        section as a data attribute and the stylesheet keys off it. */
     $('feedGrid').dataset.section=state.view;
     const canRender=state.loaded||state.view==='library';
-    const waiting=state.view===pendingStudies||state.view==='library'&&libraryRequest&&!state.library.length;
+    /* The library arrives after the first paint on a cold load, so "nothing
+       here" must not be claimed while its request is still open. Until it
+       settles the grid shows shimmering skeletons, never "٠ نتيجة" and never
+       the "لا توجد نتائج مطابقة" panel. */
+    const libraryLoading=state.view==='library'&&libraryPending&&!state.library.length;
+    const waiting=state.view===pendingStudies||libraryLoading;
     $('feedGrid').setAttribute('aria-busy',String((!canRender&&!feedUnavailable)||!!waiting));
     /* The hero and the digest own their stories, so the grid excludes them to
        avoid printing the same one twice on a screen. renderEdition() must run
@@ -514,7 +561,7 @@
     $('resetFilters').hidden=countFilters()===0&&state.topic==='all';
     if(canRender){
       if(waiting){
-        $('feedGrid').innerHTML=`<p class="empty">${state.view==='library'?'جارٍ تحميل المكتبة…':'جارٍ تحميل الدراسات…'}</p>`;
+        $('feedGrid').innerHTML=skeletonGrid(state.view==='library'?'المكتبة':'الدراسات');
       }else if(state.view==='library'&&libraryUnavailable){
         $('feedGrid').innerHTML='<p class="empty">تعذّر تحميل المكتبة. استخدم زر فحص التحديثات لإعادة المحاولة.</p>';
       }else if(!list.length){
@@ -635,14 +682,30 @@
     $('detailContent').querySelectorAll('[data-proposal-type]').forEach(b=>b.addEventListener('click',()=>showProposal(item,b.dataset.proposalType,+b.dataset.proposalIndex)));
     return true;
   }
+  /* The async clipboard rejects without a user gesture, on an insecure origin,
+     or when the permission is simply denied — all common in the field. A
+     selection-based copy is the fallback that still puts the URL on the
+     clipboard, so the success toast is not lost to a permission prompt. */
+  function legacyCopy(text){
+    const scratch=document.createElement('textarea');
+    scratch.value=text;
+    scratch.setAttribute('readonly','');
+    scratch.style.cssText='position:fixed;inset-block-start:-1000px;inset-inline-start:-1000px;opacity:0';
+    document.body.append(scratch);
+    scratch.select();
+    let ok=false;
+    try{ok=document.execCommand('copy')}catch{ok=false}
+    scratch.remove();
+    return ok;
+  }
   async function copyDetailLink(event){
     const control=event.currentTarget;
-    try{
-      await navigator.clipboard.writeText(location.href);
-      window.NabdMotion?.copied?.(control);
-      toast('نُسخ رابط التفاصيل','success');
-    }
-    catch{toast('يمكنك نسخ الرابط من شريط العنوان')}
+    let copied=false;
+    try{await navigator.clipboard.writeText(location.href);copied=true}
+    catch{copied=legacyCopy(location.href)}
+    if(!copied){toast('يمكنك نسخ الرابط من شريط العنوان');return}
+    window.NabdMotion?.copied?.(control);
+    toast('نُسخ رابط التفاصيل','success');
   }
   function showProposal(project,type,index){
     const report=studyFor(project);const idea=(report[type]||[])[index];if(!idea)return;
@@ -690,6 +753,7 @@
   let pendingStudies=null;
   async function setView(view,focus=true,updateUrl=true){
     if(view!==state.view){
+      const previousView=state.view;
       if(updateUrl&&location.protocol!=='file:'){
         const url=new URL(location.href);
         const slug=viewSlugs.get(view);
@@ -704,6 +768,7 @@
       resetFilters();
       updateFilterOptions();
       render();
+      window.NabdMotion?.sectionSwitch?.(previousView,view);
     }
     if(focus)$('newsSection').focus();
     if(pendingStudies!==view)return;
@@ -783,6 +848,10 @@
   let mediaRequest=null;
   let rawFeed=[], indexRequest=null, libraryRequest=null, researchRequest=null, healthRequest=null;
   let libraryUnavailable=false;
+  /* Stays true from the first attempt until the library payload has been
+     applied. `libraryRequest` alone is useless here: its finally clause nulls it
+     before the render that needs to know the data is still missing. */
+  let libraryPending=true;
   function renderCurrentContent(){
     if(!state.loaded&&state.view!=='library')return;
     updateFilterOptions();
@@ -809,6 +878,7 @@
     }).finally(()=>{indexRequest=null;});
     libraryRequest??=optionalJson('library',null).then(data=>{
       libraryUnavailable=!Array.isArray(data?.entries);
+      libraryPending=false;
       if(!libraryUnavailable){
         state.library=data.entries.filter(entry=>safeUrl(entry?.url)&&typeof entry.repository==='string').map(entry=>({
           id:'library:'+entry.repository.toLowerCase(),kind:'project',library:true,title:entry.repository.split('/').pop(),
@@ -820,7 +890,7 @@
           publishedAt:entry.metricCapturedAt,image:'',archived:!!entry.archived
         }));
       }
-    }).finally(()=>{
+    }).catch(()=>{libraryPending=false;}).finally(()=>{
       libraryRequest=null;
       if(['library','saved'].includes(state.view))renderCurrentContent();
     });
@@ -1014,15 +1084,21 @@
       /* A photo slot that has not decoded yet keeps its shimmer; one that has
          never had a photo to load (a Sadu cover card) must not shimmer. */
       for(const frame of document.querySelectorAll('.card-image'))
-        if(frame.querySelector('img.photo')&&!frame.classList.contains('has-photo'))frame.dataset.skeleton='true';
+        if(frame.querySelector('img.photo:not([hidden])')&&!frame.classList.contains('has-photo')
+           &&!frame.classList.contains('is-fallback'))frame.dataset.skeleton='true';
     };
     sweepLoaded();
     new MutationObserver(sweepLoaded).observe(document.body,{childList:true,subtree:true});
     document.addEventListener('error',e=>{
       const image=e.target;
       if(image.tagName!=='IMG')return;
-      image.hidden=true;
-      const card=image.closest('.card-image');if(card)card.hidden=true;
+      /* A dead thumbnail must not take its frame with it: the frame is what
+         paints the generative Sadu cover, so hiding it left an empty box.
+         Drop the photo and let the fallback underneath show through. */
+      if(image.classList.contains('media-fallback'))return;
+      image.hidden=true;image.removeAttribute('data-loaded');
+      const card=image.closest('.card-image');
+      if(card){card.classList.add('is-fallback');card.hidden=false;card.removeAttribute('data-skeleton');}
       const thumb=image.closest('[data-gallery]');if(thumb){thumb.hidden=true;thumb.disabled=true;}
       const caption=image.closest('.detail-picture')?.querySelector('figcaption');
       if(caption)caption.textContent='تعذّر تحميل صورة المصدر';

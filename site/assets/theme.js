@@ -62,12 +62,15 @@
   }
 
   /* GPU-only entrance: translate + opacity, capped so lists never feel slow. */
+  /* 220ms with a 25ms stagger capped at five cards. A longer entrance or a
+     wider stagger left the lower cards visibly dim while the reader had already
+     scrolled past them. */
   function reveal(elements, direction = 1) {
     for (const [index, element] of Array.from(elements || []).slice(0, 8).entries()) {
       animate(element, [
         { opacity: 0, transform: `translateY(${direction * 14}px)` },
         { opacity: 1, transform: 'translateY(0)' }
-      ], { duration: 380, delay: Math.min(index, 7) * 42, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
+      ], { duration: 220, delay: Math.min(index, 4) * 25, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' });
     }
   }
 
@@ -144,7 +147,13 @@
       const text = document.createElement('span');
       text.textContent = message;
       notice.append(icon, text);
-      (document.querySelector('dialog[open]') || document.body).append(notice);
+      /* The Reading Sheet is a fixed layer at z-index 3, not a <dialog>, so a
+         toast appended to <body> painted underneath it and never showed. Any
+         open overlay becomes the host, with the sheet's panel as the fallback. */
+      const host = document.querySelector('dialog[open]')
+        || document.querySelector('.detail-panel')
+        || document.body;
+      host.append(notice);
       setTimeout(() => notice.remove(), timeout);
       return notice;
     },
@@ -154,6 +163,7 @@
       element.dataset.copiedLabel = label;
       element.textContent = '✓ تم النسخ';
       animate(element, [{ transform: 'scale(.96)' }, { transform: 'scale(1.05)', offset: .5 }, { transform: 'scale(1)' }], { duration: 320, easing: 'cubic-bezier(0.34,1.56,0.64,1)' });
+      window.NabdMotion?.ringBurst?.(element);
       setTimeout(() => { if (element.isConnected) element.textContent = label; }, 1800);
     }
   };
@@ -162,11 +172,16 @@
   applySize(readingSize);
   applyMotion(motionMode);
 
+  /* Bind to the button itself, never to a child: the label text and the glyph
+     are decoration, so a click anywhere on the control is one and the same
+     gesture. Without this an inner span could swallow the first click. */
   function toggleTheme(event) {
     const next = current() === 'dark' ? 'light' : 'dark';
     selected = next;
     try { localStorage.setItem(storageKey, next); } catch { }
-    const control = document.getElementById('theme');
+    const control = event?.currentTarget || document.getElementById('theme');
+    /* Keep the pressed state truthful for assistive tech and for the sheet. */
+    if (control?.setAttribute) control.setAttribute('aria-pressed', String(next === 'dark'));
     const applyNow = () => { apply(next); };
     if (!document.startViewTransition || !allowed() || !event) { applyNow(); return; }
     const rect = control?.getBoundingClientRect();

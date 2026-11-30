@@ -371,3 +371,172 @@ dialog[open]::backdrop { animation: nabd-enter-backdrop 220ms linear both; }
   :root { --nabd-sadu-band: 9px; }
   .card-image { aspect-ratio: 2; }
 }
+
+/* ==========================================================================
+   Motion suite — navigation, pointer, and press feedback.
+   Every rule here animates transform or opacity only, every block is gated on
+   prefers-reduced-motion: no-preference, and the pointer-driven effects are
+   further gated on (hover: hover) and (pointer: fine) so a touch device never
+   pays for them.
+   ========================================================================== */
+
+/* ---------- 1. Top navigation progress ribbon ------------------------------ */
+/* 2.5px emerald-to-gold hairline that sweeps across the masthead on a section
+   switch. It lives inside the masthead so it inherits the glass layer. */
+.nav-progress-ribbon {
+  position: absolute; inset-block-end: 0; inset-inline: 0;
+  block-size: 2.5px; inline-size: 100%;
+  pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg,
+    var(--nabd-accent) 0%,
+    color-mix(in oklab, var(--nabd-accent) 55%, #b78a3f) 55%,
+    #d8b56a 100%);
+  transform: scaleX(0); transform-origin: right center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .nav-progress-ribbon.is-sweeping {
+    animation: nabd-ribbon-sweep 780ms var(--ease-out-expo) both;
+  }
+}
+@keyframes nabd-ribbon-sweep {
+  0%   { opacity: 0; transform: scaleX(0); transform-origin: right center; }
+  18%  { opacity: 1; transform: scaleX(1); transform-origin: right center; }
+  55%  { opacity: 1; transform: scaleX(1); transform-origin: left center; }
+  100% { opacity: 0; transform: scaleX(0); transform-origin: left center; }
+}
+
+/* ---------- 2. Sadu re-light on section change ----------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .sadu-band.is-relit::after {
+    animation: nabd-sadu-sheen 900ms var(--ease-out-expo) both;
+  }
+}
+
+/* ---------- 3. Directional section slide ----------------------------------- */
+/* The grid enters from the side it came from. 260ms of transform on the
+   container, not on each card, so a 12-card grid costs one composited layer. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) #feedGrid.is-switching {
+    animation: nabd-section-slide 220ms var(--ease-out-expo) both;
+  }
+  :root:not([data-motion="off"]) #feedGrid.is-switching[data-switch-dir="back"] {
+    animation-name: nabd-section-slide-back;
+  }
+}
+@keyframes nabd-section-slide {
+  from { opacity: 0; transform: translateX(-14px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nabd-section-slide-back {
+  from { opacity: 0; transform: translateX(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 4. Press compression ------------------------------------------- */
+/* :active only, and transform only: the tactile half of every press. */
+@media (hover: hover) and (pointer: fine) {
+  button:active:not(:disabled),
+  [role="tab"]:active,
+  .chip:active,
+  .nav-link:active:not(:disabled),
+  .tag:active { transform: scale(.96); }
+  .article-card:active,
+  .opportunity-card:active { transform: scale(.985); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) button,
+  :root:not([data-motion="off"]) .chip,
+  :root:not([data-motion="off"]) .nav-link,
+  :root:not([data-motion="off"]) .tag { transition: transform 140ms var(--ease-out-expo); }
+}
+
+/* ---------- 5. Coordinate-aware click ripple -------------------------------- */
+/* Origin is the exact pointer position via --rx/--ry; the span is removed by
+   the animationend handler, so nothing accumulates in the DOM. */
+.nabd-ripple {
+  position: absolute; inset-block-start: var(--ry, 50%); inset-inline-start: var(--rx, 50%);
+  inline-size: 12px; block-size: 12px; margin: -6px 0 0 -6px;
+  border-radius: 999px; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle,
+    color-mix(in oklab, var(--nabd-accent) 42%, transparent) 0%,
+    color-mix(in oklab, #d8b56a 30%, transparent) 60%,
+    transparent 72%);
+  transform: scale(0); opacity: .95;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .nabd-ripple {
+    animation: nabd-ripple-out 420ms var(--ease-out-expo) both;
+  }
+}
+@keyframes nabd-ripple-out {
+  from { transform: scale(0); opacity: .95; }
+  to   { transform: scale(2.4); opacity: 0; }
+}
+
+/* ---------- 6. Save / copy ring burst --------------------------------------- */
+.nabd-ring {
+  position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
+  inline-size: 1.9rem; block-size: 1.9rem; margin: -.95rem 0 0 -.95rem;
+  border-radius: 999px; pointer-events: none; z-index: 0;
+  border: 1.6px solid color-mix(in oklab, var(--nabd-accent) 80%, #d8b56a);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) .nabd-ring {
+    animation: nabd-ring-burst 520ms var(--ease-out-expo) both;
+  }
+}
+@keyframes nabd-ring-burst {
+  from { transform: scale(.6); opacity: 1; }
+  to   { transform: scale(1.65); opacity: 0; }
+}
+
+/* ---------- 7. Micro-tilt, spotlight, and magnetic pull ---------------------- */
+/* The tilt and the pull are written by JS as custom properties; here they are
+   only composed. --tilt-x/--tilt-y are degrees, --mag-x/--mag-y pixels. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) :is(.article-card, .opportunity-card, .edition-digest, .library-card).is-tilting {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-5px);
+    transition: transform 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+    box-shadow: 0 18px 42px -26px color-mix(in oklab, #00231a 72%, transparent);
+    will-change: transform;
+  }
+  :root:not([data-motion="off"]) :is(#theme, #global-search, .cta, [data-magnetic]).is-magnetic {
+    transform: translate(var(--mag-x, 0), var(--mag-y, 0));
+    transition: transform 200ms var(--ease-out-expo);
+  }
+}
+/* The return trip needs its own transition: once .is-tilting is dropped the
+   rule above no longer matches, and without this the card snapped flat. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) :is(.article-card, .opportunity-card, .edition-digest, .library-card) {
+    transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo),
+                border-color 240ms var(--ease-out-expo);
+  }
+  :root:not([data-motion="off"]) :is(#theme, #global-search, .cta, [data-magnetic]) {
+    transition: transform 260ms var(--ease-spring);
+  }
+}
+/* A hairline of emerald-gold around the tilted card, so the lift reads as a
+   focus rather than a floating chip. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="off"]) :is(.article-card, .opportunity-card, .edition-digest, .library-card).is-tilting {
+    border-color: color-mix(in oklab, var(--nabd-accent) 52%, #d8b56a);
+  }
+}
+
+/* ---------- 8. Reduced-motion and motion-off fallbacks ---------------------- */
+/* Nothing above may run, and nothing may be left transformed or invisible. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-progress-ribbon { display: none; }
+  .nabd-ripple, .nabd-ring { display: none; }
+  :is(.article-card, .opportunity-card, .edition-digest, .library-card).is-tilting,
+  :is(#theme, #global-search, .cta, [data-magnetic]).is-magnetic { transform: none; }
+  #feedGrid.is-switching { animation: none; opacity: 1; transform: none; }
+}
+:root[data-motion="off"] .nav-progress-ribbon { display: none; }
+:root[data-motion="off"] .nabd-ripple,
+:root[data-motion="off"] .nabd-ring { display: none; }
+:root[data-motion="off"] :is(.article-card, .opportunity-card, .edition-digest, .library-card).is-tilting,
+:root[data-motion="off"] :is(#theme, #global-search, .cta, [data-magnetic]).is-magnetic { transform: none; }
+:root[data-motion="off"] #feedGrid.is-switching { animation: none; opacity: 1; transform: none; }

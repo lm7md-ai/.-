@@ -79,7 +79,10 @@
   scrollbar-width: thin;
   scrollbar-color: color-mix(in oklab, var(--nabd-accent) 55%, transparent) transparent;
 }
-*::-webkit-scrollbar { inline-size: 6px; block-size: 6px; }
+/* Physical width/height are set alongside the logical pair: WebKit honours the
+   physical properties on some engine builds, and a missed logical alias there
+   silently restores the platform's arrow buttons inside a panel. */
+*::-webkit-scrollbar { width: 6px; height: 6px; inline-size: 6px; block-size: 6px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
   background: color-mix(in oklab, var(--nabd-accent) 55%, transparent);
@@ -88,7 +91,7 @@
 }
 *::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--nabd-accent) 78%, transparent); }
 *::-webkit-scrollbar-thumb:active { background: var(--nabd-accent); }
-*::-webkit-scrollbar-button { display: none; inline-size: 0; block-size: 0; }
+*::-webkit-scrollbar-button { display: none !important; width: 0 !important; height: 0 !important; inline-size: 0 !important; block-size: 0 !important; }
 *::-webkit-scrollbar-corner { background: transparent; }
 
 /* Panels scroll on an inner body inside a rounded outer shell, so a scrollbar
@@ -235,6 +238,12 @@ details.filters[open] > summary::after { transform: rotate(180deg); }
   transition: transform 620ms var(--ease-out-expo), opacity var(--nabd-motion);
 }
 .article-card:hover .cover-art { transform: scale(1.04); }
+/* A frame whose remote photo died keeps its aspect slot and the Sadu cover
+   underneath becomes the card art, so a dead thumbnail reads as a designed
+   cover rather than an empty green box. */
+.card-image.is-fallback { display: block; }
+.card-image.is-fallback > img.photo { display: none; }
+.card-image.is-fallback .cover-art { opacity: 1; }
 /* While a real photo is still decoding, a rule-driven shimmer crosses the slot
    at the card's own proportions and is retired the moment the photo is marked
    loaded, so no static grey placeholder is ever seen. */
@@ -251,6 +260,24 @@ details.filters[open] > summary::after { transform: rotate(180deg); }
 .card-image.has-photo[data-skeleton] { animation: none; }
 .card-image.has-photo::before { display: none; }
 @media (prefers-reduced-motion: reduce) { .card-image[data-skeleton="true"]::before { animation: none; } }
+
+/* Skeleton cards for a section whose data has not landed yet. Same grid rhythm
+   and cover aspect as the real cards, so the swap costs no layout. */
+.skeleton-grid {
+  display: grid; gap: .9rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+}
+.skeleton-card { display: grid; gap: .55rem; padding: .8rem; border-radius: var(--radius);
+  border: 1px solid var(--nabd-line); background: var(--nabd-surface); }
+.skeleton-frame { display: block; block-size: 0; padding-block-start: 52%;
+  border-radius: .45rem;
+  background: linear-gradient(100deg, var(--nabd-line) 20%, color-mix(in oklab, var(--nabd-line) 45%, var(--nabd-surface)) 50%, var(--nabd-line) 80%);
+  background-size: 220% 100%; animation: nabdh-shimmer 1.15s linear infinite; }
+.skeleton-line { display: block; block-size: .62rem; border-radius: 999px;
+  background: var(--nabd-line); }
+.skeleton-line--wide { inline-size: 92%; block-size: .8rem; }
+.skeleton-line--short { inline-size: 55%; }
+@media (prefers-reduced-motion: reduce) { .skeleton-frame { animation: none; } }
 :root[data-motion="off"] .card-image[data-skeleton="true"]::before { animation: none; }
 
 /* ---------- 2d. Tactile editorial surfaces -------------------------------- */
@@ -429,3 +456,30 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
   .motion-notice { animation: none !important; }
   .motion-notice::after { animation: none !important; transform: scaleX(1); }
 }
+
+/* ---------- 5b. Full-surface toggle targets ------------------------------- */
+/* The theme control carries a label span and a masked glyph span. Both are
+   decoration: a press anywhere on the button is one gesture, so neither may
+   intercept a pointer or take focus of its own. */
+#theme, #global-search, #reading-settings { -webkit-tap-highlight-color: transparent; }
+#theme > *, #global-search > *, #reading-settings > * {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* The keyboard hints stay legible but never become their own hit target. */
+#theme kbd, #global-search kbd, #reading-settings kbd { pointer-events: none; }
+
+/* ---------- 6. Numeral isolation ------------------------------------------ */
+/* Arabic-Indic digits are not "European numbers" to the bidi algorithm, so two
+   numbers separated by weak characters reorder visually: «٢٠ فرصة · ٨ مفتوحة»
+   paints as «٨٠» because the ٨ lands left of the ٢٠. Isolating each number in its
+   own LTR run keeps every figure exactly where it was written. */
+.num-iso {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+/* a number plus its unit, as one unbreakable run */
+.num-iso-group { unicode-bidi: isolate; white-space: nowrap; }

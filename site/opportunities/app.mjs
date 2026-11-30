@@ -24,6 +24,11 @@ const state = {items:[], library:new Map(), feeds:null, error:false, loaded:fals
    digits; only what reaches the DOM is localised. */
 const ARABIC_DIGITS='٠١٢٣٤٥٦٧٨٩';
 const localizeDigits = text => String(text).replace(/[0-9]/g,d=>ARABIC_DIGITS[+d]);
+/* Wrap a figure in its own LTR isolate. Arabic-Indic digits do not count as
+   European numbers for bidi, so «٢٠ فرصة · ٨ مفتوحة» repaints as «٨٠»: the ٨
+   lands to the left of the ٢٠. Isolation pins each number in place. */
+const isoNum = value => `<bdi dir="ltr" class="num-iso">${esc(value)}</bdi>`;
+const isoCount = value => isoNum(number.format(value));
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const safe = value => { try { const u=new URL(value); return u.protocol==='https:'&&!u.username&&!u.password?u.href:''; } catch { return ''; } };
 const labelOr = value => value || 'غير معلن';
@@ -146,7 +151,7 @@ function renderList(now) {
   $('result-title').textContent=titles[view]||(state.sort==='newest'&&!active?'أحدث الفرص':'نتائج الفرص');
   $('sort').disabled=view==='closing';
   $('sort').value=view==='closing'?'nearest':state.sort;
-  $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة · ${number.format(openCount(now))} مفتوحة للتسجيل`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
+  $('result-count').innerHTML=state.loaded?`${isoCount(result.length)} فرصة · ${isoCount(openCount(now))} مفتوحة للتسجيل`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
   deadlineStrip(now);
   $('cards').classList.toggle('list',state.layout==='list');
   $('cards').setAttribute('aria-busy',String(!state.loaded&&!state.error));

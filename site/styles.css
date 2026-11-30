@@ -196,8 +196,11 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
 .reading-list .card-content h3 { text-align: start; }
 .reading-list .card-content p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .reading-list .card-bottom { margin-top: .2rem; }
-/* In RTL the thumbnail belongs on the left, which is inline-end. */
-.reading-list .article-card > .card-image { justify-self: end; }
+/* In RTL the thumbnail belongs on the left, which is inline-end. It must also
+   stretch: `end` shrinks the frame to fit its content, and a frame holding only
+   the absolutely-positioned Sadu fallback has no content to measure, so it
+   collapsed to zero and left a blank box where a dead thumbnail had been. */
+.reading-list .article-card > .card-image { justify-self: stretch; inline-size: 100%; }
 .reading-list .card-image { order: 1; margin-inline-start: 0; margin-inline-end: .9rem; border-radius: .45rem; aspect-ratio: 1.4; }
 .card-meta, .card-bottom, .detail-submeta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .65rem; color: var(--dim); font-size: .875rem; }
 .card-meta { margin-bottom: .12rem; }

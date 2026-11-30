@@ -6,8 +6,13 @@ import sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 html=(ROOT/'site/index.html').read_text(encoding='utf8')
-css='\n'.join((ROOT/path).read_text(encoding='utf8') for path in
-              ('site/assets/theme.css','site/styles.css','site/assets/motion.css','site/assets/experience.css'))
+# Inline every stylesheet the page loads, in the same order, so a new layer cannot
+# be added to the site and silently omitted here. controls.css and archetypes.css
+# carry most of the interface and were missing, which is why an exported preview
+# looked untouched.
+STYLESHEETS=('site/assets/theme.css','site/styles.css','site/assets/motion.css',
+             'site/assets/experience.css','site/assets/controls.css','site/assets/archetypes.css')
+css='\n'.join((ROOT/path).read_text(encoding='utf8') for path in STYLESHEETS)
 art = base64.b64encode((ROOT/'site/assets/riyadh-guide.webp').read_bytes()).decode('ascii')
 css = css.replace('./assets/riyadh-guide.webp', 'data:image/webp;base64,'+art)
 css = css.replace('./riyadh-guide.webp', 'data:image/webp;base64,'+art)
@@ -33,6 +38,8 @@ html = html.replace('<link rel="stylesheet" href="./assets/fonts.css">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/theme.css">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/motion.css">', '')
 html = html.replace('<link rel="stylesheet" href="./assets/experience.css">', '')
+html = html.replace('<link rel="stylesheet" href="./assets/controls.css">', '')
+html = html.replace('<link rel="stylesheet" href="./assets/archetypes.css">', '')
 html = html.replace('<link rel="stylesheet" href="./styles.css">', '<style>'+css+'</style>')
 html = html.replace('<script src="./assets/theme.js"></script>', '<script>'+theme+'</script>')
 html = html.replace('<script defer src="./assets/interactions.js"></script>', '')
