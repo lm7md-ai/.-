@@ -253,6 +253,86 @@ details.filters[open] > summary::after { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .card-image[data-skeleton="true"]::before { animation: none; } }
 :root[data-motion="off"] .card-image[data-skeleton="true"]::before { animation: none; }
 
+/* ---------- 2d. Tactile editorial surfaces -------------------------------- */
+/* Paper grain: a local SVG turbulence tile multiplied over the canvas at ~2%,
+   inert to pointers and pinned behind content. Light mode only — in dark mode
+   the same texture reads as sensor noise, so it is replaced by an ambient
+   emerald glow. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("./grain.svg"); background-size: 160px 160px;
+  opacity: .022; mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] body::before {
+  background-image: radial-gradient(ellipse 70rem 34rem at 72% -6%,
+    color-mix(in oklab, var(--nabd-accent) 16%, transparent), transparent 62%);
+  background-size: auto; opacity: 1; mix-blend-mode: normal;
+}
+body > * { position: relative; z-index: 1; }
+
+/* Desktop cursor spotlight: --mx/--my are written by the motion layer in a rAF
+   pass, and only a border colour and a soft ring read them, so the effect costs
+   no layout and no repaint of the card itself. */
+@media (hover: hover) and (pointer: fine) {
+  .article-card, .edition-lead, .opportunity-card {
+    --mx: 50%; --my: 50%;
+    position: relative;
+  }
+  .article-card::after, .opportunity-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none; opacity: 0; z-index: 3;
+    background: radial-gradient(16rem 16rem at var(--mx) var(--my),
+      color-mix(in oklab, var(--nabd-accent) 22%, transparent), transparent 62%);
+    transition: opacity 260ms var(--ease-out-expo);
+  }
+  .article-card:hover::after, .opportunity-card:hover::after { opacity: 1; }
+}
+:root[data-motion="off"] .article-card::after,
+:root[data-motion="off"] .opportunity-card::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .article-card::after, .opportunity-card::after { display: none; }
+}
+
+/* ---------- 2e. Editorial typography & tabular data ----------------------- */
+/* Three unmistakable voices: display headlines carry the calligraphic Naskh at
+   a tight editorial leading, prose reads comfortably at 17px/1.88, and every
+   figure — stars, dates, counts, countdowns — is monospaced, tabular and
+   LTR-isolated so a number can never be reordered by the Arabic sentence. */
+.card-content h3, .edition-lead h2, .detail-heading h2, .section-title {
+  font-family: var(--nabd-display);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.card-content p, .detail-heading p, .detail-section p, .editorial-context p {
+  font-size: 1.0625rem;
+  line-height: 1.88;
+  text-wrap: pretty;
+}
+bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
+#saved-count, .countdown, .calendar-count, .study-serial {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* Technical metadata is distinguished by weight, size and tabular figures, not
+   by a Latin-only monospace: no bundled face here covers Arabic, so switching
+   family would push Arabic labels into a fallback and break the row's rhythm.
+   Tabular numerals give the aligned columns the "data" texture safely. */
+.project-specs b, time, .tabular, .project-metric {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+/* A round count keeps a circle that never stretches to fit two digits. */
+.open-count, #saved-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-inline-size: 1.5em; padding-inline: .34em; border-radius: 999px;
+}
+:root[data-theme="dark"] .card-content p { color: color-mix(in oklab, var(--nabd-ink) 88%, transparent); }
+
 /* ---------- 3. Selection & focus ----------------------------------------- */
 
 ::selection { background: color-mix(in oklab, var(--nabd-accent) 28%, var(--nabd-gold) 22%); color: var(--nabd-ink); }
