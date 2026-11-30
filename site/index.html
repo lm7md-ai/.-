@@ -55,6 +55,11 @@
       </div>
     </header>
 <!-- nabdh:shell:header:end -->
+    <div class="page-progress" aria-hidden="true"></div>
+    <div class="live-ticker" id="live-ticker" aria-label="نَبض مباشر — آخر العناوين وأقرب المواعيد">
+      <span class="live-ticker-badge" aria-hidden="true"><span class="live-ticker-dot"></span>نَبض مباشر</span>
+      <div class="live-ticker-viewport"><div class="live-ticker-track"></div></div>
+    </div>
     <main class="container">
       <section class="edition" id="edition" aria-labelledby="edition-title">
         <header class="edition-heading">
@@ -90,7 +95,7 @@
             <div id="edition-stories"></div>
           </section>
           <div id="opportunity-brief" class="edition-opportunity" aria-label="الفرص السعودية">
-            <div class="opportunity-cover"><strong>الفرص السعودية</strong><a href="./opportunities/">تصفّح الدليل <span class="action-arrow" aria-hidden="true"></span></a></div>
+            <div class="opportunity-cover"><strong>الفرص السعودية</strong><a href="./opportunities/" class="trace-button">تصفّح الدليل <span class="action-arrow trace-arrow" aria-hidden="true"></span></a></div>
             <div id="edition-deadlines"><p id="edition-availability">جارٍ تحميل المواعيد…</p><a href="./opportunities/?view=calendar">تقويم الفرص</a></div>
           </div>
         </div>
@@ -146,7 +151,7 @@
           </section>
           <nav class="rail-nav" aria-label="أقسام إضافية"><a href="./opportunities/">الهاكثونات والبرامج السعودية</a></nav>
           <section class="content-health" aria-labelledby="healthTitle" data-reveal-on-scroll>
-            <h2 id="healthTitle">حالة المحتوى</h2>
+            <h2 id="healthTitle">حالة المحتوى</h2><span class="status-beam" data-pulse-beam aria-hidden="true"></span>
             <p id="freshnessMessage" role="status">جارٍ فحص المحتوى…</p>
             <details><summary>المصادر وآخر محاولة</summary><div id="sourceHealth">جارٍ تحميل حالة المصادر…</div></details>
           </section>

@@ -1,4 +1,4 @@
-import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
+import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const NUMERALS='ar-SA';
@@ -139,7 +139,7 @@ function statusBadge(item,now) {
   return `<span class="badge" data-status="${status}">${statuses[status]}</span>`;
 }
 function register(item,now) {
-  return openStatuses.has(stateOf(item,now))?external(item.registrationUrl,'التسجيل','primary').replace('<a ', '<a data-registration ') : '';
+  return openStatuses.has(stateOf(item,now))?external(item.registrationUrl,'التسجيل','primary trace-button').replace('<a ', '<a data-registration ') : '';
 }
 function clocks(item,now) {
   return clockFields.filter(([key,,isEnd])=>(isEnd?openStatuses.has(stateOf(item,now)):!['cancelled','postponed'].includes(stateOf(item,now)))&&countdown(item[key],now,isEnd))
@@ -153,13 +153,16 @@ function image(item) {
 }
 function card(item,now) {
   const saved=state.saved.has(SAVED_PREFIX+item.id);
-  return `<article class="card" data-motion-card="${esc(item.id)}">${image(item)}<div class="badges">${statusBadge(item,now)} <span class="badge">${categories[item.category]??''}</span></div>
+  /* The single nearest deadline carries the travelling border beam; every
+     other card gets the pointer-tracked glow ring from motion.css. */
+  const urgent=stateOf(item,now)==='soon'||stateOf(item,now)==='today';
+  return `<article class="card${urgent?' beam-ring glow-edge':' glow-edge'}" data-motion-card="${esc(item.id)}">${image(item)}<div class="badges">${statusBadge(item,now)} <span class="badge">${categories[item.category]??''}</span></div>
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div>
     <h3 dir="auto"><button type="button" data-open="${esc(item.id)}">${esc(item.titleAr)}</button></h3>
     <div><p>${esc(item.summaryAr||'تفاصيل الفرصة في إعلان الجهة المنظّمة.')}</p>
     <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),item.registrationDeadline&&openStatuses.has(stateOf(item,now))&&'آخر التسجيل '+readableDate(item.registrationDeadline),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
     <div class="meta">${clocks(item,now)}</div></div>
-    <div class="actions">${register(item,now)}<button type="button" data-open="${esc(item.id)}">عرض التفاصيل</button>
+    <div class="actions">${register(item,now)}<button type="button" class="trace-button" data-open="${esc(item.id)}">عرض التفاصيل</button>
       <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
 }
 function highlighted(items,now) {
@@ -234,7 +237,7 @@ function deadlineStrip(now) {
     const urgency=days<=3?'urgent':days<=10?'soon':'calm';
     return `<li class="deadline-node" data-urgency="${urgency}" data-fill="${Math.round(fraction*20)}">
       <button type="button" class="deadline-jump" data-open-opportunity="${esc(item.id)}" aria-label="افتح ${esc(item.titleAr)}">
-        <span class="deadline-day"><bdi dir="ltr">${number.format(days)}</bdi><small>&#160;${days===1?'يوم':'يوم'}</small></span>
+        <span class="deadline-day"><bdi dir="ltr">${number.format(days)}</bdi><small>&#160;${plural(days,'يوم','يومان','أيام','يومًا')}</small></span>
         <span class="deadline-date"><bdi dir="ltr">${esc(deadlineDate.format(at))}</bdi></span>
         <span class="deadline-title">${esc(item.titleAr)}</span>
         <span class="deadline-meter" aria-hidden="true"><i></i></span>

@@ -2,6 +2,18 @@
    Loaded synchronously in <head> so the first paint already has the right
    theme; never blocks data fetching. */
 (() => {
+  // Migrate the old opportunity-only favorites exactly once, preserving both
+  // kinds of saves in the shared store. Remove the old key only after writing.
+  try {
+    const legacy = JSON.parse(localStorage.getItem('nabd-op-saved') || 'null');
+    if (Array.isArray(legacy)) {
+      const existing = JSON.parse(localStorage.getItem('nabdh-saved') || '[]');
+      const merged = [...new Set([...(Array.isArray(existing) ? existing : []),
+        ...legacy.filter(id => typeof id === 'string').map(id => 'op:' + id)])].slice(0, 700);
+      localStorage.setItem('nabdh-saved', JSON.stringify(merged));
+      localStorage.removeItem('nabd-op-saved');
+    }
+  } catch { /* storage can be unavailable */ }
   const storageKey = 'nabdh-theme';
   const sizeKey = 'nabdh-reading-size';
   const motionKey = 'nabdh-motion';

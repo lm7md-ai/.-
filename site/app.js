@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:8, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,media:{items:{}},days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
+  const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:8, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,media:{items:{}},opportunities:[],days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
   const viewSlugs=new Map([['all',''],['مفتوح المصدر','projects'],['library','library'],['ideas','ideas'],['religious','religious'],['saved','saved']]);
   function locationView(){
     const slug=new URLSearchParams(location.search).get('section');
@@ -209,7 +209,7 @@
         <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
           <h2><button type="button" dir="${direction}" data-open="${esc(lead.id)}">${titleMarkup(title)}</button></h2>
           ${summary.length>=24?`<p dir="auto">${descriptionMarkup(trimmed(summary,160))}</p>`:''}
-          <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow" aria-hidden="true"></span></button>
+          <button class="lead-link trace-button" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow trace-arrow" aria-hidden="true"></span></button>
         </div></article>`;
     }else if(state.loaded){
       editionMessage('لا توجد أخبار متاحة الآن.');
@@ -223,6 +223,23 @@
   /* ids already used by the hero + deadline strip, so the sidebar and the main
      grid never repeat the same story on the same screen. */
   let screenIds=new Set();
+  /* The ticker shows what is actually on the page: the freshest headlines and
+     the soonest registration deadlines, each a real link into the Reading Sheet
+     or the opportunities page. Rebuilt on every render so it never advertises a
+     story the feed has already dropped. */
+  function renderTicker(){
+    if(!state.loaded)return;
+    const headlines=[...state.items]
+      .filter(item=>item.kind==='news'&&!screenIds.has(item.id))
+      .slice(0,7)
+      .map(item=>({kind:'news',label:displayTitle(item),id:item.id,href:'#item='+encodeURIComponent(item.id)}));
+    const deadlines=state.opportunities
+      .filter(item=>item.registrationDeadline&&Date.parse(item.registrationDeadline)>Date.now()&&!['cancelled','postponed'].includes(item.status))
+      .sort((a,b)=>Date.parse(a.registrationDeadline)-Date.parse(b.registrationDeadline))
+      .slice(0,3)
+      .map(item=>({kind:'opportunity',label:'آخر تسجيل · '+item.titleAr,href:'./opportunities/#op='+encodeURIComponent(item.id)}));
+    window.NabdMotion?.buildTicker?.([...headlines,...deadlines]);
+  }
   function renderBrief(){
     const active=state.view==='all'&&state.topic==='all'&&countFilters()===0;
     const news=active?state.items.filter(x=>x.kind==='news'&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
@@ -611,6 +628,7 @@
     syncSavedCounter();
     if(canRender&&!waiting)window.NabdMotion?.watchCards?.($('feedGrid'),[state.view,state.topic,state.layout].join('/'));
     renderBrief();
+    renderTicker();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
       const replacement=[...document.querySelectorAll(`[data-${key}]`)].find(b=>b.dataset[key]===active.dataset[key]);
       (replacement||$('newsSection')).focus({preventScroll:true});
@@ -903,6 +921,7 @@
     studyCache.clear();
   }
   function loadSupplementalData(){
+    optionalJson('opportunities',null).then(data=>{if(Array.isArray(data?.items)){state.opportunities=data.items;renderTicker();}});
     mediaRequest??=optionalJson('media',state.media).then(data=>{if(data?.items){state.media=data;renderCurrentContent();}}).finally(()=>{mediaRequest=null;});
     /* Bootstrap data already carries the titles, so the full editorial file is
        only fetched when a Reader actually asks for a body. */
@@ -1064,7 +1083,7 @@
     document.addEventListener('click',e=>{
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
       const button=e.target.closest('[data-open],[data-save]');
-      if(button?.dataset.open){requestDetail(button.dataset.open);return}
+      if(button?.dataset.open){if(button.classList.contains('live-ticker-item'))e.preventDefault();requestDetail(button.dataset.open);return}
       if(button?.dataset.save){
         /* The counter bumps immediately; the mark pops after the re-render, on
            the fresh node, because this one is about to be replaced. The card

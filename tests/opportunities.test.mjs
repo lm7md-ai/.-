@@ -29,7 +29,8 @@ test('explicit changes and missing dates preserve uncertainty',()=>{
   assert.equal(registrationState({...item,registrationStart:null,registrationDeadline:null,status:'open'},day('2026-12-09T12:00:00')),'unknown');
 });
 test('countdown and date keys use Riyadh time',()=>{
-  assert.equal(countdown('2026-12-01',day('2026-11-30T23:58:00')),'2 دقيقة');
+  assert.equal(countdown('2026-12-01',day('2026-11-30T23:58:00')),'دقيقتان');
+  assert.equal(countdown('2026-12-05T00:00:00+03:00',day('2026-12-01T00:00:00')), '4 أيام · 0 ساعة');
   assert.equal(countdown('2026-12-01',day('2026-12-01T00:00:00')),'');
   assert.equal(dayKey('2026-11-30T22:05:00Z'),'2026-12-01');
 });
