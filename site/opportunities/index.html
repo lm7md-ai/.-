@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="دليل نَبض للهاكثونات والبرامج التقنية والفرص الطلابية وريادة الأعمال في السعودية، من مصادر الجهات المنظمة.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https:; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>الهاكثونات والبرامج السعودية | نَبض</title>
   <link rel="icon" href="../assets/favicon.svg">
   <link rel="preload" as="font" href="../assets/fonts/ibm-plex-arabic-400-arabic.woff2" type="font/woff2" crossorigin>
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="../assets/fonts.css">
   <link rel="preload" as="font" href="../assets/fonts/noto-naskh-700-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="../assets/motion.css">
   <link rel="stylesheet" href="../assets/experience.css">
@@ -22,14 +23,32 @@
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#results">انتقل إلى النتائج</a>
-  <header class="mast">
-    <div class="shell mast-inner">
-      <a class="wordmark" href="../" aria-label="العودة إلى نَبض">نَبض<span>.</span><small>مرصد التقنية</small></a>
-      <nav aria-label="التنقل الرئيسي"><a href="../">المرصد</a><a href="./" aria-current="page">الفرص السعودية</a></nav>
-      <div class="mast-actions"><button type="button" id="theme" class="quiet" aria-label="التبديل إلى المظهر الداكن">المظهر الداكن</button><button id="reading-settings" type="button" class="quiet">الإعدادات</button></div>
+  <div class="nabd-intro" id="nabd-intro" aria-hidden="true">
+    <div class="nabd-intro-mark">
+      <span class="nabd-intro-word">نَبض<span>.</span></span>
+      <svg class="nabd-intro-line" viewBox="0 0 160 40" role="presentation" focusable="false"><path d="M2 22h26l7-13 9 25 8-20 7 8h20l6-10 8 18 7-14h30"/></svg>
     </div>
-  </header>
+  </div>
+  <a class="skip" href="#results">انتقل إلى النتائج</a>
+  <!-- nabdh:shell:header:start -->
+<header class="masthead">
+      <div class="container masthead-inner">
+        <a href="../" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span class="pulse-dot" aria-hidden="true"></span><small>مرصد التقنية</small></a>
+        <nav class="primary-nav" aria-label="أقسام نبض">
+            <a href="./" class="nav-link" data-nav="all">الأخبار</a>
+            <a href="?section=projects" class="nav-link" data-nav="مفتوح المصدر">المشاريع</a>
+            <a href="./opportunities/" class="nav-link" aria-current="page">الفرص السعودية</a>
+            <a href="?section=library" class="nav-link" data-nav="library">المكتبة</a>
+            <a href="?section=ideas" class="nav-link" data-nav="ideas">الأفكار</a>
+            <a href="?section=religious" class="nav-link" data-nav="religious">استخدامات دينية</a>
+            <a href="?section=saved" class="nav-link" data-nav="saved">المحفوظات</a>
+          <span class="nav-motion-marker" aria-hidden="true" hidden></span>
+        </nav>
+        <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
+        <span class="sadu-band" aria-hidden="true"></span>
+      </div>
+    </header>
+<!-- nabdh:shell:header:end -->
   <main class="shell">
     <section class="intro experience-scene" aria-labelledby="page-title">
       <div class="directory-art" aria-hidden="true">
@@ -43,7 +62,7 @@
         <div class="intro-actions"><button type="button" data-view="closing">أقرب مواعيد التسجيل</button><a href="#following">إدارة المتابعة</a></div>
       </div>
       <div class="intro-stat">
-        <strong id="open-count">—</strong><span>مفتوحة للتسجيل</span>
+        <strong id="open-count">—</strong><span>مفتوحة للتسجيل</span><span id="hero-availability">جارٍ تحميل المواعيد…</span>
         <a id="next-registration" hidden></a>
       </div>
     </section>
@@ -99,7 +118,13 @@
         </section>
       </aside>
     </div>
-    <footer data-reveal-on-scroll><a href="../">نَبض</a><span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span></footer>
+    <!-- nabdh:shell:footer:start -->
+<footer class="footer" data-reveal-on-scroll>
+      <span class="sadu-band sadu-band-footer" aria-hidden="true"></span>
+      <span>نَبض © <span id="currentYear"></span> · حقوق المحتوى للناشرين</span>
+      <span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span>
+    </footer>
+<!-- nabdh:shell:footer:end -->
   </main>
   <div id="comparison-bar" class="comparison-bar" hidden>
     <p id="comparison-summary" role="status">المقارنة · <b id="comparison-count">٠</b> من ٣</p>
@@ -119,6 +144,23 @@
     <div class="dialog-head between"><span>تفاصيل الفرصة</span><form method="dialog"><button class="quiet" aria-label="إغلاق التفاصيل">إغلاق</button></form></div>
     <div id="details"></div>
   </dialog>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="search-dialog-inner">
+      <div class="search-dialog-head"><h2 id="search-title">ابحث في نَبض</h2><button type="button" id="close-search" class="secondary">إغلاق</button></div>
+      <label for="site-query" class="sr">بحث في الأخبار والمشاريع والفرص</label>
+      <input id="site-query" type="search" placeholder="عنوان خبر، مستودع، أو فرصة سعودية" autocomplete="off">
+      <div class="search-scopes" role="group" aria-label="نوع نتيجة البحث">
+        <button type="button" data-search-type="all" aria-pressed="true">الكل</button>
+        <button type="button" data-search-type="خبر" aria-pressed="false">الأخبار</button>
+        <button type="button" data-search-type="مشروع" aria-pressed="false">المشاريع</button>
+        <button type="button" data-search-type="المكتبة" aria-pressed="false">المكتبة</button>
+        <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
+      </div>
+      <p id="site-search-status" role="status"></p>
+    </div>
+    <div id="site-search-results"></div>
+  </dialog>
+  <script type="module" src="../site-search.mjs"></script>
   <p id="announcement" class="sr" role="status"></p>
   <noscript><p class="shell">فعّل JavaScript لعرض الفرص والتقويم.</p></noscript>
 </body>

@@ -15,11 +15,20 @@ export const modes = {onsite:'حضوري', online:'عن بعد', hybrid:'هجي�
 export const levels = {beginner:'مبتدئ', intermediate:'متوسط', advanced:'متقدم', all:'جميع المستويات'};
 export const costs = {free:'مجاني', paid:'مدفوع', unknown:'غير معلن'};
 export const day = 86400000;
+/* Week order matches Intl's week start for en-US, which is what monthItems
+   pads with, so the header row and the padded grid always agree. */
+export const WEEKDAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+/* A day number is an integer 1..31 and is never concatenated with anything
+   else, so "٣٠ نوفمبر" can never become "٣٠٠ نوفمبر". */
+export function dayNumber(day) {
+  return new Intl.NumberFormat('ar-SA',{useGrouping:false,maximumFractionDigits:0}).format(Number(day));
+}
 const zone = 'Asia/Riyadh';
 const dateOnly = /^\d{4}-\d{2}-\d{2}$/;
 const saudiDay = new Intl.DateTimeFormat('sv-SE', {timeZone:zone, year:'numeric',month:'2-digit',day:'2-digit'});
-const displayDate = new Intl.DateTimeFormat('ar-SA', {timeZone:zone,calendar:'gregory',dateStyle:'medium'});
-const displayTime = new Intl.DateTimeFormat('ar-SA', {timeZone:zone,calendar:'gregory',dateStyle:'medium',timeStyle:'short'});
+const NUMERALS = 'ar-SA';
+const displayDate = new Intl.DateTimeFormat(NUMERALS, {timeZone:zone,calendar:'gregory',dateStyle:'medium'});
+const displayTime = new Intl.DateTimeFormat(NUMERALS, {timeZone:zone,calendar:'gregory',dateStyle:'medium',timeStyle:'short'});
 export function dayKey(value) {
   const ts = typeof value === 'number' ? value : timestamp(value);
   return Number.isFinite(ts) ? saudiDay.format(ts) : '';
@@ -53,6 +62,8 @@ export function registrationState(item, now=Date.now()) {
   return 'unknown';
 }
 
+/* Returns plain ASCII digits on purpose: the model layer stays locale-free and
+   testable, and the render layer decides which numeral system to display. */
 export function countdown(value, now=Date.now(), end=false) {
   const ms = timestamp(value,end)-now;
   if (!Number.isFinite(ms) || ms <= 0) return '';

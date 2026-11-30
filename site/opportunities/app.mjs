@@ -1,9 +1,10 @@
-import {categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
+import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
 
 const $ = id => document.getElementById(id);
-const currency = new Intl.NumberFormat('ar-SA',{style:'currency',currency:'SAR',maximumFractionDigits:0});
-const number = new Intl.NumberFormat('ar-SA');
-const monthLabel = new Intl.DateTimeFormat('ar-SA',{year:'numeric',month:'long',calendar:'gregory',timeZone:'UTC'});
+const NUMERALS='ar-SA';
+const currency = new Intl.NumberFormat(NUMERALS,{style:'currency',currency:'SAR',maximumFractionDigits:0});
+const number = new Intl.NumberFormat(NUMERALS);
+const monthLabel = new Intl.DateTimeFormat(NUMERALS,{year:'numeric',month:'long',calendar:'gregory',timeZone:'UTC'});
 const clockFields = [['registrationDeadline','باقٍ للتسجيل',true],['startDate','باقٍ للبداية',false]];
 const openStatuses = new Set(['open','today','soon']);
 const views = new Set(['all','closing','calendar','preparation','stats','following','saved','archive']);
@@ -15,10 +16,14 @@ const storage = {
 const rememberedComparison=storage.get('comparison',[]);
 const comparison=new Set(Array.isArray(rememberedComparison)?rememberedComparison.filter(id=>typeof id==='string').slice(0,3):[]);
 const today = dayKey(Date.now());
-const deadlineDate=new Intl.DateTimeFormat('ar-SA',{timeZone:'Asia/Riyadh',calendar:'gregory',month:'short',day:'numeric'});
+const deadlineDate=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',month:'short',day:'numeric'});
 const state = {items:[], library:new Map(), feeds:null, error:false, loaded:false, filters:{}, sort:'newest',
   view:views.has(urlView)?urlView:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
   saved:new Set(storage.get('saved',[])), prefs:storage.get('prefs',{organizers:[],fields:[]}), detail:null};
+/* Display numerals in the page's Arabic-Indic system. The model keeps ASCII
+   digits; only what reaches the DOM is localised. */
+const ARABIC_DIGITS='٠١٢٣٤٥٦٧٨٩';
+const localizeDigits = text => String(text).replace(/[0-9]/g,d=>ARABIC_DIGITS[+d]);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const safe = value => { try { const u=new URL(value); return u.protocol==='https:'&&!u.username&&!u.password?u.href:''; } catch { return ''; } };
 const labelOr = value => value || 'غير معلن';
@@ -33,8 +38,10 @@ function announce(message,type){
   $('announcement').textContent=message;
 }
 function counter(id,value){
-  if(window.NabdMotion?.counter)window.NabdMotion.counter($(id),value);
-  else $(id).textContent=value;
+  const node=$(id);
+  if(!node)return;
+  if(window.NabdMotion?.countUp)window.NabdMotion.countUp(node,value);
+  else node.textContent=value;
 }
 const distinct = values => [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
 const list = values => `<ul>${values.map(value=>`<li>${esc(value)}</li>`).join('')}</ul>`;
@@ -89,7 +96,7 @@ function register(item,now) {
 }
 function clocks(item,now) {
   return clockFields.filter(([key,,isEnd])=>(isEnd?openStatuses.has(stateOf(item,now)):!['cancelled','postponed'].includes(stateOf(item,now)))&&countdown(item[key],now,isEnd))
-    .map(([key,label,end])=>`<span class="clock-status" data-clock="${esc(item[key])}" data-end="${end}" data-label="${label}">${label} · ${countdown(item[key],now,end)}</span>`).join(' ');
+    .map(([key,label,end])=>`<span class="clock-status" data-clock="${esc(item[key])}" data-end="${end}" data-label="${label}">${label} · ${localizeDigits(countdown(item[key],now,end))}</span>`).join(' ');
 }
 function logo(item) {
   return safe(item.organizerLogo)?`<img class="brand-avatar" src="${esc(safe(item.organizerLogo))}" alt="" loading="lazy" decoding="async">`:'';
@@ -137,7 +144,7 @@ function renderList(now) {
   $('result-title').textContent=titles[view]||(state.sort==='newest'&&!active?'أحدث الفرص':'نتائج الفرص');
   $('sort').disabled=view==='closing';
   $('sort').value=view==='closing'?'nearest':state.sort;
-  $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
+  $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة · ${number.format(openCount(now))} مفتوحة للتسجيل`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
   $('cards').classList.toggle('list',state.layout==='list');
   $('cards').setAttribute('aria-busy',String(!state.loaded&&!state.error));
   $('cards').innerHTML=result.length?result.map(item=>card(item,now)).join(''):
@@ -147,15 +154,17 @@ function renderList(now) {
 function renderCalendar() {
   const year=state.month.getUTCFullYear(),month=state.month.getUTCMonth();
   const slots=monthItems(state.items,year,month);
-  $('calendar').innerHTML=`<div class="between month-head"><h2>${monthLabel.format(state.month)}</h2><div class="seg"><button type="button" data-month="-1">السابق</button><button type="button" data-month="1">التالي</button></div></div>
-    <div class="calendar-grid">${['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'].map(x=>`<span class="weekday">${x}</span>`).join('')}
-    ${slots.map(slot=>slot?`<div class="month-cell"><button type="button" data-day="${slot.date}" aria-pressed="${state.selectedDay===slot.date}" aria-label="${esc(readableDate(slot.date))}، ${number.format(slot.events.length)} مواعيد">${number.format(slot.day)}${slot.events.length?`<span>${number.format(slot.events.length)}</span>`:''}</button></div>`:'<span></span>').join('')}</div><div id="day-events"></div><div id="month-agenda" class="agenda"></div>`;
+  $('calendar').innerHTML=`<div class="between month-head"><h2>${monthLabel.format(state.month)}</h2><div class="seg" role="group" aria-label="التنقل بين الأشهر"><button type="button" data-month="-1">السابق</button><button type="button" data-month="1">التالي</button><span class="nav-motion-marker" aria-hidden="true" hidden></span></div></div>
+    <div class="calendar-grid" role="grid" aria-label="${esc(monthLabel.format(state.month))}">
+      ${WEEKDAYS.map(name=>`<span class="weekday" role="columnheader">${name}</span>`).join('')}
+      ${slots.map(slot=>slot?`<div class="month-cell" role="gridcell"><button type="button" data-day="${slot.date}" aria-pressed="${state.selectedDay===slot.date}" aria-label="${esc(readableDate(slot.date))}، ${number.format(slot.events.length)} مواعيد"><b class="day-number">${dayNumber(slot.day)}</b>${slot.events.length?`<span>${number.format(slot.events.length)}</span>`:''}</button></div>`:'<span></span>').join('')}
+    </div><div id="day-events"></div><div id="month-agenda" class="agenda"></div>`;
   const selected=slots.find(x=>x?.date===state.selectedDay);
   const entries=selected?.events??[];
-  $('day-events').innerHTML=`<h3>${esc(selected?readableDate(selected.date):'اختر يومًا')}</h3>${entries.length?`<ul>${entries.map(({item,type})=>`<li><button type="button" class="text-btn" data-open="${esc(item.id)}">${esc(item.titleAr)}</button> <span class="muted">${type==='start'?'بداية البرنامج':'آخر موعد للتسجيل'}</span></li>`).join('')}</ul>`:'<p class="muted">لا مواعيد معلنة لهذا اليوم.</p>'}`;
+  $('day-events').innerHTML=`<h3><bdi>${esc(selected?readableDate(selected.date):'اختر يومًا')}</bdi></h3>${entries.length?`<ul>${entries.map(({item,type})=>`<li><button type="button" class="text-btn" data-open="${esc(item.id)}"><bdi>${esc(item.titleAr)}</bdi></button> <span class="muted">${type==='start'?'بداية البرنامج':'آخر موعد للتسجيل'}</span></li>`).join('')}</ul>`:'<p class="muted">لا مواعيد معلنة لهذا اليوم.</p>'}`;
   const agenda=slots.filter(slot=>slot?.events.length);
   $('month-agenda').innerHTML=`<h3>جدول الشهر</h3>${agenda.length?`<ul>${agenda.map(slot=>
-    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}">${esc(readableDate(slot.date))} · ${number.format(slot.events.length)} موعد</button></li>`).join('')}</ul>`:
+    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}"><bdi>${esc(readableDate(slot.date))}</bdi> · <bdi>${number.format(slot.events.length)}</bdi> موعد</button></li>`).join('')}</ul>`:
     '<p class="muted">لا توجد مواعيد معلنة لهذا الشهر.</p>'}`;
 }
 function grouped(items,get) {
@@ -242,9 +251,16 @@ function openComparison(){
   $('comparison-dialog').showModal();
 }
 let animatedView;
+/* One predicate, two surfaces: the hero counter and the directory summary read
+   the same numbers so "٨ مفتوحة" next to "٢٠ فرصة" is explained, not contradicted. */
+function openCount(now=Date.now()){
+  return state.items.filter(item=>openStatuses.has(stateOf(item,now))).length;
+}
 function render(now=Date.now()) {
   const openings=state.items.filter(item=>openStatuses.has(stateOf(item,now)));
   counter('open-count',state.loaded?number.format(openings.length):'—');
+  const availability=$('hero-availability');
+  if(availability)availability.textContent=state.loaded?`${number.format(openings.length)} مفتوحة الآن من ${number.format(state.items.length)} فرصة`:'جارٍ تحميل المواعيد…';
   const next=openings.filter(item=>timestamp(item.registrationDeadline,true)>now)
     .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true))[0];
   const nextRegistration=$('next-registration');
@@ -260,7 +276,13 @@ function render(now=Date.now()) {
   for(const b of buttons('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
   for(const b of buttons('[data-layout]'))b.setAttribute('aria-pressed',String(b.dataset.layout===state.layout));
   if(discovery)renderList(now);else $('highlights').replaceChildren();
-  if(state.view==='calendar')renderCalendar();
+  if(state.view==='calendar'){
+    renderCalendar();
+    /* The month grid gets a real WAAPI animation on every view change and every
+       month step: measurable, cancelable and silent when motion is off. */
+    const grid=$('calendar').querySelector('.calendar-grid');
+    if(grid)window.NabdMotion?.animate?.(grid,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0px)'}],{duration:320,easing:'cubic-bezier(0.22,1,0.36,1)'});
+  }
   if(state.view==='stats')renderStats(now);
   if(state.view==='preparation')renderPreparation();
   renderComparison();
@@ -272,6 +294,7 @@ function render(now=Date.now()) {
       state.view==='preparation'?$('preparation').querySelectorAll('.prep-grid > *'):
       $('dashboard').querySelectorAll('.mini');
     if(!discovery)window.NabdMotion?.reveal(parts);
+    if(state.view==='stats')window.NabdMotion?.reveal($('dashboard').querySelectorAll('.mini'));
   }
 }
 const analysisLabels={goals:'الأهداف',tracks:'المسارات والتحديات',skills:'المهارات',technologies:'التقنيات المقترحة',team:'تكوين الفريق',
@@ -284,6 +307,15 @@ function fields(record,keys) {
     return `<div><dt>${label}</dt><dd>${Array.isArray(value)?(value.length?list(value):'غير معلن'):esc(labelOr(value))}</dd></div>`;
   }).join('');
 }
+let libraryReady=null;
+function ensureLibrary(){
+  if(!libraryReady)libraryReady=(window.NabdSnapshots?window.NabdSnapshots.get('library'):fetch('../data/library.json').then(r=>r.ok?r.json():null))
+    .then(data=>{
+      state.library=new Map((data?.entries??[]).map(x=>[x.repository.toLowerCase(),x]));
+      return state.library;
+    }).catch(()=>state.library);
+  return libraryReady;
+}
 function linkedTools(item) {
   return (item.tools??[]).map(entry=>{
     const library=state.library.get(entry.repository?.toLowerCase());
@@ -294,6 +326,10 @@ function linkedTools(item) {
 }
 function detail(item,now=Date.now(),replaceUrl=true) {
   const dialog=$('dialog'), isNew=!dialog.open;
+  const toolsPending=(item.tools??[]).length&&!state.library.size;
+  if(toolsPending)ensureLibrary().then(()=>{
+    if($('dialog').open&&state.detail===item.id)detail(item,now,false);
+  });
   state.detail=item.id;
   const analysis=item.analysis;
   const toolRows=linkedTools(item);
@@ -317,7 +353,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     ${analysis?`<section id="analysis-section" tabindex="-1" data-reader-title="التحليل"><h3>تحليل المشاركة ومقترحات الذكاء الاصطناعي</h3><p class="muted">المقترحات والتكاليف تقديرية. راجع الإعلان الرسمي للمسارات والشروط.</p>
       <dl class="facts">${fields(analysis,analysisLabels)}</dl>${analysis.ideas.map(idea=>`<details><summary>${esc(idea.name)}</summary><dl class="facts">${fields(idea,ideaLabels)}</dl></details>`).join('')}</section>`:
       item.category==='hackathon'?'<section><h3>تحليل المشاركة</h3><p class="muted">التحليل غير متاح بعد. راجع المسارات في الإعلان الرسمي.</p></section>':''}
-    ${toolRows?`<section data-reader-title="الأدوات"><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:''}
+    ${toolRows?`<section data-reader-title="الأدوات"><h3>مشاريع وأدوات للاستفادة منها</h3><ul>${toolRows}</ul></section>`:toolsPending?'<section class="pending-tools"><h3>مشاريع وأدوات للاستفادة منها</h3><p class="muted">جارٍ تحميل أدوات المكتبة…</p></section>':''}
     <section data-reader-title="المصادر"><h3>المصادر</h3><p class="muted">${description} · ${esc(readableDate(item.reviewedAt))}</p>
     <ul>${item.sources.map(source=>`<li>${external(source.url,source.title)}</li>`).join('')}</ul></section>`;
   window.NabdMotion?.outlineReader?.($('details'));
@@ -564,7 +600,14 @@ function bind() {
     if(d.month){
       state.month=new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+Number(d.month),1));
       state.selectedDay='';renderCalendar();
-      window.NabdMotion?.reveal($('calendar').querySelectorAll('.calendar-grid, .agenda'),Number(d.month));
+      /* The grid slides in from the direction of travel: -1 goes back. */
+      const grid=$('calendar').querySelector('.calendar-grid');
+      const step=Number(d.month);
+      if(grid)window.NabdMotion?.animate?.(grid,[
+        {opacity:0,transform:`translateX(${step<0?-16:16}px)`},
+        {opacity:1,transform:'translateX(0px)'}
+      ],{duration:300,easing:'cubic-bezier(0.22,1,0.36,1)'});
+      window.NabdMotion?.reveal($('calendar').querySelectorAll('.agenda'));
       $('calendar').querySelector(`[data-month="${d.month}"]`).focus();
     }
     if(d.day||d.agendaDay){
@@ -600,8 +643,4 @@ setupFilters();bind();renderFollows();render();
 if('serviceWorker' in navigator&&window.Notification?.permission==='granted'){
   navigator.serviceWorker.getRegistration('./').then(value=>{worker=value;}).catch(()=>{});
 }
-(window.NabdSnapshots?window.NabdSnapshots.get('library'):fetch('../data/library.json').then(r=>r.ok?r.json():null)).then(data=>{
-  state.library=new Map((data?.entries??[]).map(x=>[x.repository.toLowerCase(),x]));
-  if(state.detail&&$('dialog').open)detail(find(state.detail),Date.now(),false);
-}).catch(()=>{});
 update();setInterval(tick,30000);setInterval(()=>{if(!document.hidden)update();},REFRESH_MS);

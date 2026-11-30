@@ -24,29 +24,43 @@
   <script defer src="./app.js"></script>
 </head>
 <body>
+  <div class="nabd-intro" id="nabd-intro" aria-hidden="true">
+    <div class="nabd-intro-mark">
+      <span class="nabd-intro-word">نَبض<span>.</span></span>
+      <svg class="nabd-intro-line" viewBox="0 0 160 40" role="presentation" focusable="false"><path d="M2 22h26l7-13 9 25 8-20 7 8h20l6-10 8 18 7-14h30"/></svg>
+    </div>
+  </div>
   <a class="skip-link" href="#newsSection">انتقل إلى النتائج</a>
   <div class="app-shell" id="home">
-    <header class="masthead">
+    <!-- nabdh:shell:header:start -->
+<header class="masthead">
       <div class="container masthead-inner">
-        <a href="#home" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span>.</span><small>مرصد التقنية</small></a>
+        <a href="./" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span class="pulse-dot" aria-hidden="true"></span><small>مرصد التقنية</small></a>
         <nav class="primary-nav" aria-label="أقسام نبض">
-          <a class="nav-link" href="./" data-nav="all" aria-current="page">الأخبار</a>
-          <a class="nav-link" href="?section=projects" data-nav="مفتوح المصدر">المشاريع</a>
-          <a href="./opportunities/" class="nav-link opportunities-nav">الفرص السعودية</a>
-          <a class="nav-link" href="?section=library" data-nav="library">المكتبة</a>
-          <a class="nav-link" href="?section=ideas" data-nav="ideas">الأفكار</a>
-          <a class="nav-link" href="?section=religious" data-nav="religious">استخدامات دينية</a>
-          <a class="nav-link" href="?section=saved" data-nav="saved">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></a>
+            <a href="./" class="nav-link" data-nav="all" aria-current="page">الأخبار</a>
+            <a href="?section=projects" class="nav-link" data-nav="مفتوح المصدر">المشاريع</a>
+            <a href="./opportunities/" class="nav-link">الفرص السعودية</a>
+            <a href="?section=library" class="nav-link" data-nav="library">المكتبة</a>
+            <a href="?section=ideas" class="nav-link" data-nav="ideas">الأفكار</a>
+            <a href="?section=religious" class="nav-link" data-nav="religious">استخدامات دينية</a>
+            <a href="?section=saved" class="nav-link" data-nav="saved">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></a>
+          <span class="nav-motion-marker" aria-hidden="true" hidden></span>
         </nav>
-        <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" disabled>ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
+        <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
+        <span class="sadu-band" aria-hidden="true"></span>
       </div>
     </header>
+<!-- nabdh:shell:header:end -->
     <main class="container">
       <section class="edition" id="edition" aria-labelledby="edition-title">
         <header class="edition-heading">
           <div><h1 id="edition-title">اليوم في نَبض</h1><p id="edition-date"></p></div>
           <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
         </header>
+        <div class="edition-overview" id="edition-overview" hidden>
+          <a class="edition-return" href="./" data-return-overview>← عرض «اليوم في نبض» كاملًا</a>
+          <span id="edition-overview-context"></span>
+        </div>
         <div class="edition-grid">
           <div class="edition-lead-wrap experience-scene" id="edition-lead">
             <div class="lead-media" aria-hidden="true">
@@ -131,7 +145,13 @@
           </section>
         </aside>
       </div>
-      <footer class="footer" data-reveal-on-scroll><span>نَبض © <span id="currentYear"></span> · حقوق المحتوى للناشرين</span><span>التوقيت حسب الرياض</span></footer>
+      <!-- nabdh:shell:footer:start -->
+<footer class="footer" data-reveal-on-scroll>
+      <span class="sadu-band sadu-band-footer" aria-hidden="true"></span>
+      <span>نَبض © <span id="currentYear"></span> · حقوق المحتوى للناشرين</span>
+      <span>التوقيت حسب الرياض · راجع إعلان الجهة قبل التسجيل</span>
+    </footer>
+<!-- nabdh:shell:footer:end -->
     </main>
   </div>
   <div class="overlay" id="overlay" hidden></div>
@@ -143,17 +163,19 @@
   </div>
 
   <dialog id="search-dialog" aria-labelledby="search-title">
-    <div class="search-dialog-head"><h2 id="search-title">ابحث في نَبض</h2><button type="button" id="close-search" class="secondary">إغلاق</button></div>
-    <label for="site-query" class="visually-hidden">بحث في الأخبار والمشاريع والفرص</label>
-    <input id="site-query" type="search" placeholder="عنوان خبر، مستودع، أو فرصة سعودية" autocomplete="off">
-    <div class="search-scopes" role="group" aria-label="نوع نتيجة البحث">
-      <button type="button" data-search-type="all" aria-pressed="true">الكل</button>
-      <button type="button" data-search-type="خبر" aria-pressed="false">الأخبار</button>
-      <button type="button" data-search-type="مشروع" aria-pressed="false">المشاريع</button>
-      <button type="button" data-search-type="المكتبة" aria-pressed="false">المكتبة</button>
-      <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
+    <div class="search-dialog-inner">
+      <div class="search-dialog-head"><h2 id="search-title">ابحث في نَبض</h2><button type="button" id="close-search" class="secondary">إغلاق</button></div>
+      <label for="site-query" class="visually-hidden">بحث في الأخبار والمشاريع والفرص</label>
+      <input id="site-query" type="search" placeholder="عنوان خبر، مستودع، أو فرصة سعودية" autocomplete="off">
+      <div class="search-scopes" role="group" aria-label="نوع نتيجة البحث">
+        <button type="button" data-search-type="all" aria-pressed="true">الكل</button>
+        <button type="button" data-search-type="خبر" aria-pressed="false">الأخبار</button>
+        <button type="button" data-search-type="مشروع" aria-pressed="false">المشاريع</button>
+        <button type="button" data-search-type="المكتبة" aria-pressed="false">المكتبة</button>
+        <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
+      </div>
+      <p id="site-search-status" role="status"></p>
     </div>
-    <p id="site-search-status" role="status"></p>
     <div id="site-search-results"></div>
   </dialog>
   <dialog class="preferences-dialog" id="preferences-dialog" aria-labelledby="preferences-title">

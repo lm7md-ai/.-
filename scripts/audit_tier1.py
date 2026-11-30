@@ -12,6 +12,8 @@ except ImportError:
     import editorial, update_feed, opportunities, news_inbox, schema_contract, media_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
+# shell.json is build-time input for scripts/build_shell.py (the shared header
+# and footer), not a published client dataset, so it is validated separately.
 EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status", "media"}
 
 def require(ok, message):
@@ -57,11 +59,39 @@ def strict_json(path):
         raise ValueError(f"{path}: invalid JSON number {value}")
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=pairs, parse_constant=invalid)
 
+SHELL_KEYS = {"version", "note", "nav", "footer", "schedule"}
+
+
+def validate_shell(shell):
+    """The global header/footer contract: labels, hrefs and the schedule."""
+    require(set(shell) <= SHELL_KEYS and shell.get("version") == 1, "shell.version: expected 1")
+    nav = shell.get("nav")
+    require(isinstance(nav, list) and 5 <= len(nav) <= 9, "shell.nav: expected 5-9 links")
+    for entry in nav:
+        require(isinstance(entry, dict), "shell.nav: entry must be an object")
+        editorial.text(entry.get("label"), "shell.nav.label")
+        href = entry.get("href")
+        require(isinstance(href, str) and href and not href.startswith("http"), "shell.nav.href: expected a relative path")
+        require(entry.get("nav") is None or isinstance(entry.get("nav"), str), "shell.nav.nav: expected a string")
+    footer = shell.get("footer")
+    require(isinstance(footer, dict), "shell.footer: expected an object")
+    for key in ("copyright", "timezone", "review"):
+        editorial.text(footer.get(key), f"shell.footer.{key}")
+    schedule = shell.get("schedule")
+    require(isinstance(schedule, dict), "shell.schedule: expected an object")
+    for key, low, high in (("newsMinutes", 1, 120), ("opportunitiesHours", 1, 48)):
+        value = schedule.get(key)
+        require(type(value) is int and low <= value <= high, f"shell.schedule.{key}: out of range")
+
+
 def audit(root=ROOT):
     data = root / "site/data"
     paths = sorted(data.rglob("*.json"))
     docs = {p.relative_to(data).as_posix(): strict_json(p) for p in paths}
-    require(set(docs) == {name + ".json" for name in EXPECTED}, "published dataset inventory changed; add explicit validator before merging")
+    require(set(docs) - {"shell.json"} == {name + ".json" for name in EXPECTED}, "published dataset inventory changed; add explicit validator before merging")
+    shell = docs.get("shell.json")
+    require(isinstance(shell, dict), "shell.json is missing")
+    validate_shell(shell)
     require(all(isinstance(doc, (dict, list)) for doc in docs.values()), "invalid published JSON root")
     for name, doc in docs.items(): schema_contract.contract(Path(name).stem,doc,root)
     feed, ed, index, seen = (docs[x+".json"] for x in ("feed", "editorial", "editorial-index", "seen"))
@@ -157,7 +187,10 @@ def audit(root=ROOT):
                 scan(child, f"{path}/{k}")
     for name, doc in docs.items():
         scan(doc, name)
-    return {"datasets": list(docs), "parsed": len(docs), "feed": len(rows),
+    # "parsed" counts the nine *published* client datasets. shell.json is a
+    # build-time input with its own schema and validator above, so it is listed
+    # in "datasets" (what the audit actually read) but not counted as published.
+    return {"datasets": list(docs), "parsed": len(set(docs) - {"shell.json"}), "feed": len(rows),
             "editorial": len(ed["items"]), "exact_active": len(index["items"]),
             "unenriched": len(rows)-len(index["items"]),
             "images": sum(bool(x.get("image")) for x in rows), "tier2": "REQUIRED_SEPARATELY"}

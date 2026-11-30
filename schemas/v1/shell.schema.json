@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/shell.schema.json",
+  "title": "NABD shell v1",
+  "description": "Build-time source of truth for the shared header and footer injected by scripts/build_shell.py.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nav": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "href": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![a-zA-Z][a-zA-Z0-9+.-]*:)"
+          },
+          "nav": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "counter": {
+            "type": "boolean"
+          }
+        },
+        "required": ["label", "href"],
+        "additionalProperties": false
+      }
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "copyright": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "review": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["copyright", "timezone", "review"],
+      "additionalProperties": false
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "newsMinutes": {
+          "type": "integer"
+        },
+        "opportunitiesHours": {
+          "type": "integer"
+        }
+      },
+      "required": ["newsMinutes", "opportunitiesHours"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["version", "nav", "footer", "schedule"],
+  "additionalProperties": false
+}
