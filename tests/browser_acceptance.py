@@ -262,9 +262,11 @@ def run():
             browser = p.chromium.launch(headless=True, args=["--no-sandbox"],
                                         **({"executable_path": os.getenv("NABD_CHROMIUM")} if os.getenv("NABD_CHROMIUM") else {}))
             for theme in ("light", "dark"):
-                for width in (375, 1280):
+                # 320 is the narrowest width the public deploy audit checks, so
+                # the smallest supported phone must be covered here as well.
+                for width in (320, 375, 768, 1280):
                     for label, path in PAGES:
-                        context = browser.new_context(viewport={"width": width, "height": 812 if width == 375 else 900},
+                        context = browser.new_context(viewport={"width": width, "height": 812 if width <= 375 else 900},
                                                       color_scheme=theme, reduced_motion="no-preference")
                         page = context.new_page()
                         errors, failures = [], []
