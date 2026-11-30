@@ -481,7 +481,7 @@
        and the printed reference number can be styled without extra JS. */
     const langAttr=item.language?` data-language="${esc(String(item.language).toLowerCase())}"`:'';
     const refAttr=item.library?` data-ref="${esc(String(item.repo||item.title).slice(0,18))}"`:'';
-    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" role="group" aria-label="${esc(title)}">
+    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
         <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${quality?`<span>${quality}</span>`:''}</div>
