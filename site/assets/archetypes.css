@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Nabdh card archetypes
+   Five purposeful card architectures instead of one rectangle. Every rule is
+   scoped to the grid's section, so a News card cannot inherit a Library spine
+   and each section reads as its own publication. All geometry is drawn with
+   borders, radii, clip-path and gradients — no images, no data: URIs — so the
+   CSP stays strict.
+   ========================================================================== */
+
+/* Shared tactile base: tactile depth, hairline layering and a lift that only
+   touches transform and shadow. */
+.article-card {
+  --card-accent: var(--nabd-accent);
+  position: relative;
+  border-radius: 14px;
+  transition: transform 320ms var(--ease-out-expo), box-shadow 320ms var(--ease-out-expo),
+              border-color 320ms var(--ease-out-expo);
+  box-shadow: var(--nabd-shadow-1);
+}
+.article-card::before {
+  /* inner highlight in dark, mineral hairline in light */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 60%, transparent);
+  z-index: 2;
+}
+:root[data-theme="dark"] .article-card::before {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 9%, transparent);
+}
+@media (hover: hover) {
+  .article-card:hover { transform: translateY(-5px); box-shadow: var(--nabd-shadow-2); }
+}
+
+/* ---------- 1. الأخبار — editorial bento with a chamfered accent ---------- */
+[data-section="all"] .article-card,
+[data-section="saved"] .article-card {
+  border-radius: 4px 16px 4px 16px;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+/* the emerald/gold corner accent that marks an editorial card */
+[data-section="all"] .article-card::after,
+[data-section="saved"] .article-card::after {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  inset-block-start: 0; inset-inline-end: 0;
+  inline-size: 18px; block-size: 18px;
+  background: linear-gradient(225deg,
+    var(--nabd-gold) 0 46%, transparent 46% 100%);
+  opacity: .9;
+}
+[data-section="all"] .article-card .card-image,
+[data-section="saved"] .article-card .card-image { aspect-ratio: 1.9; }
+/* the first card of the news grid gets the wider editorial slot */
+@media (min-width: 60rem) {
+  [data-section="all"]:not(.reading-list) .article-card:first-child {
+    grid-column: span 2;
+  }
+  [data-section="all"]:not(.reading-list) .article-card:first-child .card-image { aspect-ratio: 2.9; }
+  [data-section="all"]:not(.reading-list) .article-card:first-child .card-content h3 { font-size: 1.3rem; }
+}
+
+/* ---------- 2. المشاريع — technical spec sheet ---------------------------- */
+[data-section="مفتوح المصدر"] .article-card {
+  border-radius: 12px;
+  border-color: var(--nabd-line-strong);
+  background: var(--nabd-surface);
+}
+/* a framed logo header rather than a bleeding photo */
+[data-section="مفتوح المصدر"] .article-card .card-image {
+  aspect-ratio: 2.6;
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--nabd-accent) 6%, transparent), transparent 72%),
+    var(--nabd-surface-sunken, var(--nabd-tint));
+  border-block-end: 1px solid var(--nabd-line);
+}
+[data-section="مفتوح المصدر"] .article-card .card-image img { object-fit: contain; padding: 1.1rem; }
+[data-section="مفتوح المصدر"] .article-card .card-image.is-logo img { max-inline-size: 54%; max-block-size: 58%; padding: 0; }
+/* the metadata bar reads like a datasheet: aligned, tabular, hairline-ruled */
+[data-section="مفتوح المصدر"] .article-card .card-bottom {
+  border-block-start: 1px solid var(--nabd-line);
+  padding-block-start: .55rem;
+  font-size: .86rem;
+  font-variant-numeric: tabular-nums;
+}
+[data-section="مفتوح المصدر"] .article-card .card-meta {
+  font-size: .8rem; letter-spacing: .01em;
+  border-block-end: 1px solid var(--nabd-line);
+  padding-block-end: .4rem;
+}
+
+/* ---------- 3. الفرص السعودية — event ticket ----------------------------- */
+[data-section="الفرص السعودية"] .article-card,
+.ticket-card {
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--nabd-gold) 34%, var(--nabd-line));
+  background:
+    radial-gradient(circle at 0 50%, transparent 0 9px, var(--nabd-surface) 9px) left center / 18px 100% no-repeat,
+    var(--nabd-surface);
+  position: relative;
+}
+/* the perforated divider that separates organisation metadata from the date */
+.ticket-perf, [data-section="الفرص السعودية"] .card-bottom::before {
+  content: ""; display: block;
+  block-size: 1px; margin-block: .6rem;
+  background-image: linear-gradient(90deg,
+    var(--nabd-line-strong) 0 6px, transparent 6px 12px);
+  background-size: 12px 1px; background-repeat: repeat-x;
+}
+
+/* ---------- 4. المكتبة — book spine -------------------------------------- */
+[data-section="library"] .article-card {
+  --spine: var(--nabd-accent);
+  border-radius: 3px 12px 12px 3px;
+  padding-inline-start: 0;
+  border-inline-start: 0;
+  background: var(--nabd-surface);
+  box-shadow: var(--nabd-shadow-1), inset 6px 0 0 0 var(--spine);
+}
+:root[dir="rtl"] [data-section="library"] .article-card,
+[dir="rtl"] [data-section="library"] .article-card {
+  border-radius: 12px 3px 3px 12px;
+  box-shadow: var(--nabd-shadow-1), inset -6px 0 0 0 var(--spine);
+}
+[data-section="library"] .article-card[data-language="python"] { --spine: #3f7ea8; }
+[data-section="library"] .article-card[data-language="typescript"] { --spine: #3178c6; }
+[data-section="library"] .article-card[data-language="javascript"] { --spine: #b8960b; }
+[data-section="library"] .article-card[data-language="rust"] { --spine: #a3542a; }
+[data-section="library"] .article-card[data-language="go"] { --spine: #2b8fa8; }
+[data-section="library"] .article-card[data-language="c\\+\\+"] { --spine: #7a4a9c; }
+[data-section="library"] .article-card .card-content h3 { font-family: var(--nabd-display); letter-spacing: 0; }
+/* the catalogue index reads as a printed reference number */
+[data-section="library"] .article-card .card-meta::before {
+  content: attr(data-ref); font-variant-numeric: tabular-nums;
+  color: var(--nabd-dim); font-size: .78rem; letter-spacing: .04em;
+}
+
+/* ---------- 5. الأفكار + استخدامات دينية — blueprint ---------------------- */
+[data-section="ideas"] .article-card,
+[data-section="religious"] .article-card {
+  border-radius: 10px;
+  border: 1px solid color-mix(in oklab, var(--nabd-accent) 26%, var(--nabd-line));
+  background-color: var(--nabd-surface);
+  /* ultra-low-opacity architectural dot grid, pointer-transparent */
+  background-image: radial-gradient(circle at 1px 1px,
+    color-mix(in oklab, var(--nabd-accent) 32%, transparent) 1px, transparent 0);
+  background-size: 14px 14px;
+  background-position: 0 0;
+}
+:root[data-theme="dark"] [data-section="ideas"] .article-card,
+:root[data-theme="dark"] [data-section="religious"] .article-card {
+  background-image: radial-gradient(circle at 1px 1px,
+    color-mix(in oklab, var(--nabd-accent) 22%, transparent) 1px, transparent 0);
+}
+[data-section="religious"] .article-card {
+  border-color: color-mix(in oklab, var(--nabd-gold) 34%, var(--nabd-line));
+  background-color: color-mix(in oklab, var(--nabd-gold) 4%, var(--nabd-surface));
+}
+/* A distinct badge treatment so a religious use never reads as a project idea. */
+[data-section="religious"] .article-card .card-meta .tag {
+  background: color-mix(in oklab, var(--nabd-gold) 22%, transparent);
+  color: color-mix(in oklab, var(--nabd-gold) 62%, var(--nabd-ink));
+  border: 1px solid color-mix(in oklab, var(--nabd-gold) 45%, transparent);
+}
+
+/* ---------- reduced motion ------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .article-card { transition-duration: 1ms; }
+  .article-card:hover { transform: none; }
+}
+:root[data-motion="off"] .article-card { transition-duration: 1ms; }
+:root[data-motion="off"] .article-card:hover { transform: none; }
+
+/* ---------- Daily edition masthead --------------------------------------- */
+/* The masthead reads as the cover of a printed daily edition: the two calendars
+   set in a clear hierarchy, a live pulse that reports source health, and an
+   architectural coordinate grid behind the hero that tracks the pointer. */
+.edition-heading { align-items: flex-start; gap: 1rem; position: relative; }
+.edition-ident { display: grid; gap: .18rem; min-inline-size: 0; }
+.edition-ident h1 { margin: 0; }
+#edition-date { margin: 0; font-size: .82rem; color: var(--nabd-dim); font-variant-numeric: tabular-nums; }
+.edition-hijri { margin: 0; font-size: .8rem; color: color-mix(in oklab, var(--nabd-gold) 74%, var(--nabd-ink)); }
+.edition-hijri:empty { display: none; }
+.edition-side { display: grid; gap: .45rem; justify-items: end; }
+
+/* Pulse status: a breathing emerald dot that keeps breathing, so the masthead
+   reads as a live desk rather than a static banner. */
+.pulse-status {
+  display: inline-flex; align-items: center; gap: .45rem;
+  margin: 0; font-size: .78rem; color: var(--nabd-dim);
+  font-variant-numeric: tabular-nums;
+}
+.pulse-dot {
+  inline-size: .5rem; block-size: .5rem; border-radius: 999px; flex: none;
+  background: var(--nabd-accent);
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--nabd-accent) 55%, transparent);
+  animation: nabdh-pulse 2.4s cubic-bezier(.4,0,.2,1) infinite;
+}
+.pulse-status[data-state="stale"] .pulse-dot {
+  background: var(--nabd-gold); animation-duration: 4s;
+  box-shadow: 0 0 0 0 color-mix(in oklab, var(--nabd-gold) 55%, transparent);
+}
+@keyframes nabdh-pulse {
+  0%   { transform: scale(1);   box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 0%, transparent); }
+  50%  { transform: scale(1.22); }
+  100% { transform: scale(1);   box-shadow: 0 0 0 .5rem transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .pulse-dot { animation: none; } }
+:root[data-motion="off"] .pulse-dot { animation: none; }
+
+/* Architectural coordinate grid behind the hero, shifted by --hero-x/--hero-y
+   which the motion layer writes in a rAF pass. Only a background-position and a
+   transform change, so it costs no layout. */
+.edition::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  border-radius: inherit; opacity: .5;
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--nabd-accent) 14%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--nabd-accent) 14%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: calc(var(--hero-x, 0) * 1px) calc(var(--hero-y, 0) * 1px);
+  /* The mask anchors to the inline start, so in RTL it sits beside the title
+     rather than bleeding away from it on the wrong side. */
+  mask-image: radial-gradient(ellipse 62% 82% at 22% 0%, #000 0%, transparent 74%);
+  transition: background-position 240ms var(--ease-out-expo);
+}
+.edition { position: relative; }
+.edition > * { position: relative; z-index: 1; }
+:root[data-motion="off"] .edition::before { transition: none; }
+@media (prefers-reduced-motion: reduce) { .edition::before { transition: none; } }
+
+/* ---------- Scroll-aware glass masthead ---------------------------------- */
+/* The masthead is sticky and translucent: a backdrop blur keeps the nav legible
+   over whatever scrolls beneath it, and the padding condenses once the page has
+   moved. Only padding-block and a shadow change, both cheap and composited. */
+:root { --mast-offset: 4.5rem; }
+.masthead {
+  position: sticky; inset-block-start: 0; z-index: 40;
+  /* Fully opaque on purpose. A translucent masthead measures against whatever
+     scrolls beneath it, so the nav's white ink can fall to 1:1 over the cream
+     canvas; the depth comes from the blur and the shadow, not from a
+     see-through surface. */
+  background: var(--nabd-mast, var(--strong));
+  background-image: linear-gradient(180deg,
+    color-mix(in oklab, #fff 4%, transparent), transparent 72%);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  transition: padding 260ms var(--ease-out-expo), box-shadow 260ms var(--ease-out-expo),
+              background 260ms var(--ease-out-expo);
+}
+.masthead-inner { transition: padding-block 260ms var(--ease-out-expo), min-height 260ms var(--ease-out-expo); }
+/* Condensed state: the bar loses vertical padding and gains a hairline shadow so
+   it reads as a layer above the content, not as part of it. */
+:root[data-scrolled="true"] .masthead { box-shadow: 0 8px 28px -18px color-mix(in oklab, #00231a 70%, transparent); }
+:root[data-scrolled="true"] .masthead-inner { padding-block: .28rem .18rem; min-height: 3.2rem; }
+@media (prefers-reduced-motion: reduce) {
+  .masthead, .masthead-inner { transition-duration: 1ms; }
+}
+:root[data-motion="off"] .masthead, :root[data-motion="off"] .masthead-inner { transition-duration: 1ms; }
+
+/* ---------- Ctrl K command palette --------------------------------------- */
+/* Keycap hints, a keyboard-selected row and a side preview on wide screens. */
+.search-keyhints {
+  display: flex; flex-wrap: wrap; gap: .4rem; align-items: center;
+  padding: .55rem 1.1rem .1rem; color: var(--nabd-dim); font-size: .74rem;
+}
+.search-keyhints kbd {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-inline-size: 1.5rem; min-block-size: 1.4rem; padding-inline: .34rem;
+  border-radius: .38rem; font: inherit; font-size: .72rem;
+  border: 1px solid var(--nabd-line-strong);
+  background: color-mix(in oklab, var(--nabd-surface) 60%, var(--nabd-tint));
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--nabd-ink) 14%, transparent);
+}
+.search-keyhints span { display: inline-flex; align-items: center; gap: .28rem; }
+/* Rows must size to their content: this list is a grid, and without an explicit
+   auto-row a long Arabic title plus its type label were pinned to the 44px
+   minimum and spilled over the following row. */
+#site-search-results { grid-auto-rows: min-content; align-content: start; }
+#site-search-results .search-result { min-block-size: 44px; padding-block: .6rem .55rem; }
+#site-search-results .search-result bdi {
+  display: block; font-weight: 600; line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+#site-search-results .search-result small { margin-block-start: .2rem; font-size: .78rem; }
+
+/* the row the keyboard is on */
+#site-search-results [aria-selected="true"],
+#site-search-results .is-active {
+  background: color-mix(in oklab, var(--nabd-accent) 12%, var(--nabd-surface));
+  border-radius: .5rem;
+  box-shadow: inset 2px 0 0 var(--nabd-accent);
+}
+:root[dir="rtl"] #site-search-results [aria-selected="true"],
+[dir="rtl"] #site-search-results [aria-selected="true"] { box-shadow: inset -2px 0 0 var(--nabd-accent); }
+/* side preview, only where there is room for it */
+.search-preview { display: none; }
+@media (min-width: 60rem) {
+  #search-dialog .search-body { display: grid; grid-template-columns: minmax(0,1fr) minmax(16rem,20rem); gap: .9rem; }
+  .search-preview {
+    display: block; overflow-y: auto; max-block-size: min(52dvh, 30rem);
+    padding: 1rem 1.1rem; border-inline-start: 1px solid var(--nabd-line);
+  }
+  .search-preview[hidden] { display: none; }
+  .search-preview h3 { margin: 0 0 .35rem; font-family: var(--nabd-display); font-size: 1.05rem; }
+  .search-preview p { margin: 0 0 .55rem; color: var(--nabd-dim); line-height: 1.8; font-size: .9rem; }
+  .search-preview dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem .6rem; margin: 0; font-size: .82rem; }
+  .search-preview dt { color: var(--nabd-dim); }
+  .search-preview dd { margin: 0; font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- Reading Sheet: RTL slide-over with Zen mode ------------------- */
+/* The Reader glides in from the inline start on desktop and rises as a bottom
+   sheet on narrow screens. It is 100% opaque from the first frame; the blur sits
+   on the overlay behind it, so no text is ever half-transparent while sliding. */
+@media (min-width: 48rem) {
+  .detail-wrap { place-items: stretch start; padding: 0; }
+  .detail-panel {
+    inline-size: min(46rem, 92vw); max-block-size: 100dvh; block-size: 100dvh;
+    border-radius: 0 20px 20px 0;
+    border-inline-start: 0;
+    /* RTL: the sheet enters from the reader's left edge */
+    transform: translateX(-100%);
+    opacity: 1;
+    transition: transform 300ms var(--ease-out-expo);
+    box-shadow: 24px 0 60px -30px color-mix(in oklab, #00231a 46%, transparent);
+  }
+  .detail-wrap:not([hidden]) .detail-panel { transform: translateX(0); }
+}
+@media (max-width: 47.99rem) {
+  .detail-wrap { place-items: end stretch; padding: 0; }
+  .detail-panel {
+    inline-size: 100%; max-block-size: 92dvh; block-size: 92dvh;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(100%);
+    transition: transform 300ms var(--ease-out-expo);
+  }
+  .detail-wrap:not([hidden]) .detail-panel { transform: translateY(0); }
+}
+/* The sheet's own scroll body is inset inside the rounded shell so the scrollbar
+   can never square off a corner. */
+.detail-panel { overflow: hidden; display: grid; grid-template-rows: auto auto minmax(0,1fr); }
+#detailContent { overflow-y: auto; overscroll-behavior: contain; min-block-size: 0; }
+
+/* scroll-linked reading progress, pinned to the sheet's leading edge */
+.detail-progress {
+  position: relative; block-size: 3px; inline-size: 100%;
+  background: color-mix(in oklab, var(--nabd-accent) 12%, transparent);
+  overflow: hidden;
+}
+.detail-progress i {
+  display: block; block-size: 100%; inline-size: 100%;
+  transform: scaleX(0); transform-origin: right center;
+  background: linear-gradient(90deg, var(--nabd-accent), var(--nabd-gold));
+  transition: transform 90ms linear;
+}
+
+/* section index: a sticky rail of the sheet's own headings */
+.reader-rail {
+  display: flex; gap: .35rem; flex-wrap: nowrap; overflow-x: auto;
+  padding: .45rem clamp(1rem, 3vw, 2rem); margin: 0;
+  border-block-end: 1px solid var(--line);
+  background: var(--nabd-surface-modal);
+  position: sticky; top: 0; z-index: 1;
+}
+.reader-rail:empty { display: none; }
+.reader-rail a {
+  flex: none; display: inline-flex; align-items: center; min-height: 34px;
+  padding-inline: .7rem; border-radius: 999px;
+  font-size: .8rem; text-decoration: none; color: var(--dim);
+  border: 1px solid transparent;
+  transition: background var(--nabd-motion), color var(--nabd-motion), border-color var(--nabd-motion);
+}
+.reader-rail a[aria-current="true"] {
+  color: var(--nabd-accent); border-color: var(--nabd-line-strong);
+  background: color-mix(in oklab, var(--nabd-accent) 10%, transparent);
+  font-weight: 600;
+}
+
+/* Zen mode: a wider measure, dimmed periphery, larger type. */
+.detail-panel[data-zen="true"] { inline-size: min(52rem, 96vw); }
+.detail-panel[data-zen="true"] #detailContent {
+  padding-inline: clamp(1.4rem, 6vw, 4.5rem);
+  font-size: 1.08rem;
+}
+.detail-panel[data-zen="true"] #detailContent p { line-height: 2; }
+.detail-panel[data-zen="true"] .detail-top,
+.detail-panel[data-zen="true"] .reader-rail { opacity: .32; transition: opacity 260ms var(--ease-out-expo); }
+.detail-panel[data-zen="true"] .detail-top:hover,
+.detail-panel[data-zen="true"] .detail-top:focus-within { opacity: 1; }
+#zenToggle[aria-pressed="true"] { background: var(--nabd-accent); color: var(--nabd-on-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail-panel, .detail-panel .detail-top, .reader-rail a { transition-duration: 1ms; }
+}
+:root[data-motion="off"] .detail-panel { transition-duration: 1ms; }
+
+/* ---------- Theme switch: circular radial reveal ------------------------- */
+/* The reveal expands from the button itself. --theme-origin-x/y are written by
+   theme.js before the transition starts, and the radius reaches the furthest
+   corner so the new theme always covers the viewport. */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  clip-path: circle(0 at var(--theme-origin-x, 90%) var(--theme-origin-y, 3rem));
+  animation: nabdh-theme-reveal 460ms var(--ease-out-expo) forwards;
+}
+@keyframes nabdh-theme-reveal {
+  to { clip-path: circle(var(--theme-radius, 150vmax) at var(--theme-origin-x, 90%) var(--theme-origin-y, 3rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) { animation: none; clip-path: none; }
+}
+
+/* Sun / Moon: one mask crossfades into the other while the mark turns a quarter,
+   so the control reflects the theme without a glyph or a text swap. */
+#theme .theme-glyph {
+  display: inline-block; inline-size: 1rem; block-size: 1rem;
+  vertical-align: -.16em; margin-inline-end: .34rem; background: currentColor;
+  -webkit-mask: url("./icons/sun.svg") center / contain no-repeat;
+  mask: url("./icons/sun.svg") center / contain no-repeat;
+  transition: transform 420ms cubic-bezier(.34,1.4,.64,1);
+}
+:root[data-theme="dark"] #theme .theme-glyph {
+  -webkit-mask-image: url("./icons/moon.svg");
+  mask-image: url("./icons/moon.svg");
+  transform: rotate(-180deg);
+}
+#theme:active .theme-glyph { transform: scale(.86); }
+@media (prefers-reduced-motion: reduce) { #theme .theme-glyph { transition-duration: 1ms; } }

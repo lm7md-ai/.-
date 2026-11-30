@@ -108,7 +108,9 @@ small { font-size: .875rem; }
 .topics button[aria-pressed="true"] { background: var(--nabd-accent); color: var(--nabd-on-accent); border-color: var(--nabd-accent); }
 .control-row { margin-top: 1rem; align-items: stretch; }
 .search-box { display: flex; align-items: center; gap: .55rem; flex: 1; min-width: 0; padding-inline: .8rem; background: var(--surface); border: 1px solid var(--control-line); border-radius: .5rem; }
-.search-box span { color: var(--accent); font-size: 1.4rem; }
+/* The magnifier is a stroke SVG mask, not the ⌕ glyph: the glyph came from a
+   Latin face, sat on a different baseline, and at narrow widths its box ran
+   underneath the input's own left edge. The mask lives in controls.css. */
 .search-box input { min-width: 0; width: 100%; min-height: 44px; background: transparent; border: 0; color: var(--ink); }
 .search-box:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .search-box input:focus { outline: 0; }
@@ -127,6 +129,14 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
 .display-switch button { min-height: 44px; padding-inline: .6rem; border-radius: .4rem; color: var(--ink); }
 .display-switch [aria-pressed="true"] { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: inset 0 0 0 1px var(--line); }
 
+/* The swipe hint is a caption for the card rail below it: it must sit in its own
+   line box with room beneath it so it never rests on the first card's border. */
+.swipe-hint {
+  margin: 0; padding-block: .15rem .55rem;
+  color: var(--dim); font-size: .82rem; line-height: 1.5;
+  text-align: start;
+}
+
 /* ---------- cards ---------- */
 .feed-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
 .feed-grid.reading-list { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
@@ -140,19 +150,36 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
    a hole: the frame is always present and always the same height. */
 .card-image { aspect-ratio: 2.2; overflow: hidden; background: var(--tint); flex: none; position: relative; }
 .card-image img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--nabd-motion-slow), opacity var(--nabd-motion); }
+/* Project logos are square/round avatars. Cover cropped their left and right
+   edges away, so a logo read as an accidental crop instead of a mark. They get
+   `contain` inside a framed backdrop with breathing room instead. */
+.card-image.is-logo { background: var(--nabd-surface-sunken); display: grid; place-items: center; }
+.card-image.is-logo img { object-fit: contain; inline-size: auto; block-size: auto; max-inline-size: 66%; max-block-size: 62%; border-radius: .5rem; }
+.card-image.is-logo::after {
+  content: ""; position: absolute; inset: .55rem; border: 1px solid var(--nabd-line);
+  border-radius: .7rem; pointer-events: none;
+}
+/* The Reader shows the same mark at a calm size, never stretched. */
+.detail-picture.is-logo { background: var(--nabd-surface-sunken); display: grid; place-items: center; }
+.detail-picture.is-logo img { object-fit: contain; max-inline-size: 42%; max-block-size: 8rem; inline-size: auto; block-size: auto; }
 /* Images are visible by default: the fade is an enhancement applied only when
    the runtime confirms a decoded image, so a blocked/failed request can never
    leave an invisible photo behind. */
 .card-image img { opacity: 1; }
 .card-image img[data-pending="true"] { opacity: 0; }
 .card-image img[data-loaded="true"] { opacity: 1; animation: nabd-media-in 320ms var(--ease-out-expo) both; }
+/* Once the photo has really decoded, the fallback behind it is retired. */
+.card-image.has-photo .media-fallback { display: none; }
+.card-image.has-photo { background-image: none; background-color: var(--nabd-surface-sunken); }
 @keyframes nabd-media-in { from { opacity: .35; transform: scale(1.02); } to { opacity: 1; transform: none; } }
 :root[data-motion="off"] .card-image img[data-loaded="true"] { animation: none; }
 .card-image:has(img[hidden]) { display: block; background: var(--tint); }
 /* The inline fallback sits underneath the photo: while the photo is loading or
    loaded it covers the shape, and if it fails the shape is what remains. With
    no image at all the wrapper itself is the fallback, so no empty green box. */
-.card-image .media-fallback { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); display: block; }
+.card-image .media-fallback { display: block; }
+/* The cover sits under the photo; the photo covers it once decoded. */
+.card-image .cover-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .card-image > img { position: relative; z-index: 1; }
 .card-image-fallback { display: block; }
 .card-content { min-width: 0; padding: .92rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1 1 auto; }
@@ -360,8 +387,11 @@ button, .article-card, .search-result { transition: background-color var(--nabd-
 .edition-date-link .deadline-date b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .edition-date-link .deadline-gap { inline-size: .2rem; }
 .edition-overview { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .8rem; padding: .55rem .85rem; margin-block-end: .7rem; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface); color: var(--dim); font-size: .9rem; }
-.edition-return { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-weight: 700; color: var(--accent); text-decoration: none; }
-.edition-return::before { content: "←"; font-size: 1.05em; }
+.edition-return { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; font-weight: 700; color: var(--accent); text-decoration: none; }
+/* The arrow itself is drawn in controls.css, where the icon URL resolves
+   against the stylesheet instead of the document. The markup used to carry a
+   literal ← as well, which printed «← ←». */
+
 .edition-return:hover { text-decoration: underline; }
 #edition[data-collapsed="true"] .edition-grid { display: none; }
 #edition-deadlines { display: grid; gap: .1rem; align-content: start; }

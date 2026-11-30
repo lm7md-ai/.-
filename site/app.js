@@ -15,17 +15,34 @@
     return suffix&&value.endsWith(suffix)?value.slice(0,-suffix.length):value;
   }
   const displayTitle=item=>withoutSource(item.title,item.source);
-  function titleMarkup(value){
-    if(!hasArabic(value))return esc(value);
-    return value.split(/([A-Za-z0-9][A-Za-z0-9.+/_%-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%-]*)*)/g)
-      .map((piece,index)=>index%2?`<bdi class="latin-title" dir="ltr">${esc(piece)}</bdi>`:esc(piece)).join('');
+  /* One BiDi sanitiser for every mixed Arabic/Latin string on the site.
+     Without it the RTL paragraph reorders the Latin run and the sentence reads
+     backwards: «Codex مثل CLI تطبيق سطح مكتب لتشغيل وكلاء Orca» came out as a
+     scrambled word salad. Wrapping each contiguous Latin token (repo names,
+     product names, technical terms) in bdi dir=ltr isolates it, so the Arabic
+     sentence keeps its order and the Latin run keeps its own. */
+  /* A run starts with a Latin letter and may then continue across spaces into
+     further Latin tokens *or numerals*, so «FastAPI 2.0» and «macOS 15» stay one
+     isolated unit instead of splitting into «FastAPI» and «2.0». A run never
+     swallows a bare number that belongs to Arabic prose, because it must contain
+     at least one Latin letter to match at all. */
+  const LATIN_RUN=/([A-Za-z][A-Za-z0-9.+/_%#-]*(?:[ \t]+[A-Za-z0-9][A-Za-z0-9.+/_%#-]*)*)/g;
+  function bidiMarkup(value){
+    const text=String(value ?? '');
+    if(!hasArabic(text)||!/[A-Za-z]/.test(text))return esc(text);
+    return text.split(LATIN_RUN)
+      .map((piece,index)=>index%2?`<bdi class="latin-run" dir="ltr">${esc(piece)}</bdi>`:esc(piece)).join('');
   }
+  const titleMarkup=value=>bidiMarkup(value);
+  const descriptionMarkup=value=>bidiMarkup(value);
   const safeUrl = (u) => {if(typeof u!=='string'||!u.trim())return '';try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:''}catch{return ''}};
   /* One numeral system everywhere: Western Arabic 0-9 via the Latin numbering
      system, used identically for counts, dates and statistics. */
   const NUMERALS='ar-SA';
   const arNumber = (n) => Number.isFinite(Number(n))?new Intl.NumberFormat(NUMERALS).format(Number(n)):'0';
   const compact = (n) => new Intl.NumberFormat(NUMERALS,{notation:'compact',maximumFractionDigits:1}).format(Number(n)||0);
+  const hijriDate=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{timeZone:'Asia/Riyadh',
+    day:'numeric',month:'long',year:'numeric'});
   const dateTime = (iso, withTime=false) => {if(!iso)return 'تاريخ غير متاح';try{return new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',year:'numeric',month:'short',day:'numeric', ...(withTime?{hour:'2-digit',minute:'2-digit',hour12:true}:{})}).format(new Date(iso))}catch{return 'تاريخ غير محدد'}};
   const dayKey = (iso) => {if(!iso)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso))}catch{return ''}};
   const hourKSA = (iso) => {if(!iso)return -1;try{return +new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23',timeZone:'Asia/Riyadh'}).format(new Date(iso))}catch{return -1}};
@@ -47,7 +64,7 @@
     if(value===cleanTitle||value.length<18)return '';
     return trimmed(value,size);
   }
-  const getMetric = item=>item.kind==='project'?`★ ${compact(item.stars)} نجمة`:item.kind==='idea'?'مقترح تنفيذ':item.points?`▲ ${compact(item.points)} · ${compact(item.comments)} تعليق`:'مؤشر تقديري للشيوع';
+  const getMetric = item=>item.kind==='project'?`<span class="nabd-icon nabd-icon--star inline-icon" aria-hidden="true"></span> <bdi dir="ltr">${compact(item.stars)}</bdi> نجمة`:item.kind==='idea'?'مقترح تنفيذ':item.points?`▲ ${compact(item.points)} · ${compact(item.comments)} تعليق`:'مؤشر تقديري للشيوع';
 
   const normalizeSearch = value => String(value||'').normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLocaleLowerCase('ar');
   const evidenceLabels = {metadata:'بيانات المصدر فقط',article:'قراءة المصدر',readme:'مراجعة التوثيق',code:'فحص شيفرة',tested:'تجربة تشغيل موثقة'};
@@ -78,6 +95,19 @@
     $('freshnessMessage').textContent=message;
     $('freshnessMessage').classList.toggle('stale',age>8||state.demo||status?.state==='error');
     const states={ok:'متاح',empty:'لا نتائج جديدة',error:'تعذر الجمع'};
+    /* The masthead pulse reports the same health the footer does, in one line:
+       how many sources answered and when the last successful sync landed. */
+    const pulse=$('pulse-text');const dot=$('pulse-status');
+    if(pulse&&dot){
+      const okSources=(status?.sources||[]).filter(x=>x.state==='ok').length;
+      const total=(status?.sources||[]).length;
+      const stale=age>8||state.demo||status?.state==='error';
+      pulse.innerHTML=total
+        ? `<bdi dir="ltr">${esc(arNumber(okSources))}</bdi> من <bdi dir="ltr">${esc(arNumber(total))}</bdi> مصدرًا متاحًا · آخر مزامنة <bdi dir="ltr">${esc(dateTime(state.generatedAt,true))}</bdi>`
+        : 'بانتظار أول مزامنة للمصادر';
+      dot.dataset.state=stale?'stale':'live';
+      dot.setAttribute('aria-label',stale?'المصادر تحتاج تحديثًا':'المصادر متاحة');
+    }
     $('sourceHealth').innerHTML=status?.sources?.length?`<p>آخر محاولة: ${esc(dateTime(status.lastAttemptAt,true))} · النتائج تشمل المحتوى المحتفظ به من تشغيلات سابقة.</p><div class="source-health-grid">${status.sources.map(x=>`<div class="source-status ${x.state==='error'?'source-error':''}"><b>${esc(x.name)}</b><span>${esc(states[x.state]||'غير معروف')} · ${arNumber(x.items)}</span>${x.error?`<small>${esc(x.error)}</small>`:''}</div>`).join('')}</div>`:'ستظهر نتائج فحص المصادر بعد تشغيل المجمع المطوّر.';
   }
   let editionItems;
@@ -115,7 +145,11 @@
     if(collapsed||editionItems===state.items)return;
     editionItems=state.items;
     const now=Date.now();
-    $('edition-date').textContent=dateTime(new Date(now).toISOString());
+    $('edition-date').innerHTML=`<bdi dir="ltr">${dateTime(new Date(now).toISOString())}</bdi>`;
+    /* The masthead carries both calendars, as a printed daily edition does:
+       the Gregorian date for the record and the Hijri date for the reader. */
+    const hijri=$('edition-date-hijri');
+    if(hijri)hijri.innerHTML=`<bdi dir="ltr">${hijriDate.format(new Date(now))}</bdi>`;
     const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
     const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
@@ -143,7 +177,7 @@
       $('edition-lead-content').innerHTML=`<article class="edition-lead">
         <div class="lead-copy"><p class="lead-meta">${esc(label(lead))} · ${esc(lead.source)}</p>
           <h2><button type="button" dir="${direction}" data-open="${esc(lead.id)}">${titleMarkup(title)}</button></h2>
-          ${summary.length>=24?`<p dir="auto">${esc(trimmed(summary,160))}</p>`:''}
+          ${summary.length>=24?`<p dir="auto">${descriptionMarkup(trimmed(summary,160))}</p>`:''}
           <button class="lead-link" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow" aria-hidden="true"></span></button>
         </div></article>`;
     }else if(state.loaded){
@@ -270,17 +304,39 @@
   /* A cohesive geometric cover for items with no usable source image. Inline
      SVG only: no extra request, no empty green box, identical in both themes. */
   const fallbackKinds={news:'خبر',project:'مصدر مفتوح',idea:'فكرة',library:'مكتبة'};
+  /* A card with no usable photo gets an art-directed Sadu cover chosen by
+     category, not an empty tinted box. Each cover is a local .svg asset with a
+     baked palette, so it is CSP-safe, theme-independent and never inlined. */
+  const COVER_FILES={
+    ai:'ai', code:'code', research:'research', saudi:'saudi',
+    ideas:'ideas', library:'library', religious:'religious'
+  };
+  function coverKey(item){
+    if(item.kind==='idea')return item.parentId?'ideas':'ideas';
+    if(item.library)return 'library';
+    if(item.kind==='project'){
+      const lang=String(item.language||'').toLowerCase();
+      if(/^(python|javascript|typescript|rust|go|c\+\+|c|java|ruby|php|swift|kotlin|shell|jupyter)/.test(lang))return 'code';
+      return 'code';
+    }
+    const text=normalizeSearch([item.category,item.topic,item.region,item.title].filter(Boolean).join(' '));
+    if(/الفرص|السعودي|هاكاثون|hackathon|saudi/.test(text))return 'saudi';
+    if(/ذكاء|اصطناعي|تعلم|عميق|\bai\b|llm|model|neural/.test(text))return 'ai';
+    if(/بحث|دراس|research|paper|ورق/.test(text))return 'research';
+    if(/دين|شرع|قرآن|islam|religious/.test(text))return 'religious';
+    return 'default';
+  }
   function coverFallback(item){
-    const label=esc(fallbackKinds[item.kind]||'نبض');
-    return `<svg class="media-fallback" viewBox="0 0 200 90" role="presentation" focusable="false" aria-hidden="true">
-      <defs><linearGradient id="nabdcv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient></defs>
-      <rect width="200" height="90" fill="url(#nabdcv)"/>
-      <path d="M0 90 30 40l30 50z" fill="currentColor" fill-opacity=".22"/>
-      <path d="M44 90 74 40l30 50z" fill="currentColor" fill-opacity=".14"/>
-      <path d="M150 90 180 40l20 30v20z" fill="currentColor" fill-opacity=".12"/>
-      <path d="M8 24h22l6-12 8 24 7-18 6 6h16" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-      <text x="150" y="76" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".66" font-family="IBM Plex Sans Arabic, system-ui">${label}</text>
-    </svg>`;
+    const key=coverKey(item);
+    return `<img class="media-fallback cover-art" src="./assets/covers/${COVER_FILES[key]||'default'}.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" data-cover="${key}">`;
+  }
+  /* Save controls carry a drawn bookmark instead of a ♥/♡ glyph: one shared
+     builder keeps the card button and both Reader buttons identical. */
+  function saveButtonContent(saved,idleLabel,savedLabel){
+    const icon=document.createElement('span');
+    icon.className='nabd-icon nabd-icon--bookmark button-icon';
+    icon.setAttribute('aria-hidden','true');
+    return [icon,document.createTextNode(saved?savedLabel:idleLabel)];
   }
   /* Reader copy that is always substantive: the library rationale never
      repeats the card subtitle, and impact never falls back to a placeholder. */
@@ -302,14 +358,19 @@
   function getCover(item, full=false){
     const approved=verifiedMedia(item)[0];
     const original=approved?'./'+approved.assetPath:safeUrl(item.image)||mediaChoices(item)[0]?.src;
-    const avatar=full&&item.kind==='project'?safeUrl(item.avatar):'';
+    const avatar=item.kind==='project'?safeUrl(item.avatar):'';
     const url=original||avatar;
     if(!url){
       return full?'':`<div class="card-image card-image-fallback">${coverFallback(item)}</div>`;
     }
     const caption=approved?(approved.kind==='project-screenshot'?'لقطة واجهة موثقة':'صورة رسمية موثقة')+' · '+approved.attribution:original?'صورة مرتبطة بالمصدر — لم تُراجع بصريًا':'صورة حساب المشروع على GitHub — ليست لقطة للمنتج';
-    const image=`<img src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
-    return full?`<figure class="detail-picture ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image">${image}${coverFallback(item)}</div>`;
+    /* A GitHub account avatar is a logo, not a photograph: cropping it with
+       `cover` cut the mark's edges off. Logos are framed and contained, in the
+       grid as well as in the Reader — the projects grid is where a logo is
+       most visible, so the treatment cannot be limited to the detail view. */
+    const isLogo=!approved && (original===avatar || /avatars\.githubusercontent\.com/i.test(url));
+    const image=`<img class="photo" src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+    return full?`<figure class="detail-picture ${isLogo?'is-logo':''} ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image${isLogo?' is-logo':''}">${image}${coverFallback(item)}</div>`;
   }
   const tagClass=item=>item.source==='استخدامات دينية'||item.category==='تطبيقات دينية'?'tag tag-religious':item.kind==='idea'?'tag tag-idea':'tag';
   function renderCard(item){
@@ -322,20 +383,24 @@
     const title=displayTitle(item);
     /* The whole card is the open target; the title button keeps keyboard and
        screen-reader semantics while the card body delegates the click. */
-    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}" tabindex="0" role="group" aria-label="${esc(title)}">
+    /* Language and catalogue index are on the card so the Library spine colour
+       and the printed reference number can be styled without extra JS. */
+    const langAttr=item.language?` data-language="${esc(String(item.language).toLowerCase())}"`:'';
+    const refAttr=item.library?` data-ref="${esc(String(item.repo||item.title).slice(0,18))}"`:'';
+    return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" role="group" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
         <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${item.source?`<bdi dir="auto">${esc(item.source)}</bdi>`:''}${date}${quality?`<span>${quality}</span>`:''}</div>
         <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${titleMarkup(title)}</button></h3>
         ${summary?`<p dir="auto">${esc(summary)}</p>`:''}
-        <div class="card-bottom"><span>${item.kind==='project'?esc(getMetric(item)):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
-          <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span aria-hidden="true">${saved?'♥':'♡'}</span> ${saved?'محفوظ':'حفظ'}</button>
+        <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
+          <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${saved?'محفوظ':'حفظ'}</button>
         </div>
       </div></article>`;
   }
   function emptyState(view){
     if(view==='saved')return `<div class="empty empty-state"><svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 8h20a3 3 0 0 1 3 3v29l-13-8-13 8V11a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>لا شيء محفوظ بعد</h3><p>احفظ خبرًا أو مشروعًا أو فرصة بالضغط على «حفظ» لتعود إليه لاحقًا من أي جهاز في هذا المتصفح.</p><div class="empty-links"><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
-    return '<div class="empty empty-state"><h3>لا توجد نتائج مطابقة</h3><p>جرّب كلمة أقصر أو امسح التصفية لعرض كل العناصر.</p><div class="empty-links"><button type="button" class="text-button" data-clear-filters>مسح التصفية</button></div></div>';
+    return `<div class="empty empty-state"><img class="empty-art" src="./assets/icons/empty-search.svg" alt="" aria-hidden="true" width="120" height="96"><h3>لا توجد نتائج مطابقة</h3><p>جرّب كلمة أقصر، أو امسح التصفية لعرض كل العناصر، أو تصفّح قسمًا آخر.</p><div class="empty-links"><button type="button" class="text-button" data-clear-filters>مسح التصفية</button><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
   }
   function countFilters(includeSearch=true){
     return [includeSearch&&!!state.q.trim(),state.days!=='all',state.period!==null,state.source!=='all',state.region!=='all',state.language!=='all',state.reviewedOnly,state.imagesOnly].filter(Boolean).length;
@@ -423,9 +488,21 @@
     document.querySelectorAll('[data-nav]').forEach(b=>{if(b.dataset.nav===state.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
     document.querySelectorAll('[data-topic],[data-layout]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.topic===state.topic||b.dataset.layout===state.layout)));
     $('feedGrid').classList.toggle('reading-list',state.layout==='list');
+    /* Each section has its own card architecture, so the grid carries the
+       section as a data attribute and the stylesheet keys off it. */
+    $('feedGrid').dataset.section=state.view;
     const canRender=state.loaded||state.view==='library';
     const waiting=state.view===pendingStudies||state.view==='library'&&libraryRequest&&!state.library.length;
     $('feedGrid').setAttribute('aria-busy',String((!canRender&&!feedUnavailable)||!!waiting));
+    /* The hero and the digest own their stories, so the grid excludes them to
+       avoid printing the same one twice on a screen. renderEdition() must run
+       before this line: it is what rebuilds screenIds, and while it ran later
+       the first render compared the grid against an empty set (duplicating the
+       lead story) and every later render compared it against the *previous*
+       pick set. A save then silently dropped the two stories whose hero slot
+       had moved on, so the list looked like it jumped two places. Picking
+       first makes the grid a pure function of the current pick set. */
+    renderEdition();
     const visible=state.view==='all'&&state.topic==='all'&&countFilters()===0
       ? state.filtered.filter(item=>!screenIds.has(item.id))
       : state.filtered;
@@ -450,10 +527,11 @@
       $('feedGrid').innerHTML=`<p class="empty">${message}</p>`;
     }
     $('loadMore').hidden=!canRender||visible.length<=list.length;
-    {const savedCounter=$('saved-count');if(savedCounter)window.NabdMotion?.counter?.(savedCounter,savedNumber.format(state.saved.size));}
+    {const savedCounter=$('saved-count');
+     /* Hidden at zero: a bare «٠» in the nav reads as a stray dot. */
+     if(savedCounter)window.NabdMotion?.setCounter?.(savedCounter,savedNumber.format(state.saved.size));}
     if(canRender&&!waiting)window.NabdMotion?.watchCards?.($('feedGrid'),[state.view,state.topic,state.layout].join('/'));
     renderBrief();
-    renderEdition();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
       const replacement=[...document.querySelectorAll(`[data-${key}]`)].find(b=>b.dataset[key]===active.dataset[key]);
       (replacement||$('newsSection')).focus({preventScroll:true});
@@ -468,6 +546,59 @@
     render();
     return favoriteExists(id);
   }
+  /* Reader sheet: the progress bar, the sticky section rail and Zen mode all
+     read the same panel, so they are wired once per open rather than per item. */
+  let sheetAbort=null;
+  function initReaderSheet(){
+    const panel=document.querySelector('.detail-panel');
+    const body=$('detailContent');
+    const fill=$('detailProgressFill');
+    const rail=$('readerRail');
+    if(!panel||!body)return;
+    sheetAbort?.abort();
+    sheetAbort=new AbortController();
+    const signal=sheetAbort.signal;
+
+    /* Section rail: every renderable heading becomes a chip. The current chip is
+       the last heading whose top has passed the reading line. */
+    const headings=[...body.querySelectorAll('h3')].filter(h=>h.textContent.trim());
+    rail.replaceChildren();
+    headings.forEach((heading,index)=>{
+      if(!heading.id)heading.id='reader-section-'+index;
+      const link=document.createElement('a');
+      link.href='#'+heading.id;
+      link.textContent=heading.textContent.trim().slice(0,26);
+      link.addEventListener('click',event=>{
+        event.preventDefault();
+        heading.scrollIntoView({behavior:'smooth',block:'start'});
+        heading.setAttribute('tabindex','-1');
+        heading.focus({preventScroll:true});
+      },{signal});
+      rail.append(link);
+    });
+
+    const progress=()=>{
+      const max=body.scrollHeight-body.clientHeight;
+      const done=max>8?Math.min(1,Math.max(0,body.scrollTop/max)):0;
+      if(fill)fill.style.transform=`scaleX(${done.toFixed(3)})`;
+      /* The rail highlight follows the same scroll position. */
+      const line=body.getBoundingClientRect().top+96;
+      let current=-1;
+      headings.forEach((heading,index)=>{if(heading.getBoundingClientRect().top<=line)current=index;});
+      [...rail.children].forEach((link,index)=>link.setAttribute('aria-current',String(index===current)));
+    };
+    body.addEventListener('scroll',progress,{passive:true,signal});
+    progress();
+  }
+  function toggleZen(force){
+    const panel=document.querySelector('.detail-panel');
+    const button=$('zenToggle');
+    if(!panel||!button)return;
+    const next=typeof force==='boolean'?force:panel.dataset.zen!=='true';
+    panel.dataset.zen=String(next);
+    button.setAttribute('aria-pressed',String(next));
+    button.textContent=next?'وضع التركيز مفعّل':'وضع التركيز';
+  }
   function openDetail(id){
     let item=state.items.find(x=>x.id===id) || state.library.find(x=>x.id===id);
     if(!item&&/^(idea|religious):/.test(id))item=allItems().find(x=>x.id===id);
@@ -477,23 +608,27 @@
     history.replaceState(null,'','#item='+encodeURIComponent(id));
     if(item.kind==='idea' && item.parentId){const parent=projectById(item.parentId);if(parent){showProposal(parent,item.proposalType,item.proposalIndex);return true;}}
     const isIdea=item.kind==='idea',isProj=item.kind==='project',url=safeUrl(item.url);
+    /* main added editorial studies for news items as well as projects, so the
+       study panel opens for either; the spec bar below stays project-only, with
+       its drawn star icon and LTR-isolated figure. */
     const editorial=editorialFor(item);
     const hasStudy=editorial&&['improvements','spinoffs','religious'].some(k=>Array.isArray(editorial[k])&&editorial[k].length>0);
     const ideas=(isProj||hasStudy)?studyFor(item):null;
-    const spec=isProj?`<div class="project-specs"><div><span>النجوم</span><b>★ ${arNumber(item.stars)}</b></div><div><span>لغة البرمجة</span><b>${esc(item.language||'غير محدد')}</b></div><div><span>الرخصة</span><b>${esc(item.license||'غير محدد')}</b></div></div>`:'';
+    const spec=isProj?`<div class="project-specs"><div><span>النجوم</span><b><span class="nabd-icon nabd-icon--star inline-icon" aria-hidden="true"></span> <bdi dir="ltr">${arNumber(item.stars)}</bdi></b></div><div><span>لغة البرمجة</span><b>${esc(item.language||'غير محدد')}</b></div><div><span>الرخصة</span><b>${esc(item.license||'غير محدد')}</b></div></div>`:'';
     const choices=mediaChoices(item);
     const gallery=choices.length>1?choices.map((choice,i)=>`<button type="button" data-gallery="${i}" aria-label="عرض صورة ${i+1}: ${esc(choice.caption)}"><img src="${esc(choice.src)}" loading="lazy" alt="${esc(choice.alt)}" referrerpolicy="no-referrer"></button>`).join(''):'';
     const translation=!isProj&&!isIdea&&url?`<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">اقرأ المصدر بترجمة عربية آلية</a>`:'';
-    const lists=ideas&&!item.library?`<section class="research-context"><strong>${ideas.reviewed?'◉ مقترحات خاصة بالمشروع':'◌ مقترحات تحتاج تدقيق المستودع'}</strong><p>${esc(ideas.summary)}</p><small>${esc(ideas.verified)}</small></section>
+    const lists=ideas&&!item.library?`<section class="research-context"><strong><span class="nabd-icon ${ideas.reviewed?'nabd-icon--dot':'nabd-icon--pending'} inline-icon" aria-hidden="true"></span> ${ideas.reviewed?'مقترحات خاصة بالمشروع':'مقترحات تحتاج تدقيق المستودع'}</strong><p>${esc(ideas.summary)}</p><small>${esc(ideas.verified)}</small></section>
     ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}" data-reader-title="${heading}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
-    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${esc(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}">${favoriteExists(item.id)?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
+    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${descriptionMarkup(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(item.id)?'محفوظ':'احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
+    initReaderSheet();
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const choice=choices[+b.dataset.gallery],img=$('detailContent').querySelector('.detail-picture img');if(img&&choice){img.hidden=false;img.alt=choice.alt;img.src=choice.src;const figure=img.closest('figure');figure.classList.remove('has-avatar');const caption=figure.querySelector('figcaption');caption.textContent=choice.caption;if(choice.rights){const a=document.createElement('a');a.href=choice.rights;a.target='_blank';a.rel='noopener noreferrer';a.textContent=' حقوق الاستخدام';caption.append(a);}}}));
     $('shareItem').addEventListener('click',copyDetailLink);
     $('saveInside').addEventListener('click',event=>{
       const control=event.currentTarget,saved=toggleSaved(item.id);
-      control.textContent=saved?'♥ محفوظ':'♡ احفظ للقراءة لاحقًا';
+      control.replaceChildren(...saveButtonContent(saved,'احفظ للقراءة لاحقًا','محفوظ'));
       control.setAttribute('aria-pressed',String(!!saved));
       if(saved)window.NabdMotion?.confirm?.(control);
     });
@@ -525,7 +660,7 @@
       <section class="proposal-steps" data-reader-title="خطوات التنفيذ"><h3>خطة بدء التنفيذ والاختبار</h3><ol>${steps}</ol></section>
       <section class="proposal-evidence" data-reader-title="المصادر"><h3>ما الذي تحققنا منه؟</h3><p>${esc(idea.confidence||report.verified)}</p><div class="proposal-links">${links}</div></section>
       ${type==='religious'?'<p class="religious-note">تنبيه: لا يُعد هذا المقترح فتوى، ولا يجوز اعتبار استنتاج نموذج ذكاء اصطناعي توثيقًا شرعيًا. اعرض النص الأصلي ومصدره وتحقق من حقوق استخدامه واستعن بمختص عند الحاجة.</p>':''}
-      <div class="proposal-bottom"><button type="button" id="shareProposal">نسخ رابط الدراسة</button><button type="button" id="saveProposal" aria-pressed="${favoriteExists(proposalId)}">${favoriteExists(proposalId)?'♥ الفكرة محفوظة':'♡ حفظ هذه الفكرة'}</button><a href="${esc(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer">مستودع المشروع الملهم</a></div></div>`;
+      <div class="proposal-bottom"><button type="button" id="shareProposal">نسخ رابط الدراسة</button><button type="button" id="saveProposal" aria-pressed="${favoriteExists(proposalId)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(proposalId)?'الفكرة محفوظة':'حفظ هذه الفكرة'}</button><a href="${esc(safeUrl(project.url))}" target="_blank" rel="noopener noreferrer">مستودع المشروع الملهم</a></div></div>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');
     document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
@@ -533,12 +668,13 @@
     $('shareProposal').addEventListener('click',copyDetailLink);
     $('saveProposal').addEventListener('click',event=>{
       const control=event.currentTarget,saved=toggleSaved(proposalId);
-      control.textContent=saved?'♥ الفكرة محفوظة':'♡ حفظ هذه الفكرة';
+      control.replaceChildren(...saveButtonContent(saved,'حفظ هذه الفكرة','الفكرة محفوظة'));
       control.setAttribute('aria-pressed',String(!!saved));
       if(saved)window.NabdMotion?.confirm?.(control);
     });
   }
   function closeDetail(){
+    toggleZen(false);
     detailRequest++;
     if($('detailWrap').hidden)return;
     history.replaceState(null,'',location.pathname+location.search);
@@ -817,17 +953,22 @@
     $('refreshButton').addEventListener('click',()=>fetchFeed(true));
     $('overlay').addEventListener('click',closeDetail);
     $('closeDetail').addEventListener('click',closeDetail);
+    $('zenToggle')?.addEventListener('click',()=>toggleZen());
     document.addEventListener('click',e=>{
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
       const button=e.target.closest('[data-open],[data-save]');
       if(button?.dataset.open){requestDetail(button.dataset.open);return}
       if(button?.dataset.save){
+        /* The counter bumps immediately; the mark pops after the re-render, on
+           the fresh node, because this one is about to be replaced. The card
+           itself stays put: only the toggle and its pressed state change. */
+        window.NabdMotion?.confirm?.($('saved-count'));
         const id=button.dataset.save;
         /* toggleSaved re-renders the grid, so the burst is attached to the
            freshly rendered card, not the node that is about to be replaced. */
         if(toggleSaved(id)){
           const saved=$('feedGrid').querySelector(`[data-save="${CSS.escape(id)}"]`);
-          window.NabdMotion?.confirm?.(saved);
+          window.NabdMotion?.confirm?.(saved?.querySelector('.nabd-icon')||saved);
           window.NabdMotion?.burst?.(saved?.closest('.article-card')||saved);
         }
         return;
@@ -844,6 +985,39 @@
       e.preventDefault();
       requestDetail(card.dataset.cardOpen);
     });
+    /* A decoded photo marks itself loaded so the inline Sadu fallback beneath
+       it can step aside. Nothing used to set this attribute, so every card kept
+       painting the fallback even after its image had arrived — which is why a
+       saved card looked like an empty green rectangle while the same image
+       showed correctly in the Reader. */
+    const markLoaded=image=>{
+      if(!image.isConnected)return;
+      image.removeAttribute('data-pending');
+      image.dataset.loaded='true';
+      const frame=image.closest('.card-image');
+      if(frame){frame.classList.add('has-photo');frame.removeAttribute('data-skeleton');}
+    };
+    document.addEventListener('load',e=>{
+      const image=e.target;
+      /* Only a real photograph marks a frame as loaded. A Sadu cover is an
+         <img> too, and treating its load as a photo hid the cover behind an
+         empty surface — the artificial "green box" the covers exist to avoid. */
+      if(image.tagName!=='IMG'||!image.classList.contains('photo'))return;
+      markLoaded(image);
+    },true);
+    /* Images that finished before this listener attached (cache hits). */
+    const sweepLoaded=()=>{
+      for(const image of document.querySelectorAll('.card-image img.photo'))
+        if(image.complete&&image.naturalWidth>0)markLoaded(image);
+      /* A frame that already carries a photo class but no photo node keeps its
+         cover; nothing to retire. */
+      /* A photo slot that has not decoded yet keeps its shimmer; one that has
+         never had a photo to load (a Sadu cover card) must not shimmer. */
+      for(const frame of document.querySelectorAll('.card-image'))
+        if(frame.querySelector('img.photo')&&!frame.classList.contains('has-photo'))frame.dataset.skeleton='true';
+    };
+    sweepLoaded();
+    new MutationObserver(sweepLoaded).observe(document.body,{childList:true,subtree:true});
     document.addEventListener('error',e=>{
       const image=e.target;
       if(image.tagName!=='IMG')return;

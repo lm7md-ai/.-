@@ -10,6 +10,7 @@
   <title>نَبض — أخبار التقنية والمصدر المفتوح</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-400-arabic.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-600-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/ibm-plex-arabic-700-arabic.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./assets/fonts.css">
   <link rel="preload" as="font" href="./assets/fonts/noto-naskh-700-arabic.woff2" type="font/woff2" crossorigin>
@@ -17,7 +18,10 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./assets/motion.css">
   <link rel="stylesheet" href="./assets/experience.css">
+  <link rel="stylesheet" href="./assets/controls.css">
+  <link rel="stylesheet" href="./assets/archetypes.css">
   <script src="./assets/theme.js"></script>
+  <script defer src="./assets/controls.js"></script>
   <script defer src="./assets/interactions.js"></script>
   <script defer src="./ideas.js"></script>
   <script defer src="./assets/snapshots.js"></script>
@@ -38,15 +42,15 @@
         <a href="./" class="brand" id="brandHome" aria-label="نبض، الصفحة الرئيسية">نَبض<span class="pulse-dot" aria-hidden="true"></span><small>مرصد التقنية</small></a>
         <nav class="primary-nav" aria-label="أقسام نبض">
             <a href="./" class="nav-link" data-nav="all" aria-current="page">الأخبار</a>
-            <a href="?section=projects" class="nav-link" data-nav="مفتوح المصدر">المشاريع</a>
+            <a href="./?section=projects" class="nav-link" data-nav="مفتوح المصدر">المشاريع</a>
             <a href="./opportunities/" class="nav-link">الفرص السعودية</a>
-            <a href="?section=library" class="nav-link" data-nav="library">المكتبة</a>
-            <a href="?section=ideas" class="nav-link" data-nav="ideas">الأفكار</a>
-            <a href="?section=religious" class="nav-link" data-nav="religious">استخدامات دينية</a>
-            <a href="?section=saved" class="nav-link" data-nav="saved">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></a>
+            <a href="./?section=library" class="nav-link" data-nav="library">المكتبة</a>
+            <a href="./?section=ideas" class="nav-link" data-nav="ideas">الأفكار</a>
+            <a href="./?section=religious" class="nav-link" data-nav="religious">استخدامات دينية</a>
+            <a href="./?section=saved" class="nav-link" data-nav="saved">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true"></span></a>
           <span class="nav-motion-marker" aria-hidden="true" hidden></span>
         </nav>
-        <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link">المظهر الداكن</button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
+        <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link"><span class="theme-glyph" aria-hidden="true"></span><span class="theme-label">المظهر الداكن</span></button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
         <span class="sadu-band" aria-hidden="true"></span>
       </div>
     </header>
@@ -54,11 +58,21 @@
     <main class="container">
       <section class="edition" id="edition" aria-labelledby="edition-title">
         <header class="edition-heading">
-          <div><h1 id="edition-title">اليوم في نَبض</h1><p id="edition-date"></p></div>
-          <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
+          <div class="edition-ident">
+            <h1 id="edition-title">اليوم في نَبض</h1>
+            <p id="edition-date"></p>
+            <p id="edition-date-hijri" class="edition-hijri" dir="rtl"></p>
+          </div>
+          <div class="edition-side">
+            <p class="pulse-status" id="pulse-status" role="status">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span id="pulse-text">جارٍ فحص المصادر…</span>
+            </p>
+            <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
+          </div>
         </header>
         <div class="edition-overview" id="edition-overview" hidden>
-          <a class="edition-return" href="./" data-return-overview>← عرض «اليوم في نبض» كاملًا</a>
+          <a class="edition-return" href="./" data-return-overview>عرض «اليوم في نبض» كاملًا</a>
           <span id="edition-overview-context"></span>
         </div>
         <div class="edition-grid">
@@ -97,7 +111,7 @@
             <button data-topic="السعودية" aria-pressed="false" type="button">السعودية</button>
           </nav>
           <div class="control-row">
-            <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="ابحث في هذا القسم" autocomplete="off" aria-label="ابحث في هذا القسم"></label>
+            <label class="search-box"><span class="field-icon" aria-hidden="true"></span><input id="searchInput" type="search" placeholder="ابحث في هذا القسم" autocomplete="off" aria-label="ابحث في هذا القسم"></label>
             <label class="sort-label">الترتيب
               <select id="sortSelect"><option value="latest">الأحدث</option><option value="popular">الرائج تقديريًا</option></select>
             </label>
@@ -157,7 +171,15 @@
   <div class="overlay" id="overlay" hidden></div>
   <div class="detail-wrap" id="detailWrap" hidden>
     <section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle" tabindex="-1">
-      <div class="detail-top"><span class="detail-eyebrow">قارئ نَبض</span><button class="detail-close" id="closeDetail" aria-label="إغلاق التفاصيل" type="button"><span class="close-mark" aria-hidden="true"></span></button></div>
+      <div class="detail-top">
+        <span class="detail-eyebrow">قارئ نَبض</span>
+        <div class="detail-top-actions">
+          <button type="button" id="zenToggle" aria-pressed="false" aria-label="وضع التركيز">وضع التركيز</button>
+          <button class="detail-close" id="closeDetail" aria-label="إغلاق التفاصيل" type="button"><span class="close-mark" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div class="detail-progress" aria-hidden="true"><i id="detailProgressFill"></i></div>
+      <nav class="reader-rail" id="readerRail" aria-label="أقسام المقال"></nav>
       <div id="detailContent"></div>
     </section>
   </div>
@@ -175,8 +197,16 @@
         <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
       </div>
       <p id="site-search-status" role="status"></p>
+      <div class="search-keyhints" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> تنقّل</span>
+        <span><kbd>↵</kbd> افتح</span>
+        <span><kbd>Esc</kbd> إغلاق</span>
+      </div>
     </div>
-    <div id="site-search-results"></div>
+    <div class="search-body">
+      <div id="site-search-results"></div>
+      <aside class="search-preview" id="site-search-preview" aria-live="polite" hidden></aside>
+    </div>
   </dialog>
   <dialog class="preferences-dialog" id="preferences-dialog" aria-labelledby="preferences-title">
     <div class="preferences-head"><h2 id="preferences-title">إعدادات القراءة</h2><button type="button" data-close-preferences>إغلاق</button></div>

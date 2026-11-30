@@ -64,6 +64,70 @@
   }
   motion.rememberMedia = rememberMedia;
 
+  /* Cursor spotlight and hero coordinate grid.
+     One pointermove listener feeds two consumers: a card writes --mx/--my so its
+     border glow follows the pointer, and the edition hero writes --hero-x/
+     --hero-y so its architectural grid drifts a few pixels. Both are written in
+     a single rAF pass and read only by background-position / gradient stops, so
+     neither triggers layout. Nothing runs when motion is off or on touch. */
+  let spotFrame = 0, spotTarget = null, spotX = 0, spotY = 0;
+  let pointerFxReady = false;
+  function paintSpot() {
+    spotFrame = 0;
+    const host = spotTarget;
+    if (!host || !host.isConnected) return;
+    const rect = host.getBoundingClientRect();
+    host.style.setProperty('--mx', `${Math.round(spotX - rect.left)}px`);
+    host.style.setProperty('--my', `${Math.round(spotY - rect.top)}px`);
+  }
+  function setupPointerFx() {
+    if (pointerFxReady || !allow()) return;
+    pointerFxReady = true;
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.addEventListener('pointermove', event => {
+      const card = event.target.closest?.('.article-card, .opportunity-card');
+      if (card) {
+        spotTarget = card; spotX = event.clientX; spotY = event.clientY;
+        if (!spotFrame) spotFrame = requestAnimationFrame(paintSpot);
+      }
+      const edition = event.target.closest?.('.edition');
+      if (edition) {
+        const rect = edition.getBoundingClientRect();
+        /* a small, damped drift: the grid echoes the pointer, not chases it */
+        const dx = ((event.clientX - rect.left) / Math.max(1, rect.width) - .5) * 14;
+        const dy = ((event.clientY - rect.top) / Math.max(1, rect.height) - .5) * 10;
+        edition.style.setProperty('--hero-x', dx.toFixed(1));
+        edition.style.setProperty('--hero-y', dy.toFixed(1));
+      }
+    }, { passive: true });
+  }
+  motion.setupPointerFx = setupPointerFx;
+
+  /* Scroll state for the glass masthead: one passive scroll listener toggles a
+     single root attribute past a small threshold, and CSS does the rest. */
+  function setupScrollState() {
+    if (scrollStateReady) return;
+    scrollStateReady = true;
+    let ticking = false;
+    const apply = () => {
+      ticking = false;
+      const scrolled = window.scrollY > 12;
+      if (String(scrolled) !== root.dataset.scrolled) root.dataset.scrolled = String(scrolled);
+    };
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(apply);
+    }, { passive: true });
+    apply();
+  }
+  let scrollStateReady = false;
+  motion.setupScrollState = setupScrollState;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupScrollState, { once: true });
+  else setupScrollState();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupPointerFx, { once: true });
+  else setupPointerFx();
+
   motion.captureCards = container => {
     if (!allow() || !container) return null;
     return new Map([...container.children].filter(element => element.dataset.motionCard).slice(0, 40)
@@ -130,9 +194,7 @@
       if (!active || !nav.offsetWidth) { marker.hidden = true; return; }
       const box = nav.getBoundingClientRect(), item = active.getBoundingClientRect();
       marker.hidden = false;
-      marker.style.setProperty('--nav-x', `${item.left - box.left + nav.scrollLeft + 6}px`);
-      marker.style.setProperty('--nav-y', `${item.bottom - box.top - 5}px`);
-      marker.style.setProperty('--nav-width', `${Math.max(10, item.width - 12)}px`);
+      paintMarker(marker, markerGeometry(nav, item, box, nav.scrollLeft));
     };
     panel.dataset.readerOutline = 'ready';
     place();
@@ -276,6 +338,41 @@
   }
 
   const navMarkers = new WeakMap();
+
+  /* How a track wants its indicator drawn.
+     - `pill`  : the tabs are rounded chips, so the bar is inset inside the chip.
+     - `bar`   : flat tabs, so the bar is an underline just above the bottom edge.
+     A rounded chip with the bar at its outer bottom edge is exactly what read
+     as a stray floating line in Ctrl K and the Reader outline. */
+  function markerGeometry(track, item, parent, scrollLeft) {
+    const style = getComputedStyle(track);
+    /* Two idiomatic indicators, each native to the shape of its track:
+       `pill` tracks get a filled rounded highlight that slides *behind* the
+       active chip; flat tab rows get a thin bar under the active tab.
+       A 3px bar inside a 44px pill could never stay off the rounded corners —
+       that corner overshoot is what read as a stray line. */
+    const pill = parseFloat(style.getPropertyValue('--marker-inset')) > 0;
+    const x = item.left - parent.left + scrollLeft;
+    if (pill) {
+      return { mode: 'pill', width: item.width, height: item.height, x, y: item.top - parent.top, radius: item.height / 2 };
+    }
+    const width = Math.max(10, item.width * .55);
+    return {
+      mode: 'bar', width,
+      x: x + (item.width - width) / 2,
+      y: item.bottom - parent.top - 4, radius: 3
+    };
+  }
+
+  function paintMarker(marker, geo) {
+    marker.dataset.markerMode = geo.mode;
+    marker.style.setProperty('--nav-width', `${geo.width}px`);
+    marker.style.setProperty('--nav-height', `${geo.height || 3}px`);
+    marker.style.setProperty('--nav-x', `${geo.x}px`);
+    marker.style.setProperty('--nav-y', `${geo.y}px`);
+    marker.style.setProperty('--nav-radius', `${geo.radius}px`);
+  }
+
   function setupNavMotion(scope) {
     for (const nav of (scope || document).querySelectorAll('.primary-nav, .topics, .views, .search-scopes, .reader-outline, .seg')) {
       if (navMarkers.has(nav)) { navMarkers.get(nav)(); continue; }
@@ -303,9 +400,16 @@
              shows when the active item is really inside the visible track. */
           if (item.left < parent.left - 1 || item.left + item.width > parent.right + 1) { marker.hidden = true; return; }
           marker.hidden = false;
-          marker.style.setProperty('--nav-width', `${Math.max(10, item.width - 12)}px`);
-          marker.style.setProperty('--nav-x', `${item.left - parent.left + nav.scrollLeft + 6}px`);
-          marker.style.setProperty('--nav-y', `${item.bottom - parent.top - 5}px`);
+          const geo = markerGeometry(nav, item, parent, nav.scrollLeft);
+          paintMarker(marker, geo);
+          /* A track that was measured while its surface was still 0-width
+             (a dialog that had not entered the top layer yet) is corrected on
+             the first frame where it really has a box, instead of parking a few
+             pixels off its chip for the rest of the session. */
+          if (!nav.dataset.markerSettled && nav.offsetWidth > 0) {
+            nav.dataset.markerSettled = '';
+            requestAnimationFrame(() => { navMarkers.get(nav)?.(); });
+          }
         });
       };
       navMarkers.set(nav, update);

@@ -40,7 +40,9 @@ function announce(message,type){
 function counter(id,value){
   const node=$(id);
   if(!node)return;
-  if(window.NabdMotion?.countUp)window.NabdMotion.countUp(node,value);
+  /* #saved-count disappears at zero instead of printing a lone ٠, and the
+     shared runtime owns both the hide and the roll-up animation. */
+  if(window.NabdMotion?.setCounter)window.NabdMotion.setCounter(node,value);
   else node.textContent=value;
 }
 const distinct = values => [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
@@ -145,11 +147,55 @@ function renderList(now) {
   $('sort').disabled=view==='closing';
   $('sort').value=view==='closing'?'nearest':state.sort;
   $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة · ${number.format(openCount(now))} مفتوحة للتسجيل`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
+  deadlineStrip(now);
   $('cards').classList.toggle('list',state.layout==='list');
   $('cards').setAttribute('aria-busy',String(!state.loaded&&!state.error));
   $('cards').innerHTML=result.length?result.map(item=>card(item,now)).join(''):
     state.error?'<p class="empty">تعذّر تحميل الفرص. <button type="button" data-retry>إعادة المحاولة</button></p>':
     state.loaded?`<p class="empty">${view==='saved'&&!all.length?'احفظ فرصة للرجوع إليها هنا.':view==='following'&&!all.length?'تابع جهة أو مجالًا لتظهر فرصها هنا.':view==='closing'&&!all.length?'لا توجد مواعيد معلنة للتسجيل المفتوح حاليًا.':'لا توجد فرص مطابقة. جرّب تغيير المرشحات.'}</p>`:'';
+}
+/* Upcoming-deadline timeline: the soonest-closing open opportunities in
+   chronological order, each with an urgency key and a one-click jump. Urgency is
+   expressed as a progress bar that cools from emerald through gold to crimson as
+   the deadline approaches, so the strip reads as a schedule, not a list. */
+/* Five nodes: one row at 1280 and 768, five stacked rows on a phone — the box
+   the strip is painted with before the data arrives, so filling it never moves
+   the page. */
+const STRIP_NODES=5;
+function deadlineStrip(now) {
+  const strip=$('deadline-strip');
+  if(!strip)return;
+  const upcoming=state.items
+    .filter(item=>!isArchive(item,now)&&openStatuses.has(stateOf(item,now)))
+    .map(item=>({item,at:timestamp(item.registrationDeadline,true)}))
+    .filter(row=>Number.isFinite(row.at)&&row.at>now)
+    .sort((a,b)=>a.at-b.at)
+    .slice(0,STRIP_NODES);
+  /* Still loading: leave the reserving shimmer in place rather than collapsing
+     the box and reflowing everything below it. */
+  if(!state.loaded) return;
+  /* Loaded with nothing to show: there is no schedule, so the reserved box goes
+     away entirely instead of shimmering forever. */
+  if(!upcoming.length){strip.dataset.state='empty';strip.hidden=true;strip.setAttribute('aria-busy','false');return;}
+  strip.hidden=false;
+  strip.dataset.state='ready';
+  strip.setAttribute('aria-busy','false');
+  const furthest=upcoming[upcoming.length-1].at;
+  const horizon=Math.max(1,furthest-now);
+  $('deadline-strip-count').textContent=`${number.format(upcoming.length)} مواعيد`;
+  $('deadline-track').innerHTML=upcoming.map(({item,at})=>{
+    const days=Math.max(0,Math.ceil((at-now)/day));
+    const fraction=Math.min(1,Math.max(0,(at-now)/horizon));
+    const urgency=days<=3?'urgent':days<=10?'soon':'calm';
+    return `<li class="deadline-node" data-urgency="${urgency}" data-fill="${Math.round(fraction*20)}">
+      <button type="button" class="deadline-jump" data-open-opportunity="${esc(item.id)}" aria-label="افتح ${esc(item.titleAr)}">
+        <span class="deadline-day"><bdi dir="ltr">${number.format(days)}</bdi><small>&#160;${days===1?'يوم':'يوم'}</small></span>
+        <span class="deadline-date"><bdi dir="ltr">${esc(deadlineDate.format(at))}</bdi></span>
+        <span class="deadline-title">${esc(item.titleAr)}</span>
+        <span class="deadline-meter" aria-hidden="true"><i></i></span>
+      </button>
+    </li>`;
+  }).join('');
 }
 function renderCalendar() {
   const year=state.month.getUTCFullYear(),month=state.month.getUTCMonth();
@@ -334,7 +380,11 @@ function detail(item,now=Date.now(),replaceUrl=true) {
   const analysis=item.analysis;
   const toolRows=linkedTools(item);
   const description=item.verification==='organizer-structured'?'بيانات منشورة آليًا من الجهة المنظّمة':'بيانات راجعها التحرير من مصادر الجهة المنظّمة';
+  /* The panel is re-rendered in place, and a re-render replaces every child, so
+     the focused node dies with it. Remember what held focus — the save toggle or
+     a named section such as #analysis-section — and put focus back afterwards. */
   const focused=document.activeElement?.dataset.save;
+  const focusedId=document.activeElement?.closest?.('#details')?document.activeElement.id:'';
   $('details').innerHTML=`<div class="badges">${statusBadge(item,now)}<span class="badge">${esc(categories[item.category])}</span></div>
     <h2 id="detail-title" dir="auto">${esc(item.titleAr)}</h2>${item.titleEn?`<p class="translated-title"><bdi dir="ltr">${esc(item.titleEn)}</bdi></p>`:''}
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
@@ -359,6 +409,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
   window.NabdMotion?.outlineReader?.($('details'));
   if(isNew){dialog.showModal();dialog.scrollTop=0;dialog.querySelector('.dialog-head button').focus();}
   else if(focused)dialog.querySelector('[data-save]')?.focus({preventScroll:true});
+  else if(focusedId)dialog.querySelector('#'+CSS.escape(focusedId))?.focus({preventScroll:true});
   if(replaceUrl) history.replaceState(null,'','#op='+encodeURIComponent(item.id));
 }
 function deepLink() {
@@ -583,6 +634,16 @@ function bind() {
       storage.set('layout',d.layout);
       render();
       window.NabdMotion?.moveCards?.($('cards'),positions);
+    }
+    if(d.openOpportunity){
+      /* A timeline node opens the same detail dialog the cards use, so the
+         strip is a shortcut into the existing flow rather than a second path. */
+      const item=find(d.openOpportunity);
+      if(item){
+        if($('comparison-dialog').open)$('comparison-dialog').close();
+        detail(item);
+        return;
+      }
     }
     if(d.open){
       const item=find(d.open);

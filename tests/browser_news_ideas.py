@@ -95,8 +95,10 @@ def run():
         def handle_editorial(route):
             route.fulfill(json=full_editorial)
 
-        page.route("**/data/editorial-index.json", handle_index)
-        page.route("**/data/editorial.json", handle_editorial)
+        # Playwright matches routes last-registered-first, so the catch-all that
+        # blocks external hosts has to be registered *before* the JSON mocks.
+        # With the old order the catch-all shadowed both editorial mocks, the real
+        # editorial.json was served, and the three study sections never appeared.
         page.route(
             "**/*",
             lambda route: route.continue_()
@@ -104,6 +106,8 @@ def run():
             else route.abort(),
         )
         page.route("**/snapshot.json", lambda route: route.fulfill(status=404, body="legacy fixture"))
+        page.route("**/data/editorial-index.json", handle_index)
+        page.route("**/data/editorial.json", handle_editorial)
 
         page.goto(base, wait_until="domcontentloaded")
         page.wait_for_selector(".article-card")
@@ -133,17 +137,28 @@ def run():
         page.locator("#backToProject").click()
         expect(page.locator("#study-improvements")).to_be_visible()
 
+        # The Reader makes the page behind it inert while it is open, so it has to
+        # be dismissed before the nav can be driven. Clicking through the modal
+        # background is not behaviour we want to support.
+        page.keyboard.press("Escape")
+        expect(page.locator("#detailWrap")).to_be_hidden()
+
         # The navigable ideas view must include news items with editorial ideas.
+        # The list holds every project and news proposal and is paged eight at a
+        # time, so rank is not a contract: search for the item rather than
+        # assuming it lands on the first page.
         page.locator('[data-nav="ideas"]').click()
         expect(page.locator("#sectionTitle")).to_have_text("أفكار للمشاريع")
         page.wait_for_selector(".article-card")
-        expect(page.locator(".article-card")).to_contain_text("مشروع-أمامي-أخبار رقم 1")
+        page.fill("#searchInput", "مشروع-أمامي-أخبار")
+        expect(page.locator(".article-card").first).to_contain_text("مشروع-أمامي-أخبار رقم 1")
 
         # The navigable religious view must include news items with editorial ideas.
         page.locator('[data-nav="religious"]').click()
         expect(page.locator("#sectionTitle")).to_have_text("استخدامات دينية")
         page.wait_for_selector(".article-card")
-        expect(page.locator(".article-card")).to_contain_text("خدمة-أخبار-دينية رقم 1")
+        page.fill("#searchInput", "خدمة-أخبار-دينية")
+        expect(page.locator(".article-card").first).to_contain_text("خدمة-أخبار-دينية رقم 1")
 
         page.close()
         browser.close()

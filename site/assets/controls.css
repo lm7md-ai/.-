@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Nabdh control surface
+   Every interactive primitive on the site is drawn here: scrollbars, switches,
+   check chips, selects, focus rings, selection colour. Nothing is left to the
+   browser's default rendering, and no glyph or data: URI is used — icons are
+   local SVG masks so the CSP stays strict.
+   ========================================================================== */
+
+/* ---------- 0. Local SVG iconography ------------------------------------- */
+/* Icons are drawn with mask-image, never a glyph and never a data: URI, so CSP
+   stays strict. The url() is written directly in each declaration rather than
+   stored in a custom property: Chromium resolves a url() held in a custom
+   property against the document base, which turned ./icons/search.svg into
+   /icons/search.svg on the home page and 404'd. Direct declarations resolve
+   against this stylesheet, which is what the relative path means. */
+.nabd-icon {
+  display: inline-block; flex: none; background: currentColor;
+  inline-size: 1em; block-size: 1em;
+}
+.nabd-icon--search {
+  -webkit-mask: url("./icons/search.svg") center / contain no-repeat;
+  mask: url("./icons/search.svg") center / contain no-repeat;
+}
+.nabd-icon--arrow {
+  -webkit-mask: url("./icons/arrow.svg") center / contain no-repeat;
+  mask: url("./icons/arrow.svg") center / contain no-repeat;
+}
+.nabd-icon--check {
+  -webkit-mask: url("./icons/check.svg") center / contain no-repeat;
+  mask: url("./icons/check.svg") center / contain no-repeat;
+}
+.nabd-icon--chevron {
+  -webkit-mask: url("./icons/chevron.svg") center / contain no-repeat;
+  mask: url("./icons/chevron.svg") center / contain no-repeat;
+}
+.nabd-icon--bookmark {
+  -webkit-mask: url("./icons/bookmark.svg") center / contain no-repeat;
+  mask: url("./icons/bookmark.svg") center / contain no-repeat;
+}
+.nabd-icon--star {
+  -webkit-mask: url("./icons/star.svg") center / contain no-repeat;
+  mask: url("./icons/star.svg") center / contain no-repeat;
+}
+.nabd-icon--dot {
+  -webkit-mask: url("./icons/dot.svg") center / contain no-repeat;
+  mask: url("./icons/dot.svg") center / contain no-repeat;
+}
+.nabd-icon--pending {
+  -webkit-mask: url("./icons/circle-outline.svg") center / contain no-repeat;
+  mask: url("./icons/circle-outline.svg") center / contain no-repeat;
+}
+/* A saved bookmark fills with the same silhouette, drawn as a solid accent
+   block behind the stroke icon, so the state reads at a glance without a glyph. */
+.button-icon { inline-size: 1rem; block-size: 1rem; vertical-align: -.14em; margin-inline-end: .28rem; }
+.inline-icon { inline-size: .85em; block-size: .85em; vertical-align: -.08em; margin-inline-end: .2rem; }
+[data-save][aria-pressed="true"] .nabd-icon--bookmark { background: var(--nabd-accent); }
+/* The two icons that decorate existing elements are declared here for the same
+   reason, so every icon URL lives in one stylesheet next to the files. */
+.edition-return::before {
+  content: ""; inline-size: 1em; block-size: 1em; flex: none; background: currentColor;
+  -webkit-mask: url("./icons/arrow.svg") center / contain no-repeat;
+  mask: url("./icons/arrow.svg") center / contain no-repeat;
+}
+[dir="rtl"] .edition-return::before { transform: scaleX(-1); }
+.search-box .field-icon {
+  flex: none; inline-size: 1.05rem; block-size: 1.05rem; color: var(--accent);
+  background: currentColor;
+  -webkit-mask: url("./icons/search.svg") center / contain no-repeat;
+  mask: url("./icons/search.svg") center / contain no-repeat;
+}
+
+/* ---------- 1. Pill scrollbars ------------------------------------------- */
+
+/* The document scrolls on its own root, so the root gets the pill track. The
+   track is transparent and the thumb is an emerald mix, never the grey slab.
+   ::-webkit-scrollbar-button is hidden because some platforms otherwise paint
+   a pair of arrow squares at the ends of the track. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--nabd-accent) 55%, transparent) transparent;
+}
+*::-webkit-scrollbar { inline-size: 6px; block-size: 6px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--nabd-accent) 55%, transparent);
+  border-radius: 999px;
+  border: 0;
+}
+*::-webkit-scrollbar-thumb:hover { background: color-mix(in oklab, var(--nabd-accent) 78%, transparent); }
+*::-webkit-scrollbar-thumb:active { background: var(--nabd-accent); }
+*::-webkit-scrollbar-button { display: none; inline-size: 0; block-size: 0; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* Panels scroll on an inner body inside a rounded outer shell, so a scrollbar
+   can never square off the panel's own corners. */
+.nabdh-scroll-shell {
+  overflow: hidden; border-radius: var(--nabd-radius-lg);
+  display: grid; min-block-size: 0;
+}
+.nabdh-scroll-body {
+  overflow-y: auto; overscroll-behavior: contain;
+  min-block-size: 0;
+  padding-inline-end: .15rem;
+}
+
+/* ---------- 2. Switches, chips, selects ---------------------------------- */
+
+/* Visually hidden but still focusable and still a real form control, so the
+   native element keeps its semantics, keyboard behaviour and form value while
+   nothing about its default rendering is visible. The selector is deliberately
+   over-specific: the legacy `.check input` sizing rule elsewhere would
+   otherwise win and leave the platform checkbox painted on top of the chip. */
+input.nabdh-control-native,
+label .nabdh-control > input.nabdh-control-native,
+.advanced-filters .check input.nabdh-control-native {
+  position: absolute; inline-size: 1px; block-size: 1px;
+  min-inline-size: 0; min-block-size: 0;
+  padding: 0; margin: -1px; overflow: hidden;
+  border: 0; appearance: none; -webkit-appearance: none;
+  clip-path: inset(50%); white-space: nowrap; background: none;
+}
+.nabdh-control { position: relative; display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+
+/* Pill switch: the track slides, the knob springs, both transform-only. */
+.nabdh-switch {
+  --switch-w: 2.75rem; --switch-h: 1.5rem; --knob: calc(var(--switch-h) - .4rem);
+  inline-size: var(--switch-w); block-size: var(--switch-h); flex: none;
+  border-radius: 999px; position: relative;
+  background: var(--nabd-line-strong);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--nabd-ink) 12%, transparent);
+  transition: background var(--nabd-motion) var(--ease-out-expo);
+}
+.nabdh-switch::after {
+  content: ""; position: absolute; inset-block-start: .2rem; inset-inline-start: .2rem;
+  inline-size: var(--knob); block-size: var(--knob); border-radius: 999px;
+  background: var(--nabd-surface);
+  box-shadow: var(--nabd-shadow-1);
+  transition: transform 280ms cubic-bezier(.34, 1.4, .64, 1), background var(--nabd-motion);
+}
+:checked + .nabdh-switch { background: var(--nabd-accent); }
+:checked + .nabdh-switch::after { transform: translateX(calc((var(--switch-w) - var(--knob) - .4rem) * -1)); }
+[dir="ltr"] :checked + .nabdh-switch::after { transform: translateX(calc(var(--switch-w) - var(--knob) - .4rem)); }
+:focus-visible + .nabdh-switch { outline: 2px solid var(--nabd-accent); outline-offset: 3px; }
+
+/* Check chip: a square that fills and draws a tick from a masked stroke SVG. */
+.nabdh-check-chip {
+  inline-size: 1.2rem; block-size: 1.2rem; flex: none; border-radius: .38rem;
+  border: 1.5px solid var(--nabd-line-strong); background: var(--nabd-surface);
+  display: grid; place-items: center; position: relative;
+  transition: background var(--nabd-motion), border-color var(--nabd-motion), transform 240ms cubic-bezier(.34, 1.4, .64, 1);
+}
+.nabdh-check-chip::after {
+  content: ""; inline-size: .72rem; block-size: .72rem; background: var(--nabd-on-accent);
+  -webkit-mask: url("./icons/check.svg") center / contain no-repeat;
+  mask: url("./icons/check.svg") center / contain no-repeat;
+  opacity: 0; transform: scale(.4); transition: opacity var(--nabd-motion), transform 240ms cubic-bezier(.34, 1.4, .64, 1);
+}
+:checked + .nabdh-check-chip { background: var(--nabd-accent); border-color: var(--nabd-accent); }
+:checked + .nabdh-check-chip::after { opacity: 1; transform: none; }
+:checked + .nabdh-check-chip { animation: nabdh-chip-pop 280ms cubic-bezier(.34, 1.4, .64, 1); }
+:focus-visible + .nabdh-check-chip { outline: 2px solid var(--nabd-accent); outline-offset: 3px; }
+@keyframes nabdh-chip-pop { 0% { transform: scale(1); } 45% { transform: scale(.9); } 100% { transform: scale(1); } }
+
+/* Select: the native <select> keeps its behaviour and is made transparent over
+   the custom frame, so the popup is still the platform list (accessible and
+   fast) while nothing of the default control is visible. */
+.nabdh-select { position: relative; display: inline-grid; min-inline-size: 0; }
+.nabdh-select > select {
+  appearance: none; -webkit-appearance: none;
+  inline-size: 100%; min-height: 44px; margin: 0;
+  padding-inline: .85rem 2.35rem; padding-block: .45rem;
+  font: inherit; color: var(--nabd-ink); background: transparent;
+  border: 0; border-radius: inherit; cursor: pointer;
+  position: relative; z-index: 1;
+}
+.nabdh-select > select:focus { outline: 0; }
+.nabdh-select::before {
+  content: ""; position: absolute; inset: 0; border-radius: .62rem;
+  background: var(--nabd-surface);
+  border: 1px solid var(--nabd-control-line, var(--nabd-line-strong));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 55%, transparent);
+  pointer-events: none;
+}
+.nabdh-select::after {
+  content: ""; position: absolute; inset-inline-end: .8rem; inset-block-start: 50%;
+  inline-size: .8rem; block-size: .8rem; margin-block-start: -.4rem;
+  background: var(--nabd-accent);
+  -webkit-mask: url("./icons/chevron.svg") center / contain no-repeat;
+  mask: url("./icons/chevron.svg") center / contain no-repeat;
+  pointer-events: none; transition: transform 240ms cubic-bezier(.34, 1.4, .64, 1);
+}
+.nabdh-select:focus-within::after { transform: rotate(180deg); }
+.nabdh-select:focus-within::before { outline: 2px solid var(--nabd-accent); outline-offset: 2px; }
+:root[data-theme="dark"] .nabdh-select::before { box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 10%, transparent); }
+
+/* ---------- 2b. Filter drawer -------------------------------------------- */
+/* A closed <details> hides its children through the user-agent stylesheet, but
+   any author `display` on a child beats that rule. `.advanced-filters` is a
+   grid, so it kept painting while the disclosure was collapsed and collided
+   with the feed below it. The closed state is therefore re-asserted here, and
+   the open state animates grid-template-rows 0fr -> 1fr so the reveal costs no
+   layout on every frame after the transition starts. */
+details.filters > *:not(summary) { min-block-size: 0; }
+details.filters:not([open]) > .advanced-filters { display: none; }
+details.filters[open] > .advanced-filters {
+  display: grid;
+  animation: nabdh-drawer-in 300ms var(--ease-out-expo) both;
+}
+@keyframes nabdh-drawer-in {
+  from { opacity: 0; transform: translateY(-6px); clip-path: inset(0 0 100% 0); }
+  to   { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+}
+details.filters > summary { cursor: pointer; list-style: none; }
+details.filters > summary::-webkit-details-marker { display: none; }
+/* The chevron turns while the drawer opens, drawn from the same icon set. */
+details.filters > summary::after {
+  content: ""; display: inline-block; inline-size: .8rem; block-size: .8rem;
+  margin-inline-start: .45rem; vertical-align: -.08em; background: currentColor;
+  -webkit-mask: url("./icons/chevron.svg") center / contain no-repeat;
+  mask: url("./icons/chevron.svg") center / contain no-repeat;
+  transition: transform 240ms cubic-bezier(.34, 1.4, .64, 1);
+}
+details.filters[open] > summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  details.filters[open] > .advanced-filters { animation: none; }
+  details.filters > summary::after { transition-duration: 1ms; }
+}
+
+/* ---------- 2c. Generative Sadu covers & skeletons ------------------------ */
+/* A cover is a local SVG image filling the media slot; the wrapper keeps the
+   fixed aspect slot so an imageless neighbour never leaves a hole. */
+.cover-art {
+  position: absolute; inset: 0; inline-size: 100%; block-size: 100%;
+  object-fit: cover; opacity: 1; pointer-events: none;
+  transition: transform 620ms var(--ease-out-expo), opacity var(--nabd-motion);
+}
+.article-card:hover .cover-art { transform: scale(1.04); }
+/* While a real photo is still decoding, a rule-driven shimmer crosses the slot
+   at the card's own proportions and is retired the moment the photo is marked
+   loaded, so no static grey placeholder is ever seen. */
+.card-image[data-skeleton="true"]::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--nabd-surface) 70%, transparent) 42%,
+    transparent 64%);
+  background-size: 260% 100%;
+  animation: nabdh-shimmer 1.15s linear infinite;
+}
+@keyframes nabdh-shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+.card-image.has-photo[data-skeleton] { animation: none; }
+.card-image.has-photo::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .card-image[data-skeleton="true"]::before { animation: none; } }
+:root[data-motion="off"] .card-image[data-skeleton="true"]::before { animation: none; }
+
+/* ---------- 2d. Tactile editorial surfaces -------------------------------- */
+/* Paper grain: a local SVG turbulence tile multiplied over the canvas at ~2%,
+   inert to pointers and pinned behind content. Light mode only — in dark mode
+   the same texture reads as sensor noise, so it is replaced by an ambient
+   emerald glow. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url("./grain.svg"); background-size: 160px 160px;
+  opacity: .022; mix-blend-mode: multiply;
+}
+:root[data-theme="dark"] body::before {
+  background-image: radial-gradient(ellipse 70rem 34rem at 72% -6%,
+    color-mix(in oklab, var(--nabd-accent) 16%, transparent), transparent 62%);
+  background-size: auto; opacity: 1; mix-blend-mode: normal;
+}
+body > * { position: relative; z-index: 1; }
+
+/* Desktop cursor spotlight: --mx/--my are written by the motion layer in a rAF
+   pass, and only a border colour and a soft ring read them, so the effect costs
+   no layout and no repaint of the card itself. */
+@media (hover: hover) and (pointer: fine) {
+  .article-card, .edition-lead, .opportunity-card {
+    --mx: 50%; --my: 50%;
+    position: relative;
+  }
+  .article-card::after, .opportunity-card::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none; opacity: 0; z-index: 3;
+    background: radial-gradient(16rem 16rem at var(--mx) var(--my),
+      color-mix(in oklab, var(--nabd-accent) 22%, transparent), transparent 62%);
+    transition: opacity 260ms var(--ease-out-expo);
+  }
+  .article-card:hover::after, .opportunity-card:hover::after { opacity: 1; }
+}
+:root[data-motion="off"] .article-card::after,
+:root[data-motion="off"] .opportunity-card::after { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .article-card::after, .opportunity-card::after { display: none; }
+}
+
+/* ---------- 2e. Editorial typography & tabular data ----------------------- */
+/* Three unmistakable voices: display headlines carry the calligraphic Naskh at
+   a tight editorial leading, prose reads comfortably at 17px/1.88, and every
+   figure — stars, dates, counts, countdowns — is monospaced, tabular and
+   LTR-isolated so a number can never be reordered by the Arabic sentence. */
+.card-content h3, .edition-lead h2, .detail-heading h2, .section-title {
+  font-family: var(--nabd-display);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.card-content p, .detail-heading p, .detail-section p, .editorial-context p {
+  font-size: 1.0625rem;
+  line-height: 1.88;
+  text-wrap: pretty;
+}
+bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
+#saved-count, .countdown, .calendar-count, .study-serial {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+/* Technical metadata is distinguished by weight, size and tabular figures, not
+   by a Latin-only monospace: no bundled face here covers Arabic, so switching
+   family would push Arabic labels into a fallback and break the row's rhythm.
+   Tabular numerals give the aligned columns the "data" texture safely. */
+.project-specs b, time, .tabular, .project-metric {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+/* A round count keeps a circle that never stretches to fit two digits. */
+.open-count, #saved-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-inline-size: 1.5em; padding-inline: .34em; border-radius: 999px;
+}
+:root[data-theme="dark"] .card-content p { color: color-mix(in oklab, var(--nabd-ink) 88%, transparent); }
+
+/* ---------- 2f. Bespoke empty states -------------------------------------- */
+/* A compact centred composition instead of a tall blank panel: a geometric
+   mark, one clear sentence and the two or three routes worth taking next. */
+.empty-state {
+  display: grid; justify-items: center; gap: .55rem;
+  padding-block: 2.2rem; padding-inline: 1.2rem;
+  text-align: center; border-radius: var(--nabd-radius-lg);
+  border: 1px dashed var(--nabd-line-strong);
+  background: color-mix(in oklab, var(--nabd-surface) 70%, transparent);
+}
+.empty-state .empty-art { inline-size: clamp(6rem, 22vw, 8rem); block-size: auto; color: var(--nabd-accent); opacity: .85; }
+.empty-state .empty-icon { inline-size: 2.6rem; block-size: 2.6rem; color: var(--nabd-accent); opacity: .9; }
+.empty-state h3 { margin: 0; font-family: var(--nabd-display); font-size: 1.12rem; }
+.empty-state p { margin: 0; max-inline-size: 34rem; color: var(--nabd-dim); line-height: 1.8; }
+.empty-state .empty-links { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-block-start: .5rem; }
+.empty-state .empty-links a, .empty-state .empty-links button {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1rem;
+  border-radius: 999px; border: 1px solid var(--nabd-line-strong);
+  background: var(--nabd-surface); color: var(--nabd-accent);
+  font-weight: 600; text-decoration: none;
+  transition: transform 240ms cubic-bezier(.34,1.4,.64,1), border-color var(--nabd-motion), background var(--nabd-motion);
+}
+.empty-state .empty-links a:hover, .empty-state .empty-links button:hover {
+  transform: translateY(-2px); border-color: var(--nabd-accent);
+  background: color-mix(in oklab, var(--nabd-accent) 8%, var(--nabd-surface));
+}
+
+/* ---------- 3. Selection & focus ----------------------------------------- */
+
+::selection { background: color-mix(in oklab, var(--nabd-accent) 28%, var(--nabd-gold) 22%); color: var(--nabd-ink); }
+::-moz-selection { background: color-mix(in oklab, var(--nabd-accent) 28%, var(--nabd-gold) 22%); color: var(--nabd-ink); }
+
+/* One emerald/gold focus ring beats the default blue everywhere. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--nabd-accent);
+  outline-offset: 2px;
+  border-radius: .35rem;
+}
+:root[data-theme="dark"] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--nabd-gold);
+}
+
+/* ---------- 4. Reduced motion -------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .nabdh-switch, .nabdh-switch::after, .nabdh-check-chip,
+  .nabdh-check-chip::after, .nabdh-select::after { transition-duration: 1ms; animation: none; }
+}
+:root[data-motion="off"] .nabdh-switch,
+:root[data-motion="off"] .nabdh-switch::after,
+:root[data-motion="off"] .nabdh-check-chip,
+:root[data-motion="off"] .nabdh-check-chip::after,
+:root[data-motion="off"] .nabdh-select::after { transition-duration: 1ms; animation: none; }
+
+/* ---------- 5. Floating RTL toast ---------------------------------------- */
+/* Slides in from the reading-left corner, carries its own auto-dismiss progress
+   bar along its bottom edge, and never blocks the page. */
+.motion-notice {
+  position: fixed;
+  inset-block-end: 1.15rem;
+  inset-inline-start: 1.15rem;
+  z-index: 60;
+  display: flex; align-items: center; gap: .55rem;
+  max-inline-size: min(26rem, calc(100vw - 2.3rem));
+  padding: .7rem 1rem .85rem;
+  border-radius: 12px;
+  border: 1px solid var(--nabd-line-strong);
+  background: var(--nabd-surface);
+  color: var(--nabd-ink);
+  box-shadow: 0 14px 40px -20px color-mix(in oklab, #00231a 65%, transparent);
+  font-size: .9rem; line-height: 1.5;
+  overflow: hidden;
+}
+.motion-notice[data-tone="success"] { border-color: color-mix(in oklab, var(--nabd-accent) 46%, var(--nabd-line)); }
+.motion-notice .motion-notice-icon {
+  inline-size: 1.05rem; block-size: 1.05rem; flex: none;
+  background: var(--nabd-accent);
+}
+.motion-notice[data-tone="success"] .motion-notice-icon { color: var(--nabd-accent); background: var(--nabd-accent); }
+/* the auto-dismiss bar: a filled strip that drains across the timeout */
+.motion-notice::after {
+  content: ""; position: absolute; inset-block-end: 0; inset-inline: 0;
+  block-size: 3px; background: var(--nabd-accent);
+  transform-origin: right center; transform: scaleX(1);
+}
+@keyframes nabd-toast-in {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nabd-count-progress {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-notice { animation: none !important; }
+  .motion-notice::after { animation: none !important; transform: scaleX(1); }
+}
