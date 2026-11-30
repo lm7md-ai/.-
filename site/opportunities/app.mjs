@@ -158,6 +158,10 @@ function renderList(now) {
    chronological order, each with an urgency key and a one-click jump. Urgency is
    expressed as a progress bar that cools from emerald through gold to crimson as
    the deadline approaches, so the strip reads as a schedule, not a list. */
+/* Five nodes: one row at 1280 and 768, five stacked rows on a phone — the box
+   the strip is painted with before the data arrives, so filling it never moves
+   the page. */
+const STRIP_NODES=5;
 function deadlineStrip(now) {
   const strip=$('deadline-strip');
   if(!strip)return;
@@ -166,9 +170,16 @@ function deadlineStrip(now) {
     .map(item=>({item,at:timestamp(item.registrationDeadline,true)}))
     .filter(row=>Number.isFinite(row.at)&&row.at>now)
     .sort((a,b)=>a.at-b.at)
-    .slice(0,8);
-  if(!upcoming.length||!state.loaded){strip.hidden=true;return;}
+    .slice(0,STRIP_NODES);
+  /* Still loading: leave the reserving shimmer in place rather than collapsing
+     the box and reflowing everything below it. */
+  if(!state.loaded) return;
+  /* Loaded with nothing to show: there is no schedule, so the reserved box goes
+     away entirely instead of shimmering forever. */
+  if(!upcoming.length){strip.dataset.state='empty';strip.hidden=true;strip.setAttribute('aria-busy','false');return;}
   strip.hidden=false;
+  strip.dataset.state='ready';
+  strip.setAttribute('aria-busy','false');
   const furthest=upcoming[upcoming.length-1].at;
   const horizon=Math.max(1,furthest-now);
   $('deadline-strip-count').textContent=`${number.format(upcoming.length)} مواعيد`;

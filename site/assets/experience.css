@@ -103,6 +103,16 @@ body {
   padding: clamp(1.2rem, 3.1vw, 2.8rem);
   color: var(--nabd-ink);
 }
+/* Below 48rem the lead stacks — picture on top, copy beneath — so the copy alone
+   sets the height of the lead box. The placeholder used to collapse to one line
+   there and the real copy then added ~200px under it (CLS 0.068 on a phone). The
+   reservation is restored for the stacked layout only, where the desktop grid's
+   min-block-size does not reach. */
+@media (max-width: 47.999rem) {
+  /* 16.75rem is the loaded copy at 390px: eyebrow + a two-line display title +
+     the summary + the 44px action. Reserving it means the swap is invisible. */
+  .lead-placeholder p, .lead-copy { min-block-size: 16.75rem; }
+}
 .lead-placeholder::before { display: none; }
 .lead-meta {
   display: inline-flex; align-items: center; gap: .5rem; color: var(--nabd-accent);
@@ -240,7 +250,17 @@ body {
 .intro-stat { min-inline-size: 9.5rem; text-align: center; padding: .85rem 1rem; color: #f8f1d8; background: #12372ee8; border: 1px solid #91bc9f; border-radius: .6rem; }
 .intro-stat strong { color: var(--nabd-highlight); font-size: clamp(2.1rem,4vw,3.4rem); font-variant-numeric: tabular-nums; line-height: 1; }
 .intro-stat span { color: #f2f7ea; }
-#next-registration { color: var(--nabd-highlight); padding: .24rem .2rem; line-height: 1.35; font-size: .82rem; }
+/* The nearest-deadline link is filled in once the feed resolves, and revealing it
+   used to nudge the page (CLS 0.049 on a phone). Note that `hidden` is a boolean
+   IDL attribute: assigning `.hidden = true` *removes* it, so a [hidden] rule can
+   never reserve this box. The row is instead reserved by the wrapper below,
+   which is always in the layout and simply keeps its height while empty. */
+#next-registration { color: var(--nabd-highlight); padding: .24rem .2rem; line-height: 1.35; font-size: .82rem; min-block-size: 2.15em; }
+/* The hero stat is a flex row that wraps, so an empty third child still claims a
+   line. Reserving that line from the first paint means the link's arrival costs
+   no shift at any width. */
+.intro-stat { min-block-size: 4.5rem; }
+@media (max-width: 40rem) { .intro-stat { min-block-size: 4.5rem; } }
 #next-registration:focus-visible { outline-color: var(--nabd-highlight); }
 .intro-actions { margin-block-start: .9rem; }
 /* Primary CTA: solid sand with deep ink text, AA+ in both themes. */

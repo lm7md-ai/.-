@@ -36,7 +36,11 @@ button:disabled{opacity:.5;cursor:default}
 .intro-stat strong{grid-row:1 / span 2;font-size:2.4rem;color:var(--highlight);line-height:1;font-variant-numeric:tabular-nums}
 .intro-stat span{color:#f2f7ea;font-size:.86rem;line-height:1.35}
 .intro-stat #hero-availability{max-inline-size:14rem}
-.intro-stat #hero-availability{font-size:.74rem;color:#dfeee4;max-inline-size:11rem}
+/* The availability line fills in after the feed resolves and its longer wording
+   wraps to a second line, which grew the hero by 9px and nudged the whole page
+   (CLS 0.049 on a phone). Two lines are reserved from the first paint, so the
+   copy can grow sideways or to a second line without moving anything. */
+.intro-stat #hero-availability{font-size:.74rem;color:#dfeee4;max-inline-size:11rem;min-block-size:2.7em;display:block}
 .views,.seg,.actions{display:flex;gap:.4rem;flex-wrap:wrap}
 .views{padding:.45rem;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:.7rem;margin-bottom:1.1rem}
 /* The pressed pill is a solid accent fill, so the shared sliding indicator is
@@ -62,7 +66,11 @@ summary{min-height:44px;padding-block:.55rem;color:var(--accent);font-weight:600
 #refine{border-bottom:1px solid var(--line);margin-top:.2rem}
 .between{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
 .tools{margin-block:.7rem}
-#result-count{color:var(--muted)}
+/* The count line starts as «جارٍ تحميل الفرص…» and later becomes a longer
+   sentence, which dropped the layout/view switch onto a second row and moved the
+   schedule above it (CLS 0.024 at 768 and 0.033 at 1280). One reserved line for
+   the counter keeps the switch level however long the sentence gets. */
+#result-count{color:var(--muted);display:inline-block;min-block-size:1.5em}
 .text-btn{border-color:transparent;background:none;text-decoration:underline;color:var(--accent)}
 #highlights:empty{display:none}
 .highlights{display:grid;gap:.65rem}
@@ -207,6 +215,47 @@ html:has(#comparison-bar:not([hidden])){scroll-padding-block-end:5rem}
     linear-gradient(180deg,
       color-mix(in oklab, var(--accent) 5%, transparent), transparent 80%),
     var(--surface);
+  /* The strip used to be revealed only after the feed resolved, and the box
+     appearing above the view switcher shoved the whole page down (CLS 0.282 on a
+     phone). It now occupies its final height from the first paint and shows a
+     shimmer until the nodes arrive, so the reveal costs no shift at all. The
+     heights are the measured ones, and the node cap per breakpoint is what makes
+     them exact however many deadlines the data holds. */
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 460px;
+}
+@media (min-width: 48rem) { .deadline-strip { min-block-size: 325px; } }
+@media (min-width: 64rem) { .deadline-strip { min-block-size: 190px; } }
+/* the reserving skeleton: same box, same radius, nothing to shift when it fills */
+.deadline-strip[data-state="pending"] .deadline-track {
+  display: block;
+  /* exactly the height the filled track takes at this breakpoint, so the
+     shimmer box and the real schedule occupy the same space */
+  block-size: 395px;
+  border-radius: 12px;
+  background:
+    linear-gradient(100deg,
+      color-mix(in oklab, var(--ink) 5%, transparent) 20%,
+      color-mix(in oklab, var(--ink) 9%, transparent) 40%,
+      color-mix(in oklab, var(--ink) 5%, transparent) 60%)
+    0 0 / 300% 100%;
+  animation: nabd-strip-shimmer 1.5s linear infinite;
+}
+.deadline-strip[data-state="pending"] .deadline-strip-head h2,
+.deadline-strip[data-state="pending"] .strip-count { opacity: .5; }
+@keyframes nabd-strip-shimmer {
+  from { background-position: 150% 0; }
+  to { background-position: -150% 0; }
+}
+@media (min-width: 48rem) {
+  .deadline-strip[data-state="pending"] .deadline-track { block-size: 260px; }
+}
+@media (min-width: 64rem) {
+  .deadline-strip[data-state="pending"] .deadline-track { block-size: 125px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deadline-strip[data-state="pending"] .deadline-track { animation: none; }
 }
 .deadline-strip-head {
   display: flex; align-items: baseline; justify-content: space-between;
