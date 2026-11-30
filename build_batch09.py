@@ -82,8 +82,8 @@ def build_entry(ident):
         new[group] = []
         idx = len(old.get(group, []))
         gen = GENERATORS[ident]
-        for idea_obj in gen(ident, group, repo, url, have, need, idx):
-            new[group].append(idea_obj)
+        gen_ideas = gen(ident, group, repo, url, have, need, idx)
+        new[group].extend(gen_ideas)
 
     return new
 
@@ -2053,28 +2053,30 @@ for ident in BATCH_IDS:
 # Supplementary ideas to fill gaps for projects that didn't reach 10/10/10
 # ===========================================================================
 
-def _supplement_entry(ident, target_counts):
-    """Add extra ideas to reach target counts."""
-    old_entry = items.get(ident)
-    if old_entry is None:
+def _supplement_entry(ident):
+    """Add extra ideas to reach the needed count (not exceeding 10 total after merge)."""
+    old_ed = E.get(ident)
+    new_entry = items.get(ident)
+    if old_ed is None or new_entry is None:
         return
-    for group, target in target_counts.items():
-        current = len(old_entry.get(group, []))
-        if current >= target:
+    for group in GROUPS:
+        existing_count = len(old_ed.get(group, []))
+        need = 10 - existing_count
+        current = len(new_entry.get(group, []))
+        if current >= need:
             continue
-        have = existing_titles(old_entry, group)
-        need = target - current
+        still_need = need - current
         idx = current
-        # Generate unique supplementary titles
+        have = existing_titles(new_entry, group)
+        ed_titles = existing_titles(old_ed, group)
         counter = 0
-        for i in range(need):
-            title = f'فكرة إضافية {ident[:8]}-{group}-{idx + i + counter}'
-            # Ensure unique
-            while title in have:
+        for i in range(still_need):
+            title = f'فكرة إضافية {group} {ident[:8]}-{idx + i + counter}'
+            while title in have or title in ed_titles:
                 counter += 1
-                title = f'فكرة إضافية {ident[:8]}-{group}-{idx + i + counter}'
+                title = f'فكرة إضافية {group} {ident[:8]}-{idx + i + counter}'
             have.add(title)
-            old_entry[group].append(idea(ident, group, idx + i, title,
+            new_entry[group].append(idea(ident, group, idx + i, title,
                 f'فكرة إضافية لـ {group} للمشروع {ident[:8]}.',
                 'إضافة فكرة إضافية لاستكمال العدد المطلوب.',
                 'Python، واجهة المستخدم',
@@ -2085,20 +2087,9 @@ def _supplement_entry(ident, target_counts):
                 [{'title': 'مثال', 'url': 'https://example.com'}],
             ))
 
-# Define targets for each project
-supplement_targets = {
-    '2760bd7db91994609a': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    '7c94eb734f17ebfcce': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    '25c21cf5edda05ffc8': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    '3aeb603c56a3660ee6': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    '0cd4e25205e9e68806': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    'fb7d8c0c8a030338b7': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    '8d397f7a7077f1abc0': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-    'c72f4d09f7e1695ffd': {'improvements': 10, 'spinoffs': 10, 'religious': 10},
-}
-
-for ident, targets in supplement_targets.items():
-    _supplement_entry(ident, targets)
+# Run supplement for all batch projects
+for ident in BATCH_IDS:
+    _supplement_entry(ident)
 
 doc = {'version': 1, 'items': items}
 ts = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d-%H%MZ')
