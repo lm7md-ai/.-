@@ -177,7 +177,9 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
 /* The inline fallback sits underneath the photo: while the photo is loading or
    loaded it covers the shape, and if it fails the shape is what remains. With
    no image at all the wrapper itself is the fallback, so no empty green box. */
-.card-image .media-fallback { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); display: block; }
+.card-image .media-fallback { display: block; }
+/* The cover sits under the photo; the photo covers it once decoded. */
+.card-image .cover-art { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .card-image > img { position: relative; z-index: 1; }
 .card-image-fallback { display: block; }
 .card-content { min-width: 0; padding: .92rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; flex: 1 1 auto; }

@@ -275,7 +275,8 @@ dialog[open]::backdrop { animation: nabd-enter-backdrop 220ms linear both; }
 }
 .card-image img[data-loaded="true"] + .media-fallback { display: none; }
 .media-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent); opacity: .55; }
-.media-fallback svg { inline-size: 42%; block-size: auto; max-block-size: 62%; }
+/* Covers are <img> assets now, not inline SVG, so the old inner-svg sizing no
+   longer applies; the cover fills its slot and is clipped by the frame. */
 :root[data-motion="off"] .card-image, :root[data-motion="off"] .lead-media { background-image: none; background-color: var(--nabd-tint); }
 .experience-scene .motion-signal { position: absolute; z-index: 1; }
 .motion-signal { display: inline-flex; align-items: end; gap: .18rem; block-size: 1.1rem; }

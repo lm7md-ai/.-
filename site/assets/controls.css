@@ -205,6 +205,33 @@ details.filters[open] > summary::after { transform: rotate(180deg); }
   details.filters > summary::after { transition-duration: 1ms; }
 }
 
+/* ---------- 2c. Generative Sadu covers & skeletons ------------------------ */
+/* A cover is a local SVG image filling the media slot; the wrapper keeps the
+   fixed aspect slot so an imageless neighbour never leaves a hole. */
+.cover-art {
+  position: absolute; inset: 0; inline-size: 100%; block-size: 100%;
+  object-fit: cover; opacity: 1; pointer-events: none;
+  transition: transform 620ms var(--ease-out-expo), opacity var(--nabd-motion);
+}
+.article-card:hover .cover-art { transform: scale(1.04); }
+/* While a real photo is still decoding, a rule-driven shimmer crosses the slot
+   at the card's own proportions and is retired the moment the photo is marked
+   loaded, so no static grey placeholder is ever seen. */
+.card-image[data-skeleton="true"]::before {
+  content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--nabd-surface) 70%, transparent) 42%,
+    transparent 64%);
+  background-size: 260% 100%;
+  animation: nabdh-shimmer 1.15s linear infinite;
+}
+@keyframes nabdh-shimmer { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+.card-image.has-photo[data-skeleton] { animation: none; }
+.card-image.has-photo::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .card-image[data-skeleton="true"]::before { animation: none; } }
+:root[data-motion="off"] .card-image[data-skeleton="true"]::before { animation: none; }
+
 /* ---------- 3. Selection & focus ----------------------------------------- */
 
 ::selection { background: color-mix(in oklab, var(--nabd-accent) 28%, var(--nabd-gold) 22%); color: var(--nabd-ink); }

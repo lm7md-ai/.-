@@ -279,17 +279,31 @@
   /* A cohesive geometric cover for items with no usable source image. Inline
      SVG only: no extra request, no empty green box, identical in both themes. */
   const fallbackKinds={news:'خبر',project:'مصدر مفتوح',idea:'فكرة',library:'مكتبة'};
+  /* A card with no usable photo gets an art-directed Sadu cover chosen by
+     category, not an empty tinted box. Each cover is a local .svg asset with a
+     baked palette, so it is CSP-safe, theme-independent and never inlined. */
+  const COVER_FILES={
+    ai:'ai', code:'code', research:'research', saudi:'saudi',
+    ideas:'ideas', library:'library', religious:'religious'
+  };
+  function coverKey(item){
+    if(item.kind==='idea')return item.parentId?'ideas':'ideas';
+    if(item.library)return 'library';
+    if(item.kind==='project'){
+      const lang=String(item.language||'').toLowerCase();
+      if(/^(python|javascript|typescript|rust|go|c\+\+|c|java|ruby|php|swift|kotlin|shell|jupyter)/.test(lang))return 'code';
+      return 'code';
+    }
+    const text=normalizeSearch([item.category,item.topic,item.region,item.title].filter(Boolean).join(' '));
+    if(/الفرص|السعودي|هاكاثون|hackathon|saudi/.test(text))return 'saudi';
+    if(/ذكاء|اصطناعي|تعلم|عميق|\bai\b|llm|model|neural/.test(text))return 'ai';
+    if(/بحث|دراس|research|paper|ورق/.test(text))return 'research';
+    if(/دين|شرع|قرآن|islam|religious/.test(text))return 'religious';
+    return 'default';
+  }
   function coverFallback(item){
-    const label=esc(fallbackKinds[item.kind]||'نبض');
-    return `<svg class="media-fallback" viewBox="0 0 200 90" role="presentation" focusable="false" aria-hidden="true">
-      <defs><linearGradient id="nabdcv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".04"/></linearGradient></defs>
-      <rect width="200" height="90" fill="url(#nabdcv)"/>
-      <path d="M0 90 30 40l30 50z" fill="currentColor" fill-opacity=".22"/>
-      <path d="M44 90 74 40l30 50z" fill="currentColor" fill-opacity=".14"/>
-      <path d="M150 90 180 40l20 30v20z" fill="currentColor" fill-opacity=".12"/>
-      <path d="M8 24h22l6-12 8 24 7-18 6 6h16" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>
-      <text x="150" y="76" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".66" font-family="IBM Plex Sans Arabic, system-ui">${label}</text>
-    </svg>`;
+    const key=coverKey(item);
+    return `<img class="media-fallback cover-art" src="./assets/covers/${COVER_FILES[key]||'default'}.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" data-cover="${key}">`;
   }
   /* Reader copy that is always substantive: the library rationale never
      repeats the card subtitle, and impact never falls back to a placeholder. */
@@ -322,7 +336,7 @@
        grid as well as in the Reader — the projects grid is where a logo is
        most visible, so the treatment cannot be limited to the detail view. */
     const isLogo=!approved && (original===avatar || /avatars\.githubusercontent\.com/i.test(url));
-    const image=`<img src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+    const image=`<img class="photo" src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
     return full?`<figure class="detail-picture ${isLogo?'is-logo':''} ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image${isLogo?' is-logo':''}">${image}${coverFallback(item)}</div>`;
   }
   const tagClass=item=>item.source==='استخدامات دينية'||item.category==='تطبيقات دينية'?'tag tag-religious':item.kind==='idea'?'tag tag-idea':'tag';
@@ -872,16 +886,28 @@
       if(!image.isConnected)return;
       image.removeAttribute('data-pending');
       image.dataset.loaded='true';
-      image.closest('.card-image')?.classList.add('has-photo');
+      const frame=image.closest('.card-image');
+      if(frame){frame.classList.add('has-photo');frame.removeAttribute('data-skeleton');}
     };
     document.addEventListener('load',e=>{
       const image=e.target;
-      if(image.tagName!=='IMG')return;
+      /* Only a real photograph marks a frame as loaded. A Sadu cover is an
+         <img> too, and treating its load as a photo hid the cover behind an
+         empty surface — the artificial "green box" the covers exist to avoid. */
+      if(image.tagName!=='IMG'||!image.classList.contains('photo'))return;
       markLoaded(image);
     },true);
     /* Images that finished before this listener attached (cache hits). */
-    const sweepLoaded=()=>{for(const image of document.querySelectorAll('.card-image img'))
-      if(image.complete&&image.naturalWidth>0)markLoaded(image);};
+    const sweepLoaded=()=>{
+      for(const image of document.querySelectorAll('.card-image img.photo'))
+        if(image.complete&&image.naturalWidth>0)markLoaded(image);
+      /* A frame that already carries a photo class but no photo node keeps its
+         cover; nothing to retire. */
+      /* A photo slot that has not decoded yet keeps its shimmer; one that has
+         never had a photo to load (a Sadu cover card) must not shimmer. */
+      for(const frame of document.querySelectorAll('.card-image'))
+        if(frame.querySelector('img.photo')&&!frame.classList.contains('has-photo'))frame.dataset.skeleton='true';
+    };
     sweepLoaded();
     new MutationObserver(sweepLoaded).observe(document.body,{childList:true,subtree:true});
     document.addEventListener('error',e=>{
