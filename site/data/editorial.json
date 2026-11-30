@@ -4712,7 +4712,7 @@
         "حدد معيارًا موضوعيًا لتقييم أي مطالبة قبل اعتمادها."
       ],
       "limitations": "لم أشغّل التطبيق أو MCP أو المصادقة. دعم لغات الواجهة لا يضمن جودة كل مطالبة عربية. لا أفترض غياب الميزات المقترحة من الشيفرة لأن المراجعة شملت README ودليل الاستضافة والترخيص وpackage.json لا كل الملفات.",
-      "reviewedAt": "2026-10-24T08:42:35+03:00",
+      "reviewedAt": "2026-11-30T10:00:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -4792,6 +4792,254 @@
           "aliases": [
             "proposal:1643157b768c76e76e:improvements:1"
           ]
+        },
+        {
+          "title": "نظام تصنيف المطالبات حسب المهمة والنموذج المستهدف",
+          "problem": "تُعرض المطالبات في قائمة مسطّحة دون تصنيف واضح، ما يصعّب على المستخدم العثور على المطالبة المناسبة لنموذج ذكاء اصطناعي معين أو مهمة محددة.",
+          "approach": "إضافة حقول التصنيف (المهمة، النموذج المستهدف، اللغة، مستوى الصعوبة) إلى كل مطالبة، مع واجهة فلترة وتجميع في الواجهة الأمامية.",
+          "stack": "React، TypeScript، IndexedDB، Context API",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "نسبة المستخدمين الذين يعثرون على المطالبة المستهدفة في أقل من 30 ثانية، وعدد مرات استخدام الفلاتر.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تضخم عدد التصنيفات قد يشتت المستخدم؛ يجب تحديد مجموعة تصنيفات معيارية أولًا.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p9d8b688a95f6ac1247ab4f18",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:2"
+          ]
+        },
+        {
+          "title": "أداة استخراج المتغيرات من نص المطالبة تلقائياً",
+          "problem": "يكتب المستخدم المتغيرات داخل المطالبة بيده، ما يؤدي إلى نسيان بعضها أو خطأ في التسمية عند النسخ إلى النموذج.",
+          "approach": "إنشاء مستخرج يحلل نص المطالبة ويحدد الأنماط المشابهة للمتغيرات (مثل {{var}})، ويقترح قائمة بها للتعديل قبل الاستخدام.",
+          "stack": "JavaScript، wyrażenia منتظمة (regular expressions)، React",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "نسبة المتغيرات المكتشفة بشكل صحيح من إجمالي المتغيرات الفعلية في عينة اختبار.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الأنماط قد تُخطئ في كشف النصوص العادية كم Variables؛ يجب السماح بمراجعة يدوية.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/PROMPTS.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/PROMPTS.md"
+            },
+            {
+              "title": "https://github.com/f/prompts/chat",
+              "url": "https://github.com/f/prompts/chat"
+            }
+          ],
+          "proposalId": "p96f44761a323b1a77044389d",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:3"
+          ]
+        },
+        {
+          "title": "مقارنة استجابة المطالبة عبر نماذج متعددة",
+          "problem": "لا يوجد طريقة سهلة لاختبار نفس المطالبة على نماذج مختلفة (ChatGPT، Claude، Gemini) ومقارنة المخرجات جنباً إلى جنب.",
+          "approach": "إضافة واجهة مقارنة ترسل المطالبة إلى عدة نماذج عبر واجهاتهم البرمجية وتعرض الاستجابات في أعمدة متوازية معouflاء الاختلافات.",
+          "stack": "React، TypeScript، واجهات برمجية للنماذج (APIs)، Zustand",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "عدد المقارنات التي يكملها المستخدم بنجاح ومتوسط وقت عرض النتائج.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تكاليف استدعاء واجهات النماذج متعددة قد ترتفع؛ يجب إضافة حد يومي للاستخدام المجاني.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://huggingface.co/datasets/fka/prompts.chat",
+              "url": "https://huggingface.co/datasets/fka/prompts.chat"
+            }
+          ],
+          "proposalId": "pd9aa759ba4f612665980b9bb",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:4"
+          ]
+        },
+        {
+          "title": "فهرس بحث في المكتبة مع فلترة حسب الوسم",
+          "problem": "البحث الحالي محدود ولا يدعم فلترة حسب الوسوم أو نوع المحتوى، ما يجعل استكشاف المكتبة الكبيرة صعباً.",
+          "approach": "بناء فهرس بحثي (search index) للنصوص مع دعم الفلترة حسب الوسوم، فئة المحتوى، وتاريخ الإضافة، وواجهة نتائج مرتبة.",
+          "stack": "Lunr.js، React، TypeScript، Web Workers",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "نسبة عمليات البحث التي تؤدي إلى اختيار مطالبة، ووقت استجابة البحث.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "فهرسة 143 ألف+ مطالبة قد تستغرق وقتاً؛ يجب استخدام التحميل الكسول (lazy loading).",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat"
+            }
+          ],
+          "proposalId": "pf0b8bcad2a1d74b3df84d7c5",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:5"
+          ]
+        },
+        {
+          "title": "نظام إصدار للمطالبات مع تتبع التغييرات",
+          "problem": "عند تعديل مطالبة مشتركة، لا يوجد سجل لما تغير ومن قام بالتعديل، ما يؤدي إلى فقدان الإصدارات السابقة.",
+          "approach": "إضافة نظام إصدار بسيط يحفظ كل نسخة من المطالبة مع طابع زمني ومحرر التغييرات، ويتيح المقارنة بين الإصدارات.",
+          "stack": "IndexedDB، JavaScript، React، diff algoritm",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "عدد الإصدارات المحفوظة ومعدل استعادة الإصدارات السابقة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تخزين إصدارات متعددة قد يستهلك مساحة تخزين المتصفح؛ يجب وضع حد أقصى للإصدارات لكل مطالبة.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p8ccc50bb74e525b2992faf06",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:6"
+          ]
+        },
+        {
+          "title": "واجهة معاينة سريعة للمطالبة قبل النسخ",
+          "problem": "يضطر المستخدم لنسخ المطالبة ولصقها في النموذج لرؤية كيف تبدو، ما يضيع وقتاً في التجريب.",
+          "approach": "إضافة نافذة معاينة تظهر تأثير المطالبة على نموذج لغوي تجريبي أو عرض توضيحي قبل النسخ الفعلي.",
+          "stack": "React، TypeScript، واجهة نموذج لغوي تجريبي، Tailwind CSS",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "نسبة المستخدمين الذين يستخدمون المعاينة قبل النسخ، ووقت التوفير المقدر.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إظهار مخرجات نموذج غير حقيقية قد يخدع المستخدم؛ يجب توضيح أن المعاينة توضيحية فقط.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p168e24bbe58b84a50ed3df3a",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:7"
+          ]
+        },
+        {
+          "title": "مدقق طول المطالبة مقابل حدود النموذج",
+          "problem": "بعض المطالبات طويلة جداً وتتجاوز حدود رموز (tokens) النماذج، ما يؤدي إلى قطع النص أو فشل الاستجابة.",
+          "approach": "إضافة عداد رموز ي估算 طول المطالبة ويحذر المستخدم عند الاقتراب من حد النموذج المحدد.",
+          "stack": "JavaScript، tiktoken (port)، React، إشعارات المتصفح",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "نسبة المطالبات التي يتم تعديلها بعد تلقي تحذير الطول.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مDifferent النماذج لديها طرق مختلفة لحساب الرموز؛ يجب توضيح أن التقدير تقريبي.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat"
+            }
+          ],
+          "proposalId": "p50998a983fdc6582ed7307ef",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:8"
+          ]
+        },
+        {
+          "title": "نظام تصويت مجتمعي على جودة المطالبات",
+          "problem": "لا يوجد طريقة لمعرفة أي المطالبات أكثر فائدة أو جودة اعتماداً على تجربة المستخدمين الفعليين.",
+          "approach": "إضافة نظام تصويت (إعجاب/عدم إعجاب) على كل مطالبة مع عرض التقييم المتوسط وعدد الأصوات.",
+          "stack": "React، TypeScript، IndexedDB، واجهة投票",
+          "steps": [
+            "تحديد المتطلبات",
+            "تصميم واجهة المستخدم",
+            "تنفيذ المنطق",
+            "اختبار على عينة",
+            "نشر في الإنتاج",
+            "توثيق الميزة"
+          ],
+          "metric": "عدد المطالبات التي recebèrent أصواتاً ومتوسط التقييم للمطالبات الرائجة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قد يتم التصويت بشكل غير أمين أو duplicated؛ يجب تحديد صوت واحد لكل مستخدم لكل مطالبة.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p24ccf09acdcfcd8e1626bc21",
+          "aliases": [
+            "proposal:1643157b768c76e76e:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -4855,6 +5103,262 @@
           "aliases": [
             "proposal:1643157b768c76e76e:spinoffs:1",
             "idea:1643157b768c76e76e:1"
+          ]
+        },
+        {
+          "title": "ملحق متصفح للوصول السريع للمطالبات",
+          "problem": "يجب على المستخدم فتح موقع المكتبة في كل مرة يريد فيها نسخ مطالبة، ما يبطئ سير العمل.",
+          "approach": "بناء ملحق متصفح (browser extension) يضيف أيقونة في شريط الأدوات لتصفح사와 نسخ المطالبات مباشرة من أي صفحة.",
+          "stack": "JavaScript، WebExtensions API، React، IndexedDB",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "عدد مستخدمي الملحق ومتوسط مرات النسخ اليومية.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "مراجعة المتصفح للملحق قد تستغرق وقتاً؛ يجب الالتزام بسياسات المتجر.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "pc267d8d061223ea8f6f80b1f",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:2",
+            "idea:1643157b768c76e76e:2"
+          ]
+        },
+        {
+          "title": "مجموعة مطالبات مخصصة للتعليم الإسلامي",
+          "problem": "المكتبة العامة لا تحتوي على مطالبات مخصصة للمحتوى التعليمي الإسلامي أو الدراسات الشرعية.",
+          "approach": "تجميع مجموعة من المطالبات المصممة للمسلمين والمعلمين في المواد الإسلامية، مع مراعاة الدقة والاعتدال.",
+          "stack": "Markdown، GitHub Actions، React،iếu محتوى",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "عدد المطالبات في المجموعة وعدد التنزيلات أو الاستخدامات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "يجب تجنب إصدار أي أحكام شرعية؛ المحتوى تعليمي توضيحي فقط وليس فتوى.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://huggingface.co/datasets/fka/prompts.chat",
+              "url": "https://huggingface.co/datasets/fka/prompts.chat"
+            }
+          ],
+          "proposalId": "p5dd5952e86041340baa760fb",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:3",
+            "idea:1643157b768c76e76e:3"
+          ]
+        },
+        {
+          "title": "أداة توليد المطالبات من وصف المهمة بالذكاء الاصطناعي",
+          "problem": "يكتب المستخدم المطالبة من الصفر، ما قد يؤدي إلى مطالبة غير فعالة أو ناقصة.",
+          "approach": "إنشاء أداة يأخذ وصف المهمة بلغة طبيعية ويحولها إلى مطالبة منظمة ومحسنة للنموذج المستهدف.",
+          "stack": "React، TypeScript، واجهة نموذج لغوي، Python (backend)",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "نسبة المطالبات المولدة التي得到 تقييم إيجابي من المستخدمين.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "النموذج قد يولد مطالبات غير دقيقة؛ يجب السماح بتحرير المخرجات قبل الحفظ.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "pda70a1117fbc3ac411beb251",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:4",
+            "idea:1643157b768c76e76e:4"
+          ]
+        },
+        {
+          "title": "منصة مشاركة المطالبات بين الفرق",
+          "problem": "لا يوجد طريقة سهلة لفرق العمل لمشاركة المجموعات المخصصة من المطالبات داخلياً.",
+          "approach": "بناء منصة تتيح إنشاء مساحات عمل جماعية، دعوة أعضاء، ومشاركة مجموعات المطالبات معهم.",
+          "stack": "React، Node.js، PostgreSQL، WebSocket، socket.io",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "عدد الفرق النشطة وعدد المجموعات المشتركة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بيانات الفرق قد تكون حساسة؛ يجب تطبيق التشفير والتحكم في الوصول.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat"
+            }
+          ],
+          "proposalId": "p6ac9d011fdf07cca38d6703c",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:5",
+            "idea:1643157b768c76e76e:5"
+          ]
+        },
+        {
+          "title": "نظام تذكير بتجربة المطالبات الجديدة",
+          "problem": "يضاف المزيد من المطالبات باستمرار ولكن المستخدم قد لا يلاحظ الإضافات الجديدة.",
+          "approach": "إضافة نظام إشعارات يخطر المستخدم بالمطالبات الجديدة التي تهم اهتماماته بناءً على سجل استخدامه.",
+          "stack": "React، Service Workers، Push API، IndexedDB",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "نسبة المستخدمين الذين يستجيبون للإشعارات ويجربون المطالبات الجديدة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الإشعارات المفرطة قد تزعج المستخدم؛ يجب توفير تحكم دقيق في تكرار الإشعارات.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "pae312884e07aaa75ac1ba77a",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:6",
+            "idea:1643157b768c76e76e:6"
+          ]
+        },
+        {
+          "title": "مكتبة مقتطفات كود للمطالبات البرمجية",
+          "problem": "المطالبات البرمجية غالبًا ما تتطلب مقتطفات كود مرتبطة، ولا يوجد مكان لتخزينها مع المطالبة.",
+          "approach": "إضافة مرفقات كود لكل مطالبة برمجية مع دعم أبرز لغات البرمجة وترميز ملون (syntax highlighting).",
+          "stack": "React، Monaco Editor، TypeScript، IndexedDB",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "عدد المقتطفات المرفقة ومعدل استخدامها مع المطالبات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "كود غير آمن قد يتم مشاركته؛ يجب إضافة تحذير قبل تشغيل أي مقتطف.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat"
+            }
+          ],
+          "proposalId": "pe34659dc9aab1893215d9a39",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:7",
+            "idea:1643157b768c76e76e:7"
+          ]
+        },
+        {
+          "title": "أداة تحليل فعالية المطالبة عبر الاستخدام",
+          "problem": "لا يوجد طريقة لمعرفة أي المطالبات تحقق أفضل النتائج في الاستخدام الفعلي.",
+          "approach": "بناء لوحة تحليلات تجمع بيانات غير شخصية حول استخدام المطالبات ومدة الجلسة ونسبة الرضا.",
+          "stack": "React، TypeScript، Chart.js، PostgreSQL، واجهة برمجية للتحليلات",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "عدد المطالبات التي لديها بيانات فعالية كافية.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "جمع بيانات الاستخدام قد يثير مخاوف الخصوصية؛ يجب جعل المشاركة اختيارية.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "pb1dc826e2006b613c13f4abe",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:8",
+            "idea:1643157b768c76e76e:8"
+          ]
+        },
+        {
+          "title": "نظام ترجمة المطالبات إلى لغات متعددة",
+          "problem": "المكتبة تعتمد اللغة الإنجليزية بشكل أساسي، ما يحد من وصول المتحدثين بغيرها.",
+          "approach": "إضافة ترجمة واجهات المستخدم ونصوص المطالبات الشائعة إلى لغات متعددة مع دعم الاتجاه من اليمين إلى اليسار (RTL).",
+          "stack": "react-i18next، TypeScript، CSS RTL، ملفات ترجمة JSON",
+          "steps": [
+            "تصور الميزة",
+            "تصميم قاعدة البيانات",
+            "تطوير واجهة المستخدم",
+            "تنفيذ المنطق الخلفي",
+            "اختبار التكامل",
+            "نشر تجريبي"
+          ],
+          "metric": "عدد اللغات المدعومة ومتوسط وقت تحميل الترجمة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ترجمات غير دقيقة قد تغير معنى المطالبة؛ يجب الاعتماد على مترجمين بشريين للمراجعة.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p4e06a44694987a6fba7f6892",
+          "aliases": [
+            "proposal:1643157b768c76e76e:spinoffs:9",
+            "idea:1643157b768c76e76e:9"
           ]
         }
       ],
@@ -4920,8 +5424,269 @@
             "proposal:1643157b768c76e76e:religious:1",
             "religious:1643157b768c76e76e:1"
           ]
+        },
+        {
+          "title": "منصة مطالبات للبحث في التفسير والم talk",
+          "problem": "لا يوجد أداة منظمة تساعد الباحثين في صياغة مطالبات للبحث في التفاسير الإسلامية مع إحالات موثقة.",
+          "approach": "إنشاء منصة توفر قوالب مطالبات للبحث في التفاسير والحديث مع حقول لإضافة الإحالات والمصادر.",
+          "stack": "React، TypeScript، IndexedDB، Markdown",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد الباحثين الذين يستخدمون المنصة وعدد المطالبات المحفوظة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المحتوى الديني يتطلب دقة؛ يجب إضافة إخلاء مسؤولية أن الأداة للبحث فقط وليست للفتوى.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p7e93e3e1240d1ea05d0f3e22",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:2",
+            "religious:1643157b768c76e76e:2"
+          ]
+        },
+        {
+          "title": "أداة إعداد دروس دينية من المطالبات الجاهزة",
+          "problem": "المعلمون يقضون وقتاً طويلاً في إعداد مواد الدروس الإسلامية من الصفر.",
+          "approach": "توفير مكتبة من المطالبات الجاهزة التي تساعد المعلم في إعداد عروض الدروس والأسئلة والنشاطات.",
+          "stack": "React، TypeScript، PDF generation، IndexedDB",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد الدروس المعدة باستخدام الأداة وعدد المعلمين المستخدمين.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "يجب مراجعة المحتوى من قبل متخصصين قبل النشر لتجنب الأخطاء.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://huggingface.co/datasets/fka/prompts.chat",
+              "url": "https://huggingface.co/datasets/fka/prompts.chat"
+            }
+          ],
+          "proposalId": "pea64dc18301ce1316b52d790",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:3",
+            "religious:1643157b768c76e76e:3"
+          ]
+        },
+        {
+          "title": "نظام توثيق المصادر الدينية للمطالبات",
+          "problem": "عند مشاركة مطالبات دينية، قد لا يكون مصدر المعلومة واضحاً أو موثقاً.",
+          "approach": "إضافة حقل إلزامي لتوثيق المصدر (كتاب، موقع، عالم دين) لكل مطالبة دينية مع رابط التحقق.",
+          "stack": "React، TypeScript، validated forms، IndexedDB",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "نسبة المطالبات الدينية التي تحتوي على مصادر موثقة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض المصادر قد تكون غير موثوقة؛ يجب تشجيع الاعتماد على المصادر المعتمدة.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p3a0ce29a1a68dd5f2f3b5dfa",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:4",
+            "religious:1643157b768c76e76e:4"
+          ]
+        },
+        {
+          "title": "مكتبة أدعية وأذكار مع سياقات الاستخدام",
+          "problem": "لا يوجد فهرس منظم للأدعية والأذكار مع سياقات كل منها (الصبح، المساء، قبل النوم، إلخ).",
+          "approach": "بناء مكتبة رقمية للأدعية والأذكار مع تصنيف حسب السياق والوقت ومناسبة الاستخدام.",
+          "stack": "React، TypeScript، IndexedDB،voice synthesis (اختياري)",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد الأذكار المصنفة ومعدل البحث في المكتبة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "يجب التأكد من صحة النصوص الدينية قبل الإدراج.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p6f3a50e4241485b29fc38f4b",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:5",
+            "religious:1643157b768c76e76e:5"
+          ]
+        },
+        {
+          "title": "أداة مراجعة المطالبات الدينية من قبل متخصصين",
+          "problem": "قد تحتوي المطالبات المشتركة على أخطاء دينية أو تفسيرات غير دقيقة.",
+          "approach": "إضافة نظام مراجعة حيث يمكن لأهل العلم مراجعة والمصادقة على المطالبات الدينية قبل ظهورها للعامة.",
+          "stack": "React، Node.js، PostgreSQL، واجهة مراجعة، إشعارات",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد المطالبات التي تمت مراجعتها والمصادقة عليها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "توفير مراجعين مؤهلين قد يكون تحدياً؛ يجب البدء بعدد محدود من الفئات.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat"
+            }
+          ],
+          "proposalId": "p28e249e59b9a0d4cf3603f86",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:6",
+            "religious:1643157b768c76e76e:6"
+          ]
+        },
+        {
+          "title": "نظام تصنيف المحتوى الديني حسب المستوى العلمي",
+          "problem": "المستخدمون لا يعرفون ما إذا كان المحتوى الديني مناسباً لمستوى معرفتهم.",
+          "approach": "إضافة تصنيفات للمستوى العلمي (مبتدئ، متوسط، متقدم) لكل محتوى ديني مع توصيات.",
+          "stack": "React، TypeScript، تصنيف المحتوى، IndexedDB",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد المستخدمين الذين يجدون التصنيف مفيداً.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف الخطأ قد يضلل المستخدم؛ يجب توضيح أن التصنيف استرشادي.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://prompts.chat",
+              "url": "https://prompts.chat"
+            }
+          ],
+          "proposalId": "p965fd209876829533e97ffb7",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:7",
+            "religious:1643157b768c76e76e:7"
+          ]
+        },
+        {
+          "title": "أداة توليد أسئلة مناقشة دينية من المطالبات",
+          "problem": "المجموعات الدراسية تحتاج إلى أسئلة مناقشة قائمة على المحتوى الديني.",
+          "approach": "إنشاء أداة تولد أسئلة مناقشة بناءً على مطالبة دينية معينة، مع إجابات مقترحة وإحالات.",
+          "stack": "React، TypeScript، واجهة نموذج لغوي، IndexedDB",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد الأسئلة المولدة ومعدل استخدامها في الجلسات الدراسية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الأسئلة المولدة قد تحتاج مراجعة بشرية للدقة.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://huggingface.co/datasets/fka/prompts.chat",
+              "url": "https://huggingface.co/datasets/fka/prompts.chat"
+            }
+          ],
+          "proposalId": "p017f4f63546477a8c3f2a961",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:8",
+            "religious:1643157b768c76e76e:8"
+          ]
+        },
+        {
+          "title": "منصة مشاركة الموارد الدعوية المطورة",
+          "problem": "الدعاة ومنشئو المحتوى الإسلامي لا يمتلكون منصة لمشاركة وتطوير المواد الدعوية بشكل جماعي.",
+          "approach": "بناء منصة تتيح نشر الموارد الدعوية، تلقي التعليقات، وتطوير الإصدارات بشكل تشاركي.",
+          "stack": "React، Node.js، PostgreSQL، WebSocket، تخزين الملفات",
+          "steps": [
+            "تحديد الحاجة",
+            "تصميم المحتوى",
+            "تطوير النموذج الأولي",
+            "مراجعة متخصصين",
+            "اختبار تجريبي",
+            "إطلاق عام"
+          ],
+          "metric": "عدد الموارد المنشورة وعدد المساهمين النشطين.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "مراجعة المحتوى الدعوي تتطلب عناية فائقة؛ يجب تطبيق سياسات مراجعة صارمة.",
+          "sources": [
+            {
+              "title": "https://github.com/f/prompts.chat/blob/main/README.md",
+              "url": "https://github.com/f/prompts.chat/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat"
+            }
+          ],
+          "proposalId": "pb5c90c6750e6cadd27ebe0a4",
+          "aliases": [
+            "proposal:1643157b768c76e76e:religious:9",
+            "religious:1643157b768c76e76e:9"
+          ]
         }
-      ]
+      ],
+      "repository": "prompts.chat",
+      "costs": "",
+      "feedId": "1643157b768c76e76e",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "8ea7b5016269d351c8": {
       "url": "https://github.com/microsoft/ai-agents-for-beginners",
@@ -5614,7 +6379,7 @@
         "قِس دقة OCR والاسترجاع.",
         "اختبر استعادة النسخ الاحتياطية قبل استخدام بيانات مهمة."
       ],
-      "reviewedAt": "2026-11-30T03:12:53Z",
+      "reviewedAt": "2026-11-30T10:00:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -5754,6 +6519,186 @@
           "aliases": [
             "proposal:e8cd7111f3678ea8f9:improvements:3"
           ]
+        },
+        {
+          "title": "فهرسة محتوى الوثائق العربية للبحث الكامل",
+          "problem": "الوثائق المخزنة بالعربية لا تُفهرس بشكل جيد للبحث الكامل النصي، ما يجعل العثور على محتواها صعباً.",
+          "approach": "إضافة دعم كامل للبحث النصي في محتوى الوثائق العربية مع دعم التجزئة (tokenization) للغة العربية.",
+          "stack": "Python، whoosh، whoosh-arabic، indexing، البحث الكامل",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة نتائج البحث الصحيحة للوثائق العربية.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تجزئة الكلمات العربية قد تكون غير دقيقة بسبب التشكيل والألفاظ.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "pec9273528a3ea40f132ea1d1",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:improvements:4"
+          ]
+        },
+        {
+          "title": "التحقق من سلامة ملفات PDF المرفوعة",
+          "problem": "بعض ملفات PDF المرفوعة قد تكون تالفة أو غير قابلة للقراءة دون اكتشاف ذلك.",
+          "approach": "إضافة فحص سلامة لملفات PDF عند الرفع وإعلام المستخدم إذا كان الملف تالفاً.",
+          "stack": "Python، pypdf، التحقق من سلامة الملف، إشعارات الرفع",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة الملفات التالفة التي يتم اكتشافها قبل المعالجة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض ملفات PDF قد تكون محمية بكلمة مرور ولا يمكن فحصها.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "pd99dbde88902caadd28ef7bf",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:improvements:5"
+          ]
+        },
+        {
+          "title": "تنبيه عند عدم تعديل وثيقة لفترة طويلة",
+          "problem": "بعض الوثائق permanec في الأرشيف دون تعديل أو مراجعة لفترات طويلة.",
+          "approach": "إضافة نظام تنبيه يرسل تذكيراً عند مرور فترة محددة على آخر تعديل لوثيقة.",
+          "stack": "Python، جدولة المهام، إشعارات البريد، تتبع التواريخ",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي يتم مراجعتها بعد تلقي التنبيه.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التنبيهات المتكررة قد تُتجاهل؛ يجب السماح بتخصيص الفترات.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p30627f65734426c2e70c2858",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:improvements:6"
+          ]
+        },
+        {
+          "title": "تصدير مجموعات الوثائق إلى ملف ZIP واحد",
+          "problem": "لا توجد طريقة سهلة لتصدير مجموعة من الوثائق المرتبطة كملف واحد.",
+          "approach": "إضافة خيار لتصدير مجموعة محددة من الوثائق إلى ملف ZIP مع الحفاظ على هيكل المجلدات.",
+          "stack": "Python، zipfile، تصدير الملفات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات التصدير التي يتم إجراؤها شهرياً.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ملفات ZIP كبيرة قد تستغرق وقتاً طويلاً في التوليد.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "pa7462fb26e17b282a8d0bfea",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:improvements:7"
+          ]
+        },
+        {
+          "title": "إضافة علامات مائية (watermarks) للوثائق المصدرة",
+          "problem": "الوثائق المصدرة من الأرشيف قد تُستخدم دون إذن أو إسناد.",
+          "approach": "إضافة علامة مائية تلقائية على الوثائق المصدرة تحتوي على اسم الأرشيف وتاريخ التصدير.",
+          "stack": "Python، pdf2image، إضافة العلامات المائية، معالجة الصور",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة الوثائق المصدرة التي تحتوي على علامات مائية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "العلامات المائية قد تؤثر على قراءة الوثائق لبعض المستخدمين.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "pacd86b03f8d6f4d0cf7fd704",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:improvements:8"
+          ]
+        },
+        {
+          "title": "دعم تحصيل البيانات الوصفية (metadata) تلقائياً من الصور",
+          "problem": "الصور الممسوحة ضوئياً لا تحتوي على بيانات وصفية قابلة للبحث.",
+          "approach": "إضافة استخراج تلقائي للبيانات الوصفية من صور الوثائق (التاريخ، النوع، المورد) باستخدام تقنيات التحليل.",
+          "stack": "Python، EXIF، معالجة الصور، استخراج البيانات الوصفية",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة الصور التي يتم استخراج بياناتها الوصفية بنجاح.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ليست كل الصور تحتوي على بيانات وصفية مفيدة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "p123272c3b40d1c682b9520e8",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -5876,6 +6821,192 @@
             "proposal:e8cd7111f3678ea8f9:spinoffs:3",
             "idea:e8cd7111f3678ea8f9:3"
           ]
+        },
+        {
+          "title": "أداة تصنيف الفواتير حسب المورد والتاريخ",
+          "problem": "الفواتير الممسوحة ضوئياً لا تُصنف تلقائياً، ما يجعل البحث عن فاتورة معينة صعباً.",
+          "approach": "بناء أداة تستخرج اسم المورد والتاريخ من الفاتورة وتصنفها تلقائياً في الأرشيف.",
+          "stack": "Python، استخراج النصوص (OCR)، NLP، تصنيف المستندات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفواتير التي يتم تصنيفها تلقائياً بشكل صحيح.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تنسيقات الفواتير تختلف بين الموردين؛ قد يفشل الاستخراج.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://demo.paperless-ngx.com",
+              "url": "https://demo.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "pa066d6479f7a56af875ab49a",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:spinoffs:4",
+            "idea:e8cd7111f3678ea8f9:4"
+          ]
+        },
+        {
+          "title": "نظام سير عمل للموافقة على الوثائق (workflow approval)",
+          "problem": "الوثائق المهمة تحتاج إلى موافقة عدة أشخاص قبل أرشفتها نهائياً.",
+          "approach": "إضافة نظام سير عمل يسمح بإرسال الوثيقة للمراجعة والموافقة من عدة أصحاب قرار.",
+          "stack": "React، Python، نظام سير العمل، الإشعارات، تتبع الحالات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي تمر عبر سير عمل الموافقة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تأخير الموافقات قد يوقف معالجة الوثائق.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p686320b79d574b31727794d1",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:spinoffs:5",
+            "idea:e8cd7111f3678ea8f9:5"
+          ]
+        },
+        {
+          "title": "أداة دمج ملفات PDF متعددة في وثيقة واحدة",
+          "problem": "المستخدمون يملكون عدة ملفات PDF مرتبطة يريدون دمجها في وثيقة واحدة.",
+          "approach": "إضافة أداة دمج ملفات PDF مع إمكانية ترتيب الصفحات وحذف الصفحات غير المرغوب فيها.",
+          "stack": "Python، pypdf، دمج ملفات PDF، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات دمج ملفات PDF التي يتم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ملفات PDF كبيرة قد تستغرق وقتاً طويلاً في الدمج.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "p2eba7e5154ebeba72d53f8c0",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:spinoffs:6",
+            "idea:e8cd7111f3678ea8f9:6"
+          ]
+        },
+        {
+          "title": "لوحة معلومات إحصائيات الأرشيف",
+          "problem": "المسؤولون لا يمتلكون نظرة عامة على حجم الأرشيف ونشاط المستخدمين.",
+          "approach": "بناء لوحة معلومات تعرض عدد الوثائق، المساحة المستخدمة، وأحدث الأنشطة.",
+          "stack": "React، Python، الرسوم البيانية، قاعدة البيانات، الإحصائيات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المسؤولين الذين يستخدمون لوحة المعلومات أسبوعياً.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حساب الإحصائيات على أرشيف كبير قد يكون بطيئاً.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p6ab09d8e1b59dcd094a074d5",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:spinoffs:7",
+            "idea:e8cd7111f3678ea8f9:7"
+          ]
+        },
+        {
+          "title": "نظام مشاركة الوثائق المؤقتة (temporary sharing links)",
+          "problem": "مشاركة الوثيقة مع شخص خارج النظام تتطلب إعطاؤه وصولاً كاملاً.",
+          "approach": "إضافة نظام روابط مشاركة مؤقتة تنتهي صلاحيتها بعد فترة أو بعد عدد محدد من الزيارات.",
+          "stack": "React، Python، الروابط المؤقتة، انتهاء الصلاحية، التحكم في الوصول",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد روابط المشاركة المؤقتة التي يتم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الروابط المؤقتة قد تُشارك بشكل غير مقصود مع أشخاص غير مصرح لهم.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "pa693d3c01944b83621bf6716",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:spinoffs:8",
+            "idea:e8cd7111f3678ea8f9:8"
+          ]
+        },
+        {
+          "title": "أداة تحويل الوثائق الممسوحة إلى نص قابل للبحث (OCR)",
+          "problem": "الوثائق الممسوحة ضوئياً تكون صوراً ولا يمكن البحث في محتواها النصي.",
+          "approach": "إضافة أداة تحويل تعتمد على OCR لاستخراج النص من الصور وجعلها قابلة للبحث.",
+          "stack": "Python، Tesseract، EasyOCR، معالجة الصور، استخراج النصوص",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي تم تحويلها إلى نص قابل للبحث.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "جودة المسح الضوئي تؤثر على دقة استخراج النص.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p42fedf879c08a464ab7e1970",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:spinoffs:9",
+            "idea:e8cd7111f3678ea8f9:9"
+          ]
         }
       ],
       "religious": [
@@ -5968,9 +7099,238 @@
             "proposal:e8cd7111f3678ea8f9:religious:2",
             "religious:e8cd7111f3678ea8f9:2"
           ]
+        },
+        {
+          "title": "نظام أرشفة خطب الجمعة والمواعظ",
+          "problem": "خطبات الجمعة والمواعظ المسجلة تحتاج إلى أرشيف منظم يسهل البحث والاسترجاع.",
+          "approach": "بناء نظام أرشفة للمحتوى الصوتي والمرئي للخطوب مع تصنيف حسب المتحدث والموضوع والتاريخ.",
+          "stack": "React، Python، تخزين الوسائط، البحث، تصنيف المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الخطب المؤرشفة والتي يمكن البحث فيها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ملفات الوسائط كبيرة الحجم وقد تستهلك مساحة تخزين كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p5708b3d8c64ab1008338d970",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:3",
+            "religious:e8cd7111f3678ea8f9:3"
+          ]
+        },
+        {
+          "title": "أداة توثيق التبرعات والهبات مع إيصالات",
+          "problem": "التبرعات والهبات تحتاج إلى توثيق دقيق مع حفظ الإيصالات المرتبطة بها.",
+          "approach": "إضافة نظام يربط كل تبرع بإيصاله المخزّن في الأرشيف مع تتبع المبالغ والتاريخ.",
+          "stack": "React، Python، ربط الوثائق، تتبع التبرعات، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التبرعات الموثقة مع إيصالاتها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الإيصالات قد تكون غير رقمية وتحتاج إلى مسح ضوئي.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://demo.paperless-ngx.com",
+              "url": "https://demo.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p02665c3e50fa36e53013b8e4",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:4",
+            "religious:e8cd7111f3678ea8f9:4"
+          ]
+        },
+        {
+          "title": "نظام إدارة الأوقاف العقارية والمستندات المرتبطة",
+          "problem": "الأوقاف العقارية لديها مستندات ملكية وعقود إيجار تحتاج إلى إدارة منظمة.",
+          "approach": "إضافة نظام لإدارة مستندات الأوقاف العقارية مع تتبع العقود ومواعيد التجديد.",
+          "stack": "React، Python، إدارة العقود، تتبع التواريخ، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد وقوف عقارية يتم إدارة مستنداتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بعض المستندات القانونية قد تكون قديمة أو غير واضحة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "pe4ca1bb5e2a4e0dccf8a1b12",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:5",
+            "religious:e8cd7111f3678ea8f9:5"
+          ]
+        },
+        {
+          "title": "أداة تصنيف الفتاوى حسب الموضوع والمدرسة الفقهية",
+          "problem": "الفتاوى المخزنة في الأرشيف تحتاج إلى تصنيف حسب الموضوع والمدرسة الفقهية لسهولة الوصول.",
+          "approach": "إضافة نظام تصنيف للفتاوى يسمح بالبحث والتصفية حسب الموضوع والمدرسة الفقهية والتاريخ.",
+          "stack": "React، Python، تصنيف المحتوى، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفتاوى المصنفة والقابلة للبحث.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف الفتاوى قد يكون موضوعياً؛ يجب الاعتماد على علماء متخصصين.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p86f2c8b50eef42b64f5083b5",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:6",
+            "religious:e8cd7111f3678ea8f9:6"
+          ]
+        },
+        {
+          "title": "نظام توثيق زيارات الأماكن المقدسة والمستندات المرتبطة",
+          "problem": "مستندات زيارات الأماكن المقدسة تحتاج إلى توثيق وتنظيم في الأرشيف.",
+          "approach": "إضافة نظام يربط كل زيارة بمستنداتها (تذاكر، صور، تقارير) مع تتبع التواريخ والتكاليف.",
+          "stack": "React، Python، ربط الوثائق، تتبع الزيارات، تخزين الوسائط",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الزيارات الموثقة مع مستنداتها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض المستندات قد تكون غير رقمية وتحتاج إلى مسح ضوئي.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://demo.paperless-ngx.com",
+              "url": "https://demo.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p0acf5ad45e51ac17541f9f3c",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:7",
+            "religious:e8cd7111f3678ea8f9:7"
+          ]
+        },
+        {
+          "title": "أداة إعداد تقارير الزكاة والصدقات من الفواتير",
+          "problem": "حساب الزكاة والصدقات يحتاج إلى تجميع الفواتير والإيصالات المرتبطة بالتبرعات.",
+          "approach": "إضافة أداة تجمع الفواتير المرتبطة بالتبرعات وتحول الزكاة والصدقات تلقائياً.",
+          "stack": "React، Python، ربط الفواتير، الحساب التلقائي، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقارير المالية التي يتم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حساب الزكاة قد يحتاج إلى مراجعة من أهل العلم للتأكد من الدقة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx",
+              "url": "https://github.com/paperless-ngx/paperless-ngx"
+            }
+          ],
+          "proposalId": "pceb98070f23c50b31a75755c",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:8",
+            "religious:e8cd7111f3678ea8f9:8"
+          ]
+        },
+        {
+          "title": "نظام أرشفة الرسائل الدعوية والمراسلات",
+          "problem": "الرسائل الدعوية والمراسلات بين المؤسسات الإسلامية تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للرسائل الدعوية مع تصنيف حسب المرسل والمستلم والموضوع والتاريخ.",
+          "stack": "React، Python، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات حقيقية",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الرسائل المؤرشفة والقابلة للبحث.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الرسائل قد تحتوي على معلومات حساسة تحتاج إلى حماية.",
+          "sources": [
+            {
+              "title": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md",
+              "url": "https://github.com/paperless-ngx/paperless-ngx/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.paperless-ngx.com",
+              "url": "https://docs.paperless-ngx.com"
+            }
+          ],
+          "proposalId": "p4d658ebea3c8aff6ec2cf8d2",
+          "aliases": [
+            "proposal:e8cd7111f3678ea8f9:religious:9",
+            "religious:e8cd7111f3678ea8f9:9"
+          ]
         }
       ],
-      "url": "https://github.com/paperless-ngx/paperless-ngx"
+      "url": "https://github.com/paperless-ngx/paperless-ngx",
+      "repository": "paperless-ngx",
+      "costs": "",
+      "feedId": "e8cd7111f3678ea8f9",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "f6a301346a05e615cd": {
       "url": "https://www.anthropic.com/research/formal-verification",
@@ -16898,7 +18258,7 @@
       ],
       "limitations": "قرأت README والترخيص ولم أشغّل تدريبًا؛ تكاليف GPU السحابية وتوافق الأجهزة متغيرة.",
       "basis": "readme",
-      "reviewedAt": "2026-11-30T04:06:00Z",
+      "reviewedAt": "2026-11-30T10:00:00Z",
       "sources": [
         {
           "title": "README",
@@ -16966,6 +18326,254 @@
           "aliases": [
             "proposal:4d243cef998a0bb0c8:improvements:1"
           ]
+        },
+        {
+          "title": "تحسين إعدادات ZeRO للتدريب الموزع",
+          "problem": "إعدادات ZeRO معقدة وقد تؤدي إلى إعدادات غير مثالية للتدريب على مجموعات متعددة من وحدات GPU.",
+          "approach": "إضافة أداة توصية تلقائية لإعدادات ZeRO بناءً على حجم النموذج وعدد الوحدات المتاحة.",
+          "stack": "Python، PyTorch، YAML، تكوين DeepSpeed، آلة التوصية",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المستخدمين الذين يعتمدون على الإعدادات الموصى بها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تختلف أعباء العمل وقد لا تناسب الإعدادات التلقائية جميع الحالات.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "p7113af35bbf4f747c13cf091",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:2"
+          ]
+        },
+        {
+          "title": "مدقق إعدادات قبل حجز موارد GPU",
+          "problem": "يبدأ التدريب ثم يفشل بسبب إعدادات خاطئة بعد حجز وحدات GPU باهظة الثمن.",
+          "approach": "إنشاء مدقق يتحقق من صحة إعدادات DeepSpeed قبل بدء العمل وحجز الموارد.",
+          "stack": "Python، Python argparser، التحقق من الصحة (validation)، رسائل خطأ",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "نسبة الفشلات التي يتم اكتشافها قبل الحجز.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الأخطاء تظهر فقط أثناء التشغيل الفعلي؛ لا يمكن كشفها كلها مسبقاً.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "pcc0ac4a8072879f6355964b3",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:3"
+          ]
+        },
+        {
+          "title": "مقارنة أداء محسنات Muon و AdamW",
+          "problem": "لا يوجد مقارنة مباشرة بين أداء محسن Muon الجديد و AdamW في DeepSpeed.",
+          "approach": "إضافة إطار مقارنة يقيس سرعة الانبثاق واستهلاك الذاكرة لكل محسن على نفس المهمة.",
+          "stack": "Python، PyTorch، Muon optimizer، إطار 비교، تقارير الأداء",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "عدد المقارنات التي يتم إجراؤها والفرق في الأداء المسجل.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "نتائج المقارنة قد تختلف حسب المهمة وحجم النموذج.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://pytorch.org/blog/using-muon-optimizer-with-deepspeed/",
+              "url": "https://pytorch.org/blog/using-muon-optimizer-with-deepspeed/"
+            }
+          ],
+          "proposalId": "p1164f497673de4df0d744949",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:4"
+          ]
+        },
+        {
+          "title": "دعم أفضل لنظام DMA فائق (SDMA) لوحدات AMD",
+          "problem": "دعم SDMA لوحدات AMD في ZeRO-3 محدود وقد يواجه مشكلات في التوافق.",
+          "approach": "تحسين دعم SDMA واختباره على المزيد من تكوينات وحدات AMD.",
+          "stack": "C++، CUDA، ROCm، AMD GPU، اتصالات منخفضة المستوى",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "نسبة النجاح في تشغيل SDMA على تكوينات AMD مختلفة.",
+          "difficulty": "متقدمة (تقدير)",
+          "risks": "دعم hardware AMD يختلف بين التوليدات؛ قد لا يعمل على جميع الوحدات.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeedExamples",
+              "url": "https://github.com/deepspeedai/DeepSpeedExamples"
+            }
+          ],
+          "proposalId": "p84bbf4cf4ada408bd4795c59",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:5"
+          ]
+        },
+        {
+          "title": "واجهة ويب لمراقبة تقدم التدريب",
+          "problem": "مراقبة تقدم التدريب تتطلب فحص سجلات الأوامر يدوياً.",
+          "approach": "بناء واجهة ويب خفيفة تعرض مقاييس التدريب في الوقت الفعلي (الخسارة، معدل التعلم، وقت العصر).",
+          "stack": "React، TypeScript، WebSocket، Python (backend)، الرسوم البيانية",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يستخدمون الواجهة بدلاً من السجلات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "إضافة واجهة ويب يزيد من سطح الهجوم الأمني؛ يجب تأمين الاتصال.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "p721b367772c8e75616259a67",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:6"
+          ]
+        },
+        {
+          "title": "تصدير مقاييس التدريب إلى صيغ مفتوحة",
+          "problem": "لا يوجد طريقة سهلة لتصدير مقاييس التدريب إلى أدوات المراقبة مثل Prometheus أو TensorBoard.",
+          "approach": "إضافة مصدري مقاييس (exporters) يدعمون Prometheus و TensorBoard و صيغ مفتوحة أخرى.",
+          "stack": "Python، Prometheus client، TensorBoard، واجهة التصدير",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "عدد الأدوات التي يتم تصدير المقاييس إليها بنجاح.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "صيغ التصدير قد تتطلب صيانة مستمرة مع تطور الأدوات.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "pe7b8905bf26f62577549104b",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:7"
+          ]
+        },
+        {
+          "title": "تحسين توثيق أمثلة ZeRO-3 للمبتدئين",
+          "problem": "توثيق أمثلة ZeRO-3 معقد وقد يكون صعباً على المبتدئين.",
+          "approach": "إضافة دليل تدريبي مبسط مع أمثلة عملية خطوة بخطوة للمبتدئين.",
+          "stack": "Markdown، أمثلة كود، Jupyter Notebooks، توثيق",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "عدد المبتدئين الذين يكملون الدليل بنجاح.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التحسينات في التوثيق قد تصبح قديمة بسرعة مع تغير الإصدارات.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/tree/master/docs",
+              "url": "https://github.com/deepspeedai/DeepSpeed/tree/master/docs"
+            }
+          ],
+          "proposalId": "p4d79465e0709b1bad8813a8f",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:8"
+          ]
+        },
+        {
+          "title": "نظام تنبيه عند انتهاء وقت المكتب (office hours)",
+          "problem": "مواعيد جلسات办公室 (office hours) الخاصة بفريق DeepSpeed غير معروفة للجميع.",
+          "approach": "إضافة نظام تقويم وإشعارات لمواعيد جلسات办公室 القادمة مع روابط الانضمام.",
+          "stack": "React، تقويم، إشعارات البريد، واجهة برمجية للجلسات",
+          "steps": [
+            "تصميم الميزة",
+            "تنفيذ النموذج الأولي",
+            "اختبار على نموذج حقيقي",
+            "توثيق الاستخدام",
+            "مراجعة الأقران",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يسجلون في الجلسات عبر النظام.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تغيير مواعيد الجلسات قد يؤدي إلى إشعارات قديمة.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://zoom-lfx.platform.linuxfoundation.org/",
+              "url": "https://zoom-lfx.platform.linuxfoundation.org/"
+            }
+          ],
+          "proposalId": "p18a73fc68bd4d18cda722c1b",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -17024,9 +18632,591 @@
             "proposal:4d243cef998a0bb0c8:spinoffs:1",
             "idea:4d243cef998a0bb0c8:1"
           ]
+        },
+        {
+          "title": "أداة مقارنة استهلاك الذاكرة بين الاستراتيجيات",
+          "problem": "المطورون لا يعرفون أي استراتيجية ذاكرة (offload، checkpointing) توفر أكثر.",
+          "approach": "بناء أداة تقارن استهلاك الذاكرة بين استراتيجيات DeepSpeed المختلفة على نفس النموذج.",
+          "stack": "Python، PyTorch، مراقبة الذاكرة، رسم بياني للمقارنة",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المقارنات التي تُستخدم لاتخاذ قرارات التكوين.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "نتائج المقارنة قد تختلف حسب حجم النموذج والدفعة (batch size).",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p9b10614a760c40fd1d9a736a",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:2",
+            "idea:4d243cef998a0bb0c8:2"
+          ]
+        },
+        {
+          "title": "منصة مشاركة تكوينات DeepSpeed المثبتة",
+          "problem": "لا يوجد مكان لمشاركة تكوينات DeepSpeed التي أثبتت فعاليتها لنماذج معينة.",
+          "approach": "بناء منصة تتيح للمستخدمين مشاركة وتقييم تكوينات DeepSpeed لنماذج ومهام مختلفة.",
+          "stack": "React، Node.js، PostgreSQL، نظام التقييم، التعليقات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد التكوينات المشتركة وعدد مرات استخدامها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكوينات غير مختبرة قد تؤدي إلى فشل التدريب؛ يجب إضافة تحذيرات.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p83a968fb638335b02da3b449",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:3",
+            "idea:4d243cef998a0bb0c8:3"
+          ]
+        },
+        {
+          "title": "أداة تقدير تكلفة التدريب على السحابة",
+          "problem": "المستخدمون لا يعرفون تكلفة تدريب نموذج على السحابة باستخدام DeepSpeed.",
+          "approach": "إنشاء آلة حاسبة تقدر تكلفة التدريب بناءً على حجم النموذج وعدد الوحدات ومدة التدريب.",
+          "stack": "React، Python، أسعار السحابة (AWS، Azure، GCP)، آلة حاسبة",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المستخدمين الذين يستخدمون الآلة الحاسبة قبل بدء التدريب.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أسعار السحابة تتغير؛ يجب تحديث البيانات بانتظام.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "p3fa17691e20eb6b539a01619",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:4",
+            "idea:4d243cef998a0bb0c8:4"
+          ]
+        },
+        {
+          "title": "نظام تحسين تلقائي لحجم الدفعة (batch size)",
+          "problem": "اختيار حجم الدفعة المناسب يؤثر على سرعة التدريب واستهلاك الذاكرة.",
+          "approach": "إضافة نظام يختبر أحجام دفعات مختلفة ويختار الأمثل تلقائياً بناءً على الموارد المتاحة.",
+          "stack": "Python، PyTorch، تحسين 매علمات (hyperparameter optimization)، مراقبة الموارد",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسين في سرعة التدريب عبر המערכת التلقائية.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "اختبار أحجام دفعات متعددة يستغرق وقتاً وموارد إضافية.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "pa6dd74d73884a64a15af0a60",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:5",
+            "idea:4d243cef998a0bb0c8:5"
+          ]
+        },
+        {
+          "title": "أداة تصوير توضيحي لتقسيم النموذج (model parallelism)",
+          "problem": "مفهوم تقسيم النموذج عبر وحدات متعددة صعب التصور للمطورين الجدد.",
+          "approach": "بناء أداة تصوير توضيحي توضح كيف يتم تقسيم النموذج وتنفيذ الحسابات المتوازية.",
+          "stack": "React، D3.js (تصوير بياني)، TypeScript، تفسيرات تفاعلية",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يجدون الأداة مفيدة للتعلم.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التصوير التوضيحي semplified قد لا يعكس التعقيد الفعلي.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p0ae93db5edefd75df3f14689",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:6",
+            "idea:4d243cef998a0bb0c8:6"
+          ]
+        },
+        {
+          "title": "منصة تعليمية لتدريب النماذج الكبيرة",
+          "problem": "لا يوجد منصة تعليمية مخصصة لتعليم تدريب النماذج الكبيرة باستخدام DeepSpeed.",
+          "approach": "بناء منصة تعليمية تحتوي على دروس ومشاريع عملية لتدريب النماذج الكبيرة.",
+          "stack": "React، Node.js، نظام الدروس، تقييم الكود، شهادات الإكمال",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الطلاب الذين يكملون الدورات بنجاح.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المحتوى التعليمي قد يصبح قديماً مع تحديثات DeepSpeed.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "p18f05e412fd1b486e947d6ff",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:7",
+            "idea:4d243cef998a0bb0c8:7"
+          ]
+        },
+        {
+          "title": "أداة تحليل كفاءة الاتصال بين الوحدات",
+          "problem": "كفاءة الاتصال بين الوحدات تؤثر على أداء التدريب الموزع.",
+          "approach": "إضافة أداة تحليل تقيس كفاءة الاتصال وتكشف عن الاختناقات.",
+          "stack": "Python، مراقبة الشبكة، رسم بياني، تقارير الكفاءة",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الاختلالات التي يتم اكتشافها وإصلاحها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "قياس الاتصال قد يضيف overhead بسيط على التدريب.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p3fbf1abb280f453263af6e20",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:8",
+            "idea:4d243cef998a0bb0c8:8"
+          ]
+        },
+        {
+          "title": "نظام استعادة تلقائي من فشل التدريب",
+          "problem": "فشل التدريب بسبب مشكلة في الوحدة يؤدي إلى فقدان كل التقدم.",
+          "approach": "إضافة نظام نقاط استعادة (checkpoints) تلقائي مع استعادة من آخر نقطة ناجحة.",
+          "stack": "Python، نظام نقاط الاستعادة، التخزين، آلية الاستعادة",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع نماذج حقيقية",
+            "تحسين الأداء",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التدريبات التي يتم استعادتها بنجاح بعد الفشل.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "نقاط الاستعادة قد تستهلك مساحة تخزين كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p6226fa4ee7cf8d122d920225",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:spinoffs:9",
+            "idea:4d243cef998a0bb0c8:9"
+          ]
         }
       ],
-      "religious": []
+      "religious": [
+        {
+          "title": "أداة تقدير تكلفة تدريب نماذج اللغة للcontent الإسلامي",
+          "problem": "المؤسسات الإسلامية لا تعرف تكلفة تدريب نماذج اللغة للمحتوى الديني على السحابة.",
+          "approach": "بناء أداة تقدر تكلفة تدريب وتخصيص نماذج اللغة للمهام الإسلامية مثل تصنيف المحتوى الديني.",
+          "stack": "React، Python، أسعار السحابة، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التي يتم إجراؤها للمشاريع الإسلامية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف السحابة تتغير حسب المنطقة والمزود؛ يجب توضيح أن التقديرات تقريبية.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "pf9a893614f09820346cf182a",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:0",
+            "religious:4d243cef998a0bb0c8:0"
+          ]
+        },
+        {
+          "title": "نظام تحسين استهلاك الذاكرة للتدريب على المحتوى العربي",
+          "problem": "تدريب النماذج على المحتوى العربي قد يستهلك ذاكرة كبيرة بسبب طول التسلسلات.",
+          "approach": "إضافة تحسينات في DeepSpeed لتقليل استهلاك الذاكرة عند Training على النصوص العربية الطويلة.",
+          "stack": "Python، PyTorch، تحسين الذاكرة، تقنيات التقطيع (truncation)",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة تقليل استهلاك الذاكرة للتدريب على المحتوى العربي.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تقليل التسلسلات قد يفقد معلومات مهمة من النصوص الدينية.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p632f917d048ffc2d793007b3",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:1",
+            "religious:4d243cef998a0bb0c8:1"
+          ]
+        },
+        {
+          "title": "أداة مقارنة أداء النماذج للمهام التعليمية الإسلامية",
+          "problem": "المدارس الإسلامية تحتاج إلى مقارنة أداء النماذج في مهام مثل توليد أسئلة الدروس.",
+          "approach": "بناء أداة تقارن دقة وسرعة النماذج المختلفة في المهام التعليمية الإسلامية.",
+          "stack": "React، Python، واجهة النماذج، مقاييس الأداء، مقارنة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المقارنات التي تُستخدم لاختيار النموذج الأنسب.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداء النموذج قد يختلف حسب نوع المحتوى الديني المحدد.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "pe77ea2043db3d96c1745e1e8",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:2",
+            "religious:4d243cef998a0bb0c8:2"
+          ]
+        },
+        {
+          "title": "نظام تتبع استهلاك الموارد حسب نوع المحتوى الديني",
+          "problem": "المؤسسات لا تعرف كم الموارد التي تستهلكها كل فئة من المحتوى الديني (تفسير، حديث، فقه).",
+          "approach": "إضافة تصنيف لتتبع استهلاك الموارد حسب فئة المحتوى الديني مع تقارير مفصلة.",
+          "stack": "React، Node.js، PostgreSQL، التصنيف، الرسوم البيانية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفئات التي يتم تتبعها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف المحتوى الديني قد يكون موضوعياً؛ يجب إرشادات واضحة.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p1faef54dcda37c677f3f2e52",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:3",
+            "religious:4d243cef998a0bb0c8:3"
+          ]
+        },
+        {
+          "title": "أداة تقدير حجم النموذج المناسب للمهام الدينية",
+          "problem": "المؤسسات الإسلامية لا تعرف أي حجم نموذج يناسب مهامها الدينية.",
+          "approach": "بناء أداة توصي بحجم النموذج الأمثل بناءً على نوع المهمة والميزانية.",
+          "stack": "React، Python، معايير الأداء، آلة حاسبة، توصيات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التوصيات التي يتم اتباعها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الأداء الفعلي قد يختلف حسب المهمة والبيئة.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "pd22a1df22a76d396f24359fa",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:4",
+            "religious:4d243cef998a0bb0c8:4"
+          ]
+        },
+        {
+          "title": "منصة مشاركة تجارب التدريب للمؤسسات الخيرية",
+          "problem": "المؤسسات الخيرية الإسلامية لا تشارك تجاربها في تدريب نماذج الذكاء الاصطناعي.",
+          "approach": "بناء منصة لمشاركة دراسات الحالة وأفضل الممارسات في تدريب النماذج للمحتوى الخيري.",
+          "stack": "React، Node.js، نظام المقالات، التصويت، التعليقات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد دراسات الحالة المشتركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يحتوي على معلومات حساسة عن المانحين.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "pad0a9205d267476a934cbb98",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:5",
+            "religious:4d243cef998a0bb0c8:5"
+          ]
+        },
+        {
+          "title": "أداة تحسين مخرجات النماذج للمحتوى العربي الإسلامي",
+          "problem": "مخرجات النماذج للغة العربية في السياق الديني قد تكون غير دقيقة.",
+          "approach": "بناء أداة تحسن مخرجات النماذج للمحتوى العربي الإسلامي من خلال التقنين.",
+          "stack": "React، Python، معالجة النصوص العربية، التحقق من المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسين في دقة المخرجات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التصحيح التلقائي قد يغير المعنى المقصود.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p363a2ae74a5b6ba4e509e2c1",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:6",
+            "religious:4d243cef998a0bb0c8:6"
+          ]
+        },
+        {
+          "title": "نظام مراقبة تكلفة الاستنتاج (inference) للمحتوى الديني",
+          "problem": "تشغيل النماذج للاستنتاج على المحتوى الديني قد يكلف الكثير مع مرور الوقت.",
+          "approach": "إضافة نظام يراقب تكلفة الاستنتاج كل لحظة وينبه عند تجاوز الحدود.",
+          "stack": "React، Python، مراقبة التكلفة، تنبيهات، لوحة معلومات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات التي تؤدي إلى تعديل الاستهلاك.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مراقبة التكلفة قد تضيف أعباء بسيطة.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "p2648aaca12217b6f4f7d8028",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:7",
+            "religious:4d243cef998a0bb0c8:7"
+          ]
+        },
+        {
+          "title": "أداة تقدير استهلاك الرموز للمحتوى الديني المولد بالذكاء الاصطناعي",
+          "problem": "توليد المحتوى الديني باستخدام النماذج يستهلك رموزاً بدون معرفة التكلفة مسبقاً.",
+          "approach": "إضافة أداة تقدر عدد الرموز والتكلفة لكل قطعة محتوى ديني قبل التوليد الفعلي.",
+          "stack": "React، Python، آلة حاسبة الرموز، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التي يتم إجراؤها للمحتوى الديني.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تقدير الرموز قد يختلف عن العدد الفعلي عند التوليد.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://www.deepspeed.ai/",
+              "url": "https://www.deepspeed.ai/"
+            }
+          ],
+          "proposalId": "pbc4c92b9039fb2f0ac6b7b2b",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:8",
+            "religious:4d243cef998a0bb0c8:8"
+          ]
+        },
+        {
+          "title": "نظام مراجعة بشرية للمحتوى الديني المولد قبل النشر",
+          "problem": "المحتوى الديني المولد بالذكاء الاصطناعي قد يحتوي على أخطاء أو تفسيرات غير دقيقة.",
+          "approach": "إضافة نظام مراجعة بشرية حيث يمكن لأهل العلم مراجعة والمصادقة على المحتوى الديني المولد قبل النشر.",
+          "stack": "React، Node.js، واجهة المراجعة، نظام المصادقة، الإشعارات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد القطع الدينية التي تتم مراجعتها والمصادقة عليها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "توفير مراجعين مؤهلين قد يكون تحدياً؛ يجب البدء بعدد محدود من الفئات.",
+          "sources": [
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md",
+              "url": "https://github.com/deepspeedai/DeepSpeed/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/deepspeedai/DeepSpeed",
+              "url": "https://github.com/deepspeedai/DeepSpeed"
+            }
+          ],
+          "proposalId": "p0a5b7ea87368e4bf5ec4358c",
+          "aliases": [
+            "proposal:4d243cef998a0bb0c8:religious:9",
+            "religious:4d243cef998a0bb0c8:9"
+          ]
+        }
+      ],
+      "repository": "DeepSpeed",
+      "costs": "",
+      "feedId": "4d243cef998a0bb0c8",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "9874efc4c925cc500b": {
       "url": "https://github.com/streamlit/streamlit",
@@ -21024,6 +23214,254 @@
           "aliases": [
             "proposal:d07066251c23560c45:improvements:1"
           ]
+        },
+        {
+          "title": "تقليل مخرجات أوامر الاختبار بنسبة 90%",
+          "problem": "مخرجات أوامر الاختبار الحالية طويلة جداً وصعبة القراءة، ما يجعل العثور على الأخطاء مهماً.",
+          "approach": "تحسين محرك التصفية (filtering) لإظهار الملخصات والأخطاء الهامة فقط، مع خيار عرض التفاصيل عند الطلب.",
+          "stack": "Rust، CLI، ANSI تسلسلات التحكم، multithreading",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "نسبة تقليل حجم المخرجات وعدد الأوامر المدعومة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تصفية مفرطة قد تخفي معلومات مهمة؛ يجب توفير وضع عرض كامل.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/docs/",
+              "url": "https://www.rtk-ai.app/docs/"
+            }
+          ],
+          "proposalId": "pc65f3b50d8818eb27d0202ad",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:2"
+          ]
+        },
+        {
+          "title": "تكامل مع خطوط أنابيب النشر (CI/CD pipelines)",
+          "problem": "لا يوجد تكامل مباشر مع أنظمة CI الشهيرة مثل GitHub Actions أو GitLab CI.",
+          "approach": "إضافة إجراءات (actions) ومكونات قابلة لإعادة الاستخدام لدمج RTK في خطوط النشر التلقائي.",
+          "stack": "Rust، GitHub Actions، YAML، Docker",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات التكامل المنفذة ومتوسط وقت النشر.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "اختلاف بيئات النشر قد يؤثر على التوافق؛ يجب اختبار على منصات متعددة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/rtk-ai/rtk/actions",
+              "url": "https://github.com/rtk-ai/rtk/actions"
+            }
+          ],
+          "proposalId": "p224b2be35cd5ecb6507bc7c6",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:3"
+          ]
+        },
+        {
+          "title": "لوحة معلومات لحجم الرموز (tokens) المحفوظة",
+          "problem": "المستخدم لا يعرف كم الرموز التي وفرها باستخدام RTK بمرور الوقت.",
+          "approach": "إضافة لوحة معلومات تعرض إحصائيات الرموز المحفوظة والتكلفة المقدرة المخففة.",
+          "stack": "Rust، SQLite، React، Tailwind CSS، الرسوم البيانية",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المستخدمين الذين يتحققون من لوحة المعلومات أسبوعياً.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تقدير التكلفة قد يكون غير دقيق؛ يجب توضيح أن الأرقام تقديرية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p73fe8016c4e38b5d04e9cc16",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:4"
+          ]
+        },
+        {
+          "title": "دعم لغات برمجة إضافية في تحليل المخرجات",
+          "problem": "يدعم RTK لغات محدودة حالياً في تحليل مخرجات أوامر البناء والاختبار.",
+          "approach": "إضافة محللون (parsers) للغات البرمجة الشائعة مثل Go، Rust، TypeScript، Python.",
+          "stack": "Rust، شجرة التحليل구의 (parsers)، regex، 테ستات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "عدد اللغات المدعومة ومعدل دقة التحليل لكل لغة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "لكل لغة صيغة مخرجات خاصة؛ يجب كتابة محلل مخصص لكل لغة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/rtk-ai/rtk",
+              "url": "https://github.com/rtk-ai/rtk"
+            }
+          ],
+          "proposalId": "pde70faf544142815197f6b47",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:5"
+          ]
+        },
+        {
+          "title": "إشعارات عند اكتشاف أنماط مخرجات مكلفة",
+          "problem": "قد يفوت المستخدم أنماط مخرجات تستهلك الكثير من الرموز دون انتباه.",
+          "approach": "إضافة نظام قواعد يكتشف الأنماط المكلفة ويwarn المستخدم في الوقت الفعلي.",
+          "stack": "Rust، نظام القواعد، الأحداث، واجهة سطر الأوامر",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "عدد التحذيرات التي أدت إلى تحسين المخرجات.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التحذيرات المفرطة قد تُتجاهل؛ يجب جعلها قابلة للتخصيص.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/docs/",
+              "url": "https://www.rtk-ai.app/docs/"
+            }
+          ],
+          "proposalId": "pba8895be527ac51cbf18dc87",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:6"
+          ]
+        },
+        {
+          "title": "تجربة تفاعلية لتعلم تقنيات تقليل الرموز",
+          "problem": "المستخدمون الجدد قد لا يفهمون كيف يقلل RTK من استهلاك الرموز.",
+          "approach": "إضافة وضع تفاعلي يشرح تقنيات الضغط والتقليل مع أمثلة حية قبل وبعد.",
+          "stack": "Rust، TUI (ratatui)، أمثلة توضيحية، دروس تفاعلية",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يكملون الدروس التفاعلية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ال أمثلة قد لا تغطي جميع الحالات؛ يجب توفير أمثلة متنوعة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/rtk-ai/rtk",
+              "url": "https://github.com/rtk-ai/rtk"
+            }
+          ],
+          "proposalId": "pc30174e50f28b255843e7f2d",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:7"
+          ]
+        },
+        {
+          "title": "تكامل مع محررات الكود الشهيرة (VS Code، JetBrains)",
+          "problem": "لا يوجد ملحق للمحررات الشهيرة لعرض تقليل الرموز داخل بيئة التطوير.",
+          "approach": "بناء ملحقات لـ VS Code و JetBrains تظهر إحصائيات الرموز في الشريط الجانبي.",
+          "stack": "TypeScript، VS Code API، JetBrains Plugin API، Rust (backend)",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "عدد تنزيلات الملحقات ومتوسط التقييم.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "واجهة كل محرر مختلفة؛ يجب تطوير ملحق منفصل لكل محرر.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "pbf09fb6b5f4a93d054fd3d88",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:8"
+          ]
+        },
+        {
+          "title": "تقارير أسبوعية عن توفير التكلفة عبر البريد الإلكتروني",
+          "problem": "المستخدمون لا يتلقون ملخصات دورية عن ما وفروه باستخدام RTK.",
+          "approach": "إضافة نظام تقارير يرسل ملخصاً أسبوعياً عن الرموز المحفوظة والتكلفة المخففة.",
+          "stack": "Rust، خدمة البريد الإلكتروني، جدولة المهام (cron)، قوالب البريد",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار الوحدة",
+            "تكامل مع RTK",
+            "توثيق الاستخدام",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المستخدمين الذين يفتحون التقارير الأسبوعية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إرسال رسائل بريد قد يُعتبر مزعجاً؛ يجب توفير خيار إلغاء الاشتراك.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p2d557ab3583725c3c49fcbae",
+          "aliases": [
+            "proposal:d07066251c23560c45:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -21094,11 +23532,594 @@
             "proposal:d07066251c23560c45:spinoffs:1",
             "idea:d07066251c23560c45:1"
           ]
+        },
+        {
+          "title": "ملحق VS Code لمراقبة استهلاك الرموز",
+          "problem": "يجب على المستخدم تشغيل أوامر RTK يدوياً لمعرفة استهلاك الرموز.",
+          "approach": "بناء ملحق VS Code يعرض شريط حالة مع استهلاك الرموز actuel والتنبيهات عند الارتفاع.",
+          "stack": "TypeScript، VS Code Extension API، Rust (via WASM أوnative)",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد مستخدمي الملحق ومتوسط التقييم.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تكامل WASM مع Rust قد يكون معقداً؛ قد تحتاج إلى native host.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://marketplace.visualstudio.com/",
+              "url": "https://marketplace.visualstudio.com/"
+            }
+          ],
+          "proposalId": "p0db864bcaf16968b83cb63fe",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:2",
+            "idea:d07066251c23560c45:2"
+          ]
+        },
+        {
+          "title": "أداة مقارنة تكلفة الوكلاء (AI agents) عبر النماذج",
+          "problem": "لا توجد أداة تقارن تكلفة تشغيل وكلاء الذكاء الاصطناعي عبر نماذج مختلفة.",
+          "approach": "إنشاء أداة تقيس وتCompare تكلفة الرموز لكل نموذج عند تشغيل نفس المهمة.",
+          "stack": "React، Python، واجهات النماذج، رسم بياني",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المقارنات التي يتم إجراؤها شهرياً.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تكاليف النماذج تتغير باستمرار؛ يجب تحديث الأسعار بانتظام.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p6a81e44a71a38b56e2097f95",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:3",
+            "idea:d07066251c23560c45:3"
+          ]
+        },
+        {
+          "title": "منصة خطوط أنابيب خفيفة للذكاء الاصطناعي",
+          "problem": "المطورون يحتاجون إلى طريقة بسيطة لبناء خطوط أنابيب للذكاء الاصطناعي مع تقليل التكلفة.",
+          "approach": "بناء منصة تتيح ربط مكونات الذكاء الاصطناعي في خطوط أنابيب مرئية مع تحسين تلقائي للرموز.",
+          "stack": "React، Node.js، React Flow، WebSocket، Rust",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد خطوط الأنابيب المبنية وعدد المستخدمين النشطين.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تعقيد بناء خطوط الأنابيب قد يبعد المستخدمين غير التقنيين؛ يجب تبسيط الواجهة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/pipelines/",
+              "url": "https://www.rtk-ai.app/pipelines/"
+            }
+          ],
+          "proposalId": "p84962635f56d63d3ff3775cf",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:4",
+            "idea:d07066251c23560c45:4"
+          ]
+        },
+        {
+          "title": "نظام تخزين مؤقت (caching) للاستجابات المتكررة",
+          "problem": "إرسال نفس المطالبة مراراً يستهلك رموزاً إضافية دون داعٍ.",
+          "approach": "إضافة نظام تخزين مؤقت يستخرج الاستجابات السابقة للمطالبات المتطابقة.",
+          "stack": "Rust، SQLite، LRU cache، تجزئة المحتوى (content hash)",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المطالبات التي يتم خدمتها من المخزن المؤقت.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المخزن المؤقت قد يعيد استجابات قديمة؛ يجب إضافة سياسة انتهاء الصلاحية (TTL).",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/rtk-ai/rtk",
+              "url": "https://github.com/rtk-ai/rtk"
+            }
+          ],
+          "proposalId": "pcd84eb11008aba2995bbbf54",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:5",
+            "idea:d07066251c23560c45:5"
+          ]
+        },
+        {
+          "title": "أداة تحليل تكاليف سلاسل التفكير (chain-of-thought)",
+          "problem": "سلاسل التفكير الطويلة تستهلك عدداً كبيراً من الرموز دون فائدة واضحة دائماً.",
+          "approach": "بناء أداة تحلل طول وفائدة سلاسل التفكير وتقترح اختصارات حيثما أمكن.",
+          "stack": "Rust، تحليل النصوص، تقنيات الإلغاء (pruning)، واجهة 사용자",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الرموز التي يتم توفيرها عبر اختصار سلاسل التفكير.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "إلغاء أجزاء من سلسلة التفكير قد يؤثر على جودة الاستجابة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/docs/",
+              "url": "https://www.rtk-ai.app/docs/"
+            }
+          ],
+          "proposalId": "pbef838a2cd9ad8c689f86736",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:6",
+            "idea:d07066251c23560c45:6"
+          ]
+        },
+        {
+          "title": "لوحة معلومات الفريق لاستهلاك الرموز",
+          "problem": "المديرون لا يمتلكون رؤية مشتركة لاستهلاك الرموز عبر فريق التطوير.",
+          "approach": "بناء لوحة معلومات جماعية تظهر استهلاك الرموز حسب العضو والمشروع مع تنبيهات الميزانية.",
+          "stack": "React، Node.js، PostgreSQL، الرسوم البيانية، مصادقة",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفرق التي تستخدم اللوحة وعدد التنبيهات التي يتم تفعيلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بيانات الاستهلاك قد تكون حساسة؛ يجب تطبيق التحكم في الوصول بالدور (RBAC).",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "pfa2467819d4488e850ad1d1d",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:7",
+            "idea:d07066251c23560c45:7"
+          ]
+        },
+        {
+          "title": "مدقق تكاليف قبل إرسال المطالبة",
+          "problem": "المستخدم لا يعرف تكلفة المطالبة قبل إرسالها إلى النموذج.",
+          "approach": "إضافة مدقق يقدر تكلفة الرموز والتكلفة المالية قبل الإرسال الفعلي.",
+          "stack": "Rust، أسعار النماذج، واجهة سطر الأوامر، إشعارات",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المطالبات التي يتم تعديلها بعد التحقق من التكلفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تقدير التكلفة قد يختلف عن التكلفة الفعلية؛ يجب توضيح أن الأرقام تقديرية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "pcc3d94fcd42531c79f7f8c8e",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:8",
+            "idea:d07066251c23560c45:8"
+          ]
+        },
+        {
+          "title": "نظام مكافآت لتحسين استهلاك الرموز",
+          "problem": "لا يوجد حافز للمطورين لتحسين استهلاك الرموز في كودهم.",
+          "approach": "إضافة نظام نقاط ومكافآت للفرق التي تحقق أقل استهلاك للرموز لكل مهمة.",
+          "stack": "React، Node.js، نظام النقاط، لوحات المتصدرين (leaderboards)",
+          "steps": [
+            "تصور الميزة",
+            "تصميم واجهة المستخدم",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفرق التي تشارك في نظام المكافآت.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التحسين المفرط قد يؤثر على جودة المخرجات؛ يجب الموازنة بين التكلفة والجودة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p5b8209dd014850276895c7d4",
+          "aliases": [
+            "proposal:d07066251c23560c45:spinoffs:9",
+            "idea:d07066251c23560c45:9"
+          ]
         }
       ],
       "url": "https://github.com/rtk-ai/rtk",
-      "reviewedAt": "2026-10-25T23:48:46.161Z",
-      "basis": "readme"
+      "reviewedAt": "2026-11-30T10:00:00Z",
+      "basis": "readme",
+      "repository": "rtk",
+      "costs": "",
+      "feedId": "d07066251c23560c45",
+      "metrics": {},
+      "testStatus": "not_run",
+      "religious": [
+        {
+          "title": "أداة تحليل تكاليف تشغيل النماذج الإسلامية",
+          "problem": "المؤسسات التعليمية الإسلامية تحتاج إلى تقدير تكاليف تشغيل نماذج الذكاء الاصطناعي للمحتوى الديني.",
+          "approach": "إنشاء أداة تقدر تكلفة تشغيل نماذج اللغة لمهام مثل تصنيف المحتوى الإسلامي أو الإجابة على الأسئلة.",
+          "stack": "React، Python، أسعار النماذج، آلة حاسبة تكلفة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التي يتم إجراؤها monthly.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف النماذج تتغير؛ يجب توضيح أن التقديرات تقريبية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p99306601bdb7718d60ac97f6",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:0",
+            "religious:d07066251c23560c45:0"
+          ]
+        },
+        {
+          "title": "نظام تقليل الرموز لخطوط أنابيب المحتوى الديني",
+          "problem": "خطوط أنابيب معالجة المحتوى الإسلامي قد تستهلك الكثير من الرموز في كل معالجة.",
+          "approach": "إضافة وحدة تقليل الرموز مخصصة لخطوط أنابيب المحتوى الإسلامي مع تحسينات للنصوص العربية.",
+          "stack": "Rust، معالجة اللغة الطبيعية (NLP)، tokenizer العربية، 줄 خط الأنابيب",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة تقليل الرموز في معالجة المحتوى الديني.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تقليل الرموز قد يزيل تفاصيل مهمة من النصوص الدينية؛ يجب الحذر.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/rtk-ai/rtk",
+              "url": "https://github.com/rtk-ai/rtk"
+            }
+          ],
+          "proposalId": "p9303595b8f95d313dd6c90dc",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:1",
+            "religious:d07066251c23560c45:1"
+          ]
+        },
+        {
+          "title": "أداة مقارنة تكلفة النماذج للمهام التعليمية الإسلامية",
+          "problem": "المدارس الإسلامية لا تعرف أي نموذج ذكاء اصطناعي يوفر أفضل تكلفة للمهام التعليمية.",
+          "approach": "بناء أداة تقارن تكلفة وأداء النماذج المختلفة في مهام مثل توليد أسئلة الدروس الإسلامية.",
+          "stack": "React، Python، واجهة النماذج، مقارنة التكلفة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المقارنات التي تُستخدم لاتخاذ قرارات الشراء.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "نتائج المقارنة قد تختلف حسب المهمة؛ يجب اختبار على مهام متعددة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p4c42687ded382520b85b25f2",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:2",
+            "religious:d07066251c23560c45:2"
+          ]
+        },
+        {
+          "title": "نظام إشعارات تكلفة الاستخدام للمؤسسات الخيرية",
+          "problem": "المؤسسات الخيرية الإسلامية لديها ميزانيات محدودة وتحتاج إلى مراقبة تكاليف الذكاء الاصطناعي.",
+          "approach": "إضافة نظام إشعارات ينبه عندما يقترب استهلاك الرموز من حد الميزانية المخصص.",
+          "stack": "Rust، إشعارات البريد، لوحة التحكم، تتبع الميزانية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة الإشعارات التي تؤدي إلى تعديل الاستهلاك.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الإشعارات المتكررة قد تُتجاهل؛ يجب السماح بتخصيص حدود التنبيه.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p268ccd5d3e229f1ce22a6f47",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:3",
+            "religious:d07066251c23560c45:3"
+          ]
+        },
+        {
+          "title": "أداة تحسين مخرجات النماذج للمحتوى العربي الإسلامي",
+          "problem": "مخرجات النماذج للغة العربية قد تكون غير دقيقة في السياق الديني.",
+          "approach": "بناء أداة تحسن مخرجات النماذج للمحتوى العربي الإسلامي من خلال التقنين والتصحيح.",
+          "stack": "React، Python، معالجة النصوص العربية، التحقق من المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسين في دقة المخرجات العربية.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التصحيح التلقائي قد يغير المعنى المقصود؛ يجب السماح بالمراجعة البشرية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://github.com/rtk-ai/rtk",
+              "url": "https://github.com/rtk-ai/rtk"
+            }
+          ],
+          "proposalId": "p7a4db42685d2cff642424387",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:4",
+            "religious:d07066251c23560c45:4"
+          ]
+        },
+        {
+          "title": "نظام تتبع استهلاك الرموز حسب نوع المحتوى الديني",
+          "problem": "المؤسسات لا تعرف كم الرموز التي تستهلكها كل فئة من المحتوى الديني (فتوى، درس، تفسير).",
+          "approach": "إضافة تصنيف لتتبع استهلاك الرموز حسب فئة المحتوى الديني مع تقارير مفصلة.",
+          "stack": "React، Node.js، PostgreSQL، التصنيف، الرسوم البيانية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفئات التي يتم تتبعها وعدد التقارير التي يتم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف المحتوى قد يكون موضوعياً؛ يجب توفير إرشادات واضحة.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p0fa605ee7379b9bb30ec808b",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:5",
+            "religious:d07066251c23560c45:5"
+          ]
+        },
+        {
+          "title": "أداة تقدير حجم النموذج المناسب للمهام الدينية",
+          "problem": "المؤسسات لا تعرف أي حجم نموذج يناسب مهامها الدينية دون إنفاق زائد.",
+          "approach": "بناء أداة توصي بحجم النموذج الأمثل بناءً على نوع المهمة والميزانية المتاحة.",
+          "stack": "React، Python، معايير الأداء، آلة حاسبة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التوصيات التي يتم اتباعها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداء النموذج قد يختلف حسب المهمة الفعلية؛ يجب توضيح أن التوصيات تقديرية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p5803d7c350be59cb56e7dc70",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:6",
+            "religious:d07066251c23560c45:6"
+          ]
+        },
+        {
+          "title": "منصة مشاركة تجارب تقليل التكلفة بين المؤسسات الإسلامية",
+          "problem": "المؤسسات الإسلامية لا تشارك تجاربها في تقليل تكاليف الذكاء الاصطناعي.",
+          "approach": "بناء منصة لمشاركة دراسات الحالة وأفضل الممارسات في تقليل استهلاك الرموز.",
+          "stack": "React، Node.js، نظام المقالات، التصويت، التعليقات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد دراسات الحالة المشتركة وعدد الزوار.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يحتوي على معلومات حساسة؛ يجب خيارات الخصوصية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p0d52e14c9844c14c10d6a912",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:7",
+            "religious:d07066251c23560c45:7"
+          ]
+        },
+        {
+          "title": "أداة تقدير استهلاك الرموز للخطابات الدينية المولدة",
+          "problem": "توليد الخطابات الدينية باستخدام النماذج يستهلك رموزاً بدون معرفة التكلفة مسبقاً.",
+          "approach": "إضافة أداة تقدر عدد الرموز والتكلفة لكل خطاب ديني قبل التوليد الفعلي.",
+          "stack": "React، Python، آلة حاسبة الرموز، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التي يتم إجراؤها للخطابات الدينية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تقدير الرموز قد يختلف عن العدد الفعلي عند التوليد.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p944c5a3e398cb94b3a3848ca",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:8",
+            "religious:d07066251c23560c45:8"
+          ]
+        },
+        {
+          "title": "نظام مراقبة جودة المحتوى الديني المولد بالذكاء الاصطناعي",
+          "problem": "المحتوى الديني المولد بالذكاء الاصطناعي قد يحتوي على أخطاء أو تفسيرات خاطئة.",
+          "approach": "بناء نظام يراجع المحتوى الديني المولد وينبه من أي محتوى غير دقيق قبل النشر.",
+          "stack": "React، Python، مراجعة المحتوى، واجهة المراجعة، الإشعارات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد قطع المحتوى التي تتم مراجعتها والمصادقة عليها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المراجعة الآلية قد تفوت بعض الأخطاء؛ يجب المراجعة البشرية.",
+          "sources": [
+            {
+              "title": "https://github.com/rtk-ai/rtk/blob/main/README.md",
+              "url": "https://github.com/rtk-ai/rtk/blob/main/README.md"
+            },
+            {
+              "title": "https://www.rtk-ai.app/",
+              "url": "https://www.rtk-ai.app/"
+            }
+          ],
+          "proposalId": "p0a93006916ec78958024dd18",
+          "aliases": [
+            "proposal:d07066251c23560c45:religious:9",
+            "religious:d07066251c23560c45:9"
+          ]
+        }
+      ]
     },
     "6a5678e8e70f561dc7": {
       "titleAr": "spaCy — خطوط معالجة اللغة الطبيعية في Python",
