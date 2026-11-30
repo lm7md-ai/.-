@@ -61,3 +61,7 @@ class PreservationTests(unittest.TestCase):
                 self.assertEqual([x["title"] for x in e.get(group,[])],[x["title"] for x in n.get(group,[])])
         sc.contract("editorial-normalized",normalized)
         self.assertEqual(normalized,p.normalize_document(normalized))
+
+    def test_full_tier1_contracts(self):
+        from scripts import audit_tier1
+        self.assertEqual(audit_tier1.audit()["parsed"],8)

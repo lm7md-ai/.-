@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 try:
     from . import editorial, update_feed, opportunities, news_inbox, schema_contract
 except ImportError:
-    import editorial, update_feed, opportunities, news_inbox
+    import editorial, update_feed, opportunities, news_inbox, schema_contract
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {"feed", "editorial", "editorial-index", "library", "opportunities", "research", "seen", "status"}
