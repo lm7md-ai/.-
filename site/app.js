@@ -945,12 +945,16 @@
       const button=e.target.closest('[data-open],[data-save]');
       if(button?.dataset.open){requestDetail(button.dataset.open);return}
       if(button?.dataset.save){
+        /* The counter bumps immediately; the mark pops after the re-render, on
+           the fresh node, because this one is about to be replaced. The card
+           itself stays put: only the toggle and its pressed state change. */
+        window.NabdMotion?.confirm?.($('saved-count'));
         const id=button.dataset.save;
         /* toggleSaved re-renders the grid, so the burst is attached to the
            freshly rendered card, not the node that is about to be replaced. */
         if(toggleSaved(id)){
           const saved=$('feedGrid').querySelector(`[data-save="${CSS.escape(id)}"]`);
-          window.NabdMotion?.confirm?.(saved);
+          window.NabdMotion?.confirm?.(saved?.querySelector('.nabd-icon')||saved);
           window.NabdMotion?.burst?.(saved?.closest('.article-card')||saved);
         }
         return;
