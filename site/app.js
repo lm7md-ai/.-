@@ -311,14 +311,16 @@
   function getCover(item, full=false){
     const approved=verifiedMedia(item)[0];
     const original=approved?'./'+approved.assetPath:safeUrl(item.image)||mediaChoices(item)[0]?.src;
-    const avatar=full&&item.kind==='project'?safeUrl(item.avatar):'';
+    const avatar=item.kind==='project'?safeUrl(item.avatar):'';
     const url=original||avatar;
     if(!url){
       return full?'':`<div class="card-image card-image-fallback">${coverFallback(item)}</div>`;
     }
     const caption=approved?(approved.kind==='project-screenshot'?'لقطة واجهة موثقة':'صورة رسمية موثقة')+' · '+approved.attribution:original?'صورة مرتبطة بالمصدر — لم تُراجع بصريًا':'صورة حساب المشروع على GitHub — ليست لقطة للمنتج';
     /* A GitHub account avatar is a logo, not a photograph: cropping it with
-       `cover` cut the mark's edges off. Logos are framed and contained. */
+       `cover` cut the mark's edges off. Logos are framed and contained, in the
+       grid as well as in the Reader — the projects grid is where a logo is
+       most visible, so the treatment cannot be limited to the detail view. */
     const isLogo=!approved && (original===avatar || /avatars\.githubusercontent\.com/i.test(url));
     const image=`<img src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
     return full?`<figure class="detail-picture ${isLogo?'is-logo':''} ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image${isLogo?' is-logo':''}">${image}${coverFallback(item)}</div>`;
@@ -438,6 +440,15 @@
     const canRender=state.loaded||state.view==='library';
     const waiting=state.view===pendingStudies||state.view==='library'&&libraryRequest&&!state.library.length;
     $('feedGrid').setAttribute('aria-busy',String((!canRender&&!feedUnavailable)||!!waiting));
+    /* The hero and the digest own their stories, so the grid excludes them to
+       avoid printing the same one twice on a screen. renderEdition() must run
+       before this line: it is what rebuilds screenIds, and while it ran later
+       the first render compared the grid against an empty set (duplicating the
+       lead story) and every later render compared it against the *previous*
+       pick set. A save then silently dropped the two stories whose hero slot
+       had moved on, so the list looked like it jumped two places. Picking
+       first makes the grid a pure function of the current pick set. */
+    renderEdition();
     const visible=state.view==='all'&&state.topic==='all'&&countFilters()===0
       ? state.filtered.filter(item=>!screenIds.has(item.id))
       : state.filtered;
@@ -467,7 +478,6 @@
      if(savedCounter)window.NabdMotion?.setCounter?.(savedCounter,savedNumber.format(state.saved.size));}
     if(canRender&&!waiting)window.NabdMotion?.watchCards?.($('feedGrid'),[state.view,state.topic,state.layout].join('/'));
     renderBrief();
-    renderEdition();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
       const replacement=[...document.querySelectorAll(`[data-${key}]`)].find(b=>b.dataset[key]===active.dataset[key]);
       (replacement||$('newsSection')).focus({preventScroll:true});
