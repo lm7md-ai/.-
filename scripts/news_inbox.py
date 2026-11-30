@@ -27,7 +27,7 @@ NAME = re.compile(r"\d{4}-\d{2}-\d{2}-\d{4}Z-[A-Za-z0-9_-]+\.json")
 REQUIRED = {"id", "kind", "title", "description", "impact", "url", "source",
             "category", "region", "publishedAt", "image", "points", "comments",
             "metric", "ideaDomain"}
-OPTIONAL = {"hnUrl", "imageSource"}
+OPTIONAL = {"hnUrl", "imageSource", "backfill", "historical"}
 
 
 def load(path):
@@ -66,6 +66,9 @@ def validate_item(item, now, *, allow_stale=False):
         raise ValueError("news inbox accepts news only")
     if not https(item["url"]) or item["id"] != collector.stable_id(item["url"]):
         raise ValueError("source URL must be HTTPS and ID must be collector.stable_id(url)")
+    for key in ("backfill", "historical"):
+        if key in item and type(item[key]) is not bool:
+            raise ValueError(f"{key} must be a boolean")
     for key, limit in (("title", 180), ("description", 800), ("impact", 6000),
                        ("source", 180), ("category", 80), ("region", 80),
                        ("metric", 180), ("ideaDomain", 80)):
@@ -85,7 +88,9 @@ def validate_item(item, now, *, allow_stale=False):
         if key in item and item[key] != "" and not https(item[key]):
             raise ValueError(f"invalid {key}")
     published = utc_stamp(item["publishedAt"])
-    if published > now + dt.timedelta(minutes=10) or (not allow_stale and published < now - dt.timedelta(days=21)):
+    backfill = item.get("backfill") is True or item.get("historical") is True
+    if published > now + dt.timedelta(minutes=10) or (
+            not allow_stale and not backfill and published < now - dt.timedelta(days=21)):
         raise ValueError("news publication time is outside the 21-day freshness window")
     return item
 
@@ -111,8 +116,10 @@ def plan(feed, seen, batches, pairs, now, *, strict=True):
             raise ValueError(f"{name}: expected 1–5 news records")
         for item in doc["items"]:
             # A delayed publisher may receive a previously CI-validated stale item.
-            # Keep its archive, but do not publish or invent a fresh date.
-            validate_item(item, now, allow_stale=not strict)
+            # Keep its archive, but do not publish or invent a fresh date. Explicit
+            # backfills may be older, but still pass the same URL/date/editorial checks.
+            backfill = item.get("backfill") is True or item.get("historical") is True
+            validate_item(item, now, allow_stale=not strict or backfill)
             ident, url = item["id"], collector.canonical(item["url"])
             finger = collector.title_fingerprint(item["title"])
             if ident in batch_ids or url in batch_urls or (finger and finger in batch_titles):
@@ -131,7 +138,7 @@ def plan(feed, seen, batches, pairs, now, *, strict=True):
             if pair.get("basis") != "article" or not any(s["url"] == item["url"] for s in pair["sources"]):
                 raise ValueError(f"{name}: original article review and exact source required")
             duplicate = ident in known_ids or url in urls or (finger and finger in known_titles)
-            stale = utc_stamp(item["publishedAt"]) < now - dt.timedelta(days=21)
+            stale = not backfill and utc_stamp(item["publishedAt"]) < now - dt.timedelta(days=21)
             if duplicate or stale:
                 reason = "already known ID/URL/title" if duplicate else "expired during publication queue"
                 if strict:
@@ -139,6 +146,10 @@ def plan(feed, seen, batches, pairs, now, *, strict=True):
                 skipped.append((ident, reason))
                 continue
             entry = dict(item)
+            # These flags govern inbox validation only; the published feed schema
+            # intentionally has no backfill-specific fields.
+            entry.pop("backfill", None)
+            entry.pop("historical", None)
             entry["publishedAt"] = utc_stamp(item["publishedAt"]).isoformat(timespec="seconds")
             entry["firstSeenAt"] = now.isoformat(timespec="seconds")
             entry["score"] = collector.score_item(entry)
