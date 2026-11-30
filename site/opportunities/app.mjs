@@ -17,9 +17,38 @@ const rememberedComparison=storage.get('comparison',[]);
 const comparison=new Set(Array.isArray(rememberedComparison)?rememberedComparison.filter(id=>typeof id==='string').slice(0,3):[]);
 const today = dayKey(Date.now());
 const deadlineDate=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',month:'short',day:'numeric'});
+/* One saved-items store shared with the home page, so #saved-count means the
+   same thing everywhere. Opportunity ids are prefixed `op:` on the way in (and
+   stripped on the way out) to keep them from colliding with a news id. */
+const SAVED_KEY='nabdh-saved';
+const SAVED_PREFIX='op:';
+/* Every entry in the shared store counts toward the header figure — a news
+   card saved on the home page is still a saved item. Only this page's own ids
+   are un-prefixed, because only they can be matched against its records. */
+const readSavedStore=()=>{
+  try{
+    return JSON.parse(localStorage.getItem(SAVED_KEY)||'[]').filter(id=>typeof id==='string');
+  }catch{return []}
+};
+const ownSavedIds=entries=>new Set(entries
+  .filter(id=>id.startsWith(SAVED_PREFIX))
+  .map(id=>id.slice(SAVED_PREFIX.length)));
+const writeSavedStore=ids=>{
+  try{
+    /* Preserve every non-opportunity entry the home page owns. */
+    const foreign=JSON.parse(localStorage.getItem(SAVED_KEY)||'[]')
+      .filter(id=>typeof id==='string'&&!id.startsWith(SAVED_PREFIX));
+    const merged=[...foreign,...ids.map(id=>SAVED_PREFIX+id)].slice(0,700);
+    localStorage.setItem(SAVED_KEY,JSON.stringify(merged));
+    window.dispatchEvent(new CustomEvent('nabdh:saved-change',{detail:{count:ids.length}}));
+  }catch{}
+};
 const state = {items:[], library:new Map(), feeds:null, error:false, loaded:false, filters:{}, sort:'newest',
   view:views.has(urlView)?urlView:'all', layout:storage.get('layout','grid'), month:new Date(today+'T00:00:00Z'), selectedDay:today,
-  saved:new Set(storage.get('saved',[])), prefs:storage.get('prefs',{organizers:[],fields:[]}), detail:null};
+  saved:new Set(readSavedStore()), prefs:storage.get('prefs',{organizers:[],fields:[]}), detail:null};
+/* The page only ever toggles its own records, so it works from a filtered view
+   of the shared set and writes the union back. */
+const ownSaved=()=>ownSavedIds([...state.saved]);
 /* Display numerals in the page's Arabic-Indic system. The model keeps ASCII
    digits; only what reaches the DOM is localised. */
 const ARABIC_DIGITS='٠١٢٣٤٥٦٧٨٩';
@@ -38,6 +67,17 @@ const amountText = v => [displayAmount(v),v?.text].filter(Boolean).join(' · ');
 const find = id => state.items.find(x=>x.id===id || x.aliases?.includes(id));
 const stateOf = (item,now) => registrationState(item,now);
 const buttons = selector => [...document.querySelectorAll(selector)];
+/* Another tab, or the home page in the other tab, can change the shared store.
+   Re-read it so the header counter never disagrees with what is stored. */
+window.addEventListener('storage',event=>{
+  if(event.key!==SAVED_KEY)return;
+  state.saved=new Set(readSavedStore());
+  counter('saved-count',number.format(state.saved.size));
+  if(state.view==='saved'||state.detail)render();
+});
+window.addEventListener('nabdh:saved-change',()=>{
+  counter('saved-count',number.format(state.saved.size));
+});
 function announce(message,type){
   if(window.NabdMotion?.notice){window.NabdMotion.notice(message,type);return;}
   $('announcement').textContent=message;
@@ -112,7 +152,7 @@ function image(item) {
   return safe(item.imageUrl)?`<img class="card-image" src="${esc(safe(item.imageUrl))}" alt="" loading="lazy" decoding="async">`:'';
 }
 function card(item,now) {
-  const saved=state.saved.has(item.id);
+  const saved=state.saved.has(SAVED_PREFIX+item.id);
   return `<article class="card" data-motion-card="${esc(item.id)}">${image(item)}<div class="badges">${statusBadge(item,now)} <span class="badge">${categories[item.category]??''}</span></div>
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div>
     <h3 dir="auto"><button type="button" data-open="${esc(item.id)}">${esc(item.titleAr)}</button></h3>
@@ -135,7 +175,7 @@ function renderList(now) {
   const {view,filters}=state;
   const all=state.items.filter(item=>{
     if(view==='archive')return isArchive(item,now);
-    if(view==='saved')return state.saved.has(item.id);
+    if(view==='saved')return state.saved.has(SAVED_PREFIX+item.id);
     if(isArchive(item,now))return false;
     if(view==='following')return follows(item);
     if(view==='closing')return openStatuses.has(stateOf(item,now))&&timestamp(item.registrationDeadline,true)>now;
@@ -394,7 +434,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     <h2 id="detail-title" dir="auto">${esc(item.titleAr)}</h2>${item.titleEn?`<p class="translated-title"><bdi dir="ltr">${esc(item.titleEn)}</bdi></p>`:''}
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
     <div class="actions">${register(item,now)}${external(item.officialUrl,'الإعلان الرسمي','source-action')}
-      <button type="button" data-save="${esc(item.id)}" aria-pressed="${state.saved.has(item.id)}">${state.saved.has(item.id)?'محفوظة':'حفظ الفرصة'}</button>
+      <button type="button" data-save="${esc(item.id)}" aria-pressed="${state.saved.has(SAVED_PREFIX+item.id)}">${state.saved.has(SAVED_PREFIX+item.id)?'محفوظة':'حفظ الفرصة'}</button>
       <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button>
       ${item.startDate&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="start">موعد البرنامج · ICS</button>`:''}
       ${item.registrationDeadline&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="deadline">مهلة التسجيل · ICS</button>`:''}</div>
@@ -425,9 +465,11 @@ function deepLink() {
   else if(id&&state.loaded)announce('تعذّر العثور على الفرصة المطلوبة.');
 }
 function toggleSaved(id) {
-  const saved=state.saved.has(id);
-  if(saved)state.saved.delete(id);else state.saved.add(id);
-  storage.set('saved',[...state.saved]);
+  const key=SAVED_PREFIX+id;
+  const saved=state.saved.has(key);
+  if(saved)state.saved.delete(key);else state.saved.add(key);
+  /* Write the page's own ids back with their prefix restored. */
+  writeSavedStore([...ownSaved()]);
   announce(saved?'أُزيلت الفرصة من المحفوظات':'أضيفت الفرصة إلى المحفوظات',saved?'info':'success');
   counter('saved-count',number.format(state.saved.size));
   let control;
@@ -520,7 +562,7 @@ function notify(showBrowser=false, now=Date.now()) {
   const events=[];
   for(const item of state.items){
     const isFollowed=follows(item);
-    if(isArchive(item,now)||stateOf(item,now)==='postponed'||!isFollowed&&!state.saved.has(item.id))continue;
+    if(isArchive(item,now)||stateOf(item,now)==='postponed'||!isFollowed&&!state.saved.has(SAVED_PREFIX+item.id))continue;
     if(isFollowed&&known&&!known.includes(item.id))events.push([item,'new','فرصة جديدة',item.id]);
     for(const [field,type,label,isEnd] of [['registrationDeadline','deadline','ينتهي التسجيل خلال 24 ساعة',true],['startDate','start','يبدأ البرنامج خلال 24 ساعة',false]]){
       const remaining=timestamp(item[field],isEnd)-now;

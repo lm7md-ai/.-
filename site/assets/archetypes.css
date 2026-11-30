@@ -71,8 +71,16 @@
     var(--nabd-surface-sunken, var(--nabd-tint));
   border-block-end: 1px solid var(--nabd-line);
 }
-[data-section="مفتوح المصدر"] .article-card .card-image img { object-fit: contain; padding: 1.1rem; }
-[data-section="مفتوح المصدر"] .article-card .card-image.is-logo img { max-inline-size: 54%; max-block-size: 58%; padding: 0; }
+/* Only a real project photo/logotype is contained inside the datasheet frame.
+   The generative Sadu cover underneath is art, not a logo: containing it
+   letterboxed a tall SVG into a narrow strip of a 2.6:1 slot, which is what
+   left imageless cards (Orca, and every card whose remote logo failed) showing
+   a dark rectangle and an empty half. */
+[data-section="مفتوح المصدر"] .article-card .card-image img.photo { object-fit: contain; padding: 1.1rem; }
+[data-section="مفتوح المصدر"] .article-card .card-image .media-fallback {
+  object-fit: cover; padding: 0;
+}
+[data-section="مفتوح المصدر"] .article-card .card-image.is-logo img.photo { max-inline-size: 54%; max-block-size: 58%; padding: 0; }
 /* the metadata bar reads like a datasheet: aligned, tabular, hairline-ruled */
 [data-section="مفتوح المصدر"] .article-card .card-bottom {
   border-block-start: 1px solid var(--nabd-line);

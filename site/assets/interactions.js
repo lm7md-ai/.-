@@ -557,6 +557,41 @@
     host.append(ring);
   };
 
+  /* ---------- Click sparks ------------------------------------------------- */
+  /* 6-8 tiny geometric rays bursting from the exact pointer position over
+     360ms. Each one is a composited span (transform + opacity only); the whole
+     cluster is a single host node removed on the last animationend. */
+  motion.sparks = function sparks(control, point) {
+    if (!control || !allow()) return;
+    const rect = control.getBoundingClientRect();
+    if (rect.width < 8 || rect.height < 8) return;
+    const x = point ? point.x - rect.left : rect.width / 2;
+    const y = point ? point.y - rect.top : rect.height / 2;
+    const count = 7;
+    const host = document.createElement('span');
+    host.className = 'nabd-sparks';
+    host.setAttribute('aria-hidden', 'true');
+    host.style.setProperty('--sx', `${Math.round(x)}px`);
+    host.style.setProperty('--sy', `${Math.round(y)}px`);
+    let live = count;
+    const retire = () => { if (--live <= 0) host.remove(); };
+    for (let i = 0; i < count; i++) {
+      const ray = document.createElement('i');
+      /* Even fan with a slight jitter so the burst reads as a spark, not a
+         mechanical cog. Gold and emerald alternate, diamonds every third. */
+      const angle = (360 / count) * i + (i % 2 ? 9 : -7);
+      ray.style.setProperty('--a', `${angle}deg`);
+      ray.style.setProperty('--d', `${18 + (i % 3) * 5}px`);
+      ray.dataset.shape = i % 3 === 0 ? 'diamond' : 'ray';
+      ray.dataset.tone = i % 2 === 0 ? 'gold' : 'emerald';
+      ray.addEventListener('animationend', retire, { once: true });
+      host.append(ray);
+    }
+    setTimeout(() => host.remove(), 700);
+    if (getComputedStyle(control).position === 'static') control.style.position = 'relative';
+    control.append(host);
+  };
+
   /* ---------- Desktop micro-tilt + magnetic CTAs --------------------------- */
   /* Both effects are pure decoration: they run only for a fine pointer with
      hover, they are one rAF per frame, and they reset on leave so a card can

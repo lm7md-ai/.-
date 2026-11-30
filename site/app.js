@@ -234,7 +234,7 @@
       if(selected.length===4)break;
     }
     $('dailyBrief').hidden=!selected.length;
-    $('briefItems').innerHTML=selected.map(x=>`<button type="button" class="brief-item" data-open="${esc(x.id)}"><small>${esc(x.category)} · ${esc(x.source)}</small><b dir="auto">${esc(x.title)}</b></button>`).join('');
+    $('briefItems').innerHTML=selected.map(x=>`<button type="button" class="brief-item" data-open="${esc(x.id)}"><small>${esc(x.category)} · ${esc(x.source)}</small><b dir="auto">${titleMarkup(x.title)}</b></button>`).join('');
     const projects=active?state.items.filter(x=>x.kind==='project'&&!screenIds.has(x.id)).slice(0,3):[];
     $('projectShelf').hidden=!projects.length;
     $('shelfItems').innerHTML=projects.map(x=>`<button type="button" class="shelf-item" data-open="${esc(x.id)}"><b dir="auto">${esc(x.title)}</b><small>${esc(x.language||'مفتوح المصدر')} · ${compact(x.stars)} نجمة</small></button>`).join('');
@@ -243,8 +243,33 @@
     const e=editorialFor(item);if(!e)return '<p class="detail-note">هذا وصف من المصدر؛ لم يُضف شرح عربي خاص بهذا العنصر بعد.</p>';
     return `<section class="editorial-context"><span class="quality-label">شرح عربي خاص · ${esc(evidenceLabels[e.basis]||'مراجعة مصدر')}</span><p>تاريخ المراجعة: ${esc(dateTime(e.reviewedAt,true))}</p>${[['whyItMatters','لماذا يهمك؟'],['audience','لمن يفيد؟'],['overview','كيف يعمل المشروع؟'],['requirements','متطلبات التشغيل'],['quickStart','كيف تبدأ؟'],['limitations','القيود وما لم يُتحقق منه']].filter(([key])=>e[key]).map(([key,title])=>`<h3>${title}</h3><p>${esc(e[key])}</p>`).join('')}${e.nextSteps?.length?`<h3>خطوتك التالية</h3><ol>${e.nextSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}<h3>مصادر الشرح</h3><div class="editorial-sources">${(e.sources||[]).filter(x=>safeUrl(x.url)).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join('')}</div>${(Array.isArray(e.testEvidence)?e.testEvidence.length:e.testEvidence)?`<h3>دليل تجربة التشغيل</h3><p>${esc(Array.isArray(e.testEvidence)?e.testEvidence.join(' — '):e.testEvidence)}</p>`:''}</section>`;
   }
-  function loadSaved(){try{state.saved=new Set(JSON.parse(localStorage.getItem('nabdh-saved')||'[]').filter(id=>typeof id==='string').slice(0,700))}catch{state.saved=new Set()}}
-  function persistSaved(){try{localStorage.setItem('nabdh-saved',JSON.stringify([...state.saved].slice(0,700)))}catch{}}
+  /* One store for the whole product. /opportunities/ writes its ids into this
+     same list under an `op:` prefix, so the header counter means the same thing
+     on both pages and a save made on one is visible on the other. The storage
+     event keeps every open tab honest. */
+  const SAVED_KEY='nabdh-saved';
+  function readSaved(){
+    try{return new Set(JSON.parse(localStorage.getItem(SAVED_KEY)||'[]').filter(id=>typeof id==='string').slice(0,700))}
+    catch{return new Set()}
+  }
+  function loadSaved(){state.saved=readSaved()}
+  function persistSaved(){try{localStorage.setItem(SAVED_KEY,JSON.stringify([...state.saved].slice(0,700)))}catch{}}
+  function syncSavedCounter(){
+    const savedCounter=$('saved-count');
+    /* Hidden at zero: a bare «٠» in the nav reads as a stray dot. */
+    if(savedCounter)window.NabdMotion?.setCounter?.(savedCounter,savedNumber.format(state.saved.size));
+  }
+  window.addEventListener('storage',event=>{
+    if(event.key!==SAVED_KEY)return;
+    const before=state.saved.size;
+    state.saved=readSaved();
+    syncSavedCounter();
+    if(state.saved.size!==before)render();
+  });
+  /* A save performed inside this page dispatches the same event, so anything
+     else listening (including the opportunities counter) updates synchronously
+     rather than waiting for a reload. */
+  window.addEventListener('nabdh:saved-change',()=>{syncSavedCounter()});
   const religiousLabels = {improvements:'تطوير المشروع الأصلي',spinoffs:'مشروع مستقل جديد',religious:'خدمة دينية باستخدام المشروع'};
   function projectById(id){ return [...state.items,...state.library].find(x=>(x.kind==='project'||x.kind==='news')&&x.id===id) }
   function studyFor(project){
@@ -415,6 +440,15 @@
     return full?`<figure class="detail-picture ${isLogo?'is-logo':''} ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image${isLogo?' is-logo':''}">${image}${coverFallback(item)}</div>`;
   }
   const tagClass=item=>item.source==='استخدامات دينية'||item.category==='تطبيقات دينية'?'tag tag-religious':item.kind==='idea'?'tag tag-idea':'tag';
+  /* The religious cards already carry an amber «استخدامات دينية» badge, so
+     printing the same words again as the source chip beside it read as a
+     stutter. Any source that merely repeats the badge is dropped. */
+  const metaSource=item=>{
+    if(!item.source)return '';
+    if(normalizeLabel(item.source)===normalizeLabel(label(item)))return '';
+    return `<bdi dir="auto">${esc(item.source)}</bdi>`;
+  };
+  const normalizeLabel=value=>String(value||'').replace(/\s+/g,' ').trim();
   function renderCard(item){
     const parent=item.kind==='idea'?projectById(item.parentId):null;
     const quality=parent?(studyFor(parent).reviewed?'مقترح مخصص':'قالب استكشافي'):editorialFor(item)?'شرح عربي':'';
@@ -432,7 +466,7 @@
     return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" role="group" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
-        <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${item.source?`<bdi dir="auto">${esc(item.source)}</bdi>`:''}${date}${quality?`<span>${quality}</span>`:''}</div>
+        <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${quality?`<span>${quality}</span>`:''}</div>
         <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${titleMarkup(title)}</button></h3>
         ${summary?`<p dir="auto">${descriptionMarkup(summary)}</p>`:''}
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
@@ -574,9 +608,7 @@
       $('feedGrid').innerHTML=`<p class="empty">${message}</p>`;
     }
     $('loadMore').hidden=!canRender||visible.length<=list.length;
-    {const savedCounter=$('saved-count');
-     /* Hidden at zero: a bare «٠» in the nav reads as a stray dot. */
-     if(savedCounter)window.NabdMotion?.setCounter?.(savedCounter,savedNumber.format(state.saved.size));}
+    syncSavedCounter();
     if(canRender&&!waiting)window.NabdMotion?.watchCards?.($('feedGrid'),[state.view,state.topic,state.layout].join('/'));
     renderBrief();
     if(key&&!active.isConnected&&$('detailWrap').hidden){
@@ -769,8 +801,13 @@
       updateFilterOptions();
       render();
       window.NabdMotion?.sectionSwitch?.(previousView,view);
+      /* A section change is a new page of content: leaving the reader parked
+         half-way down the previous one is disorienting, and on a short section
+         it left them staring at the footer. Respect the motion preference. */
+      const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch{window.scrollTo(0,0)}
     }
-    if(focus)$('newsSection').focus();
+    if(focus)$('newsSection').focus({preventScroll:true});
     if(pendingStudies!==view)return;
     await Promise.all([loadFullEditorial(),researchRequest]);
     if(pendingStudies===view){

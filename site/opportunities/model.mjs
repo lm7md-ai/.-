@@ -69,7 +69,27 @@ export function countdown(value, now=Date.now(), end=false) {
   if (!Number.isFinite(ms) || ms <= 0) return '';
   const minutes = Math.ceil(ms/60000);
   const [d,h,m] = [Math.floor(minutes/1440),Math.floor(minutes%1440/60),minutes%60];
-  return d ? `${d} يوم · ${h} ساعة` : h ? `${h} ساعة · ${m} دقيقة` : `${m} دقيقة`;
+  /* Arabic counts 1, 2, 3-10 and 11+ differently, and the wrong form is
+     immediately visible to a reader («٤ يوم» instead of «٤ أيام»). */
+  return d ? `${amount(d,'يوم','يومان','أيام','يومًا')} · ${amount(h,'ساعة','ساعتان','ساعات','ساعة')}`
+    : h ? `${amount(h,'ساعة','ساعتان','ساعات','ساعة')} · ${amount(m,'دقيقة','دقيقتان','دقائق','دقيقة')}`
+    : amount(m,'دقيقة','دقيقتان','دقائق','دقيقة');
+}
+
+/* The dual already carries the number, so «٢ يومان» says two twice. It prints
+   bare; every other count keeps its numeral. */
+function amount(count, one, two, few, many) {
+  return Math.abs(Math.round(count)) === 2 ? two : `${count} ${plural(count, one, two, few, many)}`;
+}
+
+/* Arabic plural forms for a count: singular (1), dual (2), paucal (3-10), and
+   the accusative singular used from 11 up. */
+export function plural(count, one, two, few, many) {
+  const n = Math.abs(Math.round(count));
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return few;
+  return many;
 }
 export const normalize = value => String(value ?? '').normalize('NFKD').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').toLowerCase();
 export const isArchive = (item, now) => ['ended','cancelled'].includes(registrationState(item,now));
