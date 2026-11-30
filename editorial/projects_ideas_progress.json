@@ -435,6 +435,92 @@
           }
         }
       }
+    },
+    {
+      "batch": "arena-projects-batch-04",
+      "inboxFile": "editorial/inbox/2026-11-30-1104Z-arena-projects-batch-04.json",
+      "inboxSha256": null,
+      "preparedAt": "2026-11-30T11:04:00Z",
+      "status": "pending_ci_auto_merge",
+      "ideasAppended": 95,
+      "projects": {
+        "1643157b768c76e76e": {
+          "repo": "f/prompts.chat",
+          "url": "https://github.com/f/prompts.chat",
+          "before": {
+            "improvements": 2,
+            "spinoffs": 2,
+            "religious": 2
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 8,
+            "spinoffs": 8,
+            "religious": 8
+          }
+        },
+        "d07066251c23560c45": {
+          "repo": "rtk-ai/rtk",
+          "url": "https://github.com/rtk-ai/rtk",
+          "before": {
+            "improvements": 2,
+            "spinoffs": 2,
+            "religious": 0
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 8,
+            "spinoffs": 8,
+            "religious": 10
+          }
+        },
+        "4d243cef998a0bb0c8": {
+          "repo": "deepspeedai/DeepSpeed",
+          "url": "https://github.com/deepspeedai/DeepSpeed",
+          "before": {
+            "improvements": 2,
+            "spinoffs": 2,
+            "religious": 0
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 8,
+            "spinoffs": 8,
+            "religious": 10
+          }
+        },
+        "e8cd7111f3678ea8f9": {
+          "repo": "paperless-ngx/paperless-ngx",
+          "url": "https://github.com/paperless-ngx/paperless-ngx",
+          "before": {
+            "improvements": 4,
+            "spinoffs": 4,
+            "religious": 3
+          },
+          "after": {
+            "improvements": 10,
+            "spinoffs": 10,
+            "religious": 10
+          },
+          "added": {
+            "improvements": 6,
+            "spinoffs": 6,
+            "religious": 7
+          }
+        }
+      }
     }
   ],
   "completedIds": [
@@ -465,42 +551,10 @@
     "activeProjects": 100,
     "completeNow": 22,
     "remainingIncompleteProjects": 78,
-    "ideasAppendedThisBatch": 244,
-    "ideasAppendedCumulative": 488
+    "ideasAppendedThisBatch": 95,
+    "ideasAppendedCumulative": 583
   },
   "remainingIncomplete": [
-    {
-      "id": "1643157b768c76e76e",
-      "repo": "f/prompts.chat",
-      "url": "https://github.com/f/prompts.chat",
-      "improvements": 2,
-      "spinoffs": 2,
-      "religious": 2
-    },
-    {
-      "id": "d07066251c23560c45",
-      "repo": "rtk-ai/rtk",
-      "url": "https://github.com/rtk-ai/rtk",
-      "improvements": 2,
-      "spinoffs": 2,
-      "religious": 0
-    },
-    {
-      "id": "4d243cef998a0bb0c8",
-      "repo": "deepspeedai/DeepSpeed",
-      "url": "https://github.com/deepspeedai/DeepSpeed",
-      "improvements": 2,
-      "spinoffs": 2,
-      "religious": 0
-    },
-    {
-      "id": "e8cd7111f3678ea8f9",
-      "repo": "paperless-ngx/paperless-ngx",
-      "url": "https://github.com/paperless-ngx/paperless-ngx",
-      "improvements": 4,
-      "spinoffs": 4,
-      "religious": 3
-    },
     {
       "id": "a5e43b1572bfaf36e2",
       "repo": "paperclipai/paperclip",
