@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "items": {
+    "a9abd087c6f01b95b0": {
+      "repository": "You-Dont-Know-JS",
+      "url": "https://github.com/getify/You-Dont-Know-JS",
+      "titleAr": "You Don’t Know JS Yet — سلسلة كتب معمّقة لفهم JavaScript",
+      "summaryAr": "سلسلة تعليمية مفتوحة القراءة على GitHub تشرح آليات JavaScript الأساسية بعمق، مثل النطاقات والإغلاقات والأنواع والكائنات والوعود. السلسلة مكتملة كمحتوى تعليمي وليست حزمة برمجية تحتاج إلى تثبيت؛ ومحتوى الكتب مرخص CC BY-NC-ND 4.0.",
+      "whyItMatters": "تساعد على بناء فهم سببي لسلوك JavaScript بدل حفظ الصياغة فقط، وهو مفيد عند قراءة الشيفرات وتصحيح الأخطاء والعمل مع أطر الويب.",
+      "audience": "طلاب البرمجة ومطورو JavaScript المبتدئون والمتوسطون الذين يريدون فهم اللغة من الداخل.",
+      "overview": "You Don’t Know JS Yet مشروع كتب تقنية للمؤلف Kyle Simpson. المستودع يجمع فصولًا وكتبًا بصيغة Markdown، ويبدأ بدليل Get Started ثم يتدرج إلى موضوعات مثل Scope & Closures وObjects & Classes وTypes & Grammar وAsync & Performance. ليس SDK ولا إطار عمل ولا تطبيقًا جاهزًا؛ قيمته الأساسية في الشرح المنهجي والأمثلة. README يصف السلسلة بأنها مكتملة، كما يطلب دليل المساهمة عدم فتح مساهمات جديدة في هذه المرحلة.",
+      "requirements": "لا توجد متطلبات تشغيل أو API أو GPU. يكفي متصفح لقراءة النسخة المنشورة أو قارئ Markdown عند استنساخ المستودع. يفيد امتلاك أساسيات المتغيرات والدوال وكتابة أمثلة صغيرة؛ ويمكن تشغيل الأمثلة باستخدام متصفح حديث أو Node.js. لا توجد تبعيات مشروع موحدة لأن المستودع كتب تعليمية لا حزمة تنفيذية.",
+      "quickStart": "1. افتح README واقرأ قسم Get Started لتحديد نقطة البداية.\n2. ابدأ بموضوع Scope & Closures ثم انتقل إلى Objects & Classes وTypes & Grammar.\n3. بعد كل مفهوم، اكتب مثالًا أصليًا قصيرًا وشغّله في المتصفح أو Node.js بدل الاكتفاء بالقراءة.\n4. استخدم MDN أو توثيق Node.js للتحقق من السلوك الحالي عند وجود اختلاف بين المثال والبيئة.\n5. سجّل المفاهيم التي تحتاج مراجعة، ولا تنسخ نصوص الكتاب في مشروع مشتق.",
+      "costs": "",
+      "limitations": "السلسلة التعليمية مكتملة بحسب README والمستودع غير مفتوح لمساهمات جديدة وفق CONTRIBUTING.md. محتوى الكتب مرخص CC BY-NC-ND 4.0؛ لا ينبغي إعادة نشر نسخ معدلة أو تجارية منه. يعرض GitHub API الترخيص بصيغة Other/NOASSERTION، لكن README وLICENSE.txt يحددان ترخيص المحتوى. لا يتضمن المستودع منصة تمارين أو قياس تقدم؛ وأي مرافق مقترح يجب أن يكون مستقلًا بمحتوى أصلي.",
+      "reviewedAt": "2026-11-30T19:05:00Z",
+      "basis": "readme",
+      "sources": [
+        {
+          "title": "GitHub repository",
+          "url": "https://github.com/getify/You-Dont-Know-JS"
+        },
+        {
+          "title": "README — second edition",
+          "url": "https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/README.md"
+        },
+        {
+          "title": "Get Started guide",
+          "url": "https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/get-started/README.md"
+        },
+        {
+          "title": "LICENSE.txt",
+          "url": "https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/LICENSE.txt"
+        },
+        {
+          "title": "CONTRIBUTING.md",
+          "url": "https://github.com/getify/You-Dont-Know-JS/blob/2nd-ed/CONTRIBUTING.md"
+        },
+        {
+          "title": "MDN JavaScript guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        },
+        {
+          "title": "Node.js documentation",
+          "url": "https://nodejs.org/docs/latest/api/"
+        }
+      ],
+      "feedId": "a9abd087c6f01b95b0",
+      "metrics": {
+        "stars": 184841,
+        "forks": 33358,
+        "openIssues": 2,
+        "archived": false,
+        "defaultBranch": "2nd-ed",
+        "pushedAt": "2026-10-31T16:14:40Z",
+        "updatedAt": "2026-11-01T01:57:44Z",
+        "measuredAt": "2026-11-01T05:42:38+03:00",
+        "source": "https://api.github.com/repos/getify/You-Dont-Know-JS"
+      },
+      "testStatus": "not_run",
+      "improvements": [
+        {
+          "title": "أداة اختبار تلقائي لأنماط JavaScript",
+          "problem": "المطورون يريدون اختبار أنماط JavaScript تلقائياً.",
+          "approach": "إضافة أداة تختبر أنماط JavaScript وتحقق من صحتها.",
+          "stack": "React، Python، اختبار الأنماط، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "إصدار عام"
+          ],
+          "metric": "Number of pattern tests performed.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "اختبار الأنماط قد لا يغطي جميع الحالات.",
+          "sources": [
+            {
+              "title": "https://github.com/getify/You-Dont-Know-JS",
+              "url": "https://github.com/getify/You-Dont-Know-JS#readme"
+            }
+          ],
+          "proposalId": "pf22e8b308d401ce687e4fbaf",
+          "aliases": []
+        }
+      ],
+      "spinoffs": [
+        {
+          "title": "منتدى نقاش لمفاهيم JavaScript",
+          "problem": "المتعلمون يريدون مناقشة مفاهيم JavaScript.",
+          "approach": "إضافة منتدى لنقاش مفاهيم JavaScript بين المتعلمين.",
+          "stack": "React، Node.js، نظام المنتدى، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "إصدار عام"
+          ],
+          "metric": "Number of discussions started.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يكون غير دقيق.",
+          "sources": [
+            {
+              "title": "https://github.com/getify/You-Dont-Know-JS",
+              "url": "https://github.com/getify/You-Dont-Know-JS#readme"
+            }
+          ],
+          "proposalId": "p96e6be0c309479c41934296b",
+          "aliases": []
+        }
+      ],
+      "religious": []
+    }
+  }
+}
