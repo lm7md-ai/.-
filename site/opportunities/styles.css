@@ -192,3 +192,114 @@ html:has(#comparison-bar:not([hidden])){scroll-padding-block-end:5rem}
 
 /* The comparison dialog and the detail dialog scroll inside their own frame. */
 #comparison-dialog .comparison-scroll{padding-block-end:.2rem}
+
+/* ---------- Upcoming-deadline timeline strip ----------------------------- */
+/* A horizontal schedule of the soonest-closing opportunities. The track is the
+   time axis; each node's meter fills toward its deadline and cools from emerald
+   through gold to crimson, so urgency is legible at a glance. Everything animates
+   on transform only. */
+.deadline-strip {
+  margin-block: .35rem 1.1rem;
+  padding: .85rem 1rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--accent) 5%, transparent), transparent 80%),
+    var(--surface);
+}
+.deadline-strip-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: .75rem; margin-block-end: .7rem;
+}
+.deadline-strip-head h2 { margin: 0; font-size: 1rem; letter-spacing: 0; }
+.strip-count { color: var(--dim); font-size: .84rem; font-variant-numeric: tabular-nums; }
+.deadline-track {
+  list-style: none; margin: 0; padding: 0;
+  position: relative;
+  /* A grid that fits as many nodes per row as the viewport allows, rather than
+     a horizontal scroller: every node then stays inside the page, so nothing is
+     clipped at 320px and the axis stays readable as a single schedule. */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr));
+  gap: .65rem;
+}
+/* the time axis: a hairline running behind the row of nodes */
+.deadline-track::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  inset-block-start: 1.45rem; inset-inline: .4rem; block-size: 1px;
+  background: linear-gradient(90deg,
+    transparent, var(--line) 6%, var(--line) 94%, transparent);
+}
+.deadline-node { min-inline-size: 0; position: relative; z-index: 1; }
+.deadline-jump {
+  display: grid; gap: .22rem; inline-size: 100%; min-inline-size: 0;
+  padding: .65rem .7rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: start; color: var(--ink);
+  transition: transform 260ms cubic-bezier(.34,1.4,.64,1), border-color var(--nabd-motion), box-shadow var(--nabd-motion);
+}
+.deadline-jump:hover { transform: translateY(-3px); box-shadow: var(--nabd-shadow-2); }
+.deadline-jump:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.deadline-day {
+  display: inline-flex; align-items: baseline; gap: .3rem; flex-wrap: wrap; min-inline-size: 0;
+  font-size: 1.35rem; font-weight: 700; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+/* The figure and its unit are separate inline boxes, so they need their own
+   word space: «٣ يوم» must not print as «٣يوم». */
+.deadline-day bdi { white-space: nowrap; }
+.deadline-day small { white-space: nowrap; }
+.deadline-day small { font-size: .72rem; font-weight: 500; color: var(--dim); }
+.deadline-date { font-size: .78rem; color: var(--dim); font-variant-numeric: tabular-nums; }
+.deadline-title {
+  font-size: .84rem; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.deadline-meter {
+  display: block; block-size: 4px; border-radius: 999px; margin-block-start: .35rem;
+  background: color-mix(in oklab, var(--ink) 10%, transparent); overflow: hidden;
+}
+.deadline-meter i {
+  display: block; block-size: 100%; inline-size: 5%;
+  border-radius: inherit; transform-origin: right center;
+  background: var(--meter);
+  transition: transform 520ms var(--ease-out-expo);
+}
+/* The fill is a scaleX on a fixed 100%-wide track, not an inline custom
+   property: writing style="--fill:…" would need 'unsafe-inline' in style-src,
+   and the CSP here forbids that. Twenty discrete buckets give the same read. */
+.deadline-meter { position: relative; }
+.deadline-meter i { inline-size: 100%; transform: scaleX(.05); }
+[data-fill="0"] .deadline-meter i { transform: scaleX(.05); }
+[data-fill="1"] .deadline-meter i { transform: scaleX(.10); }
+[data-fill="2"] .deadline-meter i { transform: scaleX(.15); }
+[data-fill="3"] .deadline-meter i { transform: scaleX(.20); }
+[data-fill="4"] .deadline-meter i { transform: scaleX(.25); }
+[data-fill="5"] .deadline-meter i { transform: scaleX(.30); }
+[data-fill="6"] .deadline-meter i { transform: scaleX(.35); }
+[data-fill="7"] .deadline-meter i { transform: scaleX(.40); }
+[data-fill="8"] .deadline-meter i { transform: scaleX(.45); }
+[data-fill="9"] .deadline-meter i { transform: scaleX(.50); }
+[data-fill="10"] .deadline-meter i { transform: scaleX(.55); }
+[data-fill="11"] .deadline-meter i { transform: scaleX(.60); }
+[data-fill="12"] .deadline-meter i { transform: scaleX(.65); }
+[data-fill="13"] .deadline-meter i { transform: scaleX(.70); }
+[data-fill="14"] .deadline-meter i { transform: scaleX(.75); }
+[data-fill="15"] .deadline-meter i { transform: scaleX(.80); }
+[data-fill="16"] .deadline-meter i { transform: scaleX(.85); }
+[data-fill="17"] .deadline-meter i { transform: scaleX(.90); }
+[data-fill="18"] .deadline-meter i { transform: scaleX(.95); }
+[data-fill="19"] .deadline-meter i,
+[data-fill="20"] .deadline-meter i { transform: scaleX(1); }
+[data-urgency="urgent"] .deadline-day { color: #b3261e; }
+[data-urgency="urgent"] { --meter: linear-gradient(90deg, #d8564a, #b3261e); }
+[data-urgency="soon"] { --meter: linear-gradient(90deg, var(--nabd-gold, #c9a227), #d8564a); }
+[data-urgency="calm"] { --meter: linear-gradient(90deg, var(--accent), var(--nabd-gold, #c9a227)); }
+:root[data-theme="dark"] [data-urgency="urgent"] .deadline-day { color: #ff9b90; }
+@media (prefers-reduced-motion: reduce) {
+  .deadline-jump, .deadline-meter i { transition-duration: 1ms; }
+  .deadline-jump:hover { transform: none; }
+}

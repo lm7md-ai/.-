@@ -147,11 +147,44 @@ function renderList(now) {
   $('sort').disabled=view==='closing';
   $('sort').value=view==='closing'?'nearest':state.sort;
   $('result-count').textContent=state.loaded?`${number.format(result.length)} فرصة · ${number.format(openCount(now))} مفتوحة للتسجيل`:state.error?'تعذّر تحميل الفرص':'جارٍ تحميل الفرص…';
+  deadlineStrip(now);
   $('cards').classList.toggle('list',state.layout==='list');
   $('cards').setAttribute('aria-busy',String(!state.loaded&&!state.error));
   $('cards').innerHTML=result.length?result.map(item=>card(item,now)).join(''):
     state.error?'<p class="empty">تعذّر تحميل الفرص. <button type="button" data-retry>إعادة المحاولة</button></p>':
     state.loaded?`<p class="empty">${view==='saved'&&!all.length?'احفظ فرصة للرجوع إليها هنا.':view==='following'&&!all.length?'تابع جهة أو مجالًا لتظهر فرصها هنا.':view==='closing'&&!all.length?'لا توجد مواعيد معلنة للتسجيل المفتوح حاليًا.':'لا توجد فرص مطابقة. جرّب تغيير المرشحات.'}</p>`:'';
+}
+/* Upcoming-deadline timeline: the soonest-closing open opportunities in
+   chronological order, each with an urgency key and a one-click jump. Urgency is
+   expressed as a progress bar that cools from emerald through gold to crimson as
+   the deadline approaches, so the strip reads as a schedule, not a list. */
+function deadlineStrip(now) {
+  const strip=$('deadline-strip');
+  if(!strip)return;
+  const upcoming=state.items
+    .filter(item=>!isArchive(item,now)&&openStatuses.has(stateOf(item,now)))
+    .map(item=>({item,at:timestamp(item.registrationDeadline,true)}))
+    .filter(row=>Number.isFinite(row.at)&&row.at>now)
+    .sort((a,b)=>a.at-b.at)
+    .slice(0,8);
+  if(!upcoming.length||!state.loaded){strip.hidden=true;return;}
+  strip.hidden=false;
+  const furthest=upcoming[upcoming.length-1].at;
+  const horizon=Math.max(1,furthest-now);
+  $('deadline-strip-count').textContent=`${number.format(upcoming.length)} مواعيد`;
+  $('deadline-track').innerHTML=upcoming.map(({item,at})=>{
+    const days=Math.max(0,Math.ceil((at-now)/day));
+    const fraction=Math.min(1,Math.max(0,(at-now)/horizon));
+    const urgency=days<=3?'urgent':days<=10?'soon':'calm';
+    return `<li class="deadline-node" data-urgency="${urgency}" data-fill="${Math.round(fraction*20)}">
+      <button type="button" class="deadline-jump" data-open-opportunity="${esc(item.id)}" aria-label="افتح ${esc(item.titleAr)}">
+        <span class="deadline-day"><bdi dir="ltr">${number.format(days)}</bdi><small>&#160;${days===1?'يوم':'يوم'}</small></span>
+        <span class="deadline-date"><bdi dir="ltr">${esc(deadlineDate.format(at))}</bdi></span>
+        <span class="deadline-title">${esc(item.titleAr)}</span>
+        <span class="deadline-meter" aria-hidden="true"><i></i></span>
+      </button>
+    </li>`;
+  }).join('');
 }
 function renderCalendar() {
   const year=state.month.getUTCFullYear(),month=state.month.getUTCMonth();
@@ -585,6 +618,16 @@ function bind() {
       storage.set('layout',d.layout);
       render();
       window.NabdMotion?.moveCards?.($('cards'),positions);
+    }
+    if(d.openOpportunity){
+      /* A timeline node opens the same detail dialog the cards use, so the
+         strip is a shortcut into the existing flow rather than a second path. */
+      const item=find(d.openOpportunity);
+      if(item){
+        if($('comparison-dialog').open)$('comparison-dialog').close();
+        detail(item);
+        return;
+      }
     }
     if(d.open){
       const item=find(d.open);
