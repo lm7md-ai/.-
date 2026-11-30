@@ -27629,7 +27629,7 @@
         "احتفظ بمجلد data وملفات مساحة العمل في تخزين خاص، واختبر النسخ الاحتياطي قبل الترقية."
       ],
       "limitations": "المشروع سريع التطور. صفحة تثبيت PyPI في التوثيق ما تزال تعرض أمثلة مثبتة على 1.7.0 بينما README يذكر v1.7.2؛ لذلك استخدمت أمر تثبيت غير مثبت الإصدار. بعض ميزات سطح المكتب Preview. جودة الشرح تعتمد على النموذج والمصادر، ولم تُنفذ اختبارات أو تثبيت فعلي.",
-      "reviewedAt": "2026-11-07T23:38:28+03:00",
+      "reviewedAt": "2026-11-30T11:05:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -27846,6 +27846,126 @@
           "aliases": [
             "proposal:e622970364717202be:improvements:5"
           ]
+        },
+        {
+          "title": "دعم لغات إضافية في واجهة المستخدم",
+          "problem": "واجهة المستخدم الحالية تدعم لغات محدودة.",
+          "approach": "إضافة دعم للغات إضافية مع دعم الاتجاه من اليمين إلى اليسار (RTL) للعربية.",
+          "stack": "React، react-i18next، CSS RTL، ملفات ترجمة JSON",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد اللغات المدعومة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ترجمات غير دقيقة قد تغير معنى الواجهة.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p9f4ca73eba1f20df3f3d8635",
+          "aliases": [
+            "proposal:e622970364717202be:improvements:6"
+          ]
+        },
+        {
+          "title": "نظام تتبع تقدم المتعلم عبر الدورات",
+          "problem": "المتعلمون لا يمتلكون طريقة واضحة لتتبع تقدمهم عبر الدورات.",
+          "approach": "إضافة نظام تتبع يعرض تقدم المتعلم مع إشعارات عند إكمال الدورات.",
+          "stack": "React، Python، تتبع التقدم، إشعارات، لوحة معلومات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المتعلمين الذين يتتبعون التقدم.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بيانات التقدم قد تكون غير دقيقة إذا لم يتم تحديثها.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p4a5bac0ace4716ce3eafd677",
+          "aliases": [
+            "proposal:e622970364717202be:improvements:7"
+          ]
+        },
+        {
+          "title": "تكامل مع أنظمة إدارة التعلم (LMS) الشهيرة",
+          "problem": "المؤسسات التعليمية تستخدم أنظمة LMS مختلفة.",
+          "approach": "إضافة تكامل مع أنظمة LMS مثل Moodle و Canvas لمزامنة البيانات.",
+          "stack": "React، Python، واجهات LMS، مزامنة البيانات، OAuth2",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد تكاملات أنظمة LMS التي تم إنشاؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "واجهة كل نظام LMS مختلفة.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pd0926b22de3be3bcccadcc80",
+          "aliases": [
+            "proposal:e622970364717202be:improvements:8"
+          ]
+        },
+        {
+          "title": "أداة إنشاء اختبارات تلقائية من المحتوى",
+          "problem": "المعلمون يقضون وقتاً طويلاً في إنشاء الاختبارات.",
+          "approach": "إضافة أداة تنشئ اختبارات تلقائية من محتوى الدرس.",
+          "stack": "React، Python، إنشاء الاختبارات، NLP، واجهة المعلم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الاختبارات التي تم إنشاؤها تلقائياً.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "الاختبارات التلقائية قد لا تغطي جميع المفاهيم.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p58cfad6be5516e2e6c981ddf",
+          "aliases": [
+            "proposal:e622970364717202be:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -28039,9 +28159,459 @@
             "proposal:e622970364717202be:spinoffs:5",
             "idea:e622970364717202be:5"
           ]
+        },
+        {
+          "title": "أداة محاكاة جلسات التدريس الفردية",
+          "problem": "المتعلمون يريدون ممارسة التدريس الفردي قبل الجلسات الفعلية.",
+          "approach": "بناء أداة محاكاة تتيح للمتعلمين ممارسة التدريس مع وكيل ذكي.",
+          "stack": "React، Python، محاكاة التدريس، واجهة المتعلم، تعليقات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد جلسات المحاكاة التي تم تشغيلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المحاكاة قد لا تعكس الجلسات الفعلية بدقة.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p5ddbe17fa153af716ae865a6",
+          "aliases": [
+            "proposal:e622970364717202be:spinoffs:6",
+            "idea:e622970364717202be:6"
+          ]
+        },
+        {
+          "title": "نظام شهادات إكمال الدورات الرقمية",
+          "problem": "المتعلمون يريدون شهادات رقمية عند إكمال الدورات.",
+          "approach": "إضافة نظام يصدر شهادات رقمية عند إكمال الدورات مع التحقق من الصحة.",
+          "stack": "React، Python، نظام الشهادات، التحقق من الصحة، تصدير PDF",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الشهادات التي تم إصدارها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الشهادات قد تحتاج إلى اعتماد رسمي.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p14f1238351a45fb4b95283b7",
+          "aliases": [
+            "proposal:e622970364717202be:spinoffs:7",
+            "idea:e622970364717202be:7"
+          ]
+        },
+        {
+          "title": "أداة مقارنة تقدم المتعلمين عبر الزمن",
+          "problem": "المعلمون يريدون مقارنة تقدم متعلميهم عبر الزمن.",
+          "approach": "بناء أداة تقارن تقدم المتعلمين وتظهر الاتجاهات.",
+          "stack": "React، Python، مقارنة التقدم، الرسوم البيانية، سلسلة زمنية",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات مقارنة التقدم التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مقارنة التقدم قد تكون غير عادلة بين المتعلمين.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pd45ee307064bb978fbfdf365",
+          "aliases": [
+            "proposal:e622970364717202be:spinoffs:8",
+            "idea:e622970364717202be:8"
+          ]
+        },
+        {
+          "title": "نظام مجموعات الدراسة التعاونية",
+          "problem": "المتعلمون يريدون دراسة المواد بشكل جماعي.",
+          "approach": "إضافة نظام لمجموعات دراسة تعاونية مع غرف دردشة ومشاركة الملاحظات.",
+          "stack": "React، Node.js، نظام المجموعات، دردشة، مشاركة الملاحظات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع متعلمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد مجموعات الدراسة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك في المجموعات قد يكون غير دقيق.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p570e67c1c7ad27d4c19888a1",
+          "aliases": [
+            "proposal:e622970364717202be:spinoffs:9",
+            "idea:e622970364717202be:9"
+          ]
         }
       ],
-      "religious": []
+      "religious": [
+        {
+          "title": "أداة تقدير تكلفة تشغيل منصة التعليم الإسلامي",
+          "problem": "المؤسسات التعليمية الإسلامية تريد معرفة تكلفة تشغيل منصة التعليم.",
+          "approach": "بناء أداة تقدر تكلفة تشغيل المنصة بناءً على عدد المتعلمين والمواد.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف التشغيل قد تختلف حسب الحجم.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p43b5d809172eafe7ef8209d1",
+          "aliases": [
+            "proposal:e622970364717202be:religious:0",
+            "religious:e622970364717202be:0"
+          ]
+        },
+        {
+          "title": "نظام تصنيف المحتوى التعليمي الديني حسب المستوى",
+          "problem": "المحتوى التعليمي الديني يحتاج إلى تصنيف حسب المستوى العلمي.",
+          "approach": "إضافة نظام تصنيف للمحتوى الديني حسب المستوى (مبتدئ، متوسط، متقدم).",
+          "stack": "React، Python، تصنيف المحتوى، البحث، تخزين",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد عناصر المحتوى التي تم تصنيفها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف المستوى قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p6deee445afcaf9ba3f710c95",
+          "aliases": [
+            "proposal:e622970364717202be:religious:1",
+            "religious:e622970364717202be:1"
+          ]
+        },
+        {
+          "title": "أداة إعداد دروس دينية من المحتوى المخزن",
+          "problem": "المعلمين يحتاجون إلى إعداد دروس دينية من المحتوى المخزن.",
+          "approach": "إضافة أداة تساعد المعلمين في إعداد دروس دينية من المحتوى المخزن.",
+          "stack": "React، Python، إعداد الدروس، تخزين المحتوى، واجهة المعلم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "Number of lessons prepared.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى الديني قد يحتاج إلى مراجعة من علماء.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pe6e8f21a2df927b6faabed4b",
+          "aliases": [
+            "proposal:e622970364717202be:religious:2",
+            "religious:e622970364717202be:2"
+          ]
+        },
+        {
+          "title": "نظام تتبع حضور الطلاب في الدروس الدينية",
+          "problem": "المؤسسات الدينية تريد تتبع حضور الطلاب في الدروس.",
+          "approach": "إضافة نظام لتتبع حضور الطلاب مع تقارير الحضور.",
+          "stack": "React، Python، تتبع الحضور، تقارير، واجهة المعلم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "Number of attendance records tracked.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بيانات الحضور قد تكون حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pbd4a362d9e94b19d13a39dce",
+          "aliases": [
+            "proposal:e622970364717202be:religious:3",
+            "religious:e622970364717202be:3"
+          ]
+        },
+        {
+          "title": "أداة تحليل فعالية المحتوى الديني التعليمي",
+          "problem": "المؤسسات تريد معرفة فعالية المحتوى الديني التعليمي.",
+          "approach": "بناء أداة تحلل فعالية المحتوى وتقدم مقترحات للتحسين.",
+          "stack": "React، Python، تحليل الفعالية، استبيانات، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد عناصر المحتوى التي تم تحليلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "قياس الفعالية قد يكون معقداً.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pd49fe2da3e88a3b7ca0a824c",
+          "aliases": [
+            "proposal:e622970364717202be:religious:4",
+            "religious:e622970364717202be:4"
+          ]
+        },
+        {
+          "title": "نظام أرشفة المواد الدينية التعليمية",
+          "problem": "المواد الدينية التعليمية تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للمواد الدينية مع تصنيف حسب النوع والموضوع.",
+          "stack": "React، Python، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "Number of materials archived.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض المواد قد تكون قديمة.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pa4e63bfcf2ca3e5e230b5555",
+          "aliases": [
+            "proposal:e622970364717202be:religious:5",
+            "religious:e622970364717202be:5"
+          ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تطوير المحتوى الديني الرقمي",
+          "problem": "المؤسسات تريد معرفة تكلفة تطوير المحتوى الديني الرقمي.",
+          "approach": "بناء أداة تقدر تكلفة تطوير المحتوى بناءً على النوع والحجم.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف التطوير قد تختلف حسب التعقيد.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p495fb310e02457db9477090c",
+          "aliases": [
+            "proposal:e622970364717202be:religious:6",
+            "religious:e622970364717202be:6"
+          ]
+        },
+        {
+          "title": "نظام مراقبة المحتوى الديني المولد للطلاب",
+          "problem": "المحتوى الديني المولد للطلاب قد يحتوي على أخطاء.",
+          "approach": "إضافة نظام يراجع المحتوى الديني المولد قبل إظهاره للطلاب.",
+          "stack": "React، Python، مراجعة المحتوى، واجهة المراجعة، تنبيهات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد العناصر التي تم مراجعتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المراجعة الآلية قد تفوت بعض الأخطاء.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p6d588354491ddebea1fe54a8",
+          "aliases": [
+            "proposal:e622970364717202be:religious:7",
+            "religious:e622970364717202be:7"
+          ]
+        },
+        {
+          "title": "أداة توصية بالمحتوى الديني بناءً على مستوى الطالب",
+          "problem": "الطلاب يحتاجون إلى محتوى ديني مناسب لمستواهم.",
+          "approach": "إضافة نظام توصية يقترح محتوى ديني بناءً على مستوى الطالب.",
+          "stack": "React، Python، نظام التوصية، تحليل المستوى، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التوصيات التي تم اتباعها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تحديد المستوى قد يكون غير دقيق.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "p7806a82a637772e5cd6579b4",
+          "aliases": [
+            "proposal:e622970364717202be:religious:8",
+            "religious:e622970364717202be:8"
+          ]
+        },
+        {
+          "title": "نظام شهادات إكمال الدورات الدينية",
+          "problem": "الطلاب يريدون شهادات عند إكمال الدورات الدينية.",
+          "approach": "إضافة نظام يصدر شهادات رقمية للدورات الدينية.",
+          "stack": "React، Python، نظام الشهادات، التحقق من الصحة، تصدير PDF",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع الطلاب",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الشهادات التي تم إصدارها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الشهادات قد تحتاج إلى اعتماد من مؤسسات دينية.",
+          "sources": [
+            {
+              "title": "https://github.com/HKUDS/DeepTutor/blob/main/README.md",
+              "url": "https://github.com/HKUDS/DeepTutor/blob/main/README.md"
+            },
+            {
+              "title": "https://deeptutor.info",
+              "url": "https://deeptutor.info"
+            }
+          ],
+          "proposalId": "pfe8e662731094ffc66cce6e8",
+          "aliases": [
+            "proposal:e622970364717202be:religious:9",
+            "religious:e622970364717202be:9"
+          ]
+        }
+      ],
+      "repository": "DeepTutor",
+      "costs": "",
+      "feedId": "e622970364717202be",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "f74d5b6b78b8a1a444": {
       "url": "https://github.com/DeusData/codebase-memory-mcp",
@@ -28522,7 +29092,7 @@
         "اضبط حدود الصلاحيات والموافقة قبل توصيل GitHub أو البريد.",
         "قارن التكلفة والجودة على مجموعة مهام ثابتة قبل التوسع."
       ],
-      "reviewedAt": "2026-10-26T23:42:00+03:00",
+      "reviewedAt": "2026-11-30T11:05:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -28633,6 +29203,216 @@
           "aliases": [
             "proposal:a5e43b1572bfaf36e2:improvements:2"
           ]
+        },
+        {
+          "title": "لوحة أهداف संगठنية متصلة بوكلاء الذكاء الاصطناعي",
+          "problem": "الأهداف التجارية في Paperclip تُدار بشكل منفصل عن الوكلاء المنفذين، ما يضعف الربط بين الهدف والعمل.",
+          "approach": "إضافة لوحة أهداف تربط كل هدف تجاري بوكلاء محددين ومؤشرات أداء (KPIs) قابلة للقياس.",
+          "stack": "React، TypeScript، Node.js، لوحة معلومات (dashboard)",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة الأهداف المرتبطة بوكلاء نشطين.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحديد مؤشرات الأداء المناسبة لكل هدف قد يكون معقداً.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p4ac01dbe3ea01f815827446e",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:3"
+          ]
+        },
+        {
+          "title": "نظام مراقبة تكلفة الوكلاء في الوقت الفعلي",
+          "problem": "تكاليف تشغيل وكلاء الذكاء الاصطناعي قد تتجاوز الميزانية المخصصة دون تنبيه.",
+          "approach": "إضافة لوحة مراقبة تظهر تكلفة كل وكيل كل لحظة مع تنبيهات عند الاقتراب من الحد.",
+          "stack": "React، Python، نظام المراقبة، إشعارات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات التي تؤدي إلى تعديل الإنفاق.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تقدير التكلفة قد يختلف عن التكلفة الفعلية.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p254d5640179c2d2eef849664",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:4"
+          ]
+        },
+        {
+          "title": "إدارة الصلاحيات التفصيلية للوكلاء والفرق",
+          "problem": "لا يوجد نظام دقيق للتحكم في ما يمكن لكل وكيل أو عضو فريق الوصول إليه.",
+          "approach": "إضافة نظام صلاحيات مبني على الأدوار (RBAC) يحدد الوصول لكل وكيل، وثيقة، وأداة.",
+          "stack": "React، Node.js، نظام الصلاحيات، مصادقة",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد قواعد الصلاحيات التي تم إنشاؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "إعداد الصلاحيات المعقدة قد يبطئ انضمام أعضاء جدد.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "pdc795c5c41ef0182ed342575",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:5"
+          ]
+        },
+        {
+          "title": "سجل مهام الوكلاء مع إمكانية التراجع",
+          "problem": "عند تنفيذ وكيل لمهمة خاطئة، لا يوجد طريقة سهلة للتراجع عن التغييرات.",
+          "approach": "إضافة سجل مهام يوضح كل إجراء نفذه كل وكيل مع خيار التراجع عن التغييرات.",
+          "stack": "React، Python، نظام السجلات، آلية التراجع (undo)",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة المهام التي يتم التراجع عنها بنجاح.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بعض التغييرات لا يمكن التراجع عنها (مثل الحذف النهائي).",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/paperclipai/paperclip",
+              "url": "https://github.com/paperclipai/paperclip"
+            }
+          ],
+          "proposalId": "pfab801a232d0fdfeab4bffd3",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:6"
+          ]
+        },
+        {
+          "title": "تكامل مع أدوات إدارة المشاريع الشهيرة (Jira، Trello)",
+          "problem": "فرق العمل تستخدم أدوات خارجية لإدارة المهام ولا يوجد تكامل مع Paperclip.",
+          "approach": "إضافة تكاملات مع Jira و Trello لمزامنة المهام والأهداف بين النظامين.",
+          "stack": "React، Node.js، واجهات Jira و Trello، مزامنة البيانات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد التكاملات التي تم إنشاؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "واجهة كل أداة مختلفة؛ يجب تطوير تكامل منفصل لكل أداة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "ped27854856ba15fde9526591",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:7"
+          ]
+        },
+        {
+          "title": "لوحة تقارير الأداء الأسبوعية للفرق",
+          "problem": "المديرون لا يمتلكون تقارير دورية عن أداء فرق العمل والوكلاء.",
+          "approach": "إضافة نظام تقارير أسبوعية يعرض أداء الوكلاء، الأهداف المحققة، والتكاليف.",
+          "stack": "React، Python، نظام التقارير، الرسوم البيانية، البريد الإلكتروني",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقارير الأسبوعية التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التقارير قد تحتوي على بيانات حساسة؛ يجب التحكم في الوصول.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p368dc4ca43c7ab1f3fe0f404",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:8"
+          ]
+        },
+        {
+          "title": "دعم نماذج الذكاء الاصطناعي المخصصة (self-hosted models)",
+          "problem": "يعتمد Paperclip على النماذج السحابية فقط، ما يحد من خيارات الخصوصية.",
+          "approach": "إضافة دعم لتشغيل النماذج محلياً أو على خوادم خاصة مع تكامل سلس.",
+          "stack": "Python، Ollama، نماذج محلية، Docker، تكامل النماذج",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد النماذج المستضافة محلياً التي تم ربطها.",
+          "difficulty": "متقدمة (تقدير)",
+          "risks": "تشغيل النماذج محلياً يتطلب موارد حاسوبية كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/paperclipai/paperclip",
+              "url": "https://github.com/paperclipai/paperclip"
+            }
+          ],
+          "proposalId": "pc19ef75dfe5f3a8e959e8a0b",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -28725,6 +29505,223 @@
             "proposal:a5e43b1572bfaf36e2:spinoffs:2",
             "idea:a5e43b1572bfaf36e2:2"
           ]
+        },
+        {
+          "title": "سوق مهارات الوكلاء (Agent Skills Marketplace)",
+          "problem": "المطورون يريدون شراء وبيع مهارات الوكلاء الجاهزة.",
+          "approach": "بناء سوق رقمي تتيح للمطورين نشر مهارات الوكلاء وشراء مهارات Others.",
+          "stack": "React، Node.js، نظام الدفع، سوق رقمي، مراجعات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المهارات المعروضة والمباعة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "ضمان جودة المهارات المباعة قد يكون تحدياً.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p63855d2f3b28d633435426a1",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:3",
+            "idea:a5e43b1572bfaf36e2:3"
+          ]
+        },
+        {
+          "title": "أداة محاكاة سيناريوهات الأعمال للوكلاء",
+          "problem": "قبل نشر وكيل في الإنتاج، يجب اختبار كيفية تعامله مع سيناريوهات مختلفة.",
+          "approach": "بناء أداة محاكاة تختبر الوكلاء في سيناريوهات أعمال مختلفة قبل النشر.",
+          "stack": "React، Python، محاكاة الأعمال، سيناريوهات اختبار",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد سيناريوهات المحاكاة التي تم تشغيلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحاكاة قد لا تعكس الحالات الحقيقية بدقة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/paperclipai/paperclip",
+              "url": "https://github.com/paperclipai/paperclip"
+            }
+          ],
+          "proposalId": "pdb5c4b471eb5c3dd75b44f8d",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:4",
+            "idea:a5e43b1572bfaf36e2:4"
+          ]
+        },
+        {
+          "title": "نظام تنبيهات ذكية للأحداث الحرجة في الفرق",
+          "problem": "فوات الأحداث الحرجة في عمل الفرق قد يؤدي إلى تأخير المشاريع.",
+          "approach": "إضافة نظام تنبيهات يرسل إشعارات فورية للأحداث الحرجة مثلmissed deadlines.",
+          "stack": "React، Node.js، إشعارات فورية، نظام التنبيهات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات الحرجة التي تم إرسالها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التنبيهات المفرطة قد تؤدي إلى إهمالها.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p3f98a34b14503279c171b09e",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:5",
+            "idea:a5e43b1572bfaf36e2:5"
+          ]
+        },
+        {
+          "title": "أداة تحليل كفاءة التعاون بين الوكلاء",
+          "problem": "لا توجد طريقة لمعرفة كيف يتعاون الوكلاء مع بعضهم البعض بكفاءة.",
+          "approach": "بناء أداة تحلل أنماط التعاون بين الوكلاء وتقترح تحسينات.",
+          "stack": "React، Python، تحليل التعاون، رسم بياني",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد أنماط التعاون التي تم تحليلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحليل التعاون قد يكشف عن نقاط ضعف في الفريق.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "pd5a2667f8b83fff29aa98eaf",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:6",
+            "idea:a5e43b1572bfaf36e2:6"
+          ]
+        },
+        {
+          "title": "نظام جدولة مهام الوكلاء تلقائياً",
+          "problem": "تعيين المهام للوكلاء يتم يدوياً حالياً.",
+          "approach": "إضافة نظام يخصص المهام تلقائياً للوكلاء بناءً على توفرهم ومهاراتهم.",
+          "stack": "React، Python، نظام الجدولة، خوارزمية التعيين",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المهام التي تم تعيينها تلقائياً.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التعيين التلقائي قد لا يراعي جميع عوامل السياق.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p594f6fe3cd268c60a54fdd59",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:7",
+            "idea:a5e43b1572bfaf36e2:7"
+          ]
+        },
+        {
+          "title": "لوحة معلومات الميزانية التنظيمية للذكاء الاصطناعي",
+          "problem": "المؤسسات لا تعرف كم تنفق على وكلاء الذكاء الاصطناعي عبر الفرق.",
+          "approach": "بناء لوحة معلومات تظهر إنفاق الذكاء الاصطناعي حسب الفريق والمشروع.",
+          "stack": "React، Python، تتبع الميزانية، الرسوم البيانية",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفرق التي تستخدم لوحة الميزانية.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بيانات الميزانية قد تكون حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p860f2ff914ed170319183682",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:8",
+            "idea:a5e43b1572bfaf36e2:8"
+          ]
+        },
+        {
+          "title": "أداة تصدير تقارير الامتثال للوكلاء",
+          "problem": "المؤسسات الخاضعة للتنظيم تحتاج إلى تقارير امتثال لاستخدام الوكلاء.",
+          "approach": "إضافة أداة تصدير تقارير الامتثال التي توضح استخدام الوكلاء والبيانات.",
+          "stack": "React، Python، تقارير الامتثال، تصدير PDF، تصدير Excel",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تقارير الامتثال التي تم تصديرها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "متطلبات الامتثال تختلف حسب المنطقة والصناعة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p321e98947af13fffa5626557",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:spinoffs:9",
+            "idea:a5e43b1572bfaf36e2:9"
+          ]
         }
       ],
       "religious": [
@@ -28761,9 +29758,302 @@
             "proposal:a5e43b1572bfaf36e2:religious:0",
             "religious:a5e43b1572bfaf36e2:0"
           ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تشغيل الوكلاء للمؤسسات الخيرية",
+          "problem": "المؤسسات الخيرية الإسلامية لديها ميزانيات محدودة لتشغيل وكلاء الذكاء الاصطناعي.",
+          "approach": "بناء أداة تقدر تكلفة تشغيل الوكلاء للمهام الخيرية مع مراعاة الميزانية.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تكاليف النماذج تتغير حسب المزود والمنطقة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "pcaa02212bba2361629f6aa32",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:1",
+            "religious:a5e43b1572bfaf36e2:1"
+          ]
+        },
+        {
+          "title": "نظام تصنيف المحتوى المولد من قبل الوكلاء حسب القيم الإسلامية",
+          "problem": "المحتوى المولد من قبل الوكلاء قد لا يتوافق مع القيم الإسلامية.",
+          "approach": "إضافة نظام تصنيف يراقب المحتوى المولد ويتحقق من توافقه مع القيم.",
+          "stack": "React، Python، تصنيف المحتوى، مراجعة القيم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد عناصر المحتوى التي تم تصنيفها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تصنيف القيم قد يكون موضوعياً؛ يجب إرشادات واضحة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "pcc83b658375f22aba0a48157",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:2",
+            "religious:a5e43b1572bfaf36e2:2"
+          ]
+        },
+        {
+          "title": "أداة تقارير الزكاة للتبرعات التي يديرها الوكلاء",
+          "problem": "التبرعات التي يديرها الوكلاء تحتاج إلى حسابات زكاة دقيقة.",
+          "approach": "إضافة أداة تحسب الزكاة على التبرعات التي يديرها وكلاء الذكاء الاصطناعي.",
+          "stack": "React، Python، حساب الزكاة، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تقارير الزكاة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حساب الزكاة قد يحتاج إلى مراجعة من أهل العلم.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p0344e7dc66f4e55235fd30fc",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:3",
+            "religious:a5e43b1572bfaf36e2:3"
+          ]
+        },
+        {
+          "title": "نظام أرشفة القرارات التنظيمية الإسلامية",
+          "problem": "القرارات التنظيمية في المؤسسات الإسلامية تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للقرارات التنظيمية مع تصنيف حسب النوع والتاريخ.",
+          "stack": "React، Python، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد القرارات المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض القرارات قد تحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "pfc16fe050609e74ffe09f0a5",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:4",
+            "religious:a5e43b1572bfaf36e2:4"
+          ]
+        },
+        {
+          "title": "أداة مراقبة إنفاق الوكلاء على المحتوى الديني",
+          "problem": "المؤسسات الإسلامية تريد مراقبة إنفاق الوكلاء على المحتوى الديني.",
+          "approach": "إضافة نظام يراقب إنفاق الوكلاء على المحتوى الديني ويwarn عند تجاوز الحدود.",
+          "stack": "React، Python، مراقبة الإنفاق، تنبيهات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات التي تم تفعيلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مراقبة الإنفاق قد تضيف أعباء على النظام.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p65129de45d9138c91150f700",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:5",
+            "religious:a5e43b1572bfaf36e2:5"
+          ]
+        },
+        {
+          "title": "نظام مشاركة تجارب المؤسسات الإسلامية في استخدام الوكلاء",
+          "problem": "المؤسسات الإسلامية لا تشارك تجاربها في استخدام وكلاء الذكاء الاصطناعي.",
+          "approach": "بناء منصة لمشاركة دراسات الحالة وأفضل الممارسات.",
+          "stack": "React، Node.js، نظام المقالات، التصويت، التعليقات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد دراسات الحالة المشتركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p016ea9890ae50fdab1c5d9b8",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:6",
+            "religious:a5e43b1572bfaf36e2:6"
+          ]
+        },
+        {
+          "title": "أداة تقدير حجم الوكلاء المناسب للمهام الخيرية",
+          "problem": "المؤسسات الخيرية لا تعرف أي حجم وكيل يناسب مهامها.",
+          "approach": "بناء أداة توصي بحجم الوكيل الأمثل بناءً على المهمة والميزانية.",
+          "stack": "React، Python، معايير الأداء، آلة حاسبة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التوصيات التي تم اتباعها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الأداء الفعلي قد يختلف حسب المهمة.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "pf8e6aa5dc266f00aa8e63f4d",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:7",
+            "religious:a5e43b1572bfaf36e2:7"
+          ]
+        },
+        {
+          "title": "أداة تحسين مخرجات الوكلاء للمحتوى العربي الإسلامي",
+          "problem": "مخرجات الوكلاء للغة العربية في السياق الديني قد تكون غير دقيقة.",
+          "approach": "بناء أداة تحسن مخرجات الوكلاء للمحتوى العربي الإسلامي.",
+          "stack": "React، Python، معالجة النصوص العربية، التحقق من المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التحسين في دقة المخرجات.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "التصحيح التلقائي قد يغير المعنى المقصود.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://github.com/paperclipai/paperclip",
+              "url": "https://github.com/paperclipai/paperclip"
+            }
+          ],
+          "proposalId": "p292ec87b2d629f574204f15f",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:8",
+            "religious:a5e43b1572bfaf36e2:8"
+          ]
+        },
+        {
+          "title": "نظام مراجعة بشرية للمحتوى الديني المولد من قبل الوكلاء",
+          "problem": "المحتوى الديني المولد من قبل الوكلاء قد يحتوي على أخطاء.",
+          "approach": "إضافة نظام مراجعة بشرية حيث يمكن لأهل العلم مراجعة المحتوى قبل النشر.",
+          "stack": "React، Node.js، واجهة المراجعة، نظام المصادقة",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد العناصر التي تم مراجعتها والمصادقة عليها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "توفير مراجعين مؤهلين قد يكون تحدياً.",
+          "sources": [
+            {
+              "title": "https://github.com/paperclipai/paperclip/blob/master/README.md",
+              "url": "https://github.com/paperclipai/paperclip/blob/master/README.md"
+            },
+            {
+              "title": "https://docs.paperclip.ing",
+              "url": "https://docs.paperclip.ing"
+            }
+          ],
+          "proposalId": "p1561b958d52b5b05029b53c5",
+          "aliases": [
+            "proposal:a5e43b1572bfaf36e2:religious:9",
+            "religious:a5e43b1572bfaf36e2:9"
+          ]
         }
       ],
-      "url": "https://github.com/paperclipai/paperclip"
+      "url": "https://github.com/paperclipai/paperclip",
+      "repository": "paperclip",
+      "costs": "",
+      "feedId": "a5e43b1572bfaf36e2",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "100e6a5a6a69719857": {
       "titleAr": "OmniRoute: بوابة محلية موحدة لتوجيه طلبات نماذج الذكاء الاصطناعي",
@@ -41492,7 +42782,7 @@
       "requirements": "للمستخدم: Windows 10 إصدار 19041 أو أحدث وفق إعدادات البناء. للبناء: global.json يثبت .NET SDK 10.0.102؛ ويحدد Directory.Build.props إطار net10.0-windows10.0.26100.0 وحدًا أدنى Windows 10.0.19041.0 وحزمة Windows SDK 10.0.26100.67-preview. يلزم Windows ومكونات Visual Studio/.NET/Windows SDK المناسبة. لا يحتاج إلى نموذج AI أو API سحابي.",
       "quickStart": "للاستخدام، ثبّت الإصدار المستقر من Microsoft Store أو المثبّت الرسمي. للبناء، اقرأ دليل البناء، ثبّت .NET SDK 10.0.102 ومكونات Windows SDK، استنسخ المستودع وافتح Files.slnx ثم نفّذ الاستعادة والبناء وفق الدليل. لم أنفذ البناء.",
       "limitations": "خاص بويندوز؛ يعتمد بناء المصدر على SDK حديث وحزمة Windows SDK preview. المستودع يحتوي على ملفات تحت MIT وأخرى تحت MPL-2.0. لم يُختبر التطبيق في هذه الدورة.",
-      "reviewedAt": "2026-10-28T06:59:06Z",
+      "reviewedAt": "2026-11-30T11:05:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -41649,6 +42939,186 @@
           "aliases": [
             "proposal:d97790555bfbf345e7:improvements:3"
           ]
+        },
+        {
+          "title": "دعم علامات التبويب المتعددة في مستكشف الملفات",
+          "problem": "مستكشف الملفات الحالي يدعم نافذة واحدة في كل مرة.",
+          "approach": "إضافة دعم لعلامات التبويب المتعددة لفتح مجلدات متعددة في نافذة واحدة.",
+          "stack": "C#، WPF، واجهة المستخدم، نظام العلامات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يستخدمون علامات التبويب المتعددة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "إدارة الذاكرة قد تزداد مع opening علامات تبويب متعددة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p5f3f52ca89db7b24ecd47624",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:improvements:4"
+          ]
+        },
+        {
+          "title": "تكامل مع خدمات التخزين السحابي (OneDrive، Google Drive)",
+          "problem": "المستخدمون يريدون مزامنة الملفات مع خدمات التخزين السحابي.",
+          "approach": "إضافة تكامل مع خدمات التخزين السحابي لرفع وتحميل الملفات.",
+          "stack": "C#، OAuth2، واجهات السحابة، مزامنة الملفات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد اتصالات التخزين السحابي.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "واجهة كل خدمة سحابية مختلفة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p4508f973f32a19cd0d198ad4",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:improvements:5"
+          ]
+        },
+        {
+          "title": "نظام نسخ احتياطي تلقائي للمجلدات الهامة",
+          "problem": "المستخدمون يريدون نسخاً احتياطية تلقائية للمجلدات الهامة.",
+          "approach": "إضافة نظام نسخ احتياطي تلقائي مع جدولة.",
+          "stack": "C#، نظام النسخ الاحتياطي، جدولة المهام، تخزين",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد النسخ الاحتياطية التلقائية التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "النسخ الاحتياطي قد يستهلك مساحة تخزين كبيرة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p6ba264c529626c31a7cd51e7",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:improvements:6"
+          ]
+        },
+        {
+          "title": "أداة البحث المتقدم مع فلترة حسب النوع والتاريخ",
+          "problem": "البحث الحالي قد يكون أساسياً.",
+          "approach": "إضافة أداة بحث متقدمة مع فلترة حسب نوع الملف، التاريخ، والحجم.",
+          "stack": "C#، نظام البحث، فلترة، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات البحث المتقدمة التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "البحث في المجلدات الكبيرة قد يكون بطيئاً.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "pf735a1b9d38b8fa4c1458b8c",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:improvements:7"
+          ]
+        },
+        {
+          "title": "دعم لوحات المفاتيح المختصرة القابلة للتخصيص",
+          "problem": "المستخدمون يريدون تخصيص لوحات المفاتيح المختصرة.",
+          "approach": "إضافة دعم لتخصيص لوحات المفاتيح المختصرة لكل أمر.",
+          "stack": "C#، نظام لوحة المفاتيح، واجهة التخصيص، إعدادات",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يخصصون لوحات المفاتيح.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تخصيص اللوحات قد يؤدي إلى تصادم الأوامر.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p8f906f9be33e21fbbbb9cbde",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:improvements:8"
+          ]
+        },
+        {
+          "title": "نظام معاينة الملفات داخل التطبيق",
+          "problem": "المستخدمون يريدون معاينة الملفات دون فتح تطبيقات خارجية.",
+          "approach": "إضافة نظام معاينة يدعم تنسيقات ملفات متعددة داخل التطبيق.",
+          "stack": "C#، نظام المعاينة، معالجة الملفات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الملفات التي تمت معاينتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بعض التنسيقات قد لا تدعم المعاينة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p85f0f42b4f6d10806ca50eb7",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -41771,9 +43241,522 @@
             "proposal:d97790555bfbf345e7:spinoffs:3",
             "idea:d97790555bfbf345e7:3"
           ]
+        },
+        {
+          "title": "أداة تنظيم الملفات تلقائياً حسب النوع والتاريخ",
+          "problem": "الملفات المبعثرة على سطح المكتب تحتاج إلى تنظيم تلقائي.",
+          "approach": "بناء أداة تنظم الملفات تلقائياً حسب النوع والتاريخ في مجلدات.",
+          "stack": "C#، نظام التنظيم، مراقبة المجلدات، نقل الملفات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الملفات التي تم تنظيمها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تنظيم تلقائي قد ينقل ملفات إلى مواقع غير متوقعة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p1601667a09b725e7e5457e1d",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:spinoffs:4",
+            "idea:d97790555bfbf345e7:4"
+          ]
+        },
+        {
+          "title": "نظام مشاركة الملفات المؤقتة مع أطراف خارجية",
+          "problem": "مشاركة الملفات مع أطراف خارجية تتطلب وسائل خارجية.",
+          "approach": "إضافة نظام مشاركة ملفات مؤقتة مع روابط تنتهي صلاحيتها.",
+          "stack": "C#، نظام المشاركة، الروابط المؤقتة، انتهاء الصلاحية",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد المشاركات المؤقتة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "الروابط المؤقتة قد تُشارك بشكل غير مقصود.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p3af648b7c8614734622ab7b4",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:spinoffs:5",
+            "idea:d97790555bfbf345e7:5"
+          ]
+        },
+        {
+          "title": "أداة تحليل استهلاك مساحة التخزين",
+          "problem": "المستخدمون لا يعرفون أي المجلدات تستهلك مساحة كبيرة.",
+          "approach": "بناء أداة تحلل استهلاك المساحة وتظهر المجلدات الأكبر.",
+          "stack": "C#، تحليل المساحة، رسم بياني، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تحليلات التخزين التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تحليل المساحة على أقراص كبيرة قد يكون بطيئاً.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p192ca125e20978768191bfe2",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:spinoffs:6",
+            "idea:d97790555bfbf345e7:6"
+          ]
+        },
+        {
+          "title": "نظام قفل الملفات الحساسة بكلمة مرور",
+          "problem": "بعض الملفات تحتاج إلى حماية بكلمة مرور.",
+          "approach": "إضافة نظام قفل للملفات الحساسة بكلمة مرور.",
+          "stack": "C#، التشفير، نظام القفل، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الملفات التي تم قفلها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "نسيان كلمة المرور قد يؤدي إلى فقدان الوصول.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "pc9c22d263fe76d0a7e9751bd",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:spinoffs:7",
+            "idea:d97790555bfbf345e7:7"
+          ]
+        },
+        {
+          "title": "أداة دمج مجلدات متعددة في مجلد واحد",
+          "problem": "المستخدمون يريدون دمج محتوى عدة مجلدات في واحد.",
+          "approach": "إضافة أداة دمج المجلدات مع معالجة التسميات المكررة.",
+          "stack": "C#، دمج المجلدات، معالجة الملفات، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات دمج المجلدات التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "دمج المجلدات قد يؤدي إلى كتابة فوق ملفات.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p10261327538210e4b59cfc4e",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:spinoffs:8",
+            "idea:d97790555bfbf345e7:8"
+          ]
+        },
+        {
+          "title": "نظام تذكير بنسخ الملفات الهامة احتياطياً",
+          "problem": "المستخدمون ينسون عمل نسخ احتياطية للملفات الهامة.",
+          "approach": "إضافة نظام تذكير بنسخ الملفات الهامة احتياطياً.",
+          "stack": "C#، نظام التذكير، تتبع الملفات، إشعارات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تذكيرات النسخ الاحتياطي التي تم إرسالها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التذكيرات المفرطة قد تؤدي إلى إهمالها.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p951679dad9815bcedd7091a8",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:spinoffs:9",
+            "idea:d97790555bfbf345e7:9"
+          ]
         }
       ],
-      "url": "https://github.com/files-community/Files"
+      "url": "https://github.com/files-community/Files",
+      "repository": "Files",
+      "costs": "",
+      "feedId": "d97790555bfbf345e7",
+      "metrics": {},
+      "testStatus": "not_run",
+      "religious": [
+        {
+          "title": "أرشفة الوثائق الدينية الإسلامية",
+          "problem": "الوثائق الإسلامية تحتاج إلى أرشفة منظمة يسهل البحث فيها.",
+          "approach": "بناء نظام أرشفة للوثائق الإسلامية مع تصنيف حسب النوع والموضوع.",
+          "stack": "C#، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق الإسلامية المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الوثائق قد تكون قديمة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "pf38c390317e6e7a5870b6d22",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:0",
+            "religious:d97790555bfbf345e7:0"
+          ]
+        },
+        {
+          "title": "نظام توثيق التبرعات مع إيصالات",
+          "problem": "التبرعات تحتاج إلى توثيق دقيق مع حفظ الإيصالات.",
+          "approach": "إضافة نظام يربط كل تبرع بإيصاله مع تتبع المبالغ.",
+          "stack": "C#، ربط الوثائق، تتبع التبرعات، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التبرعات الموثقة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الإيصالات قد تكون غير رقمية.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p01713d4e64ec0aea86e09fb2",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:1",
+            "religious:d97790555bfbf345e7:1"
+          ]
+        },
+        {
+          "title": "أداة تصنيف الفتاوى حسب الموضوع",
+          "problem": "الفتاوى المخزنة تحتاج إلى تصنيف حسب الموضوع.",
+          "approach": "إضافة نظام تصنيف للفتاوى يسمح بالبحث حسب الموضوع.",
+          "stack": "C#، تصنيف المحتوى، البحث، تخزين",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفتاوى التي تم تصنيفها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف الفتاوى قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p373690cae14b25831ac61f61",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:2",
+            "religious:d97790555bfbf345e7:2"
+          ]
+        },
+        {
+          "title": "أرشفة خطب الجمعة والمواعظ الدينية",
+          "problem": "خطوب الجمعة والمواعظ تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للخطوب مع تصنيف حسب المتحدث والموضوع.",
+          "stack": "C#، تخزين الوسائط، البحث، تصنيف المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الخطب المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ملفات الوسائط كبيرة الحجم.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p2091c933269955a828e21df4",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:3",
+            "religious:d97790555bfbf345e7:3"
+          ]
+        },
+        {
+          "title": "نظام توثيق زيارات الأماكن المقدسة",
+          "problem": "مستندات زيارات الأماكن المقدسة تحتاج إلى توثيق.",
+          "approach": "إضافة نظام يربط كل زيارة بمستنداتها مع تتبع التواريخ.",
+          "stack": "C#، ربط الوثائق، تتبع الزيارات، تخزين الوسائط",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الزيارات الموثقة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض المستندات قد تكون غير رقمية.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p06eb46a1bd5565d4c3718935",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:4",
+            "religious:d97790555bfbf345e7:4"
+          ]
+        },
+        {
+          "title": "أداة إعداد تقارير الزكاة والصدقات",
+          "problem": "حساب الزكاة والصدقات يحتاج إلى تجميع الفواتير.",
+          "approach": "إضافة أداة تجمع الفواتير المرتبطة بالتبرعات وتحول الزكاة.",
+          "stack": "C#، ربط الفواتير، الحساب التلقائي، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقارير المالية التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "حساب الزكاة قد يحتاج إلى مراجعة من أهل العلم.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p3158511a97af19e9ed6454fa",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:5",
+            "religious:d97790555bfbf345e7:5"
+          ]
+        },
+        {
+          "title": "نظام أرشفة الرسائل الدعوية والمراسلات",
+          "problem": "الرسائل الدعوية بين المؤسسات تحتاج إلى أرشفة.",
+          "approach": "بناء نظام أرشفة للرسائل الدعوية مع تصنيف حسب المرسل والموضوع.",
+          "stack": "C#، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الرسائل المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الرسائل قد تحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p85f24db61c35066761c77daa",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:6",
+            "religious:d97790555bfbf345e7:6"
+          ]
+        },
+        {
+          "title": "أداة مراقبة إنفاق المحتوى الديني الرقمي",
+          "problem": "المؤسسات الإسلامية تريد مراقبة إنفاق المحتوى الديني الرقمي.",
+          "approach": "إضافة نظام يراقب الإنفاق وينبه عند تجاوز الحدود.",
+          "stack": "C#، مراقبة الإنفاق، تنبيهات، لوحة معلومات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات التي تم تفعيلها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مراقبة الإنفاق قد تضيف أعباء.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p8b5756b13bf5f6185da2205a",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:7",
+            "religious:d97790555bfbf345e7:7"
+          ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تخزين المحتوى الديني",
+          "problem": "المؤسسات الإسلامية تريد معرفة تكلفة تخزين المحتوى الديني.",
+          "approach": "بناء أداة تقدر تكلفة التخزين بناءً على الحجم والمدة.",
+          "stack": "C#، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أسعار التخزين قد تتغير.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p03fb148704072d05929f6496",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:8",
+            "religious:d97790555bfbf345e7:8"
+          ]
+        },
+        {
+          "title": "أداة تصنيف الرسائل الدعوية حسب المرسل والموضوع",
+          "problem": "الرسائل الدعوية بين المؤسسات الإسلامية تحتاج إلى تصنيف حسب المرسل والموضوع.",
+          "approach": "إضافة نظام تصنيف للرسائل الدعوية يسمح بالبحث والتصفية حسب المرسل والموضوع والتاريخ.",
+          "stack": "C#، تصنيف المحتوى، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الرسائل الدعوية المصنفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الرسائل قد تحتوي على معلومات حساسة تحتاج إلى حماية.",
+          "sources": [
+            {
+              "title": "https://github.com/files-community/Files/blob/main/README.md",
+              "url": "https://github.com/files-community/Files/blob/main/README.md"
+            },
+            {
+              "title": "https://files.community/docs",
+              "url": "https://files.community/docs"
+            }
+          ],
+          "proposalId": "p8a89624da2f17eca7e685a48",
+          "aliases": [
+            "proposal:d97790555bfbf345e7:religious:9",
+            "religious:d97790555bfbf345e7:9"
+          ]
+        }
+      ]
     },
     "6ac7d177869c8f2b1f": {
       "titleAr": "Carbon: تحويل مقتطفات الشيفرة إلى صور قابلة للمشاركة",
@@ -46107,7 +48090,7 @@
         "ابدأ ببيئة محلية وبيانات اصطناعية، وشغّل make check وmake verify على Linux x86_64 قبل اختبار مصادر خاصة أو بيانات مستخدمين."
       ],
       "limitations": "المشروع في مرحلة evaluation وواجهة API v0 غير مستقرة؛ README يقول صراحة لا تشغّله في الإنتاج. توثيق الحدود يسجل قيودًا في ترتيب البحث الهجين وبعض الفهرسة والتنظيف والتوسع. لم أشغّل المشروع أو اختبارات القبول في هذه الدورة، لذلك لا توجد نتائج تنفيذية أو testEvidence. بدائل للمقارنة: Haystack وDify وRAGFlow أو بناء خط مخصص باستخدام LlamaIndex؛ تختلف هذه المشاريع في المعمارية والنضج ولا تُعد بدائل متطابقة.",
-      "reviewedAt": "2026-10-29T02:56:11.624Z",
+      "reviewedAt": "2026-11-30T11:05:00Z",
       "basis": "readme",
       "sources": [
         {
@@ -46240,6 +48223,216 @@
           "aliases": [
             "proposal:a09988d0fb58ce67b6:improvements:2"
           ]
+        },
+        {
+          "title": "دعم تنبيهات المواضيع باللغة العربية",
+          "problem": "نظام التنبيهات الحالي قد لا يدعم البحث عن مواضيع باللغة العربية بشكل جيد.",
+          "approach": "إضافة دعم كامل للغة العربية في تنبيهات المواضيع مع دعم التجزئة (tokenization) العربية.",
+          "stack": "Python، معالجة النصوص العربية، نظام التنبيهات، البحث الدلالي",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "نسبة التنبيهات العربية التي تُطابق الوثائق الصحيحة.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تجزئة الكلمات العربية قد تكون غير دقيقة.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p9f0e7008e1ed46036aa95d06",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:3"
+          ]
+        },
+        {
+          "title": "تقارير إصدارات الوثائق مع مقارنات مرئية",
+          "problem": "عند تعديل وثيقة، لا يوجد مقارنة مرئية بين الإصدارات.",
+          "approach": "إضافة أداة مقارنة مرئية تظهر الاختلافات بين إصدارات الوثيقة.",
+          "stack": "React، Python، مقارنة الإصدارات، واجهة المستخدم",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات مقارنة الإصدارات التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "مقارنة الإصدارات الكبيرة قد تكون بطيئة.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p0ba057ab193f453cc29ff0bd",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:4"
+          ]
+        },
+        {
+          "title": "تكامل مع خدمات البريد الإلكتروني الإضافية",
+          "problem": "يدعم Quivr Microsoft 365 فقط حالياً لجمع البريد.",
+          "approach": "إضافة دعم لخدمات بريد إلكتروني إضافية مثل Gmail و Outlook.com.",
+          "stack": "Python، واجهات البريد الإلكتروني، OAuth2، مزامنة البريد",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد خدمات البريد التي تم تكاملها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "واجهة كل خدمة بريد مختلفة؛ يجب تطوير تكامل منفصل.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p19f0aa623dcd9c26d21b7538",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:5"
+          ]
+        },
+        {
+          "title": "نظام تصنيف تلقائي للوثائق الواردة",
+          "problem": "الوثائق الواردة إلى Quivr لا تُصنف تلقائياً، ما يجعل التنظيم صعباً.",
+          "approach": "إضافة نظام تصنيف تلقائي يستخدم الذكاء الاصطناعي لتصنيف الوثائق.",
+          "stack": "Python، NLP، تصنيف الوثائق، تعلم الآلة",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي تم تصنيفها تلقائياً.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تصنيف غير صحيح قد يؤدي إلى فقدان الوثائق.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p17a04a02e956e3b16639a29e",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:6"
+          ]
+        },
+        {
+          "title": "واجهة ويب خفيفة لإدارة المحتوى",
+          "problem": "لا يوجد واجهة مستخدم خاصة بـ Quivr؛ تعتمد على API فقط.",
+          "approach": "بناء واجهة ويب خفيفة تتيح للمستخدمين إدارة المحتوى والبحث فيه.",
+          "stack": "React، TypeScript، واجهة المستخدم، HTTP API",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد المستخدمين الذين يستخدمون واجهة الويب.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "بناء واجهة مستخدم كاملة قد يستغرق وقتاً طويلاً.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p12fb37a3ffcd329b46b9e946",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:7"
+          ]
+        },
+        {
+          "title": "دعم ملفات إضافية للملحقات (plugins)",
+          "problem": "يدعم Quivr تنسيقات ملفات محدودة حالياً.",
+          "approach": "إضافة دعم لملفات إضافية مثل Excel و PowerPoint و ملفات الصوت.",
+          "stack": "Python، ملحقات الملفات، تحليل الملفات، استخراج النصوص",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد تنسيقات الملفات المدعومة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "كل تنسيق ملف يحتاج إلى ملحق منفصل.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p9fa2d70596a1ddb29eae10b1",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:8"
+          ]
+        },
+        {
+          "title": "نظام أرشفة تلقائية للوثائق القديمة",
+          "problem": "الوثائق القديمة تتراكم في Quivr دون أرشفة.",
+          "approach": "إضافة نظام ينقل الوثائق القديمة إلى أرشف بعد فترة محددة.",
+          "stack": "Python، نظام الأرشفة، تتبع التواريخ، تخزين",
+          "steps": [
+            "تصميم الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع وثائق حقيقية",
+            "توثيق",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي تم أرشفتها تلقائياً.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الوثائق القديمة قد تحتاج إلى الاحتفاظ بها.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p8f615522cd64026856d67360",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:improvements:9"
+          ]
         }
       ],
       "spinoffs": [
@@ -46338,6 +48531,223 @@
             "proposal:a09988d0fb58ce67b6:spinoffs:2",
             "idea:a09988d0fb58ce67b6:2"
           ]
+        },
+        {
+          "title": "أداة مراقبة تنبيهات المحتوى للشركات",
+          "problem": "الشركات تريد مراقبة التنبيهات التي يتم تفعيلها على محتواها.",
+          "approach": "بناء أداة لمراقبة التنبيهات وتقديم تقارير حول المواضيع الشائعة.",
+          "stack": "React، Python، نظام المراقبة، تقارير، رسم بياني",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الشركات التي تستخدم أداة المراقبة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بيانات المراقبة قد تكون حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p83d5ddec675a41742ea88d5e",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:3",
+            "idea:a09988d0fb58ce67b6:3"
+          ]
+        },
+        {
+          "title": "نظام مشاركة مجموعات البحث بين الفرق",
+          "problem": "الفرق تريد مشاركة مجموعات البحث والمحتوى المخزن.",
+          "approach": "إضافة نظام لمشاركة مجموعات البحث بين الفرق مع تحكم في الوصول.",
+          "stack": "React، Node.js، نظام المشاركة، التحكم في الوصول، تعليقات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد مجموعات البحث المشتركة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "المحتوى المشارك قد يحتوي على معلومات سرية.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "pac2fb114f685f1e027d24403",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:4",
+            "idea:a09988d0fb58ce67b6:4"
+          ]
+        },
+        {
+          "title": "أداة تحليل اتجاهات المحتوى مع مرور الوقت",
+          "problem": "الشركات تريد معرفة كيف يتغير محتواها مع مرور الوقت.",
+          "approach": "بناء أداة تحلل اتجاهات المحتوى وتقدم رؤى حول التغيرات.",
+          "stack": "React، Python، تحليل الاتجاهات، الرسوم البيانية، سلسلة زمنية",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تحليلات الاتجاهات التي تم إجراؤها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "تحليل الاتجاهات قد يتطلب كمية كبيرة من البيانات.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p49ddc1491ed4ff0573ea7587",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:5",
+            "idea:a09988d0fb58ce67b6:5"
+          ]
+        },
+        {
+          "title": "نظام تنبيهات مخصصة للباحثين",
+          "problem": "الباحثون يريدون تلقي تنبيهات حول مواضيع بحثية محددة.",
+          "approach": "إضافة نظام تنبيهات مخصصة يسمح للباحثين بتعيين مواضيع اهتمامهم.",
+          "stack": "React، Python، نظام التنبيهات، تفضيلات المستخدم، إشعارات",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الباحثين الذين يستخدمون تنبيهات مخصصة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "التنبيهات المفرطة قد تؤدي إلى إهمالها.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p0554b55a4e14865e7f19b219",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:6",
+            "idea:a09988d0fb58ce67b6:6"
+          ]
+        },
+        {
+          "title": "أداة مقارنةviders المحتوى (content providers)",
+          "problem": "الشركات تريد مقارنةviders المحتوى المختلفين.",
+          "approach": "بناء أداة تقارن بينviders المحتوى بناءً على التكلفة والأداء.",
+          "stack": "React، Python، مقارنةviders، تقارير التكلفة، واجهة المستخدم",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد عمليات مقارنة مقدمي الخدمة التي تم إجراؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أداءviders قد يختلف حسب المحتوى.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "pce0715198cde6aa106013a79",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:7",
+            "idea:a09988d0fb58ce67b6:7"
+          ]
+        },
+        {
+          "title": "نظام أرشفة الرسائل الإلكترونية الهامة",
+          "problem": "الرسائل الإلكترونية الهامة قد تضيع بين الرسائل العادية.",
+          "approach": "إضافة نظام أرشفة للرسائل الهامة مع تصنيف حسب الأهمية.",
+          "stack": "React، Python، نظام الأرشفة، تصنيف الأهمية، تخزين",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد رسائل البريد الإلكتروني المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تحديد الأهمية قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p73bdfa1b0e48a0227e7a3223",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:8",
+            "idea:a09988d0fb58ce67b6:8"
+          ]
+        },
+        {
+          "title": "أداة استخراج ملخصات تلقائية للوثائق الطويلة",
+          "problem": "الوثائق الطويلة تحتاج إلى وقت للقراءة والفهم.",
+          "approach": "إضافة أداة تستخرج ملخصات تلقائية للوثائق الطويلة.",
+          "stack": "Python، NLP، استخراج الملخصات، نماذج اللغة",
+          "steps": [
+            "تصور الميزة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستخدمين",
+            "نشر تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق التي تم تلخيصها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "الملخصات التلقائية قد تفوت تفاصيل مهمة.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p9760df2076c88fd8c86c5129",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:spinoffs:9",
+            "idea:a09988d0fb58ce67b6:9"
+          ]
         }
       ],
       "religious": [
@@ -46372,8 +48782,301 @@
             "proposal:a09988d0fb58ce67b6:religious:0",
             "religious:a09988d0fb58ce67b6:0"
           ]
+        },
+        {
+          "title": "أرشفة الوثائق الدينية مع إحالات موثقة",
+          "problem": "الوثائق الدينية تحتاج إلى أرشفة منظمة مع إحالات إلى المصادر.",
+          "approach": "بناء نظام أرشفة للوثائق الدينية مع تصنيف حسب النوع والمصدر والتاريخ.",
+          "stack": "React، Python، نظام الأرشفة، البحث، تخزين الوثائق",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الوثائق الدينية المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الوثائق قد تكون قديمة وصعبة القراءة.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "pdc9cf26b7e9336b20a5c626f",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:1",
+            "religious:a09988d0fb58ce67b6:1"
+          ]
+        },
+        {
+          "title": "نظام تنبيهات للمواعيد الدينية الهامة",
+          "problem": "المسلمين يحتاجون إلى تنبيهات للمواعيد الدينية مثل الأعياد والمناسبات.",
+          "approach": "إضافة نظام تنبيهات للمواعيد الدينية الهامة مع تذكيرات.",
+          "stack": "React، Python، نظام التنبيهات، تقويم ديني، إشعارات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التنبيهات الدينية التي تم إرسالها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تاريخ المواعيد الدينية قد يختلف حسبregion.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p70291d79da2abc1054fa1e01",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:2",
+            "religious:a09988d0fb58ce67b6:2"
+          ]
+        },
+        {
+          "title": "أداة تصنيف الفتاوى حسب الموضوع والمدرسة",
+          "problem": "الفتاوى المخزنة تحتاج إلى تصنيف حسب الموضوع والمدرسة الفقهية.",
+          "approach": "إضافة نظام تصنيف للفتاوى يسمح بالبحث والتصفية حسب الموضوع والمدرسة.",
+          "stack": "React، Python، تصنيف المحتوى، البحث، تخزين",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الفتاوى التي تم تصنيفها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "تصنيف الفتاوى قد يكون موضوعياً.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "pc2dd15d90948ca396ba5795d",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:3",
+            "religious:a09988d0fb58ce67b6:3"
+          ]
+        },
+        {
+          "title": "نظام توثيق التبرعات والهبات مع إيصالات",
+          "problem": "التبرعات والهبات تحتاج إلى توثيق دقيق مع حفظ الإيصالات.",
+          "approach": "إضافة نظام يربط كل تبرع بإيصاله مع تتبع المبالغ.",
+          "stack": "React، Python، ربط الوثائق، تتبع التبرعات، تقارير مالية",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التبرعات الموثقة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بعض الإيصالات قد تكون غير رقمية.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p0f8ad4e338243271f3eb9a53",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:4",
+            "religious:a09988d0fb58ce67b6:4"
+          ]
+        },
+        {
+          "title": "أرشفة خطب الجمعة والمواعظ",
+          "problem": "خطبات الجمعة والمواعظ تحتاج إلى أرشفة منظمة.",
+          "approach": "بناء نظام أرشفة للخطوب والمواعظ مع تصنيف حسب المتحدث والموضوع.",
+          "stack": "React، Python، تخزين الوسائط، البحث، تصنيف المحتوى",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد الخطب المؤرشفة.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "ملفات الوسائط كبيرة الحجم.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p535ac2f1234a474395c4ddeb",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:5",
+            "religious:a09988d0fb58ce67b6:5"
+          ]
+        },
+        {
+          "title": "أداة إعداد تقارير الأنشطة الخيرية",
+          "problem": "المؤسسات الخيرية تحتاج إلى تقارير عن أنشطتها.",
+          "approach": "إضافة أداة تعد تقارير عن الأنشطة الخيرية والتبرعات.",
+          "stack": "React، Python، تقارير الأنشطة، تصدير PDF، واجهة المستخدم",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد تقارير الأنشطة الخيرية التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "بيانات الأنشطة قد تحتوي على معلومات حساسة.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p439e2c5db9afacdacfd40ea1",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:6",
+            "religious:a09988d0fb58ce67b6:6"
+          ]
+        },
+        {
+          "title": "نظام مراقبة المحتوى الديني المولد بالذكاء الاصطناعي",
+          "problem": "المحتوى الديني المولد بالذكاء الاصطناعي قد يحتوي على أخطاء.",
+          "approach": "إضافة نظام يراجع المحتوى الديني المولد وينبه من الأخطاء.",
+          "stack": "React، Python، مراجعة المحتوى، واجهة المراجعة، تنبيهات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد العناصر التي تم مراجعتها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "المراجعة الآلية قد تفوت بعض الأخطاء.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p5effca4f6ad6c1d9003f766c",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:7",
+            "religious:a09988d0fb58ce67b6:7"
+          ]
+        },
+        {
+          "title": "أداة تقدير تكلفة تخزين المحتوى الديني",
+          "problem": "المؤسسات الإسلامية تريد معرفة تكلفة تخزين المحتوى الديني.",
+          "approach": "بناء أداة تقدر تكلفة تخزين المحتوى الديني بناءً على الحجم والمدة.",
+          "stack": "React، Python، آلة حاسبة تكلفة، تقارير",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد التقديرات التكلفة التي تم إنشاؤها.",
+          "difficulty": "منخفضة (تقدير)",
+          "risks": "أسعار التخزين تتغير حسب المزود.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "pa5c1302f0d00655f3fdd7743",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:8",
+            "religious:a09988d0fb58ce67b6:8"
+          ]
+        },
+        {
+          "title": "نظام مراجعة بشرية للمحتوى الديني المخزن",
+          "problem": "المحتوى الديني المخزن قد يحتاج إلى مراجعة من قبل متخصصين.",
+          "approach": "إضافة نظام مراجعة بشرية حيث يمكن لأهل العلم مراجعة والمصادقة على المحتوى الديني.",
+          "stack": "React، Node.js، واجهة المراجعة، نظام المصادقة، تنبيهات",
+          "steps": [
+            "تحديد الحاجة",
+            "تطوير النموذج الأولي",
+            "اختبار مع مستندات",
+            "مراجعة المحتوى",
+            "إطلاق تجريبي",
+            "إصدار عام"
+          ],
+          "metric": "عدد العناصر التي تم مراجعتها والمصادقة عليها.",
+          "difficulty": "متوسطة (تقدير)",
+          "risks": "توفير مراجعين مؤهلين قد يكون تحدياً.",
+          "sources": [
+            {
+              "title": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md",
+              "url": "https://github.com/The-Vibe-Company/quivr/blob/main/README.md"
+            },
+            {
+              "title": "https://docs.quivr.thevibecompany.co",
+              "url": "https://docs.quivr.thevibecompany.co"
+            }
+          ],
+          "proposalId": "p6834e495dcb7593a3a4cbc27",
+          "aliases": [
+            "proposal:a09988d0fb58ce67b6:religious:9",
+            "religious:a09988d0fb58ce67b6:9"
+          ]
         }
-      ]
+      ],
+      "repository": "quivr",
+      "costs": "",
+      "feedId": "a09988d0fb58ce67b6",
+      "metrics": {},
+      "testStatus": "not_run"
     },
     "e2ed7680c50ae3f074": {
       "titleAr": "مقال رأي يناقش ثلاثة تصورات لدور الذكاء الاصطناعي داخل الشركات",
