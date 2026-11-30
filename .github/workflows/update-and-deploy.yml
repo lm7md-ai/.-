@@ -87,6 +87,7 @@ jobs:
             source_failed=false
             python scripts/news_inbox.py import
             python scripts/editorial.py import-inbox
+            python scripts/editorial.py migrate
             if [ "$REFRESH_NEWS" = true ]; then
               python scripts/publication_outcome.py "$outcome" phase source
               python scripts/update_feed.py
@@ -101,11 +102,12 @@ jobs:
             python scripts/editorial.py validate
             python scripts/opportunities.py build
             python scripts/editorial.py index
+            python scripts/editorial.py coverage-queue editorial/queues/unenriched-v1.json
             python scripts/audit_tier1.py
             flag=ok
             if [ "$source_failed" = true ]; then flag=source_failed; fi
             python scripts/publication_outcome.py "$outcome" compare "$flag"
-            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive
+            git add site/data/feed.json site/data/seen.json site/data/status.json site/data/opportunities.json site/data/editorial-index.json site/data/editorial.json editorial/inbox editorial/incoming editorial/news-inbox editorial/news-archive editorial/queues/unenriched-v1.json
             if ! git diff --cached --quiet; then
               git commit -m 'data: import news and refresh Nabdh snapshots'
             fi

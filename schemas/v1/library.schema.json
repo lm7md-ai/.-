@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/library.schema.json",
+  "title": "NABD library v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "classification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "overviewShort": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licenseSummary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reviewBasis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string",
+                  "pattern": "^https://[^\\s]+$"
+                }
+              },
+              "required": [
+                "title",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "repository",
+          "url",
+          "classification",
+          "overviewShort",
+          "licenseSummary",
+          "reviewBasis",
+          "archived",
+          "sources"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "entries"
+  ]
+}

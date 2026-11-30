@@ -31,6 +31,8 @@ jobs:
         run: |
           python scripts/news_inbox.py import
           python scripts/editorial.py import-inbox
+          python scripts/editorial.py migrate
+          python scripts/editorial.py coverage-queue /tmp/nabd-coverage.json
           python scripts/editorial.py validate
           python scripts/editorial.py index
           python scripts/audit_tier1.py

@@ -117,7 +117,7 @@
   }
   function renderEditorial(item){
     const e=editorialFor(item);if(!e)return '<p class="detail-note">هذا وصف من المصدر؛ لم يُضف شرح عربي خاص بهذا العنصر بعد.</p>';
-    return `<section class="editorial-context"><span class="quality-label">شرح عربي خاص · ${esc(evidenceLabels[e.basis]||'مراجعة مصدر')}</span><p>تاريخ المراجعة: ${esc(dateTime(e.reviewedAt,true))}</p>${[['whyItMatters','لماذا يهمك؟'],['audience','لمن يفيد؟'],['overview','كيف يعمل المشروع؟'],['requirements','متطلبات التشغيل'],['quickStart','كيف تبدأ؟'],['limitations','القيود وما لم يُتحقق منه']].filter(([key])=>e[key]).map(([key,title])=>`<h3>${title}</h3><p>${esc(e[key])}</p>`).join('')}${e.nextSteps?.length?`<h3>خطوتك التالية</h3><ol>${e.nextSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}<h3>مصادر الشرح</h3><div class="editorial-sources">${(e.sources||[]).filter(x=>safeUrl(x.url)).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join('')}</div>${e.testEvidence?`<h3>دليل تجربة التشغيل</h3><p>${esc(e.testEvidence)}</p>`:''}</section>`;
+    return `<section class="editorial-context"><span class="quality-label">شرح عربي خاص · ${esc(evidenceLabels[e.basis]||'مراجعة مصدر')}</span><p>تاريخ المراجعة: ${esc(dateTime(e.reviewedAt,true))}</p>${[['whyItMatters','لماذا يهمك؟'],['audience','لمن يفيد؟'],['overview','كيف يعمل المشروع؟'],['requirements','متطلبات التشغيل'],['quickStart','كيف تبدأ؟'],['limitations','القيود وما لم يُتحقق منه']].filter(([key])=>e[key]).map(([key,title])=>`<h3>${title}</h3><p>${esc(e[key])}</p>`).join('')}${e.nextSteps?.length?`<h3>خطوتك التالية</h3><ol>${e.nextSteps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}<h3>مصادر الشرح</h3><div class="editorial-sources">${(e.sources||[]).filter(x=>safeUrl(x.url)).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join('')}</div>${(Array.isArray(e.testEvidence)?e.testEvidence.length:e.testEvidence)?`<h3>دليل تجربة التشغيل</h3><p>${esc(Array.isArray(e.testEvidence)?e.testEvidence.join(' — '):e.testEvidence)}</p>`:''}</section>`;
   }
   function loadSaved(){try{state.saved=new Set(JSON.parse(localStorage.getItem('nabdh-saved')||'[]').filter(id=>typeof id==='string').slice(0,700))}catch{state.saved=new Set()}}
   function persistSaved(){try{localStorage.setItem('nabdh-saved',JSON.stringify([...state.saved].slice(0,700)))}catch{}}
@@ -178,10 +178,25 @@
     return ideas;
   }
   function allItems(){const projects=state.items.filter(x=>x.kind==='project');const items=[...state.items,...state.library,...makeIdeas(projects),...makeReligionIdeas(projects)];
-    for(const id of state.saved){if(!id.startsWith('proposal:'))continue;const [,parentId,type,index]=id.split(':');const parent=projectById(parentId),idea=parent&&studyFor(parent)[type]?.[+index];if(idea)items.push({id,kind:'idea',title:idea.title,description:idea.problem,parentId,proposalType:type,proposalIndex:+index,url:parent.url,parentName:parent.title,publishedAt:parent.publishedAt,score:parent.score,source:'فكرة محفوظة'});}
+    for(const id of state.saved){if(!id.startsWith('proposal:'))continue;const target=proposalTarget(id);if(!target)continue;const {parent,type,index,idea}=target;if(items.some(x=>proposalKeys(x.id).includes(id)))continue;items.push({id,kind:'idea',title:idea.title,description:idea.problem,parentId:parent.id,proposalType:type,proposalIndex:index,url:parent.url,parentName:parent.title,publishedAt:parent.publishedAt,score:parent.score,source:'فكرة محفوظة'});}
     return items;
   }
-  function favoriteExists(id){return state.saved.has(id)}
+  function proposalTarget(id){
+    const parts=id.split(':');const prefix=parts[0],parentId=parts[1];
+    const type=prefix==='idea'?'spinoffs':prefix==='religious'?'religious':parts[2];
+    if(!['proposal','idea','religious'].includes(prefix)||!['improvements','spinoffs','religious'].includes(type))return null;
+    const parent=projectById(parentId);if(!parent)return null;
+    const token=prefix==='proposal'?parts[3]:parts[2];
+    const entries=studyFor(parent)[type]||[];
+    const index=entries.findIndex((p,i)=>p.proposalId===token||(p.aliases||[]).includes(id)||String(i)===token);
+    return index<0?null:{parent,type,index,idea:entries[index]};
+  }
+  function proposalKeys(id){
+    const target=proposalTarget(id);if(!target)return [id];
+    const {parent,type,index,idea}=target;
+    return [...new Set([id,`proposal:${parent.id}:${type}:${index}`,...(idea.proposalId?[`proposal:${parent.id}:${type}:${idea.proposalId}`]:[]),...(idea.aliases||[])])];
+  }
+  function favoriteExists(id){return proposalKeys(id).some(key=>state.saved.has(key))}
   function getCover(item, full=false){
     const original=safeUrl(item.image);
     const avatar=full&&item.kind==='project'?safeUrl(item.avatar):'';
@@ -310,18 +325,18 @@
     }
   }
   function toggleSaved(id){
-    if(state.saved.has(id)){state.saved.delete(id);toast('أُزيل من المحفوظات')}
+    if(favoriteExists(id)){for(const key of proposalKeys(id))state.saved.delete(key);toast('أُزيل من المحفوظات')}
     else if(state.saved.size<700){state.saved.add(id);toast('تمت الإضافة إلى المحفوظات','success')}
     else{toast('وصلت المحفوظات إلى الحد الأقصى');return}
     persistSaved();
     if(state.view==='saved')updateFilterOptions();
     render();
-    return state.saved.has(id);
+    return favoriteExists(id);
   }
   function openDetail(id){
     let item=state.items.find(x=>x.id===id) || state.library.find(x=>x.id===id);
     if(!item&&/^(idea|religious):/.test(id))item=allItems().find(x=>x.id===id);
-    if(!item&&id.startsWith('proposal:')){const [,parentId,type,index]=id.split(':');const parent=projectById(parentId);if(parent&&['improvements','spinoffs','religious'].includes(type)&&studyFor(parent)[type]?.[+index]){if($('detailWrap').hidden)state.lastActive=document.activeElement;showProposal(parent,type,+index);return true;}}
+    if(!item&&id.startsWith('proposal:')){const target=proposalTarget(id);if(target){if($('detailWrap').hidden)state.lastActive=document.activeElement;showProposal(target.parent,target.type,target.index);return true;}}
     if(!item)return false;
     if($('detailWrap').hidden)state.lastActive=document.activeElement;
     history.replaceState(null,'','#item='+encodeURIComponent(id));
@@ -360,7 +375,7 @@
     const report=studyFor(project);const idea=(report[type]||[])[index];if(!idea)return;
     const links=(idea.sources||[]).filter(x=>safeUrl(x.url)).map(x=>`<a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>`).join('');
     const steps=(idea.steps||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-    const proposalId=`proposal:${project.id}:${type}:${index}`;
+    const proposalId=`proposal:${project.id}:${type}:${idea.proposalId||index}`;
     history.replaceState(null,'','#item='+encodeURIComponent(proposalId));
     $('detailContent').innerHTML=`<div class="proposal-detail">
       <button type="button" class="proposal-back" id="backToProject">العودة إلى مشروع ${esc(project.title)}</button>

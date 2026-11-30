@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lm7md-ai.github.io/.-/schemas/v1/editorial-index.schema.json",
+  "title": "NABD editorial-index v1",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "titleAr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summaryAr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hasStudy": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "url",
+          "titleAr",
+          "summaryAr",
+          "hasStudy"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "items"
+  ]
+}

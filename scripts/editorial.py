@@ -4,6 +4,12 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+from copy import deepcopy
+try:
+    from scripts import editorial_preservation as preservation, schema_contract
+except ImportError:
+    import editorial_preservation as preservation
+    import schema_contract
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -40,6 +46,7 @@ def sources(value):
 
 
 def validate(document):
+    schema_contract.contract('editorial',document)
     if not isinstance(document, dict) or document.get('version') != 1 or not isinstance(document.get('items'), dict):
         raise ValueError('expected {"version":1,"items":{id:entry}}')
     if len(document['items']) > 5000:
@@ -57,7 +64,14 @@ def validate(document):
             raise ValueError('reviewedAt must include a timezone and cannot be in the future')
         if entry.get('basis') not in ('metadata', 'article', 'readme', 'code', 'tested'):
             raise ValueError('basis must describe what was actually inspected')
-        if entry['basis'] == 'tested': text(entry.get('testEvidence'), 'testEvidence')
+        if entry['basis'] == 'tested':
+            evidence = entry.get('testEvidence')
+            if isinstance(evidence, str): text(evidence, 'testEvidence')
+            elif isinstance(evidence, list) and evidence:
+                for item in evidence: text(item, 'testEvidence')
+            else: raise ValueError('tested requires nonempty testEvidence')
+        # Validate known historical representations without silently discarding fields.
+        preservation.normalize_entry(item_id, entry)
         for key in TEXT_FIELDS:
             if key in entry: text(entry[key], key, 300 if key == 'titleAr' else 6000)
         for field in ('nextSteps',):
@@ -88,11 +102,12 @@ def merge_documents(existing, incoming, feed):
     validate(existing)
     validate(incoming)
     active = {x['id']: x for x in feed['items']}
-    merged = {'version': 1, 'items': dict(existing['items'])}
+    merged = deepcopy(existing)
     for item_id, entry in incoming['items'].items():
         if item_id not in active or active[item_id]['url'] != entry['url']:
             raise ValueError(f'{item_id}: unknown item or original URL mismatch; export a fresh queue')
-        merged['items'][item_id] = entry
+        previous = merged['items'].get(item_id)
+        merged['items'][item_id] = preservation.merge_entry(item_id, previous, entry) if previous else preservation.normalize_entry(item_id, entry)
     return validate(merged)
 
 
@@ -159,23 +174,62 @@ def import_inbox(editorial_path=EDITORIAL, feed_path=FEED, inbox_dir=INBOX, arch
         if matching:
             current = merge_documents(current, {'version': 1, 'items': matching}, feed)
             imported_count += len(matching)
-        archive_dir.mkdir(parents=True, exist_ok=True)
-        path.replace(_archive_path(archive_dir, path.name))
     if imported_count:
         temp = editorial_path.with_suffix('.tmp')
         temp.write_text(json.dumps(current, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
         temp.replace(editorial_path)
+    # Archive only after every candidate validated and the resulting snapshot was saved.
+    for path in files:
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        destination = archive_dir / path.name
+        if destination.exists() and destination.read_bytes() == path.read_bytes():
+            path.unlink()
+        else:
+            path.replace(_archive_path(archive_dir, path.name))
     return len(files), imported_count, skipped_count
 
 
+def coverage_queue(feed, editorial, kind="all"):
+    entries=editorial["items"]
+    rows=[]
+    for item in feed["items"]:
+        if kind!="all" and item["kind"]!=kind: continue
+        existing=entries.get(item["id"])
+        if existing and existing["url"]==item["url"]: continue
+        rows.append({**item,"enrichmentState":"URL_MISMATCH" if existing else "MISSING"})
+    # News first, newest first, stable ID tie-break; no score-based suppression.
+    rows.sort(key=lambda x: (x["kind"]=="news", x.get("publishedAt") or "", x["id"]),reverse=True)
+    return rows
+
+def write_document(path, doc):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    temporary=path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    temporary.replace(path)
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['queue', 'validate', 'import', 'index', 'validate-inbox', 'import-inbox'])
+    parser.add_argument('command', choices=['queue', 'validate', 'import', 'index', 'validate-inbox', 'import-inbox', 'migrate', 'coverage-queue'])
     parser.add_argument('file', nargs='?', type=Path)
     parser.add_argument('--limit', type=int, default=20)
     parser.add_argument('--kind', choices=['all','news','project'], default='all')
     args = parser.parse_args()
-    if args.command == 'index':
+    if args.command == 'migrate':
+        path=args.file or EDITORIAL
+        original=validate(json.loads(path.read_text(encoding='utf-8')))
+        migrated=validate(preservation.normalize_document(original))
+        schema_contract.contract('editorial-normalized',migrated)
+        if migrated!=original: write_document(path,migrated)
+        print(f'Normalized {len(migrated["items"])} editorial records; preserved all identities')
+    elif args.command == 'coverage-queue':
+        feed=json.loads(FEED.read_text(encoding='utf-8'))
+        editorial=validate(json.loads(EDITORIAL.read_text(encoding='utf-8')))
+        rows=coverage_queue(feed,editorial,args.kind)
+        result={'version':1,'feedGeneratedAt':feed.get('generatedAt'),'items':[{k:x[k] for k in ('id','url','kind','title','publishedAt','enrichmentState')} for x in rows]}
+        schema_contract.contract('coverage-queue',result)
+        if args.file: write_document(args.file,result)
+        else: print(json.dumps(result,ensure_ascii=False,indent=2))
+    elif args.command == 'index':
         data = reading_index(json.loads(FEED.read_text(encoding='utf-8')), validate(json.loads(EDITORIAL.read_text(encoding='utf-8'))))
         path = args.file or READING_INDEX
         temporary = path.with_suffix('.tmp')
@@ -185,7 +239,9 @@ def main():
         feed = json.loads(FEED.read_text(encoding='utf-8'))
         editorial = validate(json.loads(EDITORIAL.read_text(encoding='utf-8')))
         # Unenriched items first; a bounded queue keeps scheduled work manageable.
-        items = sorted([x for x in feed['items'] if args.kind == 'all' or x['kind'] == args.kind], key=lambda x:(x['id'] in editorial['items'], -(x.get('score') or 0)))
+        items = coverage_queue(feed,editorial,args.kind)
+        matched = [x for x in feed['items'] if (args.kind=='all' or x['kind']==args.kind) and editorial['items'].get(x['id'],{}).get('url')==x['url']]
+        items += sorted(matched,key=lambda x: -(x.get('score') or 0))
         result = {'generatedAt': feed.get('generatedAt'), 'items': items[:max(1, min(100, args.limit))]}
         output = json.dumps(result, ensure_ascii=False, indent=2) + '\n'
         if args.file: args.file.write_text(output, encoding='utf-8')
