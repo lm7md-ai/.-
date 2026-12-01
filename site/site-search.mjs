@@ -31,12 +31,14 @@ const deadlineDay=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calen
 
 function index(type) {
   const feeds=['all','مشروع','خبر'].includes(type);
+  const ideas=['all','الأفكار','استخدامات دينية'].includes(type);
   return Promise.allSettled([
     feeds?json('feed'):null,
     ['all','المكتبة'].includes(type)?json('library'):null,
     ['all','فرصة سعودية'].includes(type)?opportunityItems():null,
-    feeds?json('editorial-index'):null
-  ]).then(([feed,library,openings,editorial])=>{
+    feeds?json('editorial-index'):null,
+    ideas?json('editorial'):null
+  ]).then(([feed,library,openings,editorial,studies])=>{
     const enriched=editorial.value?.items??{};
     return [
       ...(feed.value?.items??[]).map(item=>{
@@ -45,6 +47,7 @@ function index(type) {
         return {title:edited?.titleAr||item.title,detail:[item.source,item.category,item.title,edited?.summaryAr||item.description,item.repo].filter(Boolean).join(' '),
           type:item.kind==='project'?'مشروع':'خبر',href:details(item.id)};
       }),
+      ...Object.entries(studies.value?.items??{}).flatMap(([id,entry])=>['spinoffs','religious'].flatMap(kind=>(entry[kind]||[]).map((idea,i)=>({title:idea.title, detail:idea.problem, type:kind==='spinoffs'?'الأفكار':'استخدامات دينية', href:details(`proposal:${id}:${kind}:${idea.proposalId||i}`)})))),
       ...(library.value?.entries??[]).map(item=>({title:item.repository, detail:item.overviewShort,type:'المكتبة',href:details('library:'+item.repository.toLowerCase())})),
       ...(openings.value??[]).map(item=>({title:item.titleAr,detail:[item.titleEn,item.organizer,item.summaryAr,...item.technicalFields].filter(Boolean).join(' '),type:'فرصة سعودية',href:opportunity(item.id)})),
     ].filter(x=>x.title).map(x=>({...x,search:normalize([x.title,x.type,x.detail].join(' ')),primary:normalize(x.title)}));

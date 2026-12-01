@@ -200,14 +200,7 @@
     const control = event?.currentTarget || document.getElementById('theme');
     /* Keep the pressed state truthful for assistive tech and for the sheet. */
     if (control?.setAttribute) control.setAttribute('aria-pressed', String(next === 'dark'));
-    const applyNow = () => { apply(next); };
-    if (!document.startViewTransition || !allowed() || !event) { applyNow(); return; }
-    const rect = control?.getBoundingClientRect();
-    const x = rect ? rect.left + rect.width / 2 : innerWidth - 60;
-    const y = rect ? rect.top + rect.height / 2 : 40;
-    document.documentElement.style.setProperty('--theme-origin-x', `${x}px`);
-    document.documentElement.style.setProperty('--theme-origin-y', `${y}px`);
-    document.startViewTransition(applyNow);
+    apply(next);
   }
 
   function setupRevealObserver() {

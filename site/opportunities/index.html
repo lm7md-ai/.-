@@ -47,7 +47,7 @@
             <a href="../?section=library" class="nav-link" data-nav="library">المكتبة</a>
             <a href="../?section=ideas" class="nav-link" data-nav="ideas">الأفكار</a>
             <a href="../?section=religious" class="nav-link" data-nav="religious">استخدامات دينية</a>
-            <a href="../?section=saved" class="nav-link" data-nav="saved">المحفوظات</a>
+            <a href="../?section=saved" class="nav-link" data-nav="saved">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true"></span></a>
           <span class="nav-motion-marker" aria-hidden="true" hidden></span>
         </nav>
         <div class="mast-tools"><button id="global-search" type="button" class="nav-link search-trigger" aria-haspopup="dialog">ابحث في نَبض <kbd dir="ltr">Ctrl K</kbd></button><button id="theme" type="button" class="nav-link"><span class="theme-glyph" aria-hidden="true"></span><span class="theme-label">المظهر الداكن</span></button><button id="reading-settings" type="button" class="nav-link" aria-label="إعدادات القراءة">الإعدادات</button></div>
@@ -85,7 +85,7 @@
       <button type="button" data-view="preparation" aria-pressed="false">دليل المشاركة</button>
       <button type="button" data-view="stats" aria-pressed="false">الإحصائيات</button>
       <button type="button" data-view="following" aria-pressed="false">أتابعها</button>
-      <button type="button" data-view="saved" aria-pressed="false">المحفوظات <span class="motion-counter" id="saved-count" aria-hidden="true">٠</span></button>
+      <button type="button" data-view="saved" aria-pressed="false">المحفوظات <span class="motion-counter" id="saved-tab-count" aria-hidden="true">٠</span></button>
       <button type="button" data-view="archive" aria-pressed="false">الأرشيف</button>
     </nav>
     <div id="alert-summary" class="notice" role="status" hidden></div>
@@ -165,6 +165,8 @@
         <button type="button" data-search-type="all" aria-pressed="true">الكل</button>
         <button type="button" data-search-type="خبر" aria-pressed="false">الأخبار</button>
         <button type="button" data-search-type="مشروع" aria-pressed="false">المشاريع</button>
+        <button type="button" data-search-type="الأفكار" aria-pressed="false">الأفكار</button>
+        <button type="button" data-search-type="استخدامات دينية" aria-pressed="false">استخدامات دينية</button>
         <button type="button" data-search-type="المكتبة" aria-pressed="false">المكتبة</button>
         <button type="button" data-search-type="فرصة سعودية" aria-pressed="false">الفرص</button>
       </div>

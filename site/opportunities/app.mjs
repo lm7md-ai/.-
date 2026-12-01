@@ -1,4 +1,4 @@
-import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
+import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,nearestOpenDeadline,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const NUMERALS='ar-SA';
@@ -73,10 +73,12 @@ window.addEventListener('storage',event=>{
   if(event.key!==SAVED_KEY)return;
   state.saved=new Set(readSavedStore());
   counter('saved-count',number.format(state.saved.size));
+  counter('saved-tab-count',number.format(state.saved.size));
   if(state.view==='saved'||state.detail)render();
 });
 window.addEventListener('nabdh:saved-change',()=>{
   counter('saved-count',number.format(state.saved.size));
+  counter('saved-tab-count',number.format(state.saved.size));
 });
 function announce(message,type){
   if(window.NabdMotion?.notice){window.NabdMotion.notice(message,type);return;}
@@ -258,7 +260,7 @@ function renderCalendar() {
   $('day-events').innerHTML=`<h3><bdi>${esc(selected?readableDate(selected.date):'اختر يومًا')}</bdi></h3>${entries.length?`<ul>${entries.map(({item,type})=>`<li><button type="button" class="text-btn" data-open="${esc(item.id)}"><bdi>${esc(item.titleAr)}</bdi></button> <span class="muted">${type==='start'?'بداية البرنامج':'آخر موعد للتسجيل'}</span></li>`).join('')}</ul>`:'<p class="muted">لا مواعيد معلنة لهذا اليوم.</p>'}`;
   const agenda=slots.filter(slot=>slot?.events.length);
   $('month-agenda').innerHTML=`<h3>جدول الشهر</h3>${agenda.length?`<ul>${agenda.map(slot=>
-    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}"><bdi>${esc(readableDate(slot.date))}</bdi> · <bdi>${number.format(slot.events.length)}</bdi> موعد</button></li>`).join('')}</ul>`:
+    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}"><bdi>${esc(readableDate(slot.date))}</bdi> · ${slot.events.length===2?'موعدان':`<bdi>${number.format(slot.events.length)}</bdi> ${plural(slot.events.length,'موعد','موعدان','مواعيد','موعدًا')}`}</button></li>`).join('')}</ul>`:
     '<p class="muted">لا توجد مواعيد معلنة لهذا الشهر.</p>'}`;
 }
 function grouped(items,get) {
@@ -354,9 +356,9 @@ function render(now=Date.now()) {
   const openings=state.items.filter(item=>openStatuses.has(stateOf(item,now)));
   counter('open-count',state.loaded?number.format(openings.length):'—');
   const availability=$('hero-availability');
-  if(availability)availability.textContent=state.loaded?`${number.format(openings.length)} مفتوحة الآن من ${number.format(state.items.length)} فرصة`:'جارٍ تحميل المواعيد…';
-  const next=openings.filter(item=>timestamp(item.registrationDeadline,true)>now)
-    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true))[0];
+  const activeTotal=state.items.filter(item=>!isArchive(item,now)).length;
+  if(availability)availability.textContent=state.loaded?`${number.format(openings.length)} مفتوحة الآن من ${number.format(activeTotal)} فرصة حالية · ${number.format(state.items.length-activeTotal)} مؤرشفة`:'جارٍ تحميل المواعيد…';
+  const next=nearestOpenDeadline(state.items,now);
   const nextRegistration=$('next-registration');
   nextRegistration.hidden=!next;
   if(next){
@@ -365,6 +367,7 @@ function render(now=Date.now()) {
     nextRegistration.setAttribute('aria-label',`${nextRegistration.textContent} · ${next.titleAr}`);
   }
   counter('saved-count',number.format(state.saved.size));
+  counter('saved-tab-count',number.format(state.saved.size));
   const discovery=!['stats','calendar','preparation'].includes(state.view);
   $('discovery').hidden=!discovery;$('calendar').hidden=state.view!=='calendar';$('dashboard').hidden=state.view!=='stats';$('preparation').hidden=state.view!=='preparation';
   for(const b of buttons('[data-view]'))b.setAttribute('aria-pressed',String(b.dataset.view===state.view));
@@ -475,6 +478,7 @@ function toggleSaved(id) {
   writeSavedStore([...ownSaved()]);
   announce(saved?'أُزيلت الفرصة من المحفوظات':'أضيفت الفرصة إلى المحفوظات',saved?'info':'success');
   counter('saved-count',number.format(state.saved.size));
+  counter('saved-tab-count',number.format(state.saved.size));
   let control;
   if($('dialog').open){
     control=$('details').querySelector('[data-save]');
