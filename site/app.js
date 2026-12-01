@@ -1180,7 +1180,7 @@
     });
     $('loadMore').addEventListener('click',()=>{
       const firstNew=state.shown;
-      state.shown=Math.min(state.shown+10, 50);
+      state.shown+=15;
       render();
       $('feedGrid').querySelectorAll('[data-open]')[firstNew]?.focus();
     });
