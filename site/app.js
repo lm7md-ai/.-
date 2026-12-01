@@ -1087,6 +1087,16 @@
     $('feed-preferences-reset').addEventListener('click',()=>{feedPrefs={pinned:[],muted:[]};writeFeedPrefs()});
     window.addEventListener('storage',event=>{if(event.key===PREFS_KEY){feedPrefs=readFeedPrefs();renderFeedPrefs();render();}});
     $('copy-digest').addEventListener('click',copyDigest);
+    document.querySelector('.reader-dock').addEventListener('click',event=>{
+      const action=event.target.closest('[data-dock]')?.dataset.dock;if(!action)return;
+      const targets={save:'#saveInside',notes:'#detailContent [data-note-toggle]',link:'#shareItem',card:'#shareCard',zen:'#zenToggle'};
+      const target=document.querySelector(targets[action]);if(!target){toast('هذا الإجراء غير متاح لهذا العنصر');return;}
+      target.click();window.NabdMotion?.ringBurst?.(event.target);
+    });
+    const top=$('back-to-top'),ring=top.querySelector('.progress-ring');let scrolling=false;
+    function updateTop(){scrolling=false;const max=document.documentElement.scrollHeight-innerHeight;const progress=max>0?Math.max(0,Math.min(100,100*scrollY/max)):0;top.hidden=scrollY<400;if(!CSS.supports('animation-timeline: scroll()'))ring.style.strokeDashoffset=String(100-progress);}
+    window.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;requestAnimationFrame(updateTop)}},{passive:true});
+    top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));updateTop();
     $('compare-selected').addEventListener('click',compareProjects);
     try{
       const preference=localStorage.getItem('nabdh-layout');
