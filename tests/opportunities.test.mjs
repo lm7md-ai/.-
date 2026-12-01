@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {calendarFile,countdown,dayKey,match,monthItems,order,registrationState,timestamp} from '../site/opportunities/model.mjs';
+import {calendarFile,countdown,dayKey,match,monthItems,nearestOpenDeadline,order,registrationState,timestamp} from '../site/opportunities/model.mjs';
 
 const day = date => Date.parse(date+'+03:00');
 const item = {
@@ -61,4 +61,17 @@ test('calendar entries and shipped snapshot',()=>{
   assert.equal(data.timeZone,'Asia/Riyadh');
   assert.equal(new Set(data.items.map(x=>x.id)).size,data.items.length);
   assert(data.items.every(x=>registrationState(x)));
+});
+
+test('nearest open deadline excludes closed, future, stale and undated records',()=>{
+  const now=day('2026-11-30T10:00:00');
+  const entries=[
+    {...item,id:'later',registrationDeadline:'2026-12-30'},
+    {...item,id:'closed',status:'closed',registrationDeadline:'2026-12-01'},
+    {...item,id:'not-yet',registrationStart:'2026-12-01',registrationDeadline:'2026-12-02'},
+    {...item,id:'telethon',registrationStart:null,status:'open',registrationDeadline:'2026-12-03'},
+    {...item,id:'undated',registrationDeadline:null},
+  ];
+  assert.equal(nearestOpenDeadline(entries,now).id,'telethon');
+  assert.equal(nearestOpenDeadline([entries[2],entries[3]],day('2026-12-04T00:00:00')),null);
 });

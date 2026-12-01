@@ -42,3 +42,10 @@
 .idea-slot > [data-idea-toggle] { order: 0; }
 .idea-drawer { order: 1; }
 :root[data-theme="dark"] .card-image.is-logo { background: #b9c7bc; }
+
+@media (max-width: 52rem) {
+  .primary-nav .nav-link, .brand, .idea-slot > button, .personal-actions button, .personal-import, .note-trigger { min-inline-size: 44px; min-block-size: 44px; }
+}
+/* An opaque neutral plate softens bright logo backgrounds in dark mode while
+   leaving the actual mark contained and legible. */
+:root[data-theme="dark"] .card-image.is-logo.has-photo > img.photo { mix-blend-mode: multiply; }

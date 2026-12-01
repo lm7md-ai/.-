@@ -943,3 +943,5 @@ dialog[open]::backdrop { animation: nabd-enter-backdrop 220ms linear both; }
 @keyframes nabd-exit-panel { from { transform: none; } to { transform: translateY(12px) scale(.98); } }
 .live-ticker-viewport { -webkit-mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); }
 @media (hover:hover) and (pointer:fine) { .swipe-hint { display:none; } }
+
+.card-image .media-fallback { opacity: 1; }

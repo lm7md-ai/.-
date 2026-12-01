@@ -154,7 +154,7 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
    edges away, so a logo read as an accidental crop instead of a mark. They get
    `contain` inside a framed backdrop with breathing room instead. */
 .card-image.is-logo { background: var(--nabd-surface-sunken); display: grid; place-items: center; }
-.card-image.is-logo img { object-fit: contain; inline-size: auto; block-size: auto; max-inline-size: 66%; max-block-size: 62%; border-radius: .5rem; }
+.card-image.is-logo img.photo { object-fit: contain; inline-size: auto; block-size: auto; max-inline-size: 66%; max-block-size: 62%; border-radius: .5rem; }
 .card-image.is-logo::after {
   content: ""; position: absolute; inset: .55rem; border: 1px solid var(--nabd-line);
   border-radius: .7rem; pointer-events: none;

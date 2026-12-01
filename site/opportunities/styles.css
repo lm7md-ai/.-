@@ -352,3 +352,6 @@ html:has(#comparison-bar:not([hidden])){scroll-padding-block-end:5rem}
   .deadline-jump, .deadline-meter i { transition-duration: 1ms; }
   .deadline-jump:hover { transform: none; }
 }
+
+.month-cell button span { margin: 0; padding-inline: .2rem; line-height: 1.2; }
+.month-cell button span::before { display: none; }

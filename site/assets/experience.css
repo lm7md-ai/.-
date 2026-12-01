@@ -401,3 +401,7 @@ html[data-intro="skip"] .nabd-intro { display: none !important; }
 
 .reader-outline { padding-inline: .75rem; scroll-padding-inline: .75rem; overscroll-behavior-inline: contain; }
 .reader-outline::after { content: ""; flex: 0 0 .75rem; }
+
+/* The sticky header must size to the panel, not its max-content tab row. */
+.detail-top { width: 100%; max-inline-size: 100%; min-inline-size: 0; }
+.reader-outline { flex: 1 1 100%; inline-size: 100%; max-inline-size: 100%; }

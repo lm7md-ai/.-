@@ -1,4 +1,4 @@
-import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
+import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,nearestOpenDeadline,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const NUMERALS='ar-SA';
@@ -356,9 +356,9 @@ function render(now=Date.now()) {
   const openings=state.items.filter(item=>openStatuses.has(stateOf(item,now)));
   counter('open-count',state.loaded?number.format(openings.length):'—');
   const availability=$('hero-availability');
-  if(availability)availability.textContent=state.loaded?`${number.format(openings.length)} مفتوحة الآن من ${number.format(state.items.length)} فرصة، بما فيها المؤرشفة`:'جارٍ تحميل المواعيد…';
-  const next=openings.filter(item=>timestamp(item.registrationDeadline,true)>now)
-    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true))[0];
+  const activeTotal=state.items.filter(item=>!isArchive(item,now)).length;
+  if(availability)availability.textContent=state.loaded?`${number.format(openings.length)} مفتوحة الآن من ${number.format(activeTotal)} فرصة حالية · ${number.format(state.items.length-activeTotal)} مؤرشفة`:'جارٍ تحميل المواعيد…';
+  const next=nearestOpenDeadline(state.items,now);
   const nextRegistration=$('next-registration');
   nextRegistration.hidden=!next;
   if(next){
