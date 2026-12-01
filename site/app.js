@@ -192,10 +192,10 @@
   let headlineRevealed=false;
   function revealHeadline(button){
     if(headlineRevealed||!button||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')return;
-    headlineRevealed=true;
     const run=async()=>{
       await document.fonts.ready;
-      if(!button.isConnected)return;
+      if(!button.isConnected||headlineRevealed)return;
+      headlineRevealed=true;
       const walker=document.createTreeWalker(button,NodeFilter.SHOW_TEXT),words=[];
       while(walker.nextNode()){
         const node=walker.currentNode;for(const match of node.data.matchAll(/\S+/g)){
