@@ -27,6 +27,11 @@ try:
                 page.goto(base,wait_until='networkidle')
                 figure=page.locator('#edition-availability bdi.num-iso');expect(figure).to_have_text('٧');expect(figure).to_have_attribute('dir','ltr')
                 assert page.locator('#edition-availability').inner_text()=='مفتوحة للتسجيل: ٧ فرصة'
+                screenshot=os.getenv('NABD_REMAINING_SCREENSHOTS')
+                if screenshot:
+                    Path(screenshot).mkdir(parents=True,exist_ok=True)
+                    page.locator('#opportunity-brief').scroll_into_view_if_needed()
+                    page.screenshot(path=str(Path(screenshot)/f'{width}-{theme}-home.png'))
                 pill=page.locator('#reading-streak');assert pill.evaluate("e=>getComputedStyle(e).width!=='0px' && e.getBoundingClientRect().width < e.parentElement.getBoundingClientRect().width-10")
                 for key,code,shift in [('?','Unidentified',False),('؟','Unidentified',False),('/','Slash',True)]:
                     page.locator('body').dispatch_event('keydown',{'key':key,'code':code,'shiftKey':shift,'bubbles':True})
@@ -39,9 +44,11 @@ try:
                 expect(page.locator('.motion-notice')).to_contain_text('تم نسخ رابط التفاصيل');page.wait_for_timeout(500)
                 toast=page.locator('.motion-notice').bounding_box();dock=page.locator('.reader-dock').bounding_box()
                 assert toast['y']+toast['height']<=dock['y'],(width,theme,toast,dock)
+                if screenshot: page.screenshot(path=str(Path(screenshot)/f'{width}-{theme}-toast.png'))
                 page.locator('[data-dock="card"]').click();dialog=page.locator('.share-card-dialog');expect(dialog).to_be_visible();page.wait_for_timeout(500);box=dialog.bounding_box()
                 assert abs((box['x']+box['width']/2)-width/2)<2,(width,theme,box)
                 assert abs((box['y']+box['height']/2)-height/2)<2,(height,theme,box)
+                if screenshot: page.screenshot(path=str(Path(screenshot)/f'{width}-{theme}-share.png'))
                 page.keyboard.press('Escape');page.locator('#closeDetail').click()
                 page.goto(base+'opportunities/',wait_until='networkidle')
                 expect(page.locator('#open-count')).to_have_text('٧');expect(page.locator('#next-registration')).to_have_attribute('href','#op='+expected)
