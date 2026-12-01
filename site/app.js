@@ -1121,7 +1121,7 @@
       target.click();window.NabdMotion?.ringBurst?.(event.target);
     });
     const top=$('back-to-top'),ring=top.querySelector('.progress-ring');let scrolling=false;
-    function updateTop(){scrolling=false;const max=document.documentElement.scrollHeight-innerHeight;const progress=max>0?Math.max(0,Math.min(100,100*scrollY/max)):0;top.hidden=scrollY<400;if(!CSS.supports('animation-timeline: scroll()'))ring.style.strokeDashoffset=String(100-progress);}
+    function updateTop(){scrolling=false;const max=document.documentElement.scrollHeight-innerHeight;const progress=max>0?Math.max(0,Math.min(100,100*scrollY/max)):0;top.hidden=scrollY<400;if(!(CSS.supports('animation-timeline: scroll()')&&CSS.supports('animation-range: 0% 100%')))ring.style.strokeDashoffset=String(100-progress);}
     window.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;requestAnimationFrame(updateTop)}},{passive:true});
     top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));updateTop();
     $('compare-selected').addEventListener('click',compareProjects);

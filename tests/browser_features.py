@@ -24,6 +24,13 @@ try:
                 page.goto(base+'?section=projects',wait_until='networkidle')
                 buttons=page.locator('[data-project-compare]');buttons.nth(0).click();buttons.nth(1).click();page.locator('#compare-selected').click()
                 expect(page.locator('.project-compare-grid article')).to_have_count(2);page.locator('[data-close-compare]').click()
+                page.locator('#feedGrid .card-preferences summary').first.click()
+                page.locator('[data-pin-topic]').first.click();expect(page.locator('#feed-pref-indicator')).to_be_visible()
+                assert page.evaluate("JSON.parse(localStorage.getItem('nabdh-prefs-v1')).pinned.length") == 1
+                page.locator('#reading-settings').click();page.locator('#feed-preferences-reset').click();page.locator('[data-close-preferences]').click()
+                page.locator('#feedGrid').click(position={'x':1,'y':1});page.keyboard.press('j')
+                assert page.evaluate("document.activeElement.matches('[data-card-open]')")
+                page.keyboard.press('k');page.keyboard.press('?');expect(page.locator('#shortcuts-title')).to_be_visible();page.keyboard.press('Escape')
                 page.locator('#feedGrid [data-open]').first.click();expect(page.locator('.reader-dock')).to_be_visible()
                 page.locator('[data-dock="link"]').click();expect(page.locator('.motion-notice')).to_contain_text('تم نسخ رابط التفاصيل')
                 page.locator('[data-dock="card"]').click();expect(page.locator('.share-card-dialog canvas')).to_be_visible()
