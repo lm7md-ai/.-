@@ -1,0 +1,6 @@
+.share-card-dialog { width:min(46rem,calc(100% - 2rem)); max-height:90dvh; overflow:auto; border:1px solid var(--line); border-radius:1rem; background:var(--nabd-surface-modal); color:var(--ink); padding:1rem; }
+.share-card-dialog::backdrop { background:rgb(0 0 0 / .6); }
+.share-card-dialog h2 { margin:0 0 1rem; }
+.share-card-dialog canvas { display:block; width:100%; height:auto; border-radius:.5rem; }
+.share-card-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; }
+.share-card-actions button { min-height:44px; padding:.5rem 1rem; border:1px solid var(--line); border-radius:.5rem; background:var(--tint); color:var(--ink); }

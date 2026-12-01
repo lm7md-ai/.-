@@ -166,7 +166,7 @@ function card(item,now) {
     <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),item.registrationDeadline&&openStatuses.has(stateOf(item,now))&&'آخر التسجيل '+readableDate(item.registrationDeadline),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
     <div class="meta">${clocks(item,now)}</div></div>
     <div class="actions">${register(item,now)}<button type="button" class="trace-button" data-open="${esc(item.id)}">عرض التفاصيل</button>
-      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button>${item.registrationDeadline?`<button type="button" data-ics="deadline" data-ics-id="${esc(item.id)}">أضف لتقويمك</button>`:`<button type="button" disabled title="موعد التسجيل غير معلن">أضف لتقويمك</button>`}<button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
+      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button>${item.registrationDeadline?`<button type="button" data-ics="deadline" data-ics-id="${esc(item.id)}">أضف لتقويمك</button>`:`<button type="button" disabled title="موعد التسجيل غير معلن">أضف لتقويمك</button>`}<button type="button" data-share-card="${esc(item.id)}">مشاركة كبطاقة</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
 }
 function highlighted(items,now) {
   const feature=items.filter(x=>x.featured&&!isArchive(x,now)).slice(0,3);
@@ -442,7 +442,7 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
     <div class="actions">${register(item,now)}${external(item.officialUrl,'الإعلان الرسمي','source-action')}
       <button type="button" data-save="${esc(item.id)}" aria-pressed="${state.saved.has(SAVED_PREFIX+item.id)}">${state.saved.has(SAVED_PREFIX+item.id)?'محفوظة':'حفظ الفرصة'}</button>
-      <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button>
+      <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button><button type="button" data-share-card="${esc(item.id)}">مشاركة كبطاقة</button>
       ${item.startDate&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="start">موعد البرنامج · ICS</button>`:''}
       ${item.registrationDeadline&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="deadline">أضف لتقويمك</button>`:''}</div>
     <div class="meta">${clocks(item,now)}</div>
@@ -711,6 +711,7 @@ function bind() {
     if(d.compare&&changeComparison(d.compare))window.NabdMotion?.confirm?.(b);
     if(d.save)toggleSaved(d.save);
     if(d.share)share(d.share,b);
+    if(d.shareCard){const item=find(d.shareCard);if(item)window.NabdShareCard.open({title:item.titleAr,category:categories[item.category],deadline:item.registrationDeadline?readableDate(item.registrationDeadline):'',source:item.organizer});}
     if(d.ics)download(d.ics,d.icsId||state.detail);
     if(Object.hasOwn(d,'retry'))update();
     if(d.month){
