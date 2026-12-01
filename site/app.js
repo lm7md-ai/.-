@@ -770,7 +770,7 @@
     catch{copied=legacyCopy(location.href)}
     if(!copied){toast('يمكنك نسخ الرابط من شريط العنوان');return}
     window.NabdMotion?.copied?.(control);
-    toast('نُسخ رابط التفاصيل','success');
+    toast('تم نسخ رابط التفاصيل','success');
   }
   function showProposal(project,type,index){
     const report=studyFor(project);const idea=(report[type]||[])[index];if(!idea)return;
@@ -839,8 +839,7 @@
       /* A section change is a new page of content: leaving the reader parked
          half-way down the previous one is disorienting, and on a short section
          it left them staring at the footer. Respect the motion preference. */
-      const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch{window.scrollTo(0,0)}
+      try{window.scrollTo({top:0,behavior:'instant'})}catch{window.scrollTo(0,0)}
     }
     if(focus)$('newsSection').focus({preventScroll:true});
     if(pendingStudies!==view)return;

@@ -157,9 +157,9 @@ export function calendarFile(item, type, now=Date.now()) {
   const dates = allDay ? ['DTSTART;VALUE=DATE:'+value.replaceAll('-',''),'DTEND;VALUE=DATE:'+dayKey((end>=start?end:start)+day).replaceAll('-','')] :
     ['DTSTART:'+compactDate(start),...(deadline||!(end>start)?[]:['DTEND:'+compactDate(end)])];
   const title = (deadline?'آخر موعد للتسجيل · ':'')+item.titleAr;
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nabd//Saudi Opportunities//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nabd//Saudi Opportunities//AR','CALSCALE:GREGORIAN','X-WR-TIMEZONE:Asia/Riyadh','BEGIN:VEVENT',
     `UID:${icsEscape(item.id)}-${type}@nabd.github.io`,'DTSTAMP:'+compactDate(now),...dates,
-    'SUMMARY:'+icsEscape(title),'DESCRIPTION:'+icsEscape(item.officialUrl),'LOCATION:'+icsEscape(item.city),
+    'SUMMARY:'+icsEscape(title),'DESCRIPTION:'+icsEscape([item.organizer,item.officialUrl].filter(Boolean).join('\n')),'URL:'+icsEscape(item.officialUrl),'LOCATION:'+icsEscape(item.city),
     'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:'+icsEscape(title),'END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n');
 }
 
