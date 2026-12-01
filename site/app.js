@@ -500,8 +500,17 @@
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
           <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${saved?'محفوظ':'حفظ'}</button>
         </div>
+        ${item.kind==='project'&&!item.library?`<button type="button" class="compare-project" data-project-compare="${esc(item.id)}" aria-pressed="${projectComparison.has(item.id)}">${projectComparison.has(item.id)?'أزل من المقارنة':'قارن المشروع'}</button>`:''}
         ${item.kind==='project'||item.kind==='idea'?window.NabdPersonal?.markup(item)||'':''}
       </div></article>`;
+  }
+  const projectComparison=new Set();
+  function compareProjects(){
+    const items=[...projectComparison].map(id=>state.items.find(x=>x.id===id)).filter(Boolean);
+    if(items.length<2){toast('اختر مشروعين على الأقل للمقارنة');return;}
+    const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','compare-title');
+    dialog.innerHTML=`<h2 id="compare-title">مقارنة المشاريع</h2><div class="project-compare-grid">${items.map(x=>`<article><h3 dir="auto">${esc(x.title)}</h3><dl><dt>النجوم</dt><dd>${arNumber(x.stars||0)}</dd><dt>اللغة</dt><dd>${esc(x.language||'غير معلنة')}</dd><dt>الترخيص</dt><dd>${esc(x.license||'غير معلن')}</dd><dt>الاستخدام والملخص</dt><dd>${esc(x.description||'غير معلن')}</dd></dl></article>`).join('')}</div><button type="button" data-close-compare>إغلاق</button>`;
+    document.body.append(dialog);dialog.querySelector('[data-close-compare]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
   }
   function emptyState(view){
     if(view==='saved')return `<div class="empty empty-state"><svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 8h20a3 3 0 0 1 3 3v29l-13-8-13 8V11a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>لا شيء محفوظ بعد</h3><p>احفظ خبرًا أو مشروعًا أو فرصة بالضغط على «حفظ» لتعود إليه لاحقًا من أي جهاز في هذا المتصفح.</p><div class="empty-links"><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
@@ -573,6 +582,7 @@
     const active=document.activeElement;
     const key=active?.dataset.save?'save':active?.dataset.open?'open':null;
     applyFilters();
+    $('compare-selected').hidden=state.view!=='مفتوح المصدر'||projectComparison.size===0;
     const board=$('personal-ideas-board'); if(board)board.hidden=state.view!=='ideas';
     const noteFilter=$('notes-filter'); if(noteFilter){noteFilter.hidden=state.view!=='saved';noteFilter.setAttribute('aria-pressed',String(notesOnly));}
     const [title,description]=sectionLabels[state.view];
@@ -1059,6 +1069,7 @@
   function bind(){
     trackStreak();
     $('copy-digest').addEventListener('click',copyDigest);
+    $('compare-selected').addEventListener('click',compareProjects);
     try{
       const preference=localStorage.getItem('nabdh-layout');
       if(['grid','list'].includes(preference))state.layout=preference;
@@ -1126,6 +1137,8 @@
     $('closeDetail').addEventListener('click',closeDetail);
     $('zenToggle')?.addEventListener('click',()=>toggleZen());
     document.addEventListener('click',e=>{
+      const compare=e.target.closest('[data-project-compare]');
+      if(compare){const id=compare.dataset.projectCompare;if(projectComparison.has(id))projectComparison.delete(id);else if(projectComparison.size<3)projectComparison.add(id);else {toast('يمكن مقارنة ثلاثة مشاريع كحد أقصى');return;}compare.setAttribute('aria-pressed',String(projectComparison.has(id)));compare.textContent=projectComparison.has(id)?'أزل من المقارنة':'قارن المشروع';$('compare-selected').hidden=projectComparison.size===0;$('compare-selected').textContent=`قارن المشاريع (${arNumber(projectComparison.size)})`;return;}
       if(e.target.closest('#notes-filter')){notesOnly=!notesOnly;state.shown=8;render();if(notesOnly&&!fullEditorial)loadFullEditorial().then(()=>{if(notesOnly&&state.view==='saved'){updateFilterOptions();render();}});return;}
       if(e.target.closest('.personal-note'))return;
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
@@ -1149,6 +1162,22 @@
       /* The whole card opens the Reader, except interactive children. */
       const card=e.target.closest('[data-card-open]');
       if(card&&!e.target.closest('button,a,input,select,summary,[data-save]'))requestDetail(card.dataset.cardOpen);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+      if(document.querySelector('dialog[open]')||!$('detailWrap').hidden)return;
+      const key=event.key.toLowerCase(),cards=[...$('feedGrid').querySelectorAll('[data-card-open]')];
+      const current=document.activeElement.closest?.('[data-card-open]');
+      if(key==='j'||key==='k'){
+        if(!cards.length)return;event.preventDefault();const index=cards.indexOf(current),next=key==='j'?Math.min(index+1,cards.length-1):Math.max(index<0?0:index-1,0);
+        cards[next].focus({preventScroll:true});cards[next].scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;
+      }
+      if(key==='s'&&current){event.preventDefault();current.querySelector('[data-save]')?.click();return;}
+      if(key==='n'&&current){event.preventDefault();current.querySelector('[data-note-toggle]')?.click();return;}
+      if(/^[1-7]$/.test(key)){event.preventDefault();const views=['all','مفتوح المصدر','opportunities','library','ideas','religious','saved'],view=views[Number(key)-1];if(view==='opportunities')location.href='./opportunities/';else setView(view);return;}
+      if(key==='?'){
+        event.preventDefault();const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','shortcuts-title');dialog.innerHTML='<h2 id="shortcuts-title">اختصارات لوحة المفاتيح</h2><p><kbd>J</kbd> / <kbd>K</kbd> التنقل بين البطاقات · <kbd>Enter</kbd> فتح · <kbd>S</kbd> حفظ · <kbd>N</kbd> ملاحظاتي</p><p><kbd>1</kbd>–<kbd>7</kbd> الانتقال بين الأقسام · <kbd>?</kbd> هذه القائمة</p><button type="button">إغلاق</button>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+      }
     });
     /* Keyboard parity for the full-card target. */
     document.addEventListener('keydown',e=>{
