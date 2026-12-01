@@ -448,6 +448,10 @@ bdi, [dir="ltr"].numeral, .tabular, time, .project-specs b, .open-count,
   overflow: hidden;
 }
 .motion-notice:popover-open { inset: auto; inset-block-end: 1.15rem; inset-inline-start: 1.15rem; margin: 0; }
+/* The Reader dock can wrap on phones. Keep its actions unobstructed in both
+   the ordinary fixed layer and the popover top layer. */
+body.body-locked > .motion-notice,
+body.body-locked > .motion-notice:popover-open { inset-block-end: 9rem; }
 .motion-notice::backdrop { background: none; }
 .motion-notice[data-tone="success"] { border-color: color-mix(in oklab, var(--nabd-accent) 46%, var(--nabd-line)); }
 .motion-notice .motion-notice-icon {

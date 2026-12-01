@@ -72,6 +72,8 @@ jobs:
         run: python tests/browser_personal.py
       - name: Verify sharing, comparison and calendar exports
         run: python tests/browser_features.py
+      - name: Verify opportunity summary, shortcuts and positioning
+        run: python tests/browser_remaining_fixes.py
       - name: Verify snapshot cache and individual detail loading
         run: python tests/browser_snapshot.py
       - name: Preserve local Chromium screenshots
