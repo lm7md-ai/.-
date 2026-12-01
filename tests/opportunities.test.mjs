@@ -75,3 +75,11 @@ test('nearest open deadline excludes closed, future, stale and undated records',
   assert.equal(nearestOpenDeadline(entries,now).id,'telethon');
   assert.equal(nearestOpenDeadline([entries[2],entries[3]],day('2026-12-04T00:00:00')),null);
 });
+
+test('calendar export identifies the Riyadh timezone, organizer and URL',()=>{
+  const file=calendarFile({...item,organizer:'جهة الاختبار',officialUrl:'https://example.com/'},'deadline',day('2026-11-30T10:00:00'));
+  assert.match(file,/X-WR-TIMEZONE:Asia\/Riyadh/);
+  assert.match(file,/URL:https:\/\/example.com\//);
+  assert.match(file,/جهة الاختبار/);
+  assert.match(file,/TRIGGER:-P1D/);
+});

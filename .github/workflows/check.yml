@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: '22'
       - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_llms.py --check
       - run: python scripts/audit_tier1.py
       - run: python scripts/audit_scoreboard.py --check --base-sha "$BASE_SHA"
         env:
@@ -69,6 +70,8 @@ jobs:
         run: python tests/browser_navigation.py
       - name: Verify personal notes and thirty idea slots
         run: python tests/browser_personal.py
+      - name: Verify sharing, comparison and calendar exports
+        run: python tests/browser_features.py
       - name: Verify snapshot cache and individual detail loading
         run: python tests/browser_snapshot.py
       - name: Preserve local Chromium screenshots

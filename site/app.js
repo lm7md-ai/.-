@@ -3,6 +3,20 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:8, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,media:{items:{}},opportunities:[],days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
+  const PREFS_KEY='nabdh-prefs-v1';
+  function readFeedPrefs(){try{const p=JSON.parse(localStorage.getItem(PREFS_KEY)||'{}');return {pinned:Array.isArray(p.pinned)?p.pinned.filter(x=>typeof x==='string'):[],muted:Array.isArray(p.muted)?p.muted.filter(x=>typeof x==='string'):[]};}catch{return {pinned:[],muted:[]};}}
+  let feedPrefs=readFeedPrefs();
+  function writeFeedPrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify(feedPrefs))}catch{}renderFeedPrefs();render();}
+  function renderFeedPrefs(){
+    const list=$('feed-preferences-list');if(!list)return;list.replaceChildren();
+    for(const [key,title] of [['pinned','الموضوعات المثبتة'],['muted','المصادر المكتومة']]){
+      const row=document.createElement('p');row.textContent=title+': ';list.append(row);
+      if(!feedPrefs[key].length){row.append('لا يوجد');continue;}
+      for(const value of feedPrefs[key]){const button=document.createElement('button');button.type='button';button.textContent=value+' ×';button.setAttribute('aria-label','إزالة '+value);button.addEventListener('click',()=>{feedPrefs[key]=feedPrefs[key].filter(x=>x!==value);writeFeedPrefs()});row.append(button);}
+    }
+    $('feed-preferences-reset').hidden=!feedPrefs.pinned.length&&!feedPrefs.muted.length;
+    $('feed-pref-indicator').hidden=!feedPrefs.pinned.length&&!feedPrefs.muted.length;
+  }
   const viewSlugs=new Map([['all',''],['مفتوح المصدر','projects'],['library','library'],['ideas','ideas'],['religious','religious'],['saved','saved']]);
   function locationView(){
     const slug=new URLSearchParams(location.search).get('section');
@@ -168,6 +182,36 @@
       window.NabdMotion?.reveal?.([overview]);
     }
   }
+  function sameHeadline(a,b){
+    const tokens=item=>new Set(normalizeSearch(displayTitle(item)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).filter(word=>word.length>3));
+    const left=normalizeSearch(displayTitle(a)),right=normalizeSearch(displayTitle(b));
+    if(left===right)return true;
+    const x=tokens(a),y=tokens(b),overlap=[...x].filter(word=>y.has(word)).length;
+    return Math.min(x.size,y.size)>=4 && overlap>=4 && overlap/Math.min(x.size,y.size)>=.5;
+  }
+  let headlineRevealed=false;
+  function revealHeadline(button){
+    if(headlineRevealed||!button||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')return;
+    const run=async()=>{
+      await document.fonts.ready;
+      if(!button.isConnected||headlineRevealed)return;
+      headlineRevealed=true;
+      const walker=document.createTreeWalker(button,NodeFilter.SHOW_TEXT),words=[];
+      while(walker.nextNode()){
+        const node=walker.currentNode;for(const match of node.data.matchAll(/\S+/g)){
+          const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+          const rect=range.getBoundingClientRect();if(rect.width)words.push({node,start:match.index,end:match.index+match[0].length,top:Math.round(rect.top)});
+        }
+      }
+      if(!words.length)return;
+      const lines=[];for(const word of words){let line=lines.at(-1);if(!line||Math.abs(line.top-word.top)>3){line={top:word.top,first:word,last:word};lines.push(line)}else line.last=word;}
+      const original=[...button.childNodes].map(node=>node.cloneNode(true));const fragments=lines.map(({first,last})=>{const range=document.createRange();range.setStart(first.node,first.start);range.setEnd(last.node,last.end);return range.cloneContents()});
+      button.replaceChildren();fragments.forEach((fragment,index)=>{const mask=document.createElement('span'),line=document.createElement('span');mask.className='headline-mask';line.className='headline-line';line.style.animationDelay=(index*55)+'ms';line.append(fragment);mask.append(line);button.append(mask);});
+      setTimeout(()=>{if(button.isConnected)button.replaceChildren(...original)},360+lines.length*55+60);
+    };
+    const intro=$('nabd-intro');if(!intro){requestAnimationFrame(run);return;}
+    const observer=new MutationObserver(()=>{if(!intro.isConnected){observer.disconnect();requestAnimationFrame(run)}});observer.observe(document.body,{childList:true});
+  }
   function renderEdition(){
     const edition=$('edition');
     const collapsed=state.view!=='all'||state.topic!=='all'||countFilters()>0;
@@ -181,7 +225,7 @@
        the Gregorian date for the record and the Hijri date for the reader. */
     const hijri=$('edition-date-hijri');
     if(hijri)hijri.innerHTML=`<bdi dir="ltr">${hijriDate.format(new Date(now))}</bdi>`;
-    const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
+    const recent=state.items.filter(item=>item.kind==='news'&&!feedPrefs.muted.includes(item.source)&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
     const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
     const arabic=current.filter(item=>/\p{Script=Arabic}{3}/u.test(item.title));
@@ -197,16 +241,6 @@
       $('edition-stories').hidden=true;
     }
     const picks=[];
-    const headlineKey=item=>normalizeSearch(displayTitle(item)).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-    const sameHeadline=(a,b)=>{
-      const left=headlineKey(a),right=headlineKey(b);
-      if(!left||!right)return false;
-      if(left===right)return true;
-      const x=new Set(left.split(' ').filter(w=>w.length>3)), y=new Set(right.split(' ').filter(w=>w.length>3));
-      if(Math.min(x.size,y.size)<4)return false;
-      const overlap=[...x].filter(w=>y.has(w)).length;
-      return overlap/Math.max(x.size,y.size)>=.8;
-    };
     for(const item of [...arabic,...recent]){
       if(item!==lead&&(!lead||!sameHeadline(item,lead))&&!picks.some(pick=>pick.category===item.category||sameHeadline(item,pick)))picks.push(item);
       if(picks.length===4)break;
@@ -221,6 +255,7 @@
           ${summary.length>=24?`<p dir="auto">${descriptionMarkup(trimmed(summary,160))}</p>`:''}
           <button class="lead-link trace-button" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow trace-arrow" aria-hidden="true"></span></button>
         </div></article>`;
+      revealHeadline($('edition-lead-content').querySelector('h2 button'));
     }else if(state.loaded){
       editionMessage('لا توجد أخبار متاحة الآن.');
     }
@@ -240,7 +275,7 @@
   function renderTicker(){
     if(!state.loaded)return;
     const headlines=[...state.items]
-      .filter(item=>item.kind==='news'&&!screenIds.has(item.id))
+      .filter(item=>item.kind==='news'&&!feedPrefs.muted.includes(item.source)&&!screenIds.has(item.id))
       .slice(0,7)
       .map(item=>({kind:'news',label:displayTitle(item),id:item.id,href:'#item='+encodeURIComponent(item.id)}));
     const deadlines=state.opportunities
@@ -252,11 +287,11 @@
   }
   function renderBrief(){
     const active=state.view==='all'&&state.topic==='all'&&countFilters()===0;
-    const news=active?state.items.filter(x=>x.kind==='news'&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
+    const news=active?state.items.filter(x=>x.kind==='news'&&!feedPrefs.muted.includes(x.source)&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
       .sort((a,b)=>(b.score||0)-(a.score||0)):[];
-    const selected=[],categories=new Set();
+    const selected=[],categories=new Set(),hero=state.items.filter(x=>screenIds.has(x.id));
     for(const item of news){
-      if(screenIds.has(item.id))continue;
+      if(screenIds.has(item.id)||hero.some(x=>sameHeadline(x,item))||selected.some(x=>sameHeadline(x,item)))continue;
       if(!categories.has(item.category)){selected.push(item);categories.add(item.category)}
       if(selected.length===4)break;
     }
@@ -467,6 +502,7 @@
     const image=`<img class="photo" src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
     return full?`<figure class="detail-picture ${isLogo?'is-logo':''} ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image${isLogo?' is-logo':''}">${image}${coverFallback(item)}</div>`;
   }
+  const alternatives=new Map();
   const tagClass=item=>item.source==='استخدامات دينية'||item.category==='تطبيقات دينية'?'tag tag-religious':item.kind==='idea'?'tag tag-idea':'tag';
   /* The religious cards already carry an amber «استخدامات دينية» badge, so
      printing the same words again as the source chip beside it read as a
@@ -482,6 +518,7 @@
     const quality=parent?(studyFor(parent).reviewed?'مقترح مخصص':'قالب استكشافي'):editorialFor(item)?'شرح عربي':'';
     const saved=favoriteExists(item.id);
     const date=Number.isFinite(Date.parse(item.publishedAt))?`<time datetime="${esc(item.publishedAt)}">${esc(dateTime(item.publishedAt))}</time>`:'';
+    const alternative=alternatives.get(String(item.repo||'').toLowerCase());
     const rawSummary=item.description||item.summary||'';
     const summary=cleanSummary(rawSummary,displayTitle(item),item.source,item.kind==='idea'||item.library?200:180);
     const title=displayTitle(item);
@@ -494,14 +531,24 @@
     return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
-        <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${quality?`<span>${quality}</span>`:''}</div>
+        <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${alternative?`<span class="reading-time">بديل مفتوح لـ <bdi dir="ltr">${esc(alternative)}</bdi></span>`:''}${quality?`<span>${quality}</span>`:''}</div>
         <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${titleMarkup(title)}</button></h3>
         ${summary?`<p dir="auto">${descriptionMarkup(summary)}</p>`:''}
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
           <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${saved?'محفوظ':'حفظ'}</button>
         </div>
+        <details class="card-preferences"><summary aria-label="تخصيص الموجز">تخصيص</summary>${item.category?`<button type="button" data-pin-topic="${esc(item.category)}" aria-pressed="${feedPrefs.pinned.includes(item.category)}">${feedPrefs.pinned.includes(item.category)?'إلغاء تثبيت الموضوع':'تثبيت الموضوع'}</button>`:''}${item.source?`<button type="button" data-mute-source="${esc(item.source)}">كتم المصدر</button>`:''}</details>
+        ${item.kind==='project'&&!item.library?`<button type="button" class="compare-project" data-project-compare="${esc(item.id)}" aria-pressed="${projectComparison.has(item.id)}">${projectComparison.has(item.id)?'أزل من المقارنة':'قارن المشروع'}</button>`:''}
         ${item.kind==='project'||item.kind==='idea'?window.NabdPersonal?.markup(item)||'':''}
       </div></article>`;
+  }
+  const projectComparison=new Set();
+  function compareProjects(){
+    const items=[...projectComparison].map(id=>state.items.find(x=>x.id===id)).filter(Boolean);
+    if(items.length<2){toast('اختر مشروعين على الأقل للمقارنة');return;}
+    const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','compare-title');
+    dialog.innerHTML=`<h2 id="compare-title" tabindex="-1">مقارنة المشاريع</h2><div class="project-compare-grid">${items.map(x=>`<article><h3 dir="auto">${esc(x.title)}</h3><dl><dt>النجوم</dt><dd>${arNumber(x.stars||0)}</dd><dt>اللغة</dt><dd>${esc(x.language||'غير معلنة')}</dd><dt>الترخيص</dt><dd>${esc(x.license||'غير معلن')}</dd><dt>الاستخدام والملخص</dt><dd>${esc(x.description||'غير معلن')}</dd></dl></article>`).join('')}</div><button type="button" data-close-compare>إغلاق</button>`;
+    document.body.append(dialog);dialog.querySelector('[data-close-compare]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();dialog.querySelector('#compare-title').focus({preventScroll:true});dialog.scrollTop=0;
   }
   function emptyState(view){
     if(view==='saved')return `<div class="empty empty-state"><svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 8h20a3 3 0 0 1 3 3v29l-13-8-13 8V11a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>لا شيء محفوظ بعد</h3><p>احفظ خبرًا أو مشروعًا أو فرصة بالضغط على «حفظ» لتعود إليه لاحقًا من أي جهاز في هذا المتصفح.</p><div class="empty-links"><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
@@ -528,6 +575,7 @@
     const items=viewItems().filter(x=>{
       const parent=x.kind==='idea'?projectById(x.parentId):null;
       const matchesExtra=()=>{
+        if(state.view!=='saved'&&feedPrefs.muted.includes(x.source))return false;
         if(state.source!=='all'&&x.source!==state.source)return false;
         if(state.imagesOnly&&!verifiedMedia(x).length&&!safeUrl(x.image))return false;
         if(today&&(dayKey(x.publishedAt)!==today||detectSlot(x.publishedAt)!==state.period))return false;
@@ -543,7 +591,7 @@
     });
     const time=x=>Date.parse(x.publishedAt)||0;
     const score=x=>Number(x.score)||0;
-    items.sort((a,b)=>state.sort==='popular'?score(b)-score(a)||time(b)-time(a):time(b)-time(a)||score(b)-score(a));
+    items.sort((a,b)=>Number(feedPrefs.pinned.includes(b.category))-Number(feedPrefs.pinned.includes(a.category))||(state.sort==='popular'?score(b)-score(a)||time(b)-time(a):time(b)-time(a)||score(b)-score(a)));
     state.filtered=items;
   }
   const sectionLabels={
@@ -573,6 +621,7 @@
     const active=document.activeElement;
     const key=active?.dataset.save?'save':active?.dataset.open?'open':null;
     applyFilters();
+    $('compare-selected').hidden=state.view!=='مفتوح المصدر'||projectComparison.size===0;
     const board=$('personal-ideas-board'); if(board)board.hidden=state.view!=='ideas';
     const noteFilter=$('notes-filter'); if(noteFilter){noteFilter.hidden=state.view!=='saved';noteFilter.setAttribute('aria-pressed',String(notesOnly));}
     const [title,description]=sectionLabels[state.view];
@@ -661,6 +710,32 @@
   /* Reader sheet: the progress bar, the sticky section rail and Zen mode all
      read the same panel, so they are wired once per open rather than per item. */
   let sheetAbort=null;
+  function readingTime(item){
+    const entry=editorialFor(item)||{};
+    const text=[item.title,item.description,entry.overview,entry.whyItMatters,entry.audience,entry.requirements,entry.quickStart,entry.limitations].filter(Boolean).join(' ');
+    const minutes=Math.max(1,Math.ceil(text.trim().split(/\s+/).length/180));
+    return minutes===1?'دقيقة قراءة':minutes===2?'دقيقتان قراءة':`${arNumber(minutes)} دقائق قراءة`;
+  }
+  function trackStreak(){
+    const pill=$('reading-streak');if(!pill)return;
+    const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+    try{
+      const old=JSON.parse(localStorage.getItem('nabdh-streak-v1')||'null');
+      const distance=old?.date?Math.round((Date.parse(today+'T00:00:00Z')-Date.parse(old.date+'T00:00:00Z'))/86400000):Infinity;
+      const count=distance===0?old.count:distance===1?(old.count||0)+1:1;
+      localStorage.setItem('nabdh-streak-v1',JSON.stringify({date:today,count}));
+      pill.textContent=`سلسلة ${arNumber(count)} ${count===1?'يوم':count===2?'يومين':'أيام'}`;pill.hidden=false;
+      if(distance===1)window.NabdMotion?.ringBurst?.(pill);
+    }catch{};
+  }
+  async function copyDigest(event){
+    const headlines=state.items.filter(x=>x.kind==='news'&&!feedPrefs.muted.includes(x.source)&&Date.parse(x.publishedAt)<=Date.now()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,5);
+    const {registrationState,timestamp}=await import('./opportunities/model.mjs');
+    const opportunities=state.opportunities.filter(x=>['open','soon','today'].includes(registrationState(x,Date.now()))&&timestamp(x.registrationDeadline,true)>Date.now()).sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true)).slice(0,2);
+    const lines=['موجز اليوم من نَبض','','أبرز الأخبار',...headlines.map(x=>`- ${displayTitle(x)} — ${x.url}`),'','فرص سعودية',...opportunities.map(x=>`- ${x.titleAr} — آخر التسجيل ${dateTime(x.registrationDeadline)} — ${x.officialUrl}`)];
+    const value=lines.join('\n');let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{ok=legacyCopy(value)}
+    if(ok){window.NabdMotion?.confirm?.(event.currentTarget);toast('تم نسخ موجز اليوم','success')}else toast('تعذّر نسخ الموجز');
+  }
   function initReaderSheet(){
     const panel=document.querySelector('.detail-panel');
     const body=$('detailContent');
@@ -732,12 +807,13 @@
     const translation=!isProj&&!isIdea&&url?`<a class="translate-link" href="https://translate.google.com/translate?sl=auto&tl=ar&u=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">اقرأ المصدر بترجمة عربية آلية</a>`:'';
     const lists=ideas&&!item.library?`<section class="research-context"><strong><span class="nabd-icon ${ideas.reviewed?'nabd-icon--dot':'nabd-icon--pending'} inline-icon" aria-hidden="true"></span> ${ideas.reviewed?'مقترحات خاصة بالمشروع':'مقترحات تحتاج تدقيق المستودع'}</strong><p>${esc(ideas.summary)}</p><small>${esc(ideas.verified)}</small></section>
     ${[['improvements','تطويرات للمشروع نفسه'],['spinoffs','مشاريع جديدة مستقلة'],['religious','استخدامات دينية نافعة']].map(([type,heading])=>`<section class="detail-section" id="study-${type}" data-reader-title="${heading}"><h3>${heading} <span class="count">${ideas[type]?.length||0}</span></h3><p class="detail-note">${type==='religious'?'أي نقل ديني يحتاج مصدرًا معتمدًا ومراجعة بشرية، ولا يُولد النص الشرعي آليًا.':'افتح المقترح لقراءة الخطوات والمصادر وحدود المراجعة.'}</p><div class="study-grid">${(ideas[type]||[]).map((idea,i)=>`<button type="button" class="study-entry" data-proposal-type="${type}" data-proposal-index="${i}"><span class="study-serial" hidden>${i+1}</span><span class="study-entry-copy"><b>${esc(idea.title)}</b><small>${esc(trimmed(idea.problem,125))}</small></span></button>`).join('')}</div></section>`).join('')}`:'';
-    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${descriptionMarkup(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(item.id)?'محفوظ':'احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية والتأثير"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}${window.NabdPersonal?.markup(item,true)||''}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
+    $('detailContent').innerHTML=`<div class="detail-heading"><span class="detail-kind">${esc(label(item))}</span> <span class="reading-time">${readingTime(item)}</span><h2 id="detailTitle" dir="${hasArabic(item.title)?'rtl':'ltr'}">${titleMarkup(displayTitle(item))}</h2><div class="detail-submeta"><span>${esc(item.source)}</span><span>•</span><span>${esc(dateTime(item.publishedAt,true))}</span>${isProj?`<span>•</span><span>${item.library?'تاريخ فحص البيانات':'آخر نشاط للمستودع'}</span>`:''}</div><p>${descriptionMarkup(item.description)}</p></div><div class="detail-links" data-reader-title="المصدر والحفظ">${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${isIdea?'افتح المشروع الملهم':isProj?'افتح المستودع على GitHub':'اقرأ الخبر من المصدر'}</a>`:''}${translation}<button type="button" id="shareItem">نسخ رابط التفاصيل</button><button type="button" id="shareCard">مشاركة كبطاقة</button><button type="button" id="saveInside" aria-pressed="${favoriteExists(item.id)}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${favoriteExists(item.id)?'محفوظ':'احفظ للقراءة لاحقًا'}</button></div>${getCover(gallery&&!safeUrl(item.image)?{...item,image:item.gallery.find(safeUrl)}:item,true)}${gallery?`<div class="gallery-strip">${gallery}</div>`:''}${spec}${item.library?`<section class="editorial-context" data-reader-title="المكتبة"><span class="quality-label">${item.archived?'مستودع مؤرشف':'بيانات وصفية'}</span><h3>لماذا يوجد في المكتبة؟</h3><p>${esc(libraryRationale(item))}</p><h3>مسار استكشاف مقترح</h3><p>${esc(item.buildSuggestion)}</p><p>لم تُراجع تعليمات التشغيل أو الترخيص تفصيليًا. راجع المصدر الرسمي قبل الاستخدام. لا يُعد تاريخ فحص البيانات تاريخ إصدار أو نشاط للمشروع.</p></section>`:`<div id="news-editorial" aria-live="polite" data-reader-title="الشرح">${renderEditorial(item)}</div>`}<section class="detail-section" data-reader-title="الأهمية والتأثير"><h3>${isIdea?'لماذا يمكن بناء هذه الفكرة؟':'الأهمية والتأثير'}</h3><p>${esc(impactText(item))}</p></section>${lists}${window.NabdPersonal?.markup(item,true)||''}<p class="detail-disclaimer">${isIdea?'هذه فكرة مقترحة وليست منتجًا منشورًا.':'العناوين والأوصاف مأخوذة من مصادر عامة. '}المؤشر الرائج تقريبي، والصور تظهر فقط عند توفرها في المصادر، وليست ضمانًا لصورة المنتج أو المشروع.</p>`;
     window.NabdMotion?.outlineReader?.($('detailContent'));
     initReaderSheet();
     $('overlay').hidden=false;$('detailWrap').hidden=false;document.querySelector('.app-shell').inert=true;document.body.classList.add('body-locked');document.querySelector('.detail-panel').scrollTop=0;$('closeDetail').focus();
     $('detailContent').querySelectorAll('[data-gallery]').forEach(b=>b.addEventListener('click',()=>{const choice=choices[+b.dataset.gallery],img=$('detailContent').querySelector('.detail-picture img');if(img&&choice){img.hidden=false;img.alt=choice.alt;img.src=choice.src;const figure=img.closest('figure');figure.classList.remove('has-avatar');const caption=figure.querySelector('figcaption');caption.textContent=choice.caption;if(choice.rights){const a=document.createElement('a');a.href=choice.rights;a.target='_blank';a.rel='noopener noreferrer';a.textContent=' حقوق الاستخدام';caption.append(a);}}}));
     $('shareItem').addEventListener('click',copyDetailLink);
+    $('shareCard').addEventListener('click',()=>window.NabdShareCard.open({title:displayTitle(item),category:label(item),source:item.source}));
     $('saveInside').addEventListener('click',event=>{
       const control=event.currentTarget,saved=toggleSaved(item.id);
       control.replaceChildren(...saveButtonContent(saved,'احفظ للقراءة لاحقًا','محفوظ'));
@@ -770,7 +846,7 @@
     catch{copied=legacyCopy(location.href)}
     if(!copied){toast('يمكنك نسخ الرابط من شريط العنوان');return}
     window.NabdMotion?.copied?.(control);
-    toast('نُسخ رابط التفاصيل','success');
+    toast('تم نسخ رابط التفاصيل','success');
   }
   function showProposal(project,type,index){
     const report=studyFor(project);const idea=(report[type]||[])[index];if(!idea)return;
@@ -839,8 +915,7 @@
       /* A section change is a new page of content: leaving the reader parked
          half-way down the previous one is disorienting, and on a short section
          it left them staring at the footer. Respect the motion preference. */
-      const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      try{window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})}catch{window.scrollTo(0,0)}
+      try{window.scrollTo({top:0,behavior:'instant'})}catch{window.scrollTo(0,0)}
     }
     if(focus)$('newsSection').focus({preventScroll:true});
     if(pendingStudies!==view)return;
@@ -953,6 +1028,8 @@
       libraryUnavailable=!Array.isArray(data?.entries);
       libraryPending=false;
       if(!libraryUnavailable){
+        alternatives.clear();
+        for(const entry of data.entries)for(const alt of entry.alternatives||[])if(typeof alt.repository==='string' && !alternatives.has(alt.repository.toLowerCase()))alternatives.set(alt.repository.toLowerCase(),entry.repository);
         state.library=data.entries.filter(entry=>safeUrl(entry?.url)&&typeof entry.repository==='string').map(entry=>({
           id:'library:'+entry.repository.toLowerCase(),kind:'project',library:true,title:entry.repository.split('/').pop(),
           repo:entry.repository,url:entry.url,description:entry.overviewShort||entry.repository,
@@ -965,7 +1042,7 @@
       }
     }).catch(()=>{libraryPending=false;}).finally(()=>{
       libraryRequest=null;
-      if(['library','saved'].includes(state.view))renderCurrentContent();
+      if(['library','saved','مفتوح المصدر'].includes(state.view))renderCurrentContent();
     });
     {
       researchRequest??=optionalJson('research',null).then(data=>{
@@ -1031,6 +1108,23 @@
     $('searchInput').focus();
   }
   function bind(){
+    trackStreak();renderFeedPrefs();
+    $('feed-preferences-reset').addEventListener('click',()=>{feedPrefs={pinned:[],muted:[]};writeFeedPrefs()});
+    window.addEventListener('storage',event=>{if(event.key===PREFS_KEY){feedPrefs=readFeedPrefs();renderFeedPrefs();render();}});
+    $('copy-digest').addEventListener('click',copyDigest);
+    const dock=document.querySelector('.reader-dock');
+    if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){dock.addEventListener('pointermove',event=>{if(document.documentElement.dataset.motion==='off')return;for(const button of dock.querySelectorAll('button')){const box=button.getBoundingClientRect(),distance=Math.abs(event.clientX-(box.left+box.width/2));button.style.setProperty('--dock-scale',String(1+0.1*Math.max(0,1-distance/100)));}});dock.addEventListener('pointerleave',()=>dock.querySelectorAll('button').forEach(button=>button.style.removeProperty('--dock-scale')));}
+    dock.addEventListener('click',event=>{
+      const action=event.target.closest('[data-dock]')?.dataset.dock;if(!action)return;
+      const targets={save:'#saveInside',notes:'#detailContent [data-note-toggle]',link:'#shareItem',card:'#shareCard',zen:'#zenToggle'};
+      const target=document.querySelector(targets[action]);if(!target){toast('هذا الإجراء غير متاح لهذا العنصر');return;}
+      target.click();window.NabdMotion?.ringBurst?.(event.target);
+    });
+    const top=$('back-to-top'),ring=top.querySelector('.progress-ring');let scrolling=false;
+    function updateTop(){scrolling=false;const max=document.documentElement.scrollHeight-innerHeight;const progress=max>0?Math.max(0,Math.min(100,100*scrollY/max)):0;top.hidden=scrollY<400;if(!(CSS.supports('animation-timeline: scroll()')&&CSS.supports('animation-range: 0% 100%')))ring.style.strokeDashoffset=String(100-progress);}
+    window.addEventListener('scroll',()=>{if(!scrolling){scrolling=true;requestAnimationFrame(updateTop)}},{passive:true});
+    top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));updateTop();
+    $('compare-selected').addEventListener('click',compareProjects);
     try{
       const preference=localStorage.getItem('nabdh-layout');
       if(['grid','list'].includes(preference))state.layout=preference;
@@ -1083,8 +1177,6 @@
       event.currentTarget.setAttribute('aria-expanded',String(expanded));
       stories.hidden=!expanded;
       if(expanded)window.NabdMotion?.reveal?.(stories.children);
-      const toggle=event.currentTarget;
-      toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
     });
     $('loadMore').addEventListener('click',()=>{
       const firstNew=state.shown;
@@ -1098,6 +1190,11 @@
     $('closeDetail').addEventListener('click',closeDetail);
     $('zenToggle')?.addEventListener('click',()=>toggleZen());
     document.addEventListener('click',e=>{
+      const pin=e.target.closest('[data-pin-topic]'),mute=e.target.closest('[data-mute-source]');
+      if(pin){const topic=pin.dataset.pinTopic;feedPrefs.pinned=feedPrefs.pinned.includes(topic)?feedPrefs.pinned.filter(x=>x!==topic):[...feedPrefs.pinned,topic];writeFeedPrefs();return;}
+      if(mute){if(!feedPrefs.muted.includes(mute.dataset.muteSource))feedPrefs.muted.push(mute.dataset.muteSource);writeFeedPrefs();return;}
+      const compare=e.target.closest('[data-project-compare]');
+      if(compare){const id=compare.dataset.projectCompare;if(projectComparison.has(id))projectComparison.delete(id);else if(projectComparison.size<3)projectComparison.add(id);else {toast('يمكن مقارنة ثلاثة مشاريع كحد أقصى');return;}compare.setAttribute('aria-pressed',String(projectComparison.has(id)));compare.textContent=projectComparison.has(id)?'أزل من المقارنة':'قارن المشروع';$('compare-selected').hidden=projectComparison.size===0;$('compare-selected').textContent=`قارن المشاريع (${arNumber(projectComparison.size)})`;return;}
       if(e.target.closest('#notes-filter')){notesOnly=!notesOnly;state.shown=8;render();if(notesOnly&&!fullEditorial)loadFullEditorial().then(()=>{if(notesOnly&&state.view==='saved'){updateFilterOptions();render();}});return;}
       if(e.target.closest('.personal-note'))return;
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
@@ -1121,6 +1218,22 @@
       /* The whole card opens the Reader, except interactive children. */
       const card=e.target.closest('[data-card-open]');
       if(card&&!e.target.closest('button,a,input,select,summary,[data-save]'))requestDetail(card.dataset.cardOpen);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+      if(document.querySelector('dialog[open]')||!$('detailWrap').hidden)return;
+      const key=event.key.toLowerCase(),cards=[...$('feedGrid').querySelectorAll('[data-card-open]')];
+      const current=document.activeElement.closest?.('[data-card-open]');
+      if(key==='j'||key==='k'){
+        if(!cards.length)return;event.preventDefault();const index=cards.indexOf(current),next=key==='j'?Math.min(index+1,cards.length-1):Math.max(index<0?0:index-1,0);
+        cards[next].focus({preventScroll:true});cards[next].scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;
+      }
+      if(key==='s'&&current){event.preventDefault();current.querySelector('[data-save]')?.click();return;}
+      if(key==='n'&&current){event.preventDefault();const note=current.querySelector('[data-note-toggle]');if(note)note.click();else requestDetail(current.dataset.cardOpen).then(()=>{const note=document.querySelector('#detailContent [data-note-toggle]');note?.scrollIntoView({block:'nearest'});document.querySelector('#detailContent .personal-note textarea')?.focus()});return;}
+      if(/^[1-7]$/.test(key)){event.preventDefault();const views=['all','مفتوح المصدر','opportunities','library','ideas','religious','saved'],view=views[Number(key)-1];if(view==='opportunities')location.href='./opportunities/';else setView(view);return;}
+      if(key==='?'){
+        event.preventDefault();const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','shortcuts-title');dialog.innerHTML='<h2 id="shortcuts-title">اختصارات لوحة المفاتيح</h2><p><kbd>J</kbd> / <kbd>K</kbd> التنقل بين البطاقات · <kbd>Enter</kbd> فتح · <kbd>S</kbd> حفظ · <kbd>N</kbd> ملاحظاتي</p><p><kbd>1</kbd>–<kbd>7</kbd> الانتقال بين الأقسام · <kbd>?</kbd> هذه القائمة</p><button type="button">إغلاق</button>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+      }
     });
     /* Keyboard parity for the full-card target. */
     document.addEventListener('keydown',e=>{
@@ -1186,7 +1299,7 @@
       }else if(!id)closeDetail();
     });
     document.addEventListener('keydown',e=>{
-      if($('detailWrap').hidden)return;
+      if($('detailWrap').hidden||document.querySelector('dialog[open]'))return;
       if(e.key==='Escape'){closeDetail();return}
       if(e.key!=='Tab')return;
       const controls=[...document.querySelectorAll('.detail-panel button:not([disabled]),.detail-panel a[href]')].filter(x=>!x.closest('[hidden]')&&x.getClientRects().length);

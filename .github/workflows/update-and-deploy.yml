@@ -134,7 +134,7 @@ jobs:
           exit 1
 
       - name: Build and verify exact deployment snapshot
-        run: python scripts/build_snapshot.py && python scripts/build_snapshot.py --verify
+        run: python scripts/build_llms.py && python scripts/build_snapshot.py && python scripts/build_snapshot.py --verify
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

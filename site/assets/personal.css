@@ -49,3 +49,5 @@
 /* An opaque neutral plate softens bright logo backgrounds in dark mode while
    leaving the actual mark contained and legible. */
 :root[data-theme="dark"] .card-image.is-logo.has-photo > img.photo { mix-blend-mode: multiply; }
+:root[data-theme="dark"] .detail-picture.is-logo .picture-caption { color:#173c30; }
+:root[data-theme="dark"] .detail-picture.is-logo .picture-caption a { color:#064b39; }

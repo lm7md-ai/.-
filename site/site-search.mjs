@@ -184,7 +184,12 @@ function updateAvailability(){
   const count=$('edition-availability');
   if(!items.length)count.textContent='مواعيد التسجيل غير متاحة حاليًا.';
   else if(!available.length)count.textContent='لا توجد فرص مفتوحة حاليًا.';
-  else count.textContent=`مفتوحة للتسجيل · ${new Intl.NumberFormat(NUMERALS).format(available.length)} فرصة`;
+  else {
+    count.replaceChildren(document.createTextNode('مفتوحة للتسجيل · '));
+    const figure=document.createElement('bdi');
+    figure.dir='ltr';figure.className='num-iso';figure.textContent=new Intl.NumberFormat(NUMERALS).format(available.length);
+    count.append(figure,document.createTextNode(' فرصة'));
+  }
   for(const item of upcoming.reverse()){
     const when=timestamp(item.registrationDeadline,true);
     const row=document.createElement('a');

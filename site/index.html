@@ -21,7 +21,9 @@
   <link rel="stylesheet" href="./assets/controls.css">
   <link rel="stylesheet" href="./assets/archetypes.css">
   <link rel="stylesheet" href="./assets/personal.css">
+  <link rel="stylesheet" href="./assets/share-card.css">
   <script src="./assets/theme.js"></script>
+  <script defer src="./assets/share-card.js"></script>
   <script defer src="./assets/controls.js"></script>
   <script defer src="./assets/interactions.js"></script>
   <script defer src="./assets/personal.js"></script>
@@ -68,13 +70,15 @@
           <div class="edition-ident">
             <h1 id="edition-title">اليوم في نَبض</h1>
             <p id="edition-date"></p>
-            <p id="edition-date-hijri" class="edition-hijri" dir="rtl"></p>
+            <p id="edition-date-hijri" class="edition-hijri" dir="rtl"></p><span id="reading-streak" class="reading-streak" hidden></span>
           </div>
           <div class="edition-side">
             <p class="pulse-status" id="pulse-status" role="status">
               <span class="pulse-dot" aria-hidden="true"></span>
               <span id="pulse-text">جارٍ فحص المصادر…</span>
             </p>
+            <span id="feed-pref-indicator" class="reading-streak" hidden>تخصيص الموجز مفعّل</span>
+            <button id="copy-digest" type="button">نسخ موجز اليوم</button>
             <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
           </div>
         </header>
@@ -105,7 +109,7 @@
       <div class="workspace">
         <section class="news-section" id="newsSection" tabindex="-1" aria-labelledby="sectionTitle">
           <header class="feed-header">
-            <div><h2 id="sectionTitle">أخبار التقنية</h2><p id="sectionDescription">أخبار التقنية والذكاء الاصطناعي من مصادرها.</p></div>
+            <button id="compare-selected" type="button" hidden>قارن المشاريع</button><div><h2 id="sectionTitle">أخبار التقنية</h2><p id="sectionDescription">أخبار التقنية والذكاء الاصطناعي من مصادرها.</p></div>
             <button class="secondary" id="refreshButton" type="button">فحص التحديثات</button>
           </header>
           <nav class="topics" id="topics" aria-label="موضوعات الأخبار">
@@ -188,9 +192,13 @@
       <div class="detail-progress" aria-hidden="true"><i id="detailProgressFill"></i></div>
       <nav class="reader-rail" id="readerRail" aria-label="أقسام المقال"></nav>
       <div id="detailContent"></div>
+      <nav class="reader-dock" aria-label="إجراءات القارئ">
+        <button type="button" data-dock="save">حفظ</button><button type="button" data-dock="notes">ملاحظاتي</button><button type="button" data-dock="link">نسخ الرابط</button><button type="button" data-dock="card">بطاقة مشاركة</button><button type="button" data-dock="zen">وضع التركيز</button>
+      </nav>
     </section>
   </div>
 
+  <button id="back-to-top" type="button" aria-label="العودة إلى أعلى الصفحة" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="progress-track" cx="24" cy="24" r="20"></circle><circle class="progress-ring" cx="24" cy="24" r="20" pathLength="100"></circle></svg><span aria-hidden="true">↑</span></button>
   <dialog id="search-dialog" aria-labelledby="search-title">
     <div class="search-dialog-inner">
       <div class="search-dialog-head"><h2 id="search-title">ابحث في نَبض</h2><button type="button" id="close-search" class="secondary">إغلاق</button></div>
@@ -221,6 +229,7 @@
     <div class="preferences-head"><h2 id="preferences-title">إعدادات القراءة</h2><button type="button" data-close-preferences>إغلاق</button></div>
     <label>حجم النص <select id="reading-size"><option value="standard">قياسي</option><option value="large">كبير</option></select></label>
     <label>حركة الواجهة <select id="motion-mode"><option value="system">حسب إعداد الجهاز</option><option value="off">إيقاف الحركة</option></select></label>
+    <section aria-labelledby="feed-prefs-title"><h3 id="feed-prefs-title">تخصيص الموجز</h3><div id="feed-preferences-list"></div><button id="feed-preferences-reset" type="button" hidden>إعادة ضبط التخصيص</button></section>
   </dialog>
   <script type="module" src="./site-search.mjs"></script>
   <div id="announcement" class="visually-hidden" role="status"></div>

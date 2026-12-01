@@ -435,3 +435,7 @@
 }
 #theme:active .theme-glyph { transform: scale(.86); }
 @media (prefers-reduced-motion: reduce) { #theme .theme-glyph { transition-duration: 1ms; } }
+
+/* Preserve breathing room at the terminal edge of the horizontal sub-rail. */
+.reader-rail::after { content: ''; flex: 0 0 1rem; }
+.reader-rail { scroll-padding-inline: 1rem; }

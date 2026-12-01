@@ -77,6 +77,7 @@ window.addEventListener('storage',event=>{
   if(state.view==='saved'||state.detail)render();
 });
 window.addEventListener('nabdh:saved-change',()=>{
+  state.saved=new Set(readSavedStore());
   counter('saved-count',number.format(state.saved.size));
   counter('saved-tab-count',number.format(state.saved.size));
 });
@@ -165,7 +166,7 @@ function card(item,now) {
     <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),item.registrationDeadline&&openStatuses.has(stateOf(item,now))&&'آخر التسجيل '+readableDate(item.registrationDeadline),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
     <div class="meta">${clocks(item,now)}</div></div>
     <div class="actions">${register(item,now)}<button type="button" class="trace-button" data-open="${esc(item.id)}">عرض التفاصيل</button>
-      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
+      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button>${item.registrationDeadline?`<button type="button" data-card-ics="${esc(item.id)}">أضف لتقويمك</button>`:`<button type="button" disabled title="موعد التسجيل غير معلن">أضف لتقويمك</button>`}<button type="button" data-share-card="${esc(item.id)}">مشاركة كبطاقة</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
 }
 function highlighted(items,now) {
   const feature=items.filter(x=>x.featured&&!isArchive(x,now)).slice(0,3);
@@ -260,7 +261,7 @@ function renderCalendar() {
   $('day-events').innerHTML=`<h3><bdi>${esc(selected?readableDate(selected.date):'اختر يومًا')}</bdi></h3>${entries.length?`<ul>${entries.map(({item,type})=>`<li><button type="button" class="text-btn" data-open="${esc(item.id)}"><bdi>${esc(item.titleAr)}</bdi></button> <span class="muted">${type==='start'?'بداية البرنامج':'آخر موعد للتسجيل'}</span></li>`).join('')}</ul>`:'<p class="muted">لا مواعيد معلنة لهذا اليوم.</p>'}`;
   const agenda=slots.filter(slot=>slot?.events.length);
   $('month-agenda').innerHTML=`<h3>جدول الشهر</h3>${agenda.length?`<ul>${agenda.map(slot=>
-    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}"><bdi>${esc(readableDate(slot.date))}</bdi> · ${slot.events.length===2?'موعدان':`<bdi>${number.format(slot.events.length)}</bdi> ${plural(slot.events.length,'موعد','موعدان','مواعيد','موعدًا')}`}</button></li>`).join('')}</ul>`:
+    `<li><button class="text-btn" type="button" data-agenda-day="${slot.date}"><bdi>${esc(readableDate(slot.date))}</bdi> · ${slot.events.length===1?'موعد واحد':slot.events.length===2?'موعدان':`<bdi>${number.format(slot.events.length)}</bdi> ${plural(slot.events.length,'موعد','موعدان','مواعيد','موعدًا')}`}</button></li>`).join('')}</ul>`:
     '<p class="muted">لا توجد مواعيد معلنة لهذا الشهر.</p>'}`;
 }
 function grouped(items,get) {
@@ -441,9 +442,9 @@ function detail(item,now=Date.now(),replaceUrl=true) {
     <div class="organizer">${logo(item)}<bdi>${esc(item.organizer)}</bdi></div><p>${esc(item.summaryAr??'راجع المصدر للاطلاع على وصف البرنامج.')}</p>
     <div class="actions">${register(item,now)}${external(item.officialUrl,'الإعلان الرسمي','source-action')}
       <button type="button" data-save="${esc(item.id)}" aria-pressed="${state.saved.has(SAVED_PREFIX+item.id)}">${state.saved.has(SAVED_PREFIX+item.id)?'محفوظة':'حفظ الفرصة'}</button>
-      <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button>
+      <button type="button" data-share="${esc(item.id)}">نسخ رابط الفرصة</button><button type="button" data-share-card="${esc(item.id)}">مشاركة كبطاقة</button>
       ${item.startDate&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="start">موعد البرنامج · ICS</button>`:''}
-      ${item.registrationDeadline&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="deadline">مهلة التسجيل · ICS</button>`:''}</div>
+      ${item.registrationDeadline&&!['cancelled','postponed'].includes(stateOf(item,now))?`<button type="button" data-ics="deadline">أضف لتقويمك</button>`:''}</div>
     <div class="meta">${clocks(item,now)}</div>
     <div class="follow-actions">${[['organizers',item.organizer],...item.technicalFields.map(field=>['fields',field])].map(([key,value])=>
       `<button type="button" data-follow="${key}" data-value="${esc(value)}" aria-pressed="${state.prefs[key].includes(value)}">تابع ${esc(value)}</button>`).join('')}</div>
@@ -501,8 +502,8 @@ async function share(id,control) {
   }
   catch{announce('يمكنك نسخ رابط الفرصة من شريط العنوان.');}
 }
-function download(type) {
-  const item=find(state.detail);
+function download(type,id=state.detail) {
+  const item=find(id);
   if(!item)return;
   const file=calendarFile(item,type);
   if(!file)return;
@@ -710,7 +711,9 @@ function bind() {
     if(d.compare&&changeComparison(d.compare))window.NabdMotion?.confirm?.(b);
     if(d.save)toggleSaved(d.save);
     if(d.share)share(d.share,b);
+    if(d.shareCard){const item=find(d.shareCard);if(item)window.NabdShareCard.open({title:item.titleAr,category:categories[item.category],deadline:item.registrationDeadline?readableDate(item.registrationDeadline):'',source:item.organizer});}
     if(d.ics)download(d.ics);
+    if(d.cardIcs)download('deadline',d.cardIcs);
     if(Object.hasOwn(d,'retry'))update();
     if(d.month){
       state.month=new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+Number(d.month),1));
