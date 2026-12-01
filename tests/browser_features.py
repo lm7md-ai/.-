@@ -1,5 +1,14 @@
 """Browser checks for local-only sharing, calendar export and feed controls."""
-import functools, json, os, threading
+import functools, json, os, threading, sys, traceback
+
+# GitHub annotations retain the actionable traceback even when raw job logs
+# are inaccessible; never suppress the exception or change the exit status.
+if os.getenv("GITHUB_ACTIONS"):
+    def report_error(kind, value, trace):
+        message="".join(traceback.format_exception(kind,value,trace)).replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
+        print("::error::"+message, flush=True)
+        sys.__excepthook__(kind,value,trace)
+    sys.excepthook=report_error
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from playwright.sync_api import sync_playwright, expect
 
