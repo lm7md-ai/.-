@@ -33,9 +33,9 @@ UTC = dt.timezone.utc
 NOW = dt.datetime.now(UTC)
 USER_AGENT = "TechPulseArabic/1.0 (+https://github.com; public feeds; editorial project)"
 TIMEOUT = 16
-MAX_NEWS = max(1, min(2000, int(os.getenv("NABDH_MAX_NEWS", "700"))))
+MAX_NEWS = max(1, min(2000, int(os.getenv("NABDH_MAX_NEWS", "50"))))
 MAX_PROJECTS = max(1, min(250, int(os.getenv("NABDH_MAX_PROJECTS", "100"))))
-MAX_INBOX_NEWS = max(1, min(2000, int(os.getenv("NABDH_MAX_INBOX_NEWS", "700"))))
+MAX_INBOX_NEWS = max(1, min(2000, int(os.getenv("NABDH_MAX_INBOX_NEWS", "50"))))
 NEWS_ARCHIVE = ROOT / "editorial" / "news-archive"
 SOURCE_STATUS = []
 STATUS = ROOT / "site" / "data" / "status.json"
@@ -672,6 +672,12 @@ def main():
     seen_titles.update(title_fingerprint(x.get("title", "")) for x in candidate_news)
     seen_titles.update(title_fingerprint(x.get("title", "")) for x in merged if x["kind"]=="news")
     SEEN.write_text(json.dumps({"ids": sorted(seen_ids), "titles": sorted(t for t in seen_titles if t)}, ensure_ascii=False) + "\n", encoding="utf-8")
+    # Image audit: visual calm, women/face blurring, tech-image validation.
+    try:
+        from scripts import audit_images as _audit_images
+    except ImportError:
+        import audit_images as _audit_images
+    _audit_images.audit_feed_images()
     logging.info("Updated feed: %s items (%s newly discovered)", len(merged), added)
     return 0
 

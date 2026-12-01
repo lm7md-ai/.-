@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);
-  const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:8, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,media:{items:{}},opportunities:[],days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
+  const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:15, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,media:{items:{}},opportunities:[],days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
   const PREFS_KEY='nabdh-prefs-v1';
   function readFeedPrefs(){try{const p=JSON.parse(localStorage.getItem(PREFS_KEY)||'{}');return {pinned:Array.isArray(p.pinned)?p.pinned.filter(x=>typeof x==='string'):[],muted:Array.isArray(p.muted)?p.muted.filter(x=>typeof x==='string'):[]};}catch{return {pinned:[],muted:[]};}}
   let feedPrefs=readFeedPrefs();
@@ -119,7 +119,7 @@
   let editorialVersion=null;
   function editorialFor(item){const entry=detailEntries.get(item.id)||state.editorial?.items?.[item.id];return entry&&entry.url===item.url?entry:null}
   function resetFilters(){
-    Object.assign(state,{topic:'all',q:'',period:null,imagesOnly:false,days:'all',source:'all',region:'all',language:'all',reviewedOnly:false,shown:8});
+    Object.assign(state,{topic:'all',q:'',period:null,imagesOnly:false,days:'all',source:'all',region:'all',language:'all',reviewedOnly:false,shown:15});
     for(const id of ['sourceFilter','dateFilter','periodFilter','regionFilter','languageFilter'])$(id).value='all';
     const sort=$('sortSelect');if(sort)sort.value=state.sort;
     $('searchInput').value='';
@@ -1144,7 +1144,7 @@
     });
     for(const button of document.querySelectorAll('[data-topic]'))button.addEventListener('click',()=>{
       state.topic=button.dataset.topic;
-      state.shown=8;
+      state.shown=15;
       updateFilterOptions();
       render();
       window.NabdMotion?.reveal?.([$('sectionTitle')]);
@@ -1161,7 +1161,7 @@
       $(id).addEventListener('change',e=>{
         const {value,checked,type}=e.target;
         state[key]=key==='period'?(value==='all'?null:Number(value)):type==='checkbox'?checked:value;
-        state.shown=8;
+        state.shown=15;
         render();
       });
     }
@@ -1170,7 +1170,7 @@
     $('searchInput').addEventListener('input',e=>{
       state.q=e.target.value;
       clearTimeout(searchTimer);
-      searchTimer=setTimeout(()=>{state.shown=8;render()},150);
+      searchTimer=setTimeout(()=>{state.shown=15;render()},150);
     });
     $('edition-digest-toggle').addEventListener('click',event=>{
       const stories=$('edition-stories'),expanded=event.currentTarget.getAttribute('aria-expanded')!=='true';
@@ -1180,7 +1180,7 @@
     });
     $('loadMore').addEventListener('click',()=>{
       const firstNew=state.shown;
-      state.shown+=8;
+      state.shown=Math.min(state.shown+10, 50);
       render();
       $('feedGrid').querySelectorAll('[data-open]')[firstNew]?.focus();
     });
@@ -1195,7 +1195,7 @@
       if(mute){if(!feedPrefs.muted.includes(mute.dataset.muteSource))feedPrefs.muted.push(mute.dataset.muteSource);writeFeedPrefs();return;}
       const compare=e.target.closest('[data-project-compare]');
       if(compare){const id=compare.dataset.projectCompare;if(projectComparison.has(id))projectComparison.delete(id);else if(projectComparison.size<3)projectComparison.add(id);else {toast('يمكن مقارنة ثلاثة مشاريع كحد أقصى');return;}compare.setAttribute('aria-pressed',String(projectComparison.has(id)));compare.textContent=projectComparison.has(id)?'أزل من المقارنة':'قارن المشروع';$('compare-selected').hidden=projectComparison.size===0;$('compare-selected').textContent=`قارن المشاريع (${arNumber(projectComparison.size)})`;return;}
-      if(e.target.closest('#notes-filter')){notesOnly=!notesOnly;state.shown=8;render();if(notesOnly&&!fullEditorial)loadFullEditorial().then(()=>{if(notesOnly&&state.view==='saved'){updateFilterOptions();render();}});return;}
+      if(e.target.closest('#notes-filter')){notesOnly=!notesOnly;state.shown=15;render();if(notesOnly&&!fullEditorial)loadFullEditorial().then(()=>{if(notesOnly&&state.view==='saved'){updateFilterOptions();render();}});return;}
       if(e.target.closest('.personal-note'))return;
       if(e.target.closest('[data-clear-filters]')){clearFilters();return}
       const button=e.target.closest('[data-open],[data-save]');
