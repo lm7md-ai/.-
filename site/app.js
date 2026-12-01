@@ -189,6 +189,29 @@
     const x=tokens(a),y=tokens(b),overlap=[...x].filter(word=>y.has(word)).length;
     return Math.min(x.size,y.size)>=3 && overlap>=3 && overlap/Math.min(x.size,y.size)>=.7;
   }
+  let headlineRevealed=false;
+  function revealHeadline(button){
+    if(headlineRevealed||!button||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='off')return;
+    headlineRevealed=true;
+    const run=async()=>{
+      await document.fonts.ready;
+      if(!button.isConnected)return;
+      const walker=document.createTreeWalker(button,NodeFilter.SHOW_TEXT),words=[];
+      while(walker.nextNode()){
+        const node=walker.currentNode;for(const match of node.data.matchAll(/\S+/g)){
+          const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+          const rect=range.getBoundingClientRect();if(rect.width)words.push({node,start:match.index,end:match.index+match[0].length,top:Math.round(rect.top)});
+        }
+      }
+      if(!words.length)return;
+      const lines=[];for(const word of words){let line=lines.at(-1);if(!line||Math.abs(line.top-word.top)>3){line={top:word.top,first:word,last:word};lines.push(line)}else line.last=word;}
+      const original=[...button.childNodes].map(node=>node.cloneNode(true));const fragments=lines.map(({first,last})=>{const range=document.createRange();range.setStart(first.node,first.start);range.setEnd(last.node,last.end);return range.cloneContents()});
+      button.replaceChildren();fragments.forEach((fragment,index)=>{const mask=document.createElement('span'),line=document.createElement('span');mask.className='headline-mask';line.className='headline-line';line.style.animationDelay=(index*55)+'ms';line.append(fragment);mask.append(line);button.append(mask);});
+      setTimeout(()=>{if(button.isConnected)button.replaceChildren(...original)},360+lines.length*55+60);
+    };
+    const intro=$('nabd-intro');if(!intro){requestAnimationFrame(run);return;}
+    const observer=new MutationObserver(()=>{if(!intro.isConnected){observer.disconnect();requestAnimationFrame(run)}});observer.observe(document.body,{childList:true});
+  }
   function renderEdition(){
     const edition=$('edition');
     const collapsed=state.view!=='all'||state.topic!=='all'||countFilters()>0;
@@ -232,6 +255,7 @@
           ${summary.length>=24?`<p dir="auto">${descriptionMarkup(trimmed(summary,160))}</p>`:''}
           <button class="lead-link trace-button" type="button" data-open="${esc(lead.id)}">اقرأ الخبر <span class="action-arrow trace-arrow" aria-hidden="true"></span></button>
         </div></article>`;
+      revealHeadline($('edition-lead-content').querySelector('h2 button'));
     }else if(state.loaded){
       editionMessage('لا توجد أخبار متاحة الآن.');
     }
@@ -523,8 +547,8 @@
     const items=[...projectComparison].map(id=>state.items.find(x=>x.id===id)).filter(Boolean);
     if(items.length<2){toast('اختر مشروعين على الأقل للمقارنة');return;}
     const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','compare-title');
-    dialog.innerHTML=`<h2 id="compare-title">مقارنة المشاريع</h2><div class="project-compare-grid">${items.map(x=>`<article><h3 dir="auto">${esc(x.title)}</h3><dl><dt>النجوم</dt><dd>${arNumber(x.stars||0)}</dd><dt>اللغة</dt><dd>${esc(x.language||'غير معلنة')}</dd><dt>الترخيص</dt><dd>${esc(x.license||'غير معلن')}</dd><dt>الاستخدام والملخص</dt><dd>${esc(x.description||'غير معلن')}</dd></dl></article>`).join('')}</div><button type="button" data-close-compare>إغلاق</button>`;
-    document.body.append(dialog);dialog.querySelector('[data-close-compare]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+    dialog.innerHTML=`<h2 id="compare-title" tabindex="-1">مقارنة المشاريع</h2><div class="project-compare-grid">${items.map(x=>`<article><h3 dir="auto">${esc(x.title)}</h3><dl><dt>النجوم</dt><dd>${arNumber(x.stars||0)}</dd><dt>اللغة</dt><dd>${esc(x.language||'غير معلنة')}</dd><dt>الترخيص</dt><dd>${esc(x.license||'غير معلن')}</dd><dt>الاستخدام والملخص</dt><dd>${esc(x.description||'غير معلن')}</dd></dl></article>`).join('')}</div><button type="button" data-close-compare>إغلاق</button>`;
+    document.body.append(dialog);dialog.querySelector('[data-close-compare]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();dialog.querySelector('#compare-title').focus({preventScroll:true});dialog.scrollTop=0;
   }
   function emptyState(view){
     if(view==='saved')return `<div class="empty empty-state"><svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M14 8h20a3 3 0 0 1 3 3v29l-13-8-13 8V11a3 3 0 0 1 3-3Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>لا شيء محفوظ بعد</h3><p>احفظ خبرًا أو مشروعًا أو فرصة بالضغط على «حفظ» لتعود إليه لاحقًا من أي جهاز في هذا المتصفح.</p><div class="empty-links"><a href="./">تصفّح الأخبار</a><a href="?section=projects">تصفّح المشاريع</a></div></div>`;
@@ -1088,7 +1112,9 @@
     $('feed-preferences-reset').addEventListener('click',()=>{feedPrefs={pinned:[],muted:[]};writeFeedPrefs()});
     window.addEventListener('storage',event=>{if(event.key===PREFS_KEY){feedPrefs=readFeedPrefs();renderFeedPrefs();render();}});
     $('copy-digest').addEventListener('click',copyDigest);
-    document.querySelector('.reader-dock').addEventListener('click',event=>{
+    const dock=document.querySelector('.reader-dock');
+    if(matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches){dock.addEventListener('pointermove',event=>{if(document.documentElement.dataset.motion==='off')return;for(const button of dock.querySelectorAll('button')){const box=button.getBoundingClientRect(),distance=Math.abs(event.clientX-(box.left+box.width/2));button.style.setProperty('--dock-scale',String(1+0.1*Math.max(0,1-distance/100)));}});dock.addEventListener('pointerleave',()=>dock.querySelectorAll('button').forEach(button=>button.style.removeProperty('--dock-scale')));}
+    dock.addEventListener('click',event=>{
       const action=event.target.closest('[data-dock]')?.dataset.dock;if(!action)return;
       const targets={save:'#saveInside',notes:'#detailContent [data-note-toggle]',link:'#shareItem',card:'#shareCard',zen:'#zenToggle'};
       const target=document.querySelector(targets[action]);if(!target){toast('هذا الإجراء غير متاح لهذا العنصر');return;}

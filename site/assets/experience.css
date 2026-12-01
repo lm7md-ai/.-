@@ -427,3 +427,14 @@ html[data-intro="skip"] .nabd-intro { display: none !important; }
 .progress-track { stroke:var(--line); }.progress-ring { stroke:var(--nabd-accent); stroke-dasharray:100; stroke-dashoffset:100; }
 @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) { .progress-ring { animation:page-progress linear both; animation-timeline:scroll(root); animation-range:0% 100%; } @keyframes page-progress { to { stroke-dashoffset:0; } } }
 @media (prefers-reduced-motion:no-preference) { @supports (animation-timeline: scroll()) { .lead-media { animation:hero-parallax linear both; animation-timeline:scroll(root); animation-range:0% 100%; } @keyframes hero-parallax { to { transform:translateY(8px); } } } }
+/* Keep all five sheet rows inside the viewport; an intrinsic-width dock must
+   never widen the grid column and crop the reader on narrow screens. */
+.detail-panel { grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto auto minmax(0,1fr) auto; }
+.reader-dock { width:calc(100% - 1rem); min-width:0; justify-content:safe center; }
+@media (max-width: 30rem) { .reader-dock { flex-wrap:wrap; justify-content:center; overflow:visible; gap:0; }.reader-dock button { font-size:.78rem; padding-inline:.35rem; } }
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-motion="off"]) .headline-mask { display:block; overflow:hidden; }
+  :root:not([data-motion="off"]) .headline-line { display:block; animation:headline-line-in 360ms cubic-bezier(.22,1,.36,1) both; }
+  @keyframes headline-line-in { from { transform:translateY(105%); } to { transform:translateY(0); } }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { :root:not([data-motion="off"]) .reader-dock button { transform:scale(var(--dock-scale,1)); } }
