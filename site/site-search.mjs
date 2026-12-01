@@ -1,4 +1,4 @@
-import {normalize,registrationState,timestamp} from './opportunities/model.mjs';
+import {normalize,registrationState,timestamp,upcomingOpenDeadlines} from './opportunities/model.mjs';
 
 const $ = id => document.getElementById(id);
 const dialog = $('search-dialog');
@@ -177,17 +177,16 @@ function updateAvailability(){
   document.querySelectorAll('.edition-date-link').forEach(row=>row.remove());
   const now=Date.now();
   const available=items.filter(item=>['today','soon','open'].includes(registrationState(item,now)));
-  const upcoming=available.filter(item=>item.registrationDeadline)
-    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true)).slice(0,3);
+  const upcoming=upcomingOpenDeadlines(items,now).slice(0,3);
   const dayOnly=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',day:'numeric'});
   const monthOnly=new Intl.DateTimeFormat(NUMERALS,{timeZone:'Asia/Riyadh',calendar:'gregory',month:'short'});
   const count=$('edition-availability');
   if(!items.length)count.textContent='مواعيد التسجيل غير متاحة حاليًا.';
   else if(!available.length)count.textContent='لا توجد فرص مفتوحة حاليًا.';
   else {
-    count.replaceChildren(document.createTextNode('مفتوحة للتسجيل · '));
+    count.replaceChildren(document.createTextNode('مفتوحة للتسجيل: '));
     const figure=document.createElement('bdi');
-    figure.dir='ltr';figure.className='num-iso';figure.textContent=new Intl.NumberFormat(NUMERALS).format(available.length);
+    figure.dir='ltr';figure.className='num-iso';figure.textContent=new Intl.NumberFormat(NUMERALS,{useGrouping:false,minimumIntegerDigits:1}).format(available.length);
     count.append(figure,document.createTextNode(' فرصة'));
   }
   for(const item of upcoming.reverse()){

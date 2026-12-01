@@ -64,9 +64,12 @@ export function registrationState(item, now=Date.now()) {
 
 /* Only a currently open registration with a future, valid deadline belongs in
    the nearest-deadline summary. Unknown/stale status is not advertised open. */
+export function upcomingOpenDeadlines(items, now=Date.now()) {
+  return items.filter(item=>['open','today','soon'].includes(registrationState(item,now)) && timestamp(item.registrationDeadline,true)>=now)
+    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true));
+}
 export function nearestOpenDeadline(items, now=Date.now()) {
-  return items.filter(item=>['open','today','soon'].includes(registrationState(item,now)) && timestamp(item.registrationDeadline,true)>now)
-    .sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true))[0] || null;
+  return upcomingOpenDeadlines(items,now)[0] || null;
 }
 
 /* Returns plain ASCII digits on purpose: the model layer stays locale-free and

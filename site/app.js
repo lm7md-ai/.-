@@ -1220,7 +1220,7 @@
       if(card&&!e.target.closest('button,a,input,select,summary,[data-save]'))requestDetail(card.dataset.cardOpen);
     });
     document.addEventListener('keydown',event=>{
-      if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable="true"]'))return;
+      if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.target.closest?.('input,textarea,select,[contenteditable]'))return;
       if(document.querySelector('dialog[open]')||!$('detailWrap').hidden)return;
       const key=event.key.toLowerCase(),cards=[...$('feedGrid').querySelectorAll('[data-card-open]')];
       const current=document.activeElement.closest?.('[data-card-open]');
@@ -1231,7 +1231,7 @@
       if(key==='s'&&current){event.preventDefault();current.querySelector('[data-save]')?.click();return;}
       if(key==='n'&&current){event.preventDefault();const note=current.querySelector('[data-note-toggle]');if(note)note.click();else requestDetail(current.dataset.cardOpen).then(()=>{const note=document.querySelector('#detailContent [data-note-toggle]');note?.scrollIntoView({block:'nearest'});document.querySelector('#detailContent .personal-note textarea')?.focus()});return;}
       if(/^[1-7]$/.test(key)){event.preventDefault();const views=['all','مفتوح المصدر','opportunities','library','ideas','religious','saved'],view=views[Number(key)-1];if(view==='opportunities')location.href='./opportunities/';else setView(view);return;}
-      if(key==='?'){
+      if(key==='?'||key==='؟'||(event.shiftKey&&event.code==='Slash')){
         event.preventDefault();const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','shortcuts-title');dialog.innerHTML='<h2 id="shortcuts-title">اختصارات لوحة المفاتيح</h2><p><kbd>J</kbd> / <kbd>K</kbd> التنقل بين البطاقات · <kbd>Enter</kbd> فتح · <kbd>S</kbd> حفظ · <kbd>N</kbd> ملاحظاتي</p><p><kbd>1</kbd>–<kbd>7</kbd> الانتقال بين الأقسام · <kbd>?</kbd> هذه القائمة</p><button type="button">إغلاق</button>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
       }
     });

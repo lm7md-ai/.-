@@ -438,3 +438,6 @@ html[data-intro="skip"] .nabd-intro { display: none !important; }
   @keyframes headline-line-in { from { transform:translateY(105%); } to { transform:translateY(0); } }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { :root:not([data-motion="off"]) .reader-dock button { transform:scale(var(--dock-scale,1)); } }
+
+/* Keep the streak badge compact rather than stretching across its grid track. */
+#reading-streak { width:fit-content; justify-self:start; }

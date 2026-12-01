@@ -1,4 +1,4 @@
-import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,nearestOpenDeadline,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
+import {WEEKDAYS,dayNumber,categories,statuses,modes,levels,costs,day,dayKey,timestamp,readableDate,registrationState,nearestOpenDeadline,upcomingOpenDeadlines,countdown,plural,match,order,isArchive,calendarFile,monthItems} from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const NUMERALS='ar-SA';
@@ -216,12 +216,8 @@ const STRIP_NODES=5;
 function deadlineStrip(now) {
   const strip=$('deadline-strip');
   if(!strip)return;
-  const upcoming=state.items
-    .filter(item=>!isArchive(item,now)&&openStatuses.has(stateOf(item,now)))
-    .map(item=>({item,at:timestamp(item.registrationDeadline,true)}))
-    .filter(row=>Number.isFinite(row.at)&&row.at>now)
-    .sort((a,b)=>a.at-b.at)
-    .slice(0,STRIP_NODES);
+  const upcoming=upcomingOpenDeadlines(state.items,now)
+    .slice(0,STRIP_NODES).map(item=>({item,at:timestamp(item.registrationDeadline,true)}));
   /* Still loading: leave the reserving shimmer in place rather than collapsing
      the box and reflowing everything below it. */
   if(!state.loaded) return;
@@ -364,8 +360,10 @@ function render(now=Date.now()) {
   nextRegistration.hidden=!next;
   if(next){
     nextRegistration.href='#op='+encodeURIComponent(next.id);
-    nextRegistration.textContent='أقرب مهلة · '+deadlineDate.format(timestamp(next.registrationDeadline,true));
-    nextRegistration.setAttribute('aria-label',`${nextRegistration.textContent} · ${next.titleAr}`);
+    const date=deadlineDate.format(timestamp(next.registrationDeadline,true));
+    const isolated=document.createElement('bdi');isolated.dir='rtl';isolated.textContent=date;
+    nextRegistration.replaceChildren(document.createTextNode('أقرب مهلة: '),isolated);
+    nextRegistration.setAttribute('aria-label',`أقرب مهلة: ${date}، ${next.titleAr}`);
   }
   counter('saved-count',number.format(state.saved.size));
   counter('saved-tab-count',number.format(state.saved.size));

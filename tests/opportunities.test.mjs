@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
-import {calendarFile,countdown,dayKey,match,monthItems,nearestOpenDeadline,order,registrationState,timestamp} from '../site/opportunities/model.mjs';
+import {calendarFile,countdown,dayKey,match,monthItems,nearestOpenDeadline,upcomingOpenDeadlines,order,registrationState,timestamp} from '../site/opportunities/model.mjs';
 
 const day = date => Date.parse(date+'+03:00');
 const item = {
@@ -82,4 +82,18 @@ test('calendar export identifies the Riyadh timezone, organizer and URL',()=>{
   assert.match(file,/URL:https:\/\/example.com\//);
   assert.match(file,/جهة الاختبار/);
   assert.match(file,/TRIGGER:-P1D/);
+});
+
+
+test('sorted open deadlines share Saudi end-of-day and exclude invalid dates',()=>{
+  const now=day('2026-12-01T12:00:00');
+  const rows=[{...item,id:'late',registrationDeadline:'2026-12-30'},
+    {...item,id:'early',registrationDeadline:'2026-12-03'},
+    {...item,id:'invalid',registrationDeadline:'not-a-date'},
+    {...item,id:'closed',status:'closed',registrationDeadline:'2026-12-02'}];
+  assert.deepEqual(upcomingOpenDeadlines(rows,now).map(x=>x.id),['early','late']);
+  assert.equal(nearestOpenDeadline(rows,now).id,'early');
+  const end=timestamp('2026-12-03',true);
+  assert.equal(nearestOpenDeadline([rows[1]],end).id,'early');
+  assert.equal(nearestOpenDeadline([rows[1]],end+1),null);
 });
