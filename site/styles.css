@@ -235,8 +235,8 @@ summary { padding-block: .65rem; min-height: 44px; color: var(--accent); font-we
 .footer { display: flex; gap: .7rem 2rem; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); color: var(--dim); font-size: .875rem; padding-block: .9rem 2rem; }
 
 /* ---------- reader modal: fully opaque, blurred backdrop ---------- */
-.overlay { position: fixed; inset: 0; background: var(--nabd-backdrop); backdrop-filter: blur(var(--nabd-backdrop-blur)); -webkit-backdrop-filter: blur(var(--nabd-backdrop-blur)); z-index: 2; }
-.detail-wrap { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: 1rem; z-index: 3; pointer-events: none; }
+.overlay { position: fixed; inset: 0; background: var(--nabd-backdrop); backdrop-filter: blur(var(--nabd-backdrop-blur)); -webkit-backdrop-filter: blur(var(--nabd-backdrop-blur)); z-index: 10000; }
+.detail-wrap { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: 1rem; z-index: 10001; pointer-events: none; }
 .detail-panel {
   width: min(100%, 49rem); max-height: 100%; overflow: auto; scroll-padding-top: 4rem; overscroll-behavior: contain;
   border-radius: var(--radius); border: 1px solid var(--line); box-shadow: var(--nabd-shadow-modal);

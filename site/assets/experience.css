@@ -398,3 +398,6 @@ html[data-intro="skip"] .nabd-intro { display: none !important; }
   .edition-opportunity { grid-template-columns: minmax(0, 1fr); }
   .opportunity-cover { min-block-size: 4.6rem; }
 }
+
+.reader-outline { padding-inline: .75rem; scroll-padding-inline: .75rem; overscroll-behavior-inline: contain; }
+.reader-outline::after { content: ""; flex: 0 0 .75rem; }

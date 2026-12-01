@@ -935,3 +935,11 @@ dialog[open]::backdrop { animation: nabd-enter-backdrop 220ms linear both; }
   .trace-button:hover, .trace-button:focus-visible { transform: none; }
 }
 :root[data-motion="off"] .trace-button::after { opacity: .5; }
+
+/* The status path must be anchored to its own tiny host, never the page. */
+.status-beam { position: relative; display: inline-block; inline-size: 5rem; block-size: 1rem; overflow: hidden; vertical-align: middle; pointer-events: none; }
+.pulse-beam { display: block; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+@keyframes nabd-enter-panel { from { transform: translateY(12px) scale(.985); } to { transform: none; } }
+@keyframes nabd-exit-panel { from { transform: none; } to { transform: translateY(12px) scale(.98); } }
+.live-ticker-viewport { -webkit-mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, black 40px, black calc(100% - 40px), transparent); }
+@media (hover:hover) and (pointer:fine) { .swipe-hint { display:none; } }

@@ -55,7 +55,7 @@
     return '٠١٢٣٤٥٦٧٨٩'[+digit];
   });
   function bidiMarkup(value){
-    const text=String(value ?? '');
+    const text=String(value ?? '').replace(/([A-Za-z0-9])و(?=\s|[\u0600-\u06FF])/g,'$1 و');
     const arabic=hasArabic(text);
     if(!arabic||!/[A-Za-z]/.test(text))return esc(arabic?localizeAsciiDigits(text):text);
     return text.split(LATIN_RUN)
@@ -197,8 +197,18 @@
       $('edition-stories').hidden=true;
     }
     const picks=[];
+    const headlineKey=item=>normalizeSearch(displayTitle(item)).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const sameHeadline=(a,b)=>{
+      const left=headlineKey(a),right=headlineKey(b);
+      if(!left||!right)return false;
+      if(left===right)return true;
+      const x=new Set(left.split(' ').filter(w=>w.length>3)), y=new Set(right.split(' ').filter(w=>w.length>3));
+      if(Math.min(x.size,y.size)<4)return false;
+      const overlap=[...x].filter(w=>y.has(w)).length;
+      return overlap/Math.max(x.size,y.size)>=.8;
+    };
     for(const item of [...arabic,...recent]){
-      if(item!==lead&&!picks.some(pick=>pick.category===item.category))picks.push(item);
+      if(item!==lead&&(!lead||!sameHeadline(item,lead))&&!picks.some(pick=>pick.category===item.category||sameHeadline(item,pick)))picks.push(item);
       if(picks.length===4)break;
     }
     if(lead){

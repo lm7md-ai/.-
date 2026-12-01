@@ -21,7 +21,7 @@ SHELL = ROOT / "site/data/shell.json"
 PAGES = {
     "site/index.html": {"prefix": "./", "active": "الأخبار", "search": True},
     # the directory keeps its own counter on the tab row, so the shell omits it
-    "site/opportunities/index.html": {"prefix": "../", "active": "الفرص السعودية", "search": True, "savedCounter": False},
+    "site/opportunities/index.html": {"prefix": "../", "active": "الفرص السعودية", "search": True, "savedCounter": True},
 }
 
 
