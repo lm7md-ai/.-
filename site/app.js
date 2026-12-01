@@ -182,6 +182,13 @@
       window.NabdMotion?.reveal?.([overview]);
     }
   }
+  function sameHeadline(a,b){
+    const tokens=item=>new Set(normalizeSearch(displayTitle(item)).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).filter(word=>word.length>3));
+    const left=normalizeSearch(displayTitle(a)),right=normalizeSearch(displayTitle(b));
+    if(left===right)return true;
+    const x=tokens(a),y=tokens(b),overlap=[...x].filter(word=>y.has(word)).length;
+    return Math.min(x.size,y.size)>=3 && overlap>=3 && overlap/Math.min(x.size,y.size)>=.7;
+  }
   function renderEdition(){
     const edition=$('edition');
     const collapsed=state.view!=='all'||state.topic!=='all'||countFilters()>0;
@@ -211,16 +218,6 @@
       $('edition-stories').hidden=true;
     }
     const picks=[];
-    const headlineKey=item=>normalizeSearch(displayTitle(item)).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-    const sameHeadline=(a,b)=>{
-      const left=headlineKey(a),right=headlineKey(b);
-      if(!left||!right)return false;
-      if(left===right)return true;
-      const x=new Set(left.split(' ').filter(w=>w.length>3)), y=new Set(right.split(' ').filter(w=>w.length>3));
-      if(Math.min(x.size,y.size)<4)return false;
-      const overlap=[...x].filter(w=>y.has(w)).length;
-      return overlap/Math.max(x.size,y.size)>=.8;
-    };
     for(const item of [...arabic,...recent]){
       if(item!==lead&&(!lead||!sameHeadline(item,lead))&&!picks.some(pick=>pick.category===item.category||sameHeadline(item,pick)))picks.push(item);
       if(picks.length===4)break;
@@ -268,9 +265,9 @@
     const active=state.view==='all'&&state.topic==='all'&&countFilters()===0;
     const news=active?state.items.filter(x=>x.kind==='news'&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
       .sort((a,b)=>(b.score||0)-(a.score||0)):[];
-    const selected=[],categories=new Set();
+    const selected=[],categories=new Set(),hero=state.items.filter(x=>screenIds.has(x.id));
     for(const item of news){
-      if(screenIds.has(item.id))continue;
+      if(screenIds.has(item.id)||hero.some(x=>sameHeadline(x,item))||selected.some(x=>sameHeadline(x,item)))continue;
       if(!categories.has(item.category)){selected.push(item);categories.add(item.category)}
       if(selected.length===4)break;
     }
@@ -481,6 +478,7 @@
     const image=`<img class="photo" src="${esc(url)}" alt="${esc(approved?.altAr||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
     return full?`<figure class="detail-picture ${isLogo?'is-logo':''} ${avatar&&!original?'has-avatar':''}">${image}<figcaption class="picture-caption">${esc(caption)}${approved?` · <a href="${esc(safeUrl(approved.rightsUrl))}" target="_blank" rel="noopener noreferrer">حقوق الاستخدام</a>`:""}</figcaption></figure>`:`<div class="card-image${isLogo?' is-logo':''}">${image}${coverFallback(item)}</div>`;
   }
+  const alternatives=new Map();
   const tagClass=item=>item.source==='استخدامات دينية'||item.category==='تطبيقات دينية'?'tag tag-religious':item.kind==='idea'?'tag tag-idea':'tag';
   /* The religious cards already carry an amber «استخدامات دينية» badge, so
      printing the same words again as the source chip beside it read as a
@@ -496,6 +494,7 @@
     const quality=parent?(studyFor(parent).reviewed?'مقترح مخصص':'قالب استكشافي'):editorialFor(item)?'شرح عربي':'';
     const saved=favoriteExists(item.id);
     const date=Number.isFinite(Date.parse(item.publishedAt))?`<time datetime="${esc(item.publishedAt)}">${esc(dateTime(item.publishedAt))}</time>`:'';
+    const alternative=alternatives.get(String(item.repo||'').toLowerCase());
     const rawSummary=item.description||item.summary||'';
     const summary=cleanSummary(rawSummary,displayTitle(item),item.source,item.kind==='idea'||item.library?200:180);
     const title=displayTitle(item);
@@ -508,7 +507,7 @@
     return `<article class="article-card" data-motion-card="${esc(item.id)}" data-card-open="${esc(item.id)}"${langAttr}${refAttr} tabindex="0" aria-label="${esc(title)}">
       ${getCover(item)}
       <div class="card-content">
-        <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${quality?`<span>${quality}</span>`:''}</div>
+        <div class="card-meta"><span class="${tagClass(item)}">${esc(label(item))}</span>${metaSource(item)}${date}${alternative?`<span class="reading-time">بديل مفتوح لـ <bdi dir="ltr">${esc(alternative)}</bdi></span>`:''}${quality?`<span>${quality}</span>`:''}</div>
         <h3 dir="auto"><button type="button" class="title-open" data-open="${esc(item.id)}">${titleMarkup(title)}</button></h3>
         ${summary?`<p dir="auto">${descriptionMarkup(summary)}</p>`:''}
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
@@ -1005,6 +1004,8 @@
       libraryUnavailable=!Array.isArray(data?.entries);
       libraryPending=false;
       if(!libraryUnavailable){
+        alternatives.clear();
+        for(const entry of data.entries)for(const alt of entry.alternatives||[])if(typeof alt.repository==='string' && !alternatives.has(alt.repository.toLowerCase()))alternatives.set(alt.repository.toLowerCase(),entry.repository);
         state.library=data.entries.filter(entry=>safeUrl(entry?.url)&&typeof entry.repository==='string').map(entry=>({
           id:'library:'+entry.repository.toLowerCase(),kind:'project',library:true,title:entry.repository.split('/').pop(),
           repo:entry.repository,url:entry.url,description:entry.overviewShort||entry.repository,
@@ -1017,7 +1018,7 @@
       }
     }).catch(()=>{libraryPending=false;}).finally(()=>{
       libraryRequest=null;
-      if(['library','saved'].includes(state.view))renderCurrentContent();
+      if(['library','saved','مفتوح المصدر'].includes(state.view))renderCurrentContent();
     });
     {
       researchRequest??=optionalJson('research',null).then(data=>{
@@ -1150,8 +1151,6 @@
       event.currentTarget.setAttribute('aria-expanded',String(expanded));
       stories.hidden=!expanded;
       if(expanded)window.NabdMotion?.reveal?.(stories.children);
-      const toggle=event.currentTarget;
-      toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
     });
     $('loadMore').addEventListener('click',()=>{
       const firstNew=state.shown;

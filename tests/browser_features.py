@@ -1,0 +1,44 @@
+"""Browser checks for local-only sharing, calendar export and feed controls."""
+import functools, json, os, threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from playwright.sync_api import sync_playwright, expect
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Quiet,directory='site'))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True,args=['--no-sandbox'],**({'executable_path':os.environ['NABD_CHROMIUM']} if os.getenv('NABD_CHROMIUM') else {}))
+        for width,height in [(375,812),(1280,800)]:
+            for theme in ('light','dark'):
+                ctx=browser.new_context(viewport={'width':width,'height':height},permissions=['clipboard-read','clipboard-write'])
+                ctx.add_init_script(f"localStorage.setItem('nabdh-theme','{theme}');localStorage.setItem('nabdh-saved',JSON.stringify(['op:telethon-2026']));sessionStorage.setItem('nabdh_intro_seen','1')")
+                page=ctx.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
+                page.goto(base,wait_until='networkidle');expect(page.locator('#reading-streak')).to_be_visible()
+                expect(page.locator('#edition-availability bdi')).to_have_count(1)
+                page.locator('#copy-digest').click();expect(page.locator('.motion-notice')).to_contain_text('تم نسخ موجز اليوم')
+                assert 'أبرز الأخبار' in page.evaluate('navigator.clipboard.readText()')
+                page.goto(base+'?section=projects',wait_until='networkidle')
+                buttons=page.locator('[data-project-compare]');buttons.nth(0).click();buttons.nth(1).click();page.locator('#compare-selected').click()
+                expect(page.locator('.project-compare-grid article')).to_have_count(2);page.locator('[data-close-compare]').click()
+                page.locator('#feedGrid [data-open]').first.click();expect(page.locator('.reader-dock')).to_be_visible()
+                page.locator('[data-dock="link"]').click();expect(page.locator('.motion-notice')).to_contain_text('تم نسخ رابط التفاصيل')
+                page.locator('[data-dock="card"]').click();expect(page.locator('.share-card-dialog canvas')).to_be_visible()
+                assert page.locator('.share-card-dialog canvas').evaluate('(c)=>[c.width,c.height]')==[1200,675]
+                with page.expect_download() as dl: page.get_by_role('button',name='تحميل PNG').click()
+                assert dl.value.suggested_filename.endswith('.png')
+                page.get_by_role('button',name='إغلاق',exact=True).last.click();page.locator('#closeDetail').click()
+                page.goto(base+'opportunities/?view=calendar',wait_until='networkidle');expect(page.locator('#saved-count')).to_have_text('١');expect(page.locator('#saved-tab-count')).to_have_text('١')
+                expect(page.locator('#calendar')).to_be_visible();assert '١ موعد' not in page.locator('#month-agenda').inner_text()
+                page.goto(base+'opportunities/',wait_until='networkidle')
+                with page.expect_download() as dl: page.locator('[data-card-ics]').first.click()
+                content=open(dl.value.path(),encoding='utf-8').read();assert 'BEGIN:VCALENDAR' in content and 'BEGIN:VALARM' in content and 'Asia/Riyadh' in content and 'URL:' in content
+                page.locator('[data-share-card]').first.click();expect(page.locator('.share-card-dialog canvas')).to_be_visible()
+                assert page.evaluate('document.documentElement.scrollWidth-innerWidth')==0
+                assert not errors,errors
+                ctx.close()
+        browser.close()
+    print('Share, digest, streak, comparison, reader, calendar and saved counts passed in four viewports/themes')
+finally: server.shutdown()

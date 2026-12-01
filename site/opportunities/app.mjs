@@ -166,7 +166,7 @@ function card(item,now) {
     <div class="meta">${[item.city,modes[item.attendanceMode],item.startDate&&readableDate(item.startDate),item.registrationDeadline&&openStatuses.has(stateOf(item,now))&&'آخر التسجيل '+readableDate(item.registrationDeadline),amountText(item.prizes)&&'الجوائز · '+amountText(item.prizes)].filter(Boolean).map(x=>`<bdi>${esc(x)}</bdi>`).join(' · ')}</div>
     <div class="meta">${clocks(item,now)}</div></div>
     <div class="actions">${register(item,now)}<button type="button" class="trace-button" data-open="${esc(item.id)}">عرض التفاصيل</button>
-      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button>${item.registrationDeadline?`<button type="button" data-ics="deadline" data-ics-id="${esc(item.id)}">أضف لتقويمك</button>`:`<button type="button" disabled title="موعد التسجيل غير معلن">أضف لتقويمك</button>`}<button type="button" data-share-card="${esc(item.id)}">مشاركة كبطاقة</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
+      <button type="button" data-save="${esc(item.id)}" aria-label="حفظ ${esc(item.titleAr)}" aria-pressed="${saved}">${saved?'محفوظة':'حفظ'}</button>${item.registrationDeadline?`<button type="button" data-card-ics="${esc(item.id)}">أضف لتقويمك</button>`:`<button type="button" disabled title="موعد التسجيل غير معلن">أضف لتقويمك</button>`}<button type="button" data-share-card="${esc(item.id)}">مشاركة كبطاقة</button><button type="button" data-compare="${esc(item.id)}" aria-label="مقارنة ${esc(item.titleAr)}" aria-pressed="${comparison.has(item.id)}">قارن</button></div></article>`;
 }
 function highlighted(items,now) {
   const feature=items.filter(x=>x.featured&&!isArchive(x,now)).slice(0,3);
@@ -712,7 +712,8 @@ function bind() {
     if(d.save)toggleSaved(d.save);
     if(d.share)share(d.share,b);
     if(d.shareCard){const item=find(d.shareCard);if(item)window.NabdShareCard.open({title:item.titleAr,category:categories[item.category],deadline:item.registrationDeadline?readableDate(item.registrationDeadline):'',source:item.organizer});}
-    if(d.ics)download(d.ics,d.icsId||state.detail);
+    if(d.ics)download(d.ics);
+    if(d.cardIcs)download('deadline',d.cardIcs);
     if(Object.hasOwn(d,'retry'))update();
     if(d.month){
       state.month=new Date(Date.UTC(state.month.getUTCFullYear(),state.month.getUTCMonth()+Number(d.month),1));
