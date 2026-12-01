@@ -225,7 +225,7 @@
        the Gregorian date for the record and the Hijri date for the reader. */
     const hijri=$('edition-date-hijri');
     if(hijri)hijri.innerHTML=`<bdi dir="ltr">${hijriDate.format(new Date(now))}</bdi>`;
-    const recent=state.items.filter(item=>item.kind==='news'&&Date.parse(item.publishedAt)<=now)
+    const recent=state.items.filter(item=>item.kind==='news'&&!feedPrefs.muted.includes(item.source)&&Date.parse(item.publishedAt)<=now)
       .sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
     const current=recent.filter(item=>now-Date.parse(item.publishedAt)<2*86400000);
     const arabic=current.filter(item=>/\p{Script=Arabic}{3}/u.test(item.title));
@@ -275,7 +275,7 @@
   function renderTicker(){
     if(!state.loaded)return;
     const headlines=[...state.items]
-      .filter(item=>item.kind==='news'&&!screenIds.has(item.id))
+      .filter(item=>item.kind==='news'&&!feedPrefs.muted.includes(item.source)&&!screenIds.has(item.id))
       .slice(0,7)
       .map(item=>({kind:'news',label:displayTitle(item),id:item.id,href:'#item='+encodeURIComponent(item.id)}));
     const deadlines=state.opportunities
@@ -287,7 +287,7 @@
   }
   function renderBrief(){
     const active=state.view==='all'&&state.topic==='all'&&countFilters()===0;
-    const news=active?state.items.filter(x=>x.kind==='news'&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
+    const news=active?state.items.filter(x=>x.kind==='news'&&!feedPrefs.muted.includes(x.source)&&Date.parse(x.publishedAt)<=Date.now()&&Date.now()-Date.parse(x.publishedAt)<7*86400000)
       .sort((a,b)=>(b.score||0)-(a.score||0)):[];
     const selected=[],categories=new Set(),hero=state.items.filter(x=>screenIds.has(x.id));
     for(const item of news){
@@ -729,7 +729,7 @@
     }catch{};
   }
   async function copyDigest(event){
-    const headlines=state.items.filter(x=>x.kind==='news'&&Date.parse(x.publishedAt)<=Date.now()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,5);
+    const headlines=state.items.filter(x=>x.kind==='news'&&!feedPrefs.muted.includes(x.source)&&Date.parse(x.publishedAt)<=Date.now()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,5);
     const {registrationState,timestamp}=await import('./opportunities/model.mjs');
     const opportunities=state.opportunities.filter(x=>['open','soon','today'].includes(registrationState(x,Date.now()))&&timestamp(x.registrationDeadline,true)>Date.now()).sort((a,b)=>timestamp(a.registrationDeadline,true)-timestamp(b.registrationDeadline,true)).slice(0,2);
     const lines=['موجز اليوم من نَبض','','أبرز الأخبار',...headlines.map(x=>`- ${displayTitle(x)} — ${x.url}`),'','فرص سعودية',...opportunities.map(x=>`- ${x.titleAr} — آخر التسجيل ${dateTime(x.registrationDeadline)} — ${x.officialUrl}`)];

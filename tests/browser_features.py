@@ -37,7 +37,7 @@ try:
                 page.locator('[data-pin-topic]').first.click();expect(page.locator('#feed-pref-indicator')).to_be_visible()
                 assert page.evaluate("JSON.parse(localStorage.getItem('nabdh-prefs-v1')).pinned.length") == 1
                 page.locator('#reading-settings').click();page.locator('#feed-preferences-reset').click();page.locator('[data-close-preferences]').click()
-                page.locator('#feedGrid').click(position={'x':1,'y':1});page.keyboard.press('j')
+                page.evaluate('document.activeElement.blur()');page.keyboard.press('j')
                 assert page.evaluate("document.activeElement.matches('[data-card-open]')")
                 page.keyboard.press('k');page.keyboard.press('?');expect(page.locator('#shortcuts-title')).to_be_visible();page.keyboard.press('Escape')
                 page.locator('#feedGrid [data-open]').first.click();expect(page.locator('.reader-dock')).to_be_visible()
