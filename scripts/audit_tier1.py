@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import datetime as dt
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 try:
@@ -84,6 +85,45 @@ def validate_shell(shell):
         require(type(value) is int and low <= value <= high, f"shell.schedule.{key}: out of range")
 
 
+def normalize_words(text):
+    """Lowercase, strip punctuation, split into words for similarity comparison."""
+    value = re.sub(r"[^\w\u0600-\u06ff\s]", " ", str(text or "").casefold())
+    return set(w for w in value.split() if len(w) >= 2)
+
+
+def jaccard_similarity(a, b):
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def check_idea_similarity(entry, ident):
+    """Flag near-duplicate ideas within the same item across all idea categories.
+
+    Only applies to entries with an explicit kind (news/project). Historical
+    entries (kind None) are preserved as-is and not subject to this check.
+    """
+    if entry.get("kind") not in ("news", "project"):
+        return
+    for field in ("improvements", "spinoffs", "religious"):
+        proposals = entry.get(field)
+        if not isinstance(proposals, list):
+            continue
+        seen_sets = []
+        for proposal in proposals:
+            title_words = normalize_words(proposal.get("title", ""))
+            desc_words = normalize_words(proposal.get("problem", "") + " " + proposal.get("approach", ""))
+            combined = title_words | desc_words
+            for prior in seen_sets:
+                sim = jaccard_similarity(combined, prior)
+                if sim >= 0.80:
+                    raise ValueError(
+                        f"{ident}/{field}: near-duplicate idea (similarity {sim:.2f}) between "
+                        f"'{proposal.get('title','')[:50]}' and a previous idea"
+                    )
+            seen_sets.append(combined)
+
+
 def audit(root=ROOT):
     data = root / "site/data"
     paths = sorted(data.rglob("*.json"))
@@ -117,6 +157,9 @@ def audit(root=ROOT):
     unique([x["id"] for x in rows], "feed IDs")
     unique([update_feed.canonical(x["url"]) for x in rows], "feed URLs")
     editorial.validate(ed)
+    # Similarity check: prevent near-duplicate ideas within the same item (news or project).
+    for ident, entry in ed["items"].items():
+        check_idea_similarity(entry, ident)
     # Historical IDs and URL aliases are preserved; only exact active matches render.
     expected = editorial.reading_index(feed, ed)
     require(index == expected, "editorial index differs from exact active matches")
