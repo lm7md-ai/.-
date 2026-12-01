@@ -3,6 +3,20 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const state = {items:[], filtered:[], view:'all', topic:'all', sort:'latest', q:'', period:null, imagesOnly:false, shown:8, saved:new Set(), generatedAt:null, demo:false, lastActive:null,research:null,editorial:{items:{}},health:null,media:{items:{}},opportunities:[],days:'all',region:'all',language:'all',reviewedOnly:false,source:'all',layout:'list',library:[],loaded:false};
+  const PREFS_KEY='nabdh-prefs-v1';
+  function readFeedPrefs(){try{const p=JSON.parse(localStorage.getItem(PREFS_KEY)||'{}');return {pinned:Array.isArray(p.pinned)?p.pinned.filter(x=>typeof x==='string'):[],muted:Array.isArray(p.muted)?p.muted.filter(x=>typeof x==='string'):[]};}catch{return {pinned:[],muted:[]};}}
+  let feedPrefs=readFeedPrefs();
+  function writeFeedPrefs(){try{localStorage.setItem(PREFS_KEY,JSON.stringify(feedPrefs))}catch{}renderFeedPrefs();render();}
+  function renderFeedPrefs(){
+    const list=$('feed-preferences-list');if(!list)return;list.replaceChildren();
+    for(const [key,title] of [['pinned','الموضوعات المثبتة'],['muted','المصادر المكتومة']]){
+      const row=document.createElement('p');row.textContent=title+': ';list.append(row);
+      if(!feedPrefs[key].length){row.append('لا يوجد');continue;}
+      for(const value of feedPrefs[key]){const button=document.createElement('button');button.type='button';button.textContent=value+' ×';button.setAttribute('aria-label','إزالة '+value);button.addEventListener('click',()=>{feedPrefs[key]=feedPrefs[key].filter(x=>x!==value);writeFeedPrefs()});row.append(button);}
+    }
+    $('feed-preferences-reset').hidden=!feedPrefs.pinned.length&&!feedPrefs.muted.length;
+    $('feed-pref-indicator').hidden=!feedPrefs.pinned.length&&!feedPrefs.muted.length;
+  }
   const viewSlugs=new Map([['all',''],['مفتوح المصدر','projects'],['library','library'],['ideas','ideas'],['religious','religious'],['saved','saved']]);
   function locationView(){
     const slug=new URLSearchParams(location.search).get('section');
@@ -500,6 +514,7 @@
         <div class="card-bottom"><span>${item.kind==='project'?getMetric(item):parent?`<bdi>${esc(parent.title)}</bdi>`:''}</span>
           <button type="button" class="bookmark" data-save="${esc(item.id)}" aria-label="حفظ: ${esc(item.title)}" aria-pressed="${saved}"><span class="nabd-icon nabd-icon--bookmark button-icon" aria-hidden="true"></span>${saved?'محفوظ':'حفظ'}</button>
         </div>
+        <details class="card-preferences"><summary aria-label="تخصيص الموجز">تخصيص</summary>${item.category?`<button type="button" data-pin-topic="${esc(item.category)}" aria-pressed="${feedPrefs.pinned.includes(item.category)}">${feedPrefs.pinned.includes(item.category)?'إلغاء تثبيت الموضوع':'تثبيت الموضوع'}</button>`:''}${item.source?`<button type="button" data-mute-source="${esc(item.source)}">كتم المصدر</button>`:''}</details>
         ${item.kind==='project'&&!item.library?`<button type="button" class="compare-project" data-project-compare="${esc(item.id)}" aria-pressed="${projectComparison.has(item.id)}">${projectComparison.has(item.id)?'أزل من المقارنة':'قارن المشروع'}</button>`:''}
         ${item.kind==='project'||item.kind==='idea'?window.NabdPersonal?.markup(item)||'':''}
       </div></article>`;
@@ -537,6 +552,7 @@
     const items=viewItems().filter(x=>{
       const parent=x.kind==='idea'?projectById(x.parentId):null;
       const matchesExtra=()=>{
+        if(state.view!=='saved'&&feedPrefs.muted.includes(x.source))return false;
         if(state.source!=='all'&&x.source!==state.source)return false;
         if(state.imagesOnly&&!verifiedMedia(x).length&&!safeUrl(x.image))return false;
         if(today&&(dayKey(x.publishedAt)!==today||detectSlot(x.publishedAt)!==state.period))return false;
@@ -552,7 +568,7 @@
     });
     const time=x=>Date.parse(x.publishedAt)||0;
     const score=x=>Number(x.score)||0;
-    items.sort((a,b)=>state.sort==='popular'?score(b)-score(a)||time(b)-time(a):time(b)-time(a)||score(b)-score(a));
+    items.sort((a,b)=>Number(feedPrefs.pinned.includes(b.category))-Number(feedPrefs.pinned.includes(a.category))||(state.sort==='popular'?score(b)-score(a)||time(b)-time(a):time(b)-time(a)||score(b)-score(a)));
     state.filtered=items;
   }
   const sectionLabels={
@@ -1067,7 +1083,9 @@
     $('searchInput').focus();
   }
   function bind(){
-    trackStreak();
+    trackStreak();renderFeedPrefs();
+    $('feed-preferences-reset').addEventListener('click',()=>{feedPrefs={pinned:[],muted:[]};writeFeedPrefs()});
+    window.addEventListener('storage',event=>{if(event.key===PREFS_KEY){feedPrefs=readFeedPrefs();renderFeedPrefs();render();}});
     $('copy-digest').addEventListener('click',copyDigest);
     $('compare-selected').addEventListener('click',compareProjects);
     try{
@@ -1137,6 +1155,9 @@
     $('closeDetail').addEventListener('click',closeDetail);
     $('zenToggle')?.addEventListener('click',()=>toggleZen());
     document.addEventListener('click',e=>{
+      const pin=e.target.closest('[data-pin-topic]'),mute=e.target.closest('[data-mute-source]');
+      if(pin){const topic=pin.dataset.pinTopic;feedPrefs.pinned=feedPrefs.pinned.includes(topic)?feedPrefs.pinned.filter(x=>x!==topic):[...feedPrefs.pinned,topic];writeFeedPrefs();return;}
+      if(mute){if(!feedPrefs.muted.includes(mute.dataset.muteSource))feedPrefs.muted.push(mute.dataset.muteSource);writeFeedPrefs();return;}
       const compare=e.target.closest('[data-project-compare]');
       if(compare){const id=compare.dataset.projectCompare;if(projectComparison.has(id))projectComparison.delete(id);else if(projectComparison.size<3)projectComparison.add(id);else {toast('يمكن مقارنة ثلاثة مشاريع كحد أقصى');return;}compare.setAttribute('aria-pressed',String(projectComparison.has(id)));compare.textContent=projectComparison.has(id)?'أزل من المقارنة':'قارن المشروع';$('compare-selected').hidden=projectComparison.size===0;$('compare-selected').textContent=`قارن المشاريع (${arNumber(projectComparison.size)})`;return;}
       if(e.target.closest('#notes-filter')){notesOnly=!notesOnly;state.shown=8;render();if(notesOnly&&!fullEditorial)loadFullEditorial().then(()=>{if(notesOnly&&state.view==='saved'){updateFilterOptions();render();}});return;}

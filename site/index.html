@@ -77,6 +77,7 @@
               <span class="pulse-dot" aria-hidden="true"></span>
               <span id="pulse-text">جارٍ فحص المصادر…</span>
             </p>
+            <span id="feed-pref-indicator" class="reading-streak" hidden>تخصيص الموجز مفعّل</span>
             <button id="copy-digest" type="button">نسخ موجز اليوم</button>
             <a class="edition-jump" href="#newsSection">أحدث الأخبار <span class="action-arrow" aria-hidden="true"></span></a>
           </div>
@@ -224,6 +225,7 @@
     <div class="preferences-head"><h2 id="preferences-title">إعدادات القراءة</h2><button type="button" data-close-preferences>إغلاق</button></div>
     <label>حجم النص <select id="reading-size"><option value="standard">قياسي</option><option value="large">كبير</option></select></label>
     <label>حركة الواجهة <select id="motion-mode"><option value="system">حسب إعداد الجهاز</option><option value="off">إيقاف الحركة</option></select></label>
+    <section aria-labelledby="feed-prefs-title"><h3 id="feed-prefs-title">تخصيص الموجز</h3><div id="feed-preferences-list"></div><button id="feed-preferences-reset" type="button" hidden>إعادة ضبط التخصيص</button></section>
   </dialog>
   <script type="module" src="./site-search.mjs"></script>
   <div id="announcement" class="visually-hidden" role="status"></div>

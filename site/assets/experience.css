@@ -414,3 +414,5 @@ html[data-intro="skip"] .nabd-intro { display: none !important; }
 .project-compare-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.75rem; }
 .project-compare-grid article { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:.5rem; overflow-wrap:anywhere; }
 .project-compare-grid dt { font-weight:700; margin-top:.5rem; }.project-compare-grid dd { margin:0; }
+.card-preferences summary { cursor:pointer; min-height:44px; display:flex; align-items:center; color:var(--nabd-accent); }
+.card-preferences button,#feed-preferences-list button,#feed-preferences-reset { min-height:44px; padding:.4rem .65rem; border:1px solid var(--line); border-radius:.5rem; background:var(--tint); color:var(--ink); }
