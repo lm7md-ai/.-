@@ -187,7 +187,7 @@
     const left=normalizeSearch(displayTitle(a)),right=normalizeSearch(displayTitle(b));
     if(left===right)return true;
     const x=tokens(a),y=tokens(b),overlap=[...x].filter(word=>y.has(word)).length;
-    return Math.min(x.size,y.size)>=3 && overlap>=3 && overlap/Math.min(x.size,y.size)>=.7;
+    return Math.min(x.size,y.size)>=4 && overlap>=4 && overlap/Math.min(x.size,y.size)>=.5;
   }
   let headlineRevealed=false;
   function revealHeadline(button){
@@ -1229,7 +1229,7 @@
         cards[next].focus({preventScroll:true});cards[next].scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return;
       }
       if(key==='s'&&current){event.preventDefault();current.querySelector('[data-save]')?.click();return;}
-      if(key==='n'&&current){event.preventDefault();current.querySelector('[data-note-toggle]')?.click();return;}
+      if(key==='n'&&current){event.preventDefault();const note=current.querySelector('[data-note-toggle]');if(note)note.click();else requestDetail(current.dataset.cardOpen).then(()=>{const note=document.querySelector('#detailContent [data-note-toggle]');note?.scrollIntoView({block:'nearest'});document.querySelector('#detailContent .personal-note textarea')?.focus()});return;}
       if(/^[1-7]$/.test(key)){event.preventDefault();const views=['all','مفتوح المصدر','opportunities','library','ideas','religious','saved'],view=views[Number(key)-1];if(view==='opportunities')location.href='./opportunities/';else setView(view);return;}
       if(key==='?'){
         event.preventDefault();const dialog=document.createElement('dialog');dialog.className='project-compare';dialog.setAttribute('aria-labelledby','shortcuts-title');dialog.innerHTML='<h2 id="shortcuts-title">اختصارات لوحة المفاتيح</h2><p><kbd>J</kbd> / <kbd>K</kbd> التنقل بين البطاقات · <kbd>Enter</kbd> فتح · <kbd>S</kbd> حفظ · <kbd>N</kbd> ملاحظاتي</p><p><kbd>1</kbd>–<kbd>7</kbd> الانتقال بين الأقسام · <kbd>?</kbd> هذه القائمة</p><button type="button">إغلاق</button>';document.body.append(dialog);dialog.querySelector('button').onclick=()=>dialog.close();dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
@@ -1299,7 +1299,7 @@
       }else if(!id)closeDetail();
     });
     document.addEventListener('keydown',e=>{
-      if($('detailWrap').hidden)return;
+      if($('detailWrap').hidden||document.querySelector('dialog[open]'))return;
       if(e.key==='Escape'){closeDetail();return}
       if(e.key!=='Tab')return;
       const controls=[...document.querySelectorAll('.detail-panel button:not([disabled]),.detail-panel a[href]')].filter(x=>!x.closest('[hidden]')&&x.getClientRects().length);

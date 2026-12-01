@@ -20,6 +20,7 @@ try:
                 expect(page.locator('#edition-availability bdi')).to_have_count(1)
                 page.locator('#copy-digest').click();expect(page.locator('.motion-notice')).to_contain_text('تم نسخ موجز اليوم')
                 assert 'أبرز الأخبار' in page.evaluate('navigator.clipboard.readText()')
+                assert sum('أنثروبيك' in title and 'تدريب' in title for title in page.locator('#edition-stories strong').all_text_contents()) <= 1
                 page.goto(base+'?section=projects',wait_until='networkidle')
                 buttons=page.locator('[data-project-compare]');buttons.nth(0).click();buttons.nth(1).click();page.locator('#compare-selected').click()
                 expect(page.locator('.project-compare-grid article')).to_have_count(2);page.locator('[data-close-compare]').click()
@@ -29,7 +30,7 @@ try:
                 assert page.locator('.share-card-dialog canvas').evaluate('(c)=>[c.width,c.height]')==[1200,675]
                 with page.expect_download() as dl: page.get_by_role('button',name='تحميل PNG').click()
                 assert dl.value.suggested_filename.endswith('.png')
-                page.get_by_role('button',name='إغلاق',exact=True).last.click();page.locator('#closeDetail').click()
+                page.keyboard.press('Escape');expect(page.locator('#detailWrap')).to_be_visible();page.locator('#closeDetail').click()
                 page.goto(base+'opportunities/?view=calendar',wait_until='networkidle');expect(page.locator('#saved-count')).to_have_text('١');expect(page.locator('#saved-tab-count')).to_have_text('١')
                 expect(page.locator('#calendar')).to_be_visible();assert '١ موعد' not in page.locator('#month-agenda').inner_text()
                 page.goto(base+'opportunities/',wait_until='networkidle')
