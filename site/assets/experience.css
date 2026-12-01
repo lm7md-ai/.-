@@ -405,3 +405,5 @@ html[data-intro="skip"] .nabd-intro { display: none !important; }
 /* The sticky header must size to the panel, not its max-content tab row. */
 .detail-top { width: 100%; max-inline-size: 100%; min-inline-size: 0; }
 .reader-outline { flex: 1 1 100%; inline-size: 100%; max-inline-size: 100%; }
+.reading-streak,.reading-time { display:inline-block; border:1px solid var(--nabd-line-strong); border-radius:999px; padding:.2rem .65rem; color:var(--nabd-accent); font-size:.85rem; font-weight:600; }
+#copy-digest { min-height:44px; padding:.4rem .75rem; color:var(--ink); background:var(--tint); border:1px solid var(--line); border-radius:.5rem; }
