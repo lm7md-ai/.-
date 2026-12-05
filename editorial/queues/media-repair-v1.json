@@ -118,11 +118,12 @@
       "id": "24684c1ecca249c03e",
       "itemUrl": "https://github.com/google-gemini/gemini-cli",
       "kind": "project",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-05T07:27:30+00:00"
     },
     "fae31da6c227cfdebd": {
       "id": "fae31da6c227cfdebd",
@@ -256,11 +257,29 @@
       "id": "26de699d3e5c651e05",
       "itemUrl": "https://github.com/tt-a1i/archify",
       "kind": "project",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/tt-a1i/archify/main/docs/assets/archify-class.png",
+          "sourceUrl": "https://github.com/tt-a1i/archify/blob/main/README.md",
+          "kind": "project-screenshot",
+          "discovery": "official-readme-labelled",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://raw.githubusercontent.com/tt-a1i/archify/main/docs/assets/archify-class.png",
+            "mime": "image/png",
+            "sha256": "b28f8ed2c06884123092cf0a6a713b62576f8274883cc12d52358155706cbfc0",
+            "bytes": 393636,
+            "redirects": [],
+            "verifiedAt": "2026-12-05T07:27:32+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-05T07:27:31+00:00"
     },
     "04aa3744e1ae44cec6": {
       "id": "04aa3744e1ae44cec6",
@@ -663,11 +682,12 @@
       "id": "2760bd7db91994609a",
       "itemUrl": "https://github.com/sonic-pi-net/sonic-pi",
       "kind": "project",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-05T07:27:32+00:00"
     },
     "7c94eb734f17ebfcce": {
       "id": "7c94eb734f17ebfcce",
@@ -695,11 +715,61 @@
       "id": "25c21cf5edda05ffc8",
       "itemUrl": "https://github.com/koalaman/shellcheck",
       "kind": "project",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://raw.githubusercontent.com/koalaman/shellcheck/master/doc/terminal.png",
+          "sourceUrl": "https://github.com/koalaman/shellcheck/blob/master/README.md",
+          "kind": "project-screenshot",
+          "discovery": "official-readme-labelled",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://raw.githubusercontent.com/koalaman/shellcheck/master/doc/terminal.png",
+            "mime": "image/png",
+            "sha256": "48252766ae4d348060b36271d625a9d741da606e728d05ae73d80cd0aaff8505",
+            "bytes": 4582,
+            "redirects": [],
+            "verifiedAt": "2026-12-05T07:27:31+00:00"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/koalaman/shellcheck/master/doc/vim-syntastic.png",
+          "sourceUrl": "https://github.com/koalaman/shellcheck/blob/master/README.md",
+          "kind": "project-screenshot",
+          "discovery": "official-readme-labelled",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://raw.githubusercontent.com/koalaman/shellcheck/master/doc/vim-syntastic.png",
+            "mime": "image/png",
+            "sha256": "d6ff42cd4135ae6e7406e97d512e4ed36b76547e2779570d9bab422f8d2ffc9e",
+            "bytes": 2671,
+            "redirects": [],
+            "verifiedAt": "2026-12-05T07:27:31+00:00"
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/koalaman/shellcheck/master/doc/emacs-flycheck.png",
+          "sourceUrl": "https://github.com/koalaman/shellcheck/blob/master/README.md",
+          "kind": "project-screenshot",
+          "discovery": "official-readme-labelled",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://raw.githubusercontent.com/koalaman/shellcheck/master/doc/emacs-flycheck.png",
+            "mime": "image/png",
+            "sha256": "7ef674bf44594e17d99b72286a17c61008d8d626e4258dd915f6abbc39125da7",
+            "bytes": 22486,
+            "redirects": [],
+            "verifiedAt": "2026-12-05T07:27:31+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-05T07:27:31+00:00"
     },
     "3aeb603c56a3660ee6": {
       "id": "3aeb603c56a3660ee6",
@@ -708,7 +778,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "1a10f1676d46fc01a9": {
@@ -800,11 +870,12 @@
       "id": "1bc6057646c21745bb",
       "itemUrl": "https://github.com/hoppscotch/hoppscotch",
       "kind": "project",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-05T07:27:30+00:00"
     },
     "edb3a626875732de5c": {
       "id": "edb3a626875732de5c",
@@ -1029,7 +1100,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": false,
+      "active": true,
       "legacyUrls": []
     },
     "2b64f422fe087af0d7": {
@@ -1145,7 +1216,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "6b8af9bc911e45b434": {
@@ -1234,11 +1305,12 @@
       "id": "21ef5e4bcbff1f61cb",
       "itemUrl": "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
       "kind": "project",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-05T07:27:30+00:00"
     },
     "124067d1f8103d8cd1": {
       "id": "124067d1f8103d8cd1",
@@ -1305,7 +1377,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": false,
+      "active": true,
       "legacyUrls": []
     },
     "71bc413007f9080adc": {
@@ -13103,7 +13175,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "7d90f4cce3eee6f5aa": {
@@ -13640,7 +13712,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d7240403d535440306": {
@@ -13701,7 +13773,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-04T17:17:55+00:00"
     },
@@ -13813,7 +13885,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "b48e79ea5894210cdf": {
@@ -13823,7 +13895,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "9f298ff5a44c7d1a37": {
@@ -13833,7 +13905,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "24f04b20a2b856da86": {
@@ -13843,7 +13915,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "c8b185903fcb431976": {
@@ -13913,7 +13985,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-04T23:59:24+00:00"
     },
@@ -13934,7 +14006,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/paramount-sued-for-allegedly-failing-to-protect-employees-from-a-data-breach/l-intro-1796422454.jpg"
       ]
@@ -13946,7 +14018,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "7c33eb2cfe8df68f18": {
@@ -14064,7 +14136,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "0924b22abc76a465bd": {
@@ -14130,6 +14202,118 @@
     "674d1d2b907c5f39a0": {
       "id": "674d1d2b907c5f39a0",
       "itemUrl": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOZ1Q2N3Baa0V2VE1EOV85ajdKNXlVX2Mtc3RZcUN6NG1SbFpsWDFjeTN6WFVwVTFfNVN4WDdMa2NydGU3cGFxbzNZVndRNGJSN1B4WndtaW9qMGZnTXEwNHdEd2hrdUplRDJOTlQ0d0NVT0x4MkZybi1TTlhJSGJJRUlfa2htQzBmYU1VczR2a0QzZTY4Q3RkMVRGMThLclBzT0JPZnllZHh5a3VBbW1pWWoxZC1RaFp3bkMzMWRsMHFIY1o5UW9BRmFKUmNKVC00a0JBa25DM2JVWVFKQmxIR2k3OWh3c254b3BoaDVEOEpBcDc4dlliblBWOE5ubThHM1BuS19nd05lT0wwOEdBcmYya21QQQ?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "cb84aa9c14cf50ee5f": {
+      "id": "cb84aa9c14cf50ee5f",
+      "itemUrl": "https://echo.ls/dots-cwc/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "3b443485d171c2b9bd": {
+      "id": "3b443485d171c2b9bd",
+      "itemUrl": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "82e48de6d5fb94d100": {
+      "id": "82e48de6d5fb94d100",
+      "itemUrl": "https://andonlabs.com/evals/mmm-bench",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "95becfb6109c90f047": {
+      "id": "95becfb6109c90f047",
+      "itemUrl": "https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "bf7e44cba3785cad0e": {
+      "id": "bf7e44cba3785cad0e",
+      "itemUrl": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "baa8d5ffef4ae34c98": {
+      "id": "baa8d5ffef4ae34c98",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiswNBVV95cUxOcm9IT2VWZldQTkU3UHVvbEtTaUItRHBMT0NsRG80THdxZEpYM0lWU1V2Mi03RjdiSVYwWWN4V1J0Z3E2QUFPRW8wOTdWOGpTM1JadkRXMkNOc3NscTNtcDdIaHE2QkZoYlBLQnVPUE5sQl9sZTQ2WndCV2JlTWJqT0lCclJYOXhSSUdFZFd6bGFHLUlpYzBiNDQwaGdPWEh2RjV5cXhLdGlYd3JRcHBKbk81N2dBVlhNbURrLXNCSGZLOWVzMmFMbzZTN0R5dFRDVEJrczdIaW51SUxLeGJ3ek9ld2FXYVBjX2txZkRSZU9TYVdYcm5oMHpNTmN4WFJ2SGRFUG9aTkxkVFFGd0NOVnBHQnlJTlBkUHNkQ3g5MmxkNkRWQ1JrVlFiakNoTGd2U2tBWHJvQWZ2VU10YW1kM0xiRXV6aHp3a296ODlVNE96MzBicGozYmdTS25ZdjZGUkEtb3ZxZGIwZ2Z0Q09kelhYTEJ4am54bnM3eUtkN3gtVkNNSHRfRFJYQ0ZKNzMzNktYa2JjWDhYUVhwTjJDWlMtWWNqRE0wU1h4VGVJb3kzb1E?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "db164f27165d3f6f2d": {
+      "id": "db164f27165d3f6f2d",
+      "itemUrl": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "5a39c45f93fc7f4a25": {
+      "id": "5a39c45f93fc7f4a25",
+      "itemUrl": "https://www.bbc.co.uk/iplayer/episode/m0035ckw?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/images/ic/240x135/p0prgqkm.jpg"
+      ]
+    },
+    "d60c96e50bc4918675": {
+      "id": "d60c96e50bc4918675",
+      "itemUrl": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "6577f3fda2bc7d75d6": {
+      "id": "6577f3fda2bc7d75d6",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9vRVFJLVpMVXBrNzZVWldGY3NaemNTWnNlUlVNTU1hcmVFanRsTS1uNERjbGRQNFR5MHNVdWxubkNRak04c01v?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "9e35cc35daafb1c461": {
+      "id": "9e35cc35daafb1c461",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi7wRBVV95cUxOa2ZmWFFSTlRrTUEyZVVjOTBZLUtZTXp3ZU0zT3NxeUtmTVp6Zkd4UW4xS1VaTWV1Wl9tZVl6ZktJZnlpNjN6Wjl0NlBQM3BqRWJWVWVreTFXYTNoWk1mOVpiVjM5M0N5aTdLQ0Q1SDN5VG9WZDlKY3BjRDBFelYtZWd3SXhzSDR1WGdGTnJocExiZVhRS3VQS0Yxbjc0bjRod3pQcUg5RkFSelBVQ28zTkJiRTZJZU43V1J1MUZPcUJieVBjYm5FeXpIX1poSGpoN0VtcE9fTmRSSWp1cVVqcy1xdWRaeDhPM3pMMzVXZUs0eDlONF92NkZWd2RlVUZ3aWx5WTE1Q1MxcnNHTHc5d05hWmE2RXo3b0ptT0Z3YkZ6bUFtMzR0NGZKbUo5MmJyNE8zWlhpUkxiTnBMNGhpaGplVVMxNU50eXNLeDBSZnRMSW0yaHZKb1Z1Ri13czNldXlvMUM4XzlqNDFTRVc2RGJyNkdIUWNLaG9OZktDYmtNWEszczVWY09rRFBaRlp4dm5pbC03Rl8takxFaENBU3NhSmIxbnNkZGh4clYzb1VtWUhaanZOOEpzRzAyNkFONG9XNVBlSHdGYjdHajMxb3lEcVN3azN4RDhJaE56MWFmQmFPRmk1aUZDYm9NQTB4NVA1bUMxZ3R5c3o0WE83dWdlQklWOHdmRXBGNnp0MkxMRFgta3dTT0w2c0ZfS3ZhVy16LWVBaGhoMTYzdFB4a0FPdFMwcWFxQ25NWHozZjdabHdYbU1RMW5IaThLeFYyZk9yMVJ1UXhwQ3luTDJDSFBEb2dxLTcyYXVuWkxTZw?oc=5",
       "kind": "news",
       "attempts": 0,
       "candidates": [],
