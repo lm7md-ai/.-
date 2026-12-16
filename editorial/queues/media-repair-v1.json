@@ -513,7 +513,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "retry",
-      "active": false,
+      "active": true,
       "legacyUrls": [],
       "lastAttempt": "2026-12-05T22:50:19+00:00",
       "lastError": "robots unavailable or restricted"
@@ -21897,7 +21897,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "f9fc592ad5493e6831": {
@@ -21917,7 +21917,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "f5cfc97e296a983213": {
@@ -21927,18 +21927,36 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "30311b347e62b076f3": {
       "id": "30311b347e62b076f3",
       "itemUrl": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
       "kind": "news",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://techcrunch.com/wp-content/uploads/2026/12/allstate.jpg?resize=1200,628",
+          "sourceUrl": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://techcrunch.com/wp-content/uploads/2026/12/allstate.jpg?resize=1200,628",
+            "mime": "image/jpeg",
+            "sha256": "3c5b90b6bb5b1859d0a39c787dbfabdb200afc087bcebe477b7a334e158c1d53",
+            "bytes": 74300,
+            "redirects": [],
+            "verifiedAt": "2026-12-16T11:49:42+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-16T11:49:42+00:00"
     },
     "df36a00369765391b3": {
       "id": "df36a00369765391b3",
@@ -21947,7 +21965,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "52e1b77d0fbb370e83": {
@@ -21967,7 +21985,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "024b36ea3595e9ec4e": {
@@ -21994,7 +22012,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7d3c/live/27cf21c0-f8ae-11f1-a177-cdd300155b36.jpg"
       ],
@@ -22007,7 +22025,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "40ada73113f72c93b4": {
@@ -22017,7 +22035,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "7ff37b6dc89b78bc43": {
@@ -22027,7 +22045,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/why-your-tvs-motion-smoothing-is-causing-the-soap-opera-effect-and-how-to-fix-it/l-intro-1796795855.jpg"
       ]
@@ -22039,7 +22057,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "140d38f14839353d2c": {
@@ -22066,7 +22084,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/motorola-plans-foldable-phone-launch-on-january-6-at-ces-2027/l-intro-1797374002.jpg"
       ],
@@ -22079,7 +22097,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "4100b0478bdfc8f4f2": {
@@ -22089,7 +22107,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d798b43a45e6c1bbea": {
@@ -22099,7 +22117,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/you-can-now-edit-your-bluesky-posts/l-intro-1797369822.jpg"
       ]
@@ -22111,7 +22129,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "73ee5b088a38491698": {
@@ -22121,7 +22139,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "8e77cb9a926838a582": {
@@ -22131,7 +22149,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "0888c9da7e2f321421": {
@@ -22152,7 +22170,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "6f1696f51fb7ff115b": {
@@ -22172,7 +22190,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "a28e3911782e7614d9": {
@@ -22182,7 +22200,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "a107087618c69c6e20": {
@@ -22192,7 +22210,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "b6daa813582d8a8999": {
@@ -22202,7 +22220,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "109db371a53771c007": {
@@ -22240,7 +22258,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d4039e83d79fc053a3": {
@@ -22260,7 +22278,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "c5456cf5c947ec8985": {
@@ -22280,7 +22298,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/04be/live/8c351a30-f8b7-11f1-a11e-7d1d67700488.jpg"
       ]
@@ -22292,7 +22310,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "0a6f115665021abbe0": {
@@ -22330,7 +22348,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "4e15380ee7ce05b52c": {
@@ -22340,7 +22358,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://images.ctfassets.net/kftzwdyauwt9/rQkvxp3xCHgrPE6rHmw1t/b87ef2638b8f0555ae8b85c12577f2ca/judgement-bubble-01.png?w=1600&h=900&fit=fill"
       ]
@@ -22352,7 +22370,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "5af4750106aa3e62aa": {
@@ -22372,7 +22390,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "8bdd7d6c7f7fa67654": {
@@ -22382,7 +22400,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "ef61ba44ffab9313a2": {
@@ -22392,7 +22410,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d506cbc6d6a69d0eea": {
@@ -22402,7 +22420,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "06bbb917f09155dd7b": {
@@ -22412,7 +22430,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-16T00:19:40+00:00"
     },
@@ -22423,7 +22441,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "f207636e011048d53b": {
@@ -22433,7 +22451,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "9c5aea9d2aebd2f429": {
@@ -22443,7 +22461,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d8356c3310adc2b8aa": {
@@ -22453,7 +22471,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "4a7ce052dc1b0f5807": {
@@ -22463,7 +22481,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "2f381ea358463eb2cd": {
@@ -22473,7 +22491,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "bd5bbee8ec7f4698db": {
@@ -22483,12 +22501,480 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "b4d8dad697ca9cacb4": {
       "id": "b4d8dad697ca9cacb4",
       "itemUrl": "https://arxiv.org/abs/2612.19234",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": false,
+      "legacyUrls": []
+    },
+    "b81c1160125b8f8f57": {
+      "id": "b81c1160125b8f8f57",
+      "itemUrl": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "ca8f614380903adbd5": {
+      "id": "ca8f614380903adbd5",
+      "itemUrl": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "b4df39cab1b621ddfb": {
+      "id": "b4df39cab1b621ddfb",
+      "itemUrl": "https://github.com/yazinsai/localgpt",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "3d2d0e926f370e79e1": {
+      "id": "3d2d0e926f370e79e1",
+      "itemUrl": "https://www.wired.com/story/meta-is-struggling-to-meet-its-own-data-center-targets/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b226c8de1d46fefaa27039a/master/pass/GettyImages-2290400797.jpg"
+      ]
+    },
+    "c0b50490ba77b4ee12": {
+      "id": "c0b50490ba77b4ee12",
+      "itemUrl": "https://www.wired.com/story/argentina-and-the-us-sign-a-technology-prosperity-deal-focused-on-ai-critical-minerals-and-space/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b21a565e4dfde8c646d6fa9/master/pass/mileipacto.jpg"
+      ]
+    },
+    "349683103eb9109821": {
+      "id": "349683103eb9109821",
+      "itemUrl": "https://www.wired.com/review/lectric-xp-lite-3/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://www.wired.com/review/lectric-xp-lite-3/"
+      ]
+    },
+    "72d48f5e4056859cad": {
+      "id": "72d48f5e4056859cad",
+      "itemUrl": "https://www.wired.com/story/mira-murati-talks-openai-intelligent-machines-and-artificial-movie/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "0a5a3e364778451c76": {
+      "id": "0a5a3e364778451c76",
+      "itemUrl": "https://www.wired.com/story/best-laptop-deals-december-2026/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "retry",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b21e263fbfc5301003c99c2/master/pass/The-Best-Laptop-Deals-on-Some-of-My-Favorites-Right-Now.jpg"
+      ],
+      "lastAttempt": "2026-12-16T11:49:39+00:00",
+      "lastError": "response too large"
+    },
+    "a82836ee3c4a44695e": {
+      "id": "a82836ee3c4a44695e",
+      "itemUrl": "https://www.wired.com/story/the-extreme-right-has-a-plan-to-take-over-the-gop-and-it-starts-with-this-guy/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b1c4e9c96c09ac72e38f117/master/pass/GettyImages-1230087022.jpg"
+      ]
+    },
+    "cff1c6e020ecd782e7": {
+      "id": "cff1c6e020ecd782e7",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0za1cyWXRBcTZFR1daSi1iUUxPNkNTWGdURHFQYW4tNllhU2JvNDJrc2pyLWNGT012RzBUZXhHajU5bXRmVnFrZnFON0hfWFQ2dFJFZzhqcVdXYjlOT3FETA?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "17eac0953bbd6996e8": {
+      "id": "17eac0953bbd6996e8",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi5ANBVV95cUxQRVUyVEE2RFZwREFEcldySVNJWjl1ZUFnQXVqWGp1R2dTUEV1aHRsS3UybXRwb256VnRVbk5zZXN4VXYyVFlTa3VpSDBKSVMyUlNoNmQtOHNVZ3JseWI0Z1puUGN3VWNUNlpkeVQxd0EzaWZ1X1RvQU9WWnRWc1A0SzBoLU1TSmhZdEZWeHhiZDlla0VQN3JLR3Y2dWpWNWVSU3RnZy1BWklVX2VUM3VveVNKSFdPSkV6eDRVYm54aC1qZ0JacHB3dEpEWVhEajQxcFFuVGE3cFBuMHZlTnJlaWdPekIwQmRNX19sYVdiOEJDOEJwejh5WjVkUG1IdmR6UjUtcU1NalVTcm8yQkp1ak13bTl0eG9ZSzVsWWN3ano5QVJ1dHNHdHVkZlF5WmNmUlhwczZKcDRYREo3dG5RUXYwXzBQVGRRTVNKZ0JLU0xYRGJiNkZmT3FIN0hLREx2VU9XREtvaEZRTWx6R2ZSU2FueTVVU3A4WGVsV3VBb2RrYUZCQ29QZlgtWFNjbDRYVktOY3ZlR05OMjZ0S0xSU25JZ0pHRjZHcGlwLURkZ0t5YTNCM1l0eEIwU0FRQWJ2aTl5b1UwMW9yNEZEOHZranQteDBIdHhYZTczU3NOSktPb2k2?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-16T11:49:40+00:00"
+    },
+    "7721ffddfa660e61a1": {
+      "id": "7721ffddfa660e61a1",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1kMFdfX0FsOWlxTUN6elRETzhQMWlGWGhoUVNvRXZ4Q2Z4RGtUOHJBRElEV0V1TUxOQVRKSlFJLTB1aENuS0wzRVU5X0tSdk5xUGRCOTh5OVpxQjc2MzZv?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "930cf4ab6e1804e059": {
+      "id": "930cf4ab6e1804e059",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi5wRBVV95cUxPTWRlR2hfaWloMDNReXo4c3RhN2ZveUlMRTUydHZ5aHN0ZzRpZ0J2OWpiSkxRQjVjQVBiMjdOdEE4czBhbmtHbzA0TFc2dnlqaHpXVmpHWnU1dEI5T0g5WUtOTV9xMXJDRFFSMGp1dHBERHBCYzdabFVNcGFHVF9Kblg4V1BCMFBWd2FzRTB2WTdXbEFDQnZ5eG9mYzBrRW13NmVhc1NyLTVOLTM5RGFSMU9QVmhjRlZoQjZNZEs0NkJnMGF4MjBqZ3M5d1Jwb0FFbGVESV85M0lfV04yRW5jeTBaZTk0UVJobHpxbzJWbGd4YmhRUVpEal9rUEdpTHpmbE9FV2FHYnpuSVNkeXBETTZlS2RmeGg4Q2xnOFpubG4yMnl2THUxa1IyUmtpTGNDZ00xem5UUjVpQlpubjEwWnlJc1pYNFd3UUdWZmtNMXgxNlVQVHJla015UUpyY3h1V3lGdm9UZGxnYUU4Zk9Cb2Vnd29uLTN4S1JSLTZkOUtSbC1IU2tvWVQtOVQ2SFhhXzFremRLTF80TXZRYzJWc0dtbmJTZEdmMjc2T2RHQjVXeUxuS2g4c2JVelFOOXRVOFRPc1g3WEs5bHVneG9lY29IRFUzMFprVlhoZWp2OGJYNThsankzcUVGcXJYeWhtVDNVQnFrNVJnbjRIcXIyTXBzTFZnOUR0dFh2OG8xUDdLNVRpR0lzbHRsU1JzRzhQaXRIc2ZrTURaN1JCeFN0M2R2RFRGZWJIUVRPU0c4R0Y2N2RFQUVjRVM5Vmd1WE9JcDVhR3NERFBKazBNdmZUZEs1ZVVsZDg?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "e617782cdd61827768": {
+      "id": "e617782cdd61827768",
+      "itemUrl": "https://news.google.com/rss/articles/CBMingRBVV95cUxPaFlHdlpUenE0bzh2cl9DblRYVnVjYUV5U2g0aHk1eG14a3paVUhtRnpNUlptZmNSWXBsaTUyNW5QMkdNdnNsc3JkWHR4SXNOb0pqQkpubFl1bHhBREwyVmJTcnVRV0FOZ2FpT0pmQmhxVHZMWGR1T3NnTWc5ZTNFNEh4TWpydV9xR1RwaUVfZWc5YzRiajVLSjJRcUt2VnBiLWFRd2lkUk5Jc0xtUXlUVU42Y0JyVkQtWnJyZkFBQmJDVGdybW1XX2p5UUR1WHU4RlhjcThCaWRwczRlNjVnNHBSeTZ1c2Y0SUhlcHhZN0wwSGdRTU45RlJTeEVWaFZoX2lUd0JVRXhyaUFFeU9CajN5UGQ2NGNHajl2TlF2VXg5UzNSQVlTQTR6Z3I1eXhtX28xSnphNWxHRThsSW9GaUJjLW5UdkFuSkhkaHpSd1lEVWJRSXRPSzE2MVRMMzBQeTVlbEsxRVdfX2gtQklMblR0ZzVRZXlJeUxmMlJDdTRLdm54UG4wQUVYWjBOXzQ3NVRjODUyVEozYkJGbFk4dl9oMnppd3pobHU1Tjc0ZWJjTGdCSVl1TmdyUVRZX19YUjRJbGFzWERWNzNGcHpENGlkeUswdnFqcHVwU1JVWWJJNjB3UnA4NnlUR0wxak9lTVE0RnRDUDdmb1FkYzBaeUdsbS1DQ1Z2b3FwQjI5bFdNaXBkWEdnY3dia2Nudw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "f742f7e70c75748b7c": {
+      "id": "f742f7e70c75748b7c",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOLTJpaWlHZ1JrVjN6azFFcllMTm85XzdlbjVYTkpfVUY0NDJqelVpYnJzUDJTaWNzRUJWOTFHeEhqcGVTdlFXRDBmRTdTdGNXQi00bVdUelV4SHBpWHNJRzJIM1U2aXFPZkhxR0YzRDFjZWp5RnVKWGRXRUkwS053b1QyOHlKTjlKRmVRWXVUWXJjUk9WVi02X0J6ZC1CdVRILW1peXdJQTlRa3JJVUNqcG9iUTc4Yy03VU9Mb0JQSVFneE85Q3BzYjM2TnhNSXFl?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "b822d91465650ce949": {
+      "id": "b822d91465650ce949",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi6wRBVV95cUxOa3hnLThSendkV0RiYW0tQ2ZyX2VLWW9WVG55UGhiOGlIUFJVcG91V0NWS0gzRmNVRnprbmswMHZpQ0g4V3F5azY5WHI5T0RhOFM2YzZZNVpZR1FHWjFEeElIQ1pfWGRBVlJDSU55UkdDS1VXeEx6b1Y2bEF2enVvdzY1UHBid3hobWxITjdNLUsydGY1VGlKVEhCTmtZSHdfNkpES2JyblJFakc2QlkxTzQ3MWtOV2ozck1mYUt2OFNVX1VzVlVXalFLLXQ5aF90ZE51MV9IcWRPbDF6ak4wTjBpbjJsYm5KT21pZ2dSUkZlMm0wZng1RnZVMDBoeTFBN2JtYmU2dEFVMXhiQ05QVDZkNDhsR1dzc29udVNVUXdkdTRpWno0dGVIQ1B6YlJUSHlmVHhDZU1BUTU5N3NBWEpCMlhTdmNyb2ttei1PalNnRVBPVllVR3EyLWhXSFpMNXlNMGsyVnM1Rl84bkEzU3lwMHA0WklZSGxkZ2JwZ0pLOVp1Q09CVmRCVjNPWkYwMldnbDdTZUZOcVZTVHBQbUxfOXhROElNWGVmSGdxVTRQeUhwTTdkaFAtVGVSNWNfbjlSbzBxVE9yRnlkeHdQQWNMbU9obzhmNTI5R2p4cFM5eS1YSl9xQzc5Q20zS1F5NkxhdlR3Ykh0Rmh0YUI1NWxYUFAxelJzaUtLVFJsYlNMRlJ3Wkw1aHFsVHJteTFsMm1UTnVFMEI0aml1WENuaFkzYXJXR3dwekllakhxTHFKWHZQcEtFQnBiSDNSTjVHbnZJTDdNQ2RrRVB5V2lCZHFiZzlhQksydFQw0gHwBEFVX3lxTE9fQnl2YnJ1VTBqMGxRbnpNZ29iQk5VM1paM08xUEE5Sy1haGk2ellxUUR3ejNzQnVBUmlPa3preWxSMzR5VkdjR0lCb1ZuUmZOSjNRaEFpLVdRN1k2Rk4tY3JrQ0x6TjN3VDI5RXZlU3BiSFVjZXd1Q1VZS3lEMlBrNEpZQ1dwTnhnRHNTN21nTjlzRy03MWtPNFpIYmY5aWRndVVleHZzYlhodjBrblgtTW1lMXRVUE1fRDlDNUN2ekJJR0tpX2FJSmN3cDd4SUV5X0tRSy1VTGdNZmZ3a3F0QkxuaVFVOWZBLURKREpWYmhIOFNzSUhGSlpOR18tU3AxNm9oaTh5TVpvSDhZRldWZ0tiWFFLY0wtY0R5azltRldRUmVZYzdwelhobHNnWWFnQlNWMUFGVno4Rk10VE1jaU11WF9OU2VCLU9Td2pOMTg4Zjh5V0VWbWhKTFk0eWxPZkRNR19hYkFzYVBNOW9OUjZxYk5fZDVsenJGcVJqVmlPaURZOENQOVFKLTJjcks5bzdnX3hNbVpaVEV6OW1XbGV1R25Hd2ktSzZCWUpsMU1YSXJXX2lxTnJYbDMxQXhROHhSNTVVX1BUUmRrRTFWZFVYalhmVjJIVXhORm40UXNwUzFRMllma2FjX2t3aW1pVC0zZk1XMjMzcGVvLXI4UEMtM01ROWx4NGlzYU9fb1h5UnhvOC1jbk8xekpOTUZMbDNNR29QTVJCNUdzb0RpSnNKVi16UVAtOWZiLUZTdF9NR01vcDY1M1QxM195T21tRUMyaHNBQUliNDdTYXlfVXl3RGJKQWw5alIwVUdkQw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "634ad41bd3daa08418": {
+      "id": "634ad41bd3daa08418",
+      "itemUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSnhwdTFsbDYyZmJWaE1MYnZRRE1uSWlQdEhFcEVzSnNQcjI3YVhLQ0dJQzM2NTc4ZDBvTGVhZzRkWTVRNE5tMnVsYmFlWF9pcmhpeEFqbm5oZjdjY21qdERzbnNKLTZZQTc3VkRxSG5xY1pleVBLVlBSV3g2eW5GRzdIOGpZSUJGMnNwcHkteng?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "9e3d9632adfd0dede6": {
+      "id": "9e3d9632adfd0dede6",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZ29OSnZKMWVKX1VRcHVTOXRyb1N0bWdGTDBhdEhha3gyWUJ2UDZ6RTctbG5TQ3JIM21rT2RtbGdGOWlZNW1GT0V4elFjYmRheExvYWhDVkNQTVdRcjc4UkstdVFla1ZiYlc2bGVfWWlVZ2hCRDJKY2RtLXQ0N09Nd0Z3?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "1d4bf704f89bfd59f4": {
+      "id": "1d4bf704f89bfd59f4",
+      "itemUrl": "https://www.bbc.co.uk/news/articles/c804w0xqr0dqo?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/118f/live/245353f0-f91b-11f1-82c0-4df17a7fd7e0.jpg",
+          "sourceUrl": "https://www.bbc.co.uk/news/articles/c804w0xqr0dqo?at_medium=RSS&at_campaign=rss",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/118f/live/245353f0-f91b-11f1-82c0-4df17a7fd7e0.jpg",
+            "mime": "image/jpeg",
+            "sha256": "166f8dc6fbf674b5b637012e07f635ad2bc04c43567c2e5caee1b03c98eac8a8",
+            "bytes": 173587,
+            "redirects": [],
+            "verifiedAt": "2026-12-16T11:49:42+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/118f/live/245353f0-f91b-11f1-82c0-4df17a7fd7e0.jpg"
+      ],
+      "lastAttempt": "2026-12-16T11:49:40+00:00"
+    },
+    "8f2f53f92f8f3e5d41": {
+      "id": "8f2f53f92f8f3e5d41",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5fQldLZXYwYy1Ec0N2Mk1ZNzVVT0xmWVUtM0JncW5aQl91MUpaY0RLT0paUXdqeEtSenF2cENoUjhWTjg0LXgw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "aa19e2b31b1188c092": {
+      "id": "aa19e2b31b1188c092",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxNM0VFQ0wzckhYOVA2VjhYTEtSeXg1T3laLUgxLXNBQmw1dGl4a0FJS1I4ckJFTWtQNl9LbjBfbGxTX3ZPWEhGOUVnc1R3UWN6bEFBR2tONGZpc1B3Smg1X1dTM1FlYkV4bV9RVUt6MXNKVDJXVlV2Q3RNR0FhdEc1eU8tcU9BcVY1VjIyWC1zS1ZlZHkyaUU3ajBxMUtiN1lmSmNqQzRaU1hSWVIyM0k4d21RZl9RQmcyZVlJUW9hWEJqWldxWWZZM1phZmYwQkdiZDFSb05IVmZOM0ZmbVRwRmUtWF96WGp4TmQtNUlXdFl6bjNkNWhtN1RaU0I1TW44WEZtRVRoTmYyYVM1Yll6Nkh3ejNoV2R3cDlFUXUzbFVqdmV2VzRocHNNcmFiSnUzRXdjd0Fmb1VKdHh3TXZvTS1aN0NiRlVGUUMzUVRzSFN4R1BUNHJkaThXcEJkbndpRmt0T2lXX2JleHd6MWFvMkJ3azFOWm1GTnBaSEpfYw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "660eb7ba47311ead17": {
+      "id": "660eb7ba47311ead17",
+      "itemUrl": "https://www.bbc.co.uk/news/articles/c6kg7leedxvlo?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/51ae/live/e54506b0-f91d-11f1-a11e-7d1d67700488.jpg"
+      ]
+    },
+    "0e1cfd68506def7ea3": {
+      "id": "0e1cfd68506def7ea3",
+      "itemUrl": "https://aitnews.com/2026/12/16/%d8%a2%d8%a8%d9%84-%d8%aa%d9%88%d8%b3%d9%91%d8%b9-%d9%85%d9%87%d8%a7%d9%85-siri-ai-%d9%88%d8%aa%d8%b9%d9%8a%d8%af-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%aa%d8%b7%d8%a8%d9%8a%d9%82-%d8%a7%d9%84%d8%b5%d8%ad/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://aitnews.com/wp-content/uploads/2026/12/editorial-media.jpg",
+          "sourceUrl": "https://aitnews.com/2026/12/16/%d8%a2%d8%a8%d9%84-%d8%aa%d9%88%d8%b3%d9%91%d8%b9-%d9%85%d9%87%d8%a7%d9%85-siri-ai-%d9%88%d8%aa%d8%b9%d9%8a%d8%af-%d8%aa%d8%b5%d9%85%d9%8a%d9%85-%d8%aa%d8%b7%d8%a8%d9%8a%d9%82-%d8%a7%d9%84%d8%b5%d8%ad/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://aitnews.com/wp-content/uploads/2026/12/editorial-media.jpg",
+            "mime": "image/jpeg",
+            "sha256": "7bf791f0f7cf19c87b1726ba9d768612ea61a294cd3773a6aa83015b2a3e13ab",
+            "bytes": 108696,
+            "redirects": [],
+            "verifiedAt": "2026-12-16T11:49:40+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-16T11:49:39+00:00"
+    },
+    "af7454d5dcab08b10f": {
+      "id": "af7454d5dcab08b10f",
+      "itemUrl": "https://aitnews.com/2026/12/16/%d8%a7%d9%84%d8%aa%d8%ad%d9%83%d9%85-%d8%a8%d8%a7%d9%84%d8%ad%d8%a7%d8%b3%d9%88%d8%a8-%d8%b5%d9%88%d8%aa%d9%8a%d8%a7/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "995c0b925577e57216": {
+      "id": "995c0b925577e57216",
+      "itemUrl": "https://www.bbc.co.uk/news/articles/cm742kd8j9qyo?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2f1a/live/0af01aa0-f7cd-11f1-9602-df1e2a6c7f07.jpg"
+      ]
+    },
+    "433c98ec3607eab3d4": {
+      "id": "433c98ec3607eab3d4",
+      "itemUrl": "https://arxiv.org/abs/2612.22966",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "ea499a78328c29fe91": {
+      "id": "ea499a78328c29fe91",
+      "itemUrl": "https://arxiv.org/abs/2612.22969",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "b1f3190a9b1addb084": {
+      "id": "b1f3190a9b1addb084",
+      "itemUrl": "https://arxiv.org/abs/2612.22981",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "600b5819d24a0a44a9": {
+      "id": "600b5819d24a0a44a9",
+      "itemUrl": "https://arxiv.org/abs/2612.22994",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "91200c677670577ecf": {
+      "id": "91200c677670577ecf",
+      "itemUrl": "https://arxiv.org/abs/2612.22997",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "347f832671bfbf7e29": {
+      "id": "347f832671bfbf7e29",
+      "itemUrl": "https://arxiv.org/abs/2612.23011",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-16T11:49:42+00:00"
+    },
+    "ac620dead4a83c8abd": {
+      "id": "ac620dead4a83c8abd",
+      "itemUrl": "https://arxiv.org/abs/2612.23020",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "fe9024c378b1a8b0d2": {
+      "id": "fe9024c378b1a8b0d2",
+      "itemUrl": "https://arxiv.org/abs/2612.23041",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "a21e9da687f2cb09e2": {
+      "id": "a21e9da687f2cb09e2",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5kLVVRbllNdng4WkRvQ2hva1FTY2VIU19aNGN3SHM1MXN0c3hPSGozNGVZeXkyNUlLVklNNUtjbGZ2Z08tYXpDbndZcE91QjA1?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "5d88a7249303c6ae52": {
+      "id": "5d88a7249303c6ae52",
+      "itemUrl": "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "fe3d0b6d39e6b026c6": {
+      "id": "fe3d0b6d39e6b026c6",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE01YkF3LXNvbWNiMHRFeUpuQ0hPb1Y3TGhtR09qaWE5c3hQLUlxMlRBRldEXzJIVW5mRDUxOFRDbU5IX21NUWJtcXBsSC1ieXhk?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "a6ff971a36aeffdb1f": {
+      "id": "a6ff971a36aeffdb1f",
+      "itemUrl": "https://www.theverge.com/tech/1057184/lg-quad-color-announcement-ces-2027",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "ff383c88aef855c7ed": {
+      "id": "ff383c88aef855c7ed",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5CMFFLY0FiSFdta3B6czU0UDU3Ny1YQ0VWakUwYmwzTlhyekxJMDRDQXhNZ29uaU1ZSDBSWWRZVFFSYlFxaWlmdTNrcWhtRzFB?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "b9e09e746230010f27": {
+      "id": "b9e09e746230010f27",
+      "itemUrl": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://images.ctfassets.net/kftzwdyauwt9/7a167cvwcnjPwXHAPjX8h3/8af485d502f7687f26be2e80ff4f416f/Deutsche-Telekom-Option-A-SEO-review-v3.png?w=1600&h=900&fit=fill"
+      ]
+    },
+    "b2a47ec6ca10157bf9": {
+      "id": "b2a47ec6ca10157bf9",
+      "itemUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUmhrVXlKQ3RBcWFHX3B4LVBXQ1Qwa1dwWnZfcnhJbWRManlmTUFHdGk5ZlliaGJTMXNTd3dfTnBncjg1dmlpbEY3Sm5wd2c2NmJZU0Jackhfcl9vS1B3eVBZdjR5T196Z0pkWDdYXzFlVzhPa2thRGVMdE5sdFFSUldjTWtIdXdrVV9SeTV3?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "b9f5dd33e736418df3": {
+      "id": "b9f5dd33e736418df3",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE42Mk56akxpWTRPbWtEWUFGeHVHY1hkUVNCelVlZkZ5MHhvLVVUNVVWTURHMmMxWVRjbzI1U1BJUno?oc=5",
       "kind": "news",
       "attempts": 0,
       "candidates": [],
