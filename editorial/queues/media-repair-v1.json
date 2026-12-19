@@ -775,7 +775,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-05T07:27:31+00:00"
     },
@@ -16932,7 +16932,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": false,
+      "active": true,
       "legacyUrls": []
     },
     "98f6b37d8224c59bd7": {
@@ -24144,7 +24144,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "c22833a2280c6a01a1": {
@@ -24232,7 +24232,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-17T19:22:43+00:00"
     },
@@ -24253,7 +24253,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "434b8754c64fd9ac59": {
@@ -24273,7 +24273,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "202a388baa3525e659": {
@@ -25503,7 +25503,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d39c37598993f62df4": {
@@ -25790,7 +25790,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "7d0d14a724acd389a7": {
@@ -25907,7 +25907,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "c863e1415d60c7cfa6": {
@@ -25944,7 +25944,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-18T19:39:50+00:00"
     },
@@ -25972,7 +25972,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-18T19:39:51+00:00"
     },
@@ -26048,11 +26048,12 @@
       "id": "4ace27f2a06075eb63",
       "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5tSzlQQVI5U1h4SFdQOFBjLVdXRnpFZC1qRDNRS2FUbjRBS1ozZWNYenpnSlJZVjdHanhGdDFlWDdiUHd3U0Ew?oc=5",
       "kind": "news",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-19T02:04:18+00:00"
     },
     "ffb1fc5647db083296": {
       "id": "ffb1fc5647db083296",
@@ -26143,7 +26144,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-18T23:06:24+00:00"
     },
@@ -26154,7 +26155,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "eb82e4058c09b5b90f": {
@@ -26164,7 +26165,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "a6e5a764e5dc6f4a23": {
@@ -26261,11 +26262,29 @@
       "id": "4f5141162926b6560c",
       "itemUrl": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
       "kind": "news",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644",
+          "sourceUrl": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://techcrunch.com/wp-content/uploads/2019/10/google-search-app-ios.jpg?resize=1200,644",
+            "mime": "image/webp",
+            "sha256": "cc02bbc997b7965c0fd36b5545b5c2af2ccecfd65be4723fcbbfd51cd374c623",
+            "bytes": 39130,
+            "redirects": [],
+            "verifiedAt": "2026-12-19T02:04:18+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-19T02:04:18+00:00"
     },
     "8d31334e48d6c24d1e": {
       "id": "8d31334e48d6c24d1e",
@@ -26294,7 +26313,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/why-you-shouldnt-trust-every-captcha-you-see/l-intro-1797248994.jpg"
       ]
@@ -26370,6 +26389,178 @@
       "status": "pending",
       "active": true,
       "legacyUrls": []
+    },
+    "56acda677a15eae6e8": {
+      "id": "56acda677a15eae6e8",
+      "itemUrl": "https://dev.meta.ai/models/muse-video",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "bae3f6c690142d015c": {
+      "id": "bae3f6c690142d015c",
+      "itemUrl": "https://www.bbc.co.uk/iplayer/episode/m00362r5?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/images/ic/240x135/p0ptymky.jpg"
+      ]
+    },
+    "1169268bea83ed9d7c": {
+      "id": "1169268bea83ed9d7c",
+      "itemUrl": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/asus-googlebook-android-17.jpg?quality=90&strip=all&crop=0%2C10.741906587151%2C100%2C78.516186825698&w=1200",
+          "sourceUrl": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/asus-googlebook-android-17.jpg?quality=90&strip=all&crop=0%2C10.741906587151%2C100%2C78.516186825698&w=1200",
+            "mime": "image/webp",
+            "sha256": "247874cc8af7bae0f37c9d98c0f1e76d7f3a1a65d8e6b07f4f7f6ab15df83618",
+            "bytes": 83378,
+            "redirects": [],
+            "verifiedAt": "2026-12-19T02:04:17+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-19T02:04:17+00:00"
+    },
+    "ea2adad4b04c469299": {
+      "id": "ea2adad4b04c469299",
+      "itemUrl": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "569e04c8c77c553d7b": {
+      "id": "569e04c8c77c553d7b",
+      "itemUrl": "https://www.wired.com/story/soldier-acquitted-of-insider-trading-charges-in-landmark-polymarket-case/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b2597d075b2b3fa1386b2af/master/pass/GettyImages-2273039583.jpg"
+      ]
+    },
+    "45e5f696c9f65c7c1b": {
+      "id": "45e5f696c9f65c7c1b",
+      "itemUrl": "https://www.engadget.com/2351202/tech-gifts-for-dad-who-has-everything/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://www.engadget.com/img/gallery/6-tech-gifts-for-the-dad-who-has-everything/l-intro-1797449293.jpg",
+          "sourceUrl": "https://www.engadget.com/2351202/tech-gifts-for-dad-who-has-everything/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://www.engadget.com/img/gallery/6-tech-gifts-for-the-dad-who-has-everything/l-intro-1797449293.jpg",
+            "mime": "image/jpeg",
+            "sha256": "f7ffe672dd0a3e4ad2b027e1d7bf7cac2dc88031eb1bc004fea67ad9ced89ebf",
+            "bytes": 244574,
+            "redirects": [],
+            "verifiedAt": "2026-12-19T02:04:18+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-19T02:04:17+00:00"
+    },
+    "7104710fe343944b61": {
+      "id": "7104710fe343944b61",
+      "itemUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcFJuRWMxZDR5eVVOU3JwRFptcGV2QzJpNjhSVlBGUHNtc3V3OWx2aHQ1LTRzWVUycGFod0p1V3ZtU3JMYm4wbWdRZUV6aExEdHJ3djRQazNYT0RBMXlHRHVSTWhwNWRUOFlBY2YzNDdUalJzd0xybTRtVDVaR3EzTWNaSjRBVDBXcWNnV3J3TWVMUTBCT3FvNkEyVGxWZHU0?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "79a3295e29d2d023cd": {
+      "id": "79a3295e29d2d023cd",
+      "itemUrl": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "24ec72c5c99122bd06": {
+      "id": "24ec72c5c99122bd06",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9EM3g3VEh4VzRpc3V2ME1HSUxOTUZVNHNsODgyLWZRdTc1R0pFVjNYT1FxSDlwczNGNXhRR3ZQVEFnUHYzMDVj?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-19T02:04:17+00:00"
+    },
+    "6bdc24383ce9ca1589": {
+      "id": "6bdc24383ce9ca1589",
+      "itemUrl": "https://news.google.com/rss/articles/CBMisgVBVV95cUxNUW5YcEFndXd4Y3F5T0t0ZmtSSGV3VnBxWEM3WDk3eDFHVjYxcTZRZTZJTnZubWFKeTZMS1dZX0x2dGR2YVRJZFZyeTVrMFBJMWh0N19jUG9FaGt2dlJ5NzRzRjVWdGVqZzd0UHg2WmtOTnVNMFFnMGNDRU5HN0FHNGk0Ykk3QkhPTWJBa2dobGxPV2VoX2U1WERfaW1aMGtOb3VZY0lfRHlqX2tSWTVwN2RTU2tiVDBub1pDNmFUd1NGOW1xaGo2MUVOeWk4TUU1SzdudFU2Szg3RlAwNmhRYWxNXzNoQy05SUpxazV5Q3FzelVLQVI2amU4Rk9jR1NDNTM0bWw1RmFhbi01OXJCYk1ETC1BdEpfSi1vNTFDVkVwWjdORk5ZbVpSdVh1YjVtbFJaVUhhOGV0UkFPQWtuazhJWjdzQUpmTEMxbVkwYWJ2OWVIM1Fqb2ZNX09WalBFdE85MmtyeEoyTEt2cWd5MVVoZWoxMDkzeFExT2w5OUZEQ1dpSWZwTkpZbEpaSERGWll3NGw3U0VscEVPenpuVEUtMlY2LVpKTTdTbmRuQ3FuLUUzVnpSMFMtN0xuNWFrWUxVeDZEWS1aRmJDdGhKUEU5aUVEUmd0b2Fvc3BWeEpWTTBpVGIwRW5OLVFGRjhiSDlVaXV2bmR5OU84MDdmcmFlanZaWHVCUWg5RDBqbUNRU01pYmdwUmhQU0c4em9hNWU1enR2bUQ2b293RHE3RUJRS0dzNHR3R3BZS1JJSmEwZ0IzRDdHSU9tTWFNVWdNWW53cEFZc3RabnVkMnZEbXg2UXBPMmZEdktCZENpTUZfeWFFVFNXbmY4OExEdGNRY1BRaUNLZHZzZHFQeWJQVmljeTBRRmlYbVBJUmVSNVhtVHpud2FRcW5McEVsSlBIaFE?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "5db9ccbcc00d8beb1f": {
+      "id": "5db9ccbcc00d8beb1f",
+      "itemUrl": "https://news.google.com/rss/articles/CBMimAVBVV95cUxObHlURGlGYUpwMFFFV0JtZDRmcUVUNDA4MTEtS3I5aGxLN0UwYVVMZ2k4LTdHSjJza0Uwb1UzRjRoeC1Hc29ZMEo5R3hwRldOOVpKbU42UDRPYjU0cUlVOUFzbjdkd25oekFhZXg5OGVxUlJEbVVuOXM2VW9jRFgwZ25XcW9SX2ZKb3pjTWFIRG11M01pbzV2TUtjQmVhbndDZnIzdmloelNlVk9GZ2NuVDdiaGx0cmxZOFVXSU1BNjRqSDVBcTVWQmJmLXN4ZjN2OE1JTkN0bFB5aFlTejQxMmllLWZzZmZ1VWtFVko4bDI0d3FiRWdaMkJHY1pVUkxvXzloQ2NEN044OHdGSXdGQlFkaWFWYkJXb0N5bldlMGU3d3prMlRzYlprRGxWNTVwSWR0bXhUcEl0NGVyc2tETTdsaWtRR3VWOFk1U0RKWUVINzFEMURZZElpYUtmTlVIUEFNU1JMaEhiaFNKNGZFLTU1b3hDY1BhTGZTZHk2MHU4b3BLOHBDMzE5OHdtLVhpY05Vemw4WWdZZ1VVSnVYdTRxTmE3MmpQaW9kUTFNZlRrSmVMdUtuUU9mbUp1bGMxV0R2dDJNUnJwZjNLc1Rld1N2NndYV2wtMU84elR6UEVHTGY0aXctMVJ6QmY3UHNwdEtQcV9zODJNSVJhTHpQclRKV0xMYU5fX19pZnNIR2NVZ1hfdGFURHdJeU4xU1NITDJtbU4wdTMyME51R0tJVzgwdmRuVnMxbXJzVmFrTmh6MEJ5RmtpR3A2YkNGVVN2LVpiMkMxTUgxQzQ2OWpNam5FX1JQZDhCRXpFamhlbl9seGdQcldiRDgtbWFldWgyMGc0bDBBaExPNEpnSVZIcndSVHpoUXFW?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "f34b01548330f60fd6": {
+      "id": "f34b01548330f60fd6",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE82NWttaUlCZFFwTS1RMTF1aTVjQUFlZEIzWjBwT1RhczFoZDZ5SlA2NE04SFR6UmxjeW1CU3FJUS1pNE12V3Fn?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "0e1213772085920849": {
+      "id": "0e1213772085920849",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE91ZFRBRThUbnFqVUVTQldVakQ5ZTd1V1drdEhOYWpRbG5nTG1OUnFSODgtMy1PVTdPV2FMMUZiTVdValhpbnktRnNndHVHWDdfa1VhczRNUDhWYnNO?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-19T02:04:17+00:00"
     }
   },
   "history": [
