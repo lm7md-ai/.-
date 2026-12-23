@@ -526,7 +526,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "retry",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-05T22:50:19+00:00",
       "lastError": "robots unavailable or restricted"
@@ -21915,7 +21915,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": false,
+      "active": true,
       "legacyUrls": []
     },
     "f9fc592ad5493e6831": {
@@ -30769,7 +30769,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "fbd886a4df337d7137": {
@@ -30799,7 +30799,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "e143134a83bfbbb582": {
@@ -30876,7 +30876,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "2167129a8f63685250": {
@@ -30925,7 +30925,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "fe5c30f30227b2e6a0": {
@@ -31012,11 +31012,29 @@
       "id": "47faceabab2e388ea5",
       "itemUrl": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
       "kind": "news",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://techcrunch.com/wp-content/uploads/2026/04/nsa-surveillance-525618310.jpg?resize=1200,800",
+          "sourceUrl": "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://techcrunch.com/wp-content/uploads/2026/04/nsa-surveillance-525618310.jpg?resize=1200,800",
+            "mime": "image/webp",
+            "sha256": "6f7d778f35c8776389d7fd67bfc5ab89d16a484b3765a594de0b181df619dcd6",
+            "bytes": 166328,
+            "redirects": [],
+            "verifiedAt": "2026-12-23T10:59:16+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-23T10:59:15+00:00"
     },
     "4e3fb04675f635529b": {
       "id": "4e3fb04675f635529b",
@@ -31055,7 +31073,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "ddaba11fdf78971f87": {
@@ -31085,7 +31103,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-22T19:08:05+00:00"
     },
@@ -31282,7 +31300,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "b3ec849ea60b66db55": {
@@ -31292,7 +31310,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "557449ecd0473e0e71": {
@@ -31362,7 +31380,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-22T23:49:58+00:00"
     },
@@ -31423,7 +31441,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "673f58078774088a63": {
@@ -31433,7 +31451,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "f45378f456cf56a94e": {
@@ -31485,7 +31503,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "c7dd4ddd549965b9a5": {
@@ -31495,7 +31513,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "24379e809b45e00004": {
@@ -31515,7 +31533,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-23T03:42:26+00:00"
     },
@@ -31543,7 +31561,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/spacex-recovers-its-entire-starship-launch-system-for-the-first-time/l-intro-1797989894.jpg"
       ],
@@ -31556,7 +31574,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/how-to-clear-the-cache-on-your-apple-tv/l-intro-1796839912.jpg"
       ]
@@ -31568,7 +31586,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "024544b0386d51d902": {
@@ -31595,7 +31613,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0b75/live/2fda7430-f22a-11f1-a094-5fdc692f3e33.jpg"
       ],
@@ -31608,7 +31626,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/one-ui-9s-best-privacy-feature-is-buried-where-almost-no-one-will-find-it/l-intro-1797022915.jpg"
       ]
@@ -31620,7 +31638,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/google-home-received-an-update-in-time-for-christmas-heres-whats-different/l-intro-1797981774.jpg"
       ]
@@ -31632,9 +31650,269 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-23T03:42:26+00:00"
+    },
+    "f7700a3087b35e98c0": {
+      "id": "f7700a3087b35e98c0",
+      "itemUrl": "https://github.com/otthe/elda",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "e052eb0486d16b7398": {
+      "id": "e052eb0486d16b7398",
+      "itemUrl": "https://www.wired.com/review/bose-lifestyle-ultra-speaker/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b29d45e25bcb3bf15035350/master/pass/Review--Bose-Lifestyle-Ultra-Speaker.jpg"
+      ]
+    },
+    "3f473db9be9bde8c76": {
+      "id": "3f473db9be9bde8c76",
+      "itemUrl": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Violet-Phone-hero.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+          "sourceUrl": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Violet-Phone-hero.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+            "mime": "image/webp",
+            "sha256": "443a34bf94ae466de2775bbe89d414b5de97fd595a2114fb404e12f52cbcf7bb",
+            "bytes": 17488,
+            "redirects": [],
+            "verifiedAt": "2026-12-23T10:59:15+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-23T10:59:15+00:00"
+    },
+    "52f9b1b2c39daee194": {
+      "id": "52f9b1b2c39daee194",
+      "itemUrl": "https://www.wired.com/story/best-dell-laptops-and-monitors/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b298d398cb604c47e6d621f/master/pass/dell%2027%20plus%204k%2002.jpg"
+      ]
+    },
+    "dfcc79ca3eac0292d6": {
+      "id": "dfcc79ca3eac0292d6",
+      "itemUrl": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b25c9d3442f1ff617e83b35/master/pass/Science_A%20Former%20Student%20Tricked%20Me%20for%20a%20New%20York%20Times%20Story.%20But%20He%20Missed%20the%20Point_v2.jpg"
+      ]
+    },
+    "7b4a46e7e406563193": {
+      "id": "7b4a46e7e406563193",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi6gNBVV95cUxQU0RaekVIVG5GZ19kalFBRGVZMEQ1UzE4SERXZ05iMzBzdHBGOUsxRk1SX1g5YmttalZjYnlUYlY4WVdrdVcyLWNyQTRHcUpfR0tQOGQxbmVDamlNZjhzUlRfcnpEWENfaHVJQ1RVVUNOdGdMbDNNWTVpZDc5ZFdHNC1vSEZxZDc5ODVpM3JVNTJwazRSN3h6ellUdHFsamZ4TTJIU3FFRHlGVHpuUHFQb19oUjJOUnhqVm9qX1FLb2pDNXZ2RDRfT0VCU2duZ1hxV3BTNmRuZWJNMnVRTjRCeVk5VTFGc2V0dlEtOU1RdWhzNVdJNEktNzU2QjJFc2UyWVVhR3VlYzNRVjJnQ3pyWHV1UllmVVpFdXMwTXZUdWJhRks1cFVkZGllNzFORGt6clJ6V2N2R1MxbmJBc3hrSjF4WE9FZ0RTUHJQTldvT005V3dvWDBfX0l3SktURHhNSEZWS2VXNUVfRWFqQnBLdUE3dE05dExLbUhRXzM2eFBfVzhTWklKMlY3T2hsSFY0QVdyNHJFYmRCdFJsQi1CNmkySjdackU4a3pTMzhKb01KSnJXWlRUTGdHY1RHMnoyNnMwOVJfXzdlSHI2V01EMTMtMXl2S3pDNm9TTEtuTEhNSjBXQjVyVXJ3?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "6997010678c6dfce64": {
+      "id": "6997010678c6dfce64",
+      "itemUrl": "https://aitnews.com/2026/12/23/%d8%ac%d8%a7%d9%85%d8%b9%d8%a9-%d8%a3%d8%a8%d9%88%d8%b8%d8%a8%d9%8a-%d8%a8%d8%b1%d8%a7%d8%a1%d8%a7%d8%aa-%d8%a7%d8%ae%d8%aa%d8%b1%d8%a7%d8%b9/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "230f065a009f2d0666": {
+      "id": "230f065a009f2d0666",
+      "itemUrl": "https://www.wired.com/story/meta-and-google-ai-agents-smart-glasses-face-off/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "retry",
+      "active": true,
+      "legacyUrls": [
+        "https://media.wired.com/photos/6b258390de91bf915b236710/master/pass/DSC_0787.jpg"
+      ],
+      "lastAttempt": "2026-12-23T10:59:13+00:00",
+      "lastError": "response too large"
+    },
+    "3a613b3d692e11f840": {
+      "id": "3a613b3d692e11f840",
+      "itemUrl": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
+          "sourceUrl": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
+            "mime": "image/jpeg",
+            "sha256": "b0f5625ac76405d1468340e6a836d7e9b0edf109a3af644a60b49fc65e12dd30",
+            "bytes": 94270,
+            "redirects": [],
+            "verifiedAt": "2026-12-23T10:59:15+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg"
+      ],
+      "lastAttempt": "2026-12-23T10:59:14+00:00"
+    },
+    "e5b9858bbb7c885dfa": {
+      "id": "e5b9858bbb7c885dfa",
+      "itemUrl": "https://aitnews.com/2026/12/23/%d8%af%d8%b9%d9%88%d9%89-%d8%b1%d9%88%d8%a8%d9%84%d9%88%d9%83%d8%b3-%d8%b3%d9%84%d8%a7%d9%85%d8%a9-%d8%a7%d9%84%d8%a3%d8%b7%d9%81%d8%a7%d9%84/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "cd5d796f41612dd3b9": {
+      "id": "cd5d796f41612dd3b9",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE12aE45YjlBNlN0QXp5ak1iWERUZlM2dU14Y29RQ0pjT3dHeHZXVkYzU0FnaFBSQ3dHM2M1SUNUanR4Mjl4NnZpUjd1ZFZpb29pSDJNeFBn0gFUQVVfeXFMUHRSU3p5QTdZTm1CRzA2WkJRdkt0UE12WWNMOHNOV0ozVG1xTkhLOG5mLWlPaTBSWHVCejRIMTFtek5qWlFpdm9zRXBwV2IwdFFLYzVx?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "da1719c4207c133757": {
+      "id": "da1719c4207c133757",
+      "itemUrl": "https://news.google.com/rss/articles/CBMigwVBVV95cUxPb1otUlE4MEg5d00wRXRQc3V4TkJic2xNbE0wVmg4TTBLOFE5T09zd0tqT2xTWEJySno0U015MzlhOUg0cVp3WWdVaVpSckI4bkI0MlZ3SnlQSEZrNmdhVmdjYmdHM2pYdUdxdnJyOHB6SWtVbExkNWhrVkJmWEc1RUtpbU5wcmJmV3hKUWhHbWhUVHlENTJYTjB4RjBZNkZfeUpNblNMNGdKM2Y0SWhiWktjWkFsQUVmeERoOWFEOENUMmE4X3BZUHVlTnpzTHpsQzB5MFM5eTlFVWNuRG85QlA2elhqeFB2Vkh3MXJBV1VCNW96M1JjM1psZmNrNVAwTmk1TGV1WmhKS0hzOWxjRGJxa3VxUkpNZFZZNEdPdC1DYnJrbWRQRk4tRVQtcnNqdlpWMWtJTVR3bkhHTjUwUGkwQXVSTms2SlpKVjM2aWpXYU9Hcm4xZklTNmlTZWhMV2l1cjNPOWNsT2VqZlRUNEdDVWlFYTFuOWxFeXVVbldVYmZCX0VmTFUwcjhJdHVENi1XRkRtSjZ0Y2ZKQjRPRU1jSUljQ3U2a0xLYkY4Zld1eGduREZwNDZTUkFYbzBwdHNhaGk5bUtKeFFQMVVMaTN0NUIwaEY5S0FocTlfUGYxQTZ6dXBVdE5hX2xtLXVzZ1A5MHFXLWk1Z1VWNnowWE80UGpGdEZZMkRKVXlEVjgxY2hZVENRZFcwUG5idWlEVzRNX2UtQ2ZTODJpQzBZR01ydHkyYnl2Wm5BLVZGZFZwZjFiMTI1cmJ1aDU4MzA3SHRrTDRqTENWcm9JSXEydFMwdExraHdHbU8xSXBwV1ZGdExqWVRmTk9tRWFyZ200SXdj?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "f86724080d9d2dbc5d": {
+      "id": "f86724080d9d2dbc5d",
+      "itemUrl": "https://aitnews.com/2026/12/23/%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-%d8%b1%d9%82%d8%a7%d8%a8%d8%a9-%d8%a3%d9%86%d8%ab%d8%b1%d9%88%d8%a8%d9%8a%d9%83-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d9%88%d9%83%d9%84%d8%a7%d8%a1/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "d24ffe58e6d991d083": {
+      "id": "d24ffe58e6d991d083",
+      "itemUrl": "https://news.google.com/rss/articles/CBMipAVBVV95cUxOcWlsTUlIWlZ6anEwazJiQVZ2OUdvbW5hVk1HU2JydkZhR3A4RGludnVmcDJMZVNSLWlaVHdGR0hFRDhIMTh4bXdCbnFTQ0lyU2c3a1ZnNFNpZURTX2lXb0RrZmJMOXpycVNkdFlhR0hQSkFFQ3VZeWpJR193OFoxcU1Zd2pQcGpEcDZ5aWZUYzVDTThNUFZySGRBTGI4enRFdDExQVp0UndMSUZCd2pYaVBmYTJQakl5RG5kQm1handJeU0wV2lfZlBoWTdtbXZXcU9NM0xVYkc0ejY4MlBaN3RLQ2FGczRCZEtMZHNfT0djRllGcFZ3MENzWUdiYUJTcWdic2EtWmxrM3B6WmFUVWpGXzJXa0hDTVE1NHRadHRxTHVNX2tGNkpFR3RkbWNBaS1ub3JpNzNYdmFqdmhyV0ZpR2NEY1hsZFhxaW1sMWxXS2huNnloeW02aEtXak9INWgzRklHbXN0dmU0bkt5T245QUR5bzZsbG9MbTZJWXVnNDF3cEsyNkFHT2ZtQkJfbDVyWEN6YjlXNTU4SUcxTEZ3dDdIYkQtVzRfLXBDeFJUVzlfUGxtWEJfdldhdHE0Q2FBMU9wd25MM1lQS0w3bUk5dEY0XzFFTlFsMnhEWXRtSDF6MlJQTUg3TmhVVHoxRVlIUWNrRDdaM0R6SlJkMHp1X1VQdlMyRTRYZ2xkV0lnT2xRRnh1eHRiVE85ck8yWFFSNTUzQk9QYVl6MnowZ3EzX19EUWYzeUpiUDllaDZxQV9RcHh2YXZNMF91VGlMR29weUxXSG1ld0x4Vnd3S0t2ODl5NDcwLTg5UFdiLW1PbE9fbzBLSmNldmphc1ZsLW9kYzJKam1iQ1RyNF9YcGt4UGt1MHE0UTU3SVQxSnVOWTVf?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "e90b04ad392ca11cf5": {
+      "id": "e90b04ad392ca11cf5",
+      "itemUrl": "https://aitnews.com/2026/12/23/%d8%a5%d9%86%d9%81%d9%8a%d8%af%d9%8a%d8%a7-%d8%aa%d8%a3%d8%ac%d9%8a%d8%b1-%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d8%a7%d9%84%d8%ad%d9%88%d8%b3%d8%a8%d8%a9/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "9bde250c59ebec8879": {
+      "id": "9bde250c59ebec8879",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi2wJBVV95cUxObnNpdEo1UWowSkkwMXRmR2Q0MnpnVUpxYmstNE9KT1NKclMwekhjOWFyZXJQb3NEVThwXzlsYnpLQ3l4ZHRSRTdTeEp2LUd4TUhBM1lrZGVEaTVvYi12QzE5c2NpanhKTnQ5Zk1qTVFJNWRzQlVYUUt2bm0tLWh3NDAwSDZSWjJMeUR2UERDSXQzU3lSMVJFczBfR0pvcEFFX2tuN3NpcEV0Q21LQlpHcW5RYXJzaEVMeFFLWkl1UG91ejdWZ3hjNGxHQjQwMjVLcHFDOXJ5aWpBczNIWnlWVldnOUlVbXg0RTZURTZVNzd0UmtSS0dKNEZJMGIxV0NTWUFaUm0tdkVCOTQyMzZwRl9yQ2dncUJDQXRyTUVhaWptb0prbnRCczhNbEJPZFNVcnlYYnI5Z3p1SERybHh2S19oVjZaVExPZk9Ncm5hX0d4Q3RQYWdQaFNoYw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "0092d6bd44cbc363d2": {
+      "id": "0092d6bd44cbc363d2",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiugRBVV95cUxNV00ySVNVaEt1OHdhZXRfRlo4QVk5THVNOEZJVzhDbGtSbFdaeWJrRjVXYTZzOGJNcjNuQXE1eVhzUWJQRFd4S0FyQTZwM1JaZWZhTF9FandzYjdJRmpXYVpHR1lNM3dTZ0NpdXVOc1NQUHRaMDFqS2JKb3k0UDVmZ1JKTzJYNm1sWENhRUJGcmlSeGtpMmEycWtrU0lrNlRJYWpGZ3FMOENkV3hsODFNUUJXVlVUVmdzUEdNeDFZSzltRDUzbkRFX09kN0tKTDY3UHQ0MVo2UFBtcnFjcnduczl3dlhQZXBxTHU4TllGd0E1NnpwZndFRHpWMU03X2hILUJUZlpFS09WZkdxcTNnVHZwVTItQ0NuemdPMmVBREpwNWptOUYyc0UtVkNNbmxRdWNXY2NkM2lEWWVVU1dtLXhscFdmN2hEWS0zb0JUNTFqSXhxUDNndHgwanQ5OWRuVHBrU0hjcndTWmpKazRnX1hKYWxvd1RCU2tzZ1pDMm4xc2lUVlpsNWx6Sm9HQ2ltUG1xdW9wSzcyWjViVmllQTd5cFlWb1oyWk8wUEtKYWZld3FXc0RfQWd1cFRKRmdGbWI4akdfZUlfSUJSaXU1SHpwcFhSdzhZUVpjQXdZWE03TmoxQWNWSzFwMm1mUy01cjh0NmVpNkZVNUxxVFNxMTllRjlQbEdOWGJPZVpaSkVkTnF2UUtpYTJ2SXJidV9wNEx0OV9JdXcwamJlektPTHQtZzV1WmFac1E?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-23T10:59:13+00:00"
+    },
+    "04b6572f76fb61b501": {
+      "id": "04b6572f76fb61b501",
+      "itemUrl": "https://news.google.com/rss/articles/CBMizgRBVV95cUxOb0lOR3ZDc0d1c2tfRVR6RUdJNjRYQVdQaEpuM2k5SGlITzFPVmRLMHBkVzNJYktTNUhpUkhWVnNiVEtrSnA2LVI4WlgwNW0zOHc5TllGb1EzZ1VRaTYwVTJIbzdRdk5PdFdRbU5HZUZ0bFBINjVTVUk0Ty1Za3ExOVlXU3MwQ3c3SWF6d0hpV0I0RUJ0blhHcFNtUUtIT0ZFZlUtMFRRNFVBWVk2RVJLNDFzM0hZQWdEeGJMTTBhVlNtNUdaUXR2bEw0UHVOblBwTDNmWjJwcDV0ci0tNEVVZm42U0p0U1hrdlVBN3Z5d2VQVkw2YlVPczlfczRqR2dDM0d2NWczRkdiNjJVNi1zN1djVXVUMThGSllDWmp6SW9ldVhNbWZTQllCYW9xbzZseS1jWkNTN1otczE5bjAwZlZlTkJhT0d5NUllaHFJWTNWQ2VPbDZ6NGtTSVEtMGNFVmVicVktUld6S2o1WTE0VEhVaFV5U1hRSmlHTDBxRGtsclR6YnBDYTREQjk2aDM1SFNHcV9IMnI5dWhMYkNoMjlWQWlsOGZtdG9hWm1qQnJmc2w5VmgxSEdzV3dCYXZqZFhZNnd2dlZpem1FVWRlbjkwN29YTzhLS0hxLWJMT05UUXdOWXlKOUlBdzJLaUdYVk1rampSVkN0ZFNpTWQ3eE5wd0kwbGRJeWh5MGp2aGY4NDRjQTczMHkxbGwxU2dxMUlsR21nSFpkdkc5b2JPYkczYl9HX2h1cHNWcmJzdUNSWE9tR2Nfekc3c2o4UQ?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-23T10:59:13+00:00"
+    },
+    "d7fc58819bda5e3774": {
+      "id": "d7fc58819bda5e3774",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi7wVBVV95cUxPbGpfRVVXUkNXbW9fTFF6WGwwR0QzbEhHZEVyZDd4dmdqYVFDa1o2T1Y2blh2M3lIbGdJMkpranU1SGZUbGNhS2ViWUVQSnlGbnF5aWRmbVMtSmhkNDJGTEhtOHVvTG15VDJIeWpqVXZlTk5YMUtXWWc3dGJ2SFBMeURoSVNySS1Ba0lZMGdad2loNWtmbkNTdC1rM0pTWTI5aHNRQlE4Z25jbXVNbHVWUFlEbjVHOGZHdVIxRUZpaXRMNUZsVVRiNWFHcDVCUi1jR2hxR25CR29YTWg5WDJ6S0VBTkZyVmlhbDlKd3ZENjFQZ3ZxUTctZmZaSnZuMUg3Tm5DdTlGektQdmJZbVZSNGpXVWQwQ3JDamxDZWpUX0JaSnFoVU5RS1Z1cWsxeV9GbWQxVjk0bmxKWktNSnZDdUg5d2IwOXh4UGJMZm5pX2t2YzBiU21qR2VBNFBhU3REbkQyQ2tYWE5uenptVG1FS2hBbXJvOHlJUjl6c3RhX2RLZ0lXS3lFRzhTTzlLN3JaNG1pcEpIajltT2J1cjN3c0hTMVFhNndpazFFc2Q1UzBSeWx1WHg5ZFJnSXNoeGx1VXo1S0hLWGxYRzJPa0lyZ01iUFhJY012V1NVOVN1Y0FsYWx6Q0Z2RmlWVlhxdWVZdVlPejJzeHdIQ2VhZzNwWXlqTjFDTGNXR3g3UjRwbFdKcjBINjEyNnlWMW1HTDJCeGd0a05kRzJvb0ItSE5HRDZQdzgxMHVFVmRkblJwMlhnQVhfY09oc3g4c3FmbjV5UTlzQTMwdC1kTk9HdmxsWHJpOVFFQmRDN2pkZWJJbGZKYThReWI5V2VYNUtSX0pYR2hpV001aWtveFR0RU9TSm4xNXN6TmxGcV9pZkhrdXZ0bkM5SEQxU3JhSjRTdE1kenlsWl9jZ3ppeGxObVROTjEyaVBzQzVHbVNWUDRVMnJhQVA2dG9ESDliOW5aNVhSdE9WRUh3bDhiUWQ0RnNr?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "6edc19051d185ba861": {
+      "id": "6edc19051d185ba861",
+      "itemUrl": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVHdoXzZOZVAzTmNCNVVGcnFxcUp4cTdwV29LN2lacXBJTFdQaG90bXQ2NmhTUWRQb3V5RmROd1ZFeTdpT1pzcUxlbGN0bkxzaURFdFNZUkt5eWF4SzRCS01LRVR1YmFFakFXUnp3Rmg3VXpBVU5LT1VGMFVPLTIxNDRnNUlpTWRkLTFzRVVmRmU?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "5ac93fdbdb24e802a7": {
+      "id": "5ac93fdbdb24e802a7",
+      "itemUrl": "https://news.google.com/rss/articles/CBMitwRBVV95cUxPX21sTWF4M0FPaFdEdjAydW1OWVFhS1llUkdhd3liQ1l2UzRuWXZpWWJkNnlkb25VY1dKdU5GRDhIQTVwLWxjeDRzN2JLSWptcW9LbzJObjliNlB4U1VNRWpiS25MeXB6RGl1d2xicWZQWlF5RFotZnZKblk4aGFkeVBqOERpazg1SkxCU2JEdlY2Sjd1TEpwcUlBcmNkenN3LTYzdTFiYnI2VDJCSjVVZmFvRDd6SXRVOHJpMm1OQVVTY3ZUUWpjZHc5TTVZcWU5OThOemt1aWdSQmJnNVdyYmJOTlZqSUNMaVR4NXJoWkxfUzktbVV2Z3czNXhBYy03QS1mTG96OWRXUEYyYUd0N0VjaXVvMzZZVHRQZXY5VGdyZ3hWNU9HQklfQXI5RFV0SFppcEZwTEhITnVLaXN1YVl3cnVoMW11Nnlyc3NVTVJkRXJoMDZuZURyWk5rOTA5RHlDN0tnLUt0dWVWbWc2YTFIVnpsMTI3WE8tMXhob0drUnFXV2V0b3pYdWNEV0ltNGlQdXp2V2s2WHdpVkhSSHBYUzNMcFFoSi1IY25oOGQ5Vmt1RUVmUDdGYWJHbFpDRmRMLTFFWndWMk4welhQQWZUY1dVZGRueTRyVVRhRDNnckREWkJjcVFwV3h3eEI4LU5XaWQ3a19oQlRuV0poSEdQMkFZQS1WUlpGcDBNZmMtMkF5aXVHbU1RbkFpS2stT3UweElPaVhhNlZ6QzZBRDFZY1NQVkU?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
     }
   },
   "history": [
