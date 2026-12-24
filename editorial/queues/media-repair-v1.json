@@ -1458,7 +1458,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": false,
+      "active": true,
       "legacyUrls": []
     },
     "47dd063bd53032a206": {
@@ -16944,7 +16944,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "98f6b37d8224c59bd7": {
@@ -31327,11 +31327,12 @@
       "id": "550cc427b79f70b779",
       "itemUrl": "https://news.google.com/rss/articles/CBMixAJBVV95cUxNRjgxc25VVVFUYWZHRWxzSFR4MHNJZzJaZlVZN3NqNHpDYV9TZGZ3TlBJR3V3NVVNaFpFa2JuZk9iOGpKZ3NNSC1lb1h4ZElJVUs3NVE1ZFd0dkJoTTJTVkdyNmJfX2dZNlNpV0lBalUxekRaZ1FFWTJWWjJaVDg2WkFjSGlvWkxlTVNGSkg4NUJ1YUJqakREQTg2NlFZME9XeUJlcEtIVTJndGtHdGRLOFZOZjZyb1JsS010RElkTGJFQWs2ZG1pYVItZXc5RHNiU2RmMFNwSEhzNnRKUmpiZ3ZTa012OUxJbTd4MFc0QTB4eC1TY0UxNk5zSGdxaTl2UlBCQlRJdHlHV1NjRXZPUnU0V3drU0VZTXBvUUFjZFhxWjlsVmFzTmY2Z0NDZVVVa3pSVW0wRXllTFpMd09SM0FSWGI?oc=5",
       "kind": "news",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-24T02:53:04+00:00"
     },
     "290ba9a262dc214231": {
       "id": "290ba9a262dc214231",
@@ -31391,7 +31392,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "4916f460d95c00c832": {
@@ -31829,7 +31830,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d24ffe58e6d991d083": {
@@ -32096,7 +32097,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "027b41f3a541459064": {
@@ -32181,11 +32182,29 @@
       "id": "51a741208226a76587",
       "itemUrl": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "kind": "news",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+          "sourceUrl": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+            "mime": "image/webp",
+            "sha256": "087eee219591e8bd338e15ed7803b10501970f49e2f4c1c9d20b4eddcb6f0e1f",
+            "bytes": 113896,
+            "redirects": [],
+            "verifiedAt": "2026-12-24T02:53:04+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-24T02:53:03+00:00"
     },
     "59cb0a8965e8d3606f": {
       "id": "59cb0a8965e8d3606f",
@@ -32315,11 +32334,12 @@
       "id": "538a940e83f78ee0ec",
       "itemUrl": "https://news.google.com/rss/articles/CBMi1wRBVV95cUxQd1RmSlBUdnZPd01PNVAxMjlsSmJfTnZkbTRkRXgyUXFOdElDQzc3d1dCWUZWME1BYzdJN0ZOSWhXUjFQUFhrQllFdE5tN05feWxZd1Q3ZjFickRjek9kcFY5WWJtaGxhNkpqa09GRkpPZWlnMG1CZGNyWDBOaURyNU8zRGRYQmR0aUYyRC1fMng5RW1yekI0dHZHM3VGblVXSGpzMHRES09mOWswMU9jaXpBRHlmSkVlNno1RVRSWWJIZkhkRzdtLW0zLVN6QkxGLV95TDFuVmdZLWpSVDhmN1RtMnlweUNXOFRkT2t5eUkzS0JmSEd5UEVURnRuem8xZDNNT2R1VElWUWUtTWsyaUFaWlpaY0stNm8ta1AtMDA0S3ozRVo5X3VGMHRuUDZOQXIwUkZBMmozbnd0UVNVR2U2LVBiOXFZVnV0d3VQSzR1T09ZNk5YQUt0YW13NkYtY3lDbGM4SS1qemVfdUhKeDZzYVNHX3cxOHVCbHdOYVhPS2pqYzNTaDFmNHhRbllPalJUbUJoZ201TDZEQkVGM2RGOE9VNnhIWTRiZUlvZ1ZTb2ZVTGZab3V3NHFXUGozbVNaMUNfWmdFcmcydUxlZHo1Z09DMy1kdUZLWUl4dTQwYUxveW1tRTlidklTX3ljWEk1T0hpMXliVVpVVnZJem5wZVNtMnBwUU1LdkpuNmJPWUFtTDhoTnFRR3p0VmprOW1odDFTU1Fnd2x0bE5jMC1wZmN1eXpjdWZMcTVmWDMyTV9hTGFDUDNoOXgtb0lJdXc4MmkzOA?oc=5",
       "kind": "news",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-24T02:53:04+00:00"
     },
     "7c825765ca7384c2b9": {
       "id": "7c825765ca7384c2b9",
@@ -32350,7 +32370,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "04d04c138f4387034f": {
@@ -32388,7 +32408,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "2cb83cb6c499816fc2": {
@@ -32485,7 +32505,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/lg-is-updating-the-webos-home-screen-for-2027/l-intro-1798054790.jpg"
       ]
@@ -32549,7 +32569,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "576ea6697707df7b3a": {
@@ -32589,7 +32609,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "224166395a12a76ffe": {
@@ -32612,6 +32632,106 @@
       "status": "pending",
       "active": true,
       "legacyUrls": []
+    },
+    "73d33e51dcf027f2e2": {
+      "id": "73d33e51dcf027f2e2",
+      "itemUrl": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "77e0dab604d00e6f63": {
+      "id": "77e0dab604d00e6f63",
+      "itemUrl": "https://devin.ai/blog/neon-vs-opus",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "8c9db41b13c61e70f3": {
+      "id": "8c9db41b13c61e70f3",
+      "itemUrl": "https://www.hippocraticpost.com/heart-lung/exercise-does-not-cause-atrial-fibrillation-in-men/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "73464a7e2ca71915c8": {
+      "id": "73464a7e2ca71915c8",
+      "itemUrl": "https://runbeyondreality.com/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "33c0dfa01d9f2189ef": {
+      "id": "33c0dfa01d9f2189ef",
+      "itemUrl": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/eastwoodTOP-1152x601.jpg",
+          "sourceUrl": "https://arstechnica.com/culture/2026/12/in-memoriam-clint-eastwood/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/eastwoodTOP-1152x601.jpg",
+            "mime": "image/jpeg",
+            "sha256": "d6291087a301e43a6fe2f00b2b31bf8b50835b0a9fa84535ba0a6fcb66220a38",
+            "bytes": 71316,
+            "redirects": [],
+            "verifiedAt": "2026-12-24T02:53:03+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-24T02:53:03+00:00"
+    },
+    "d3f7762b97cec4aa39": {
+      "id": "d3f7762b97cec4aa39",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBiYTJqZV9rT1lrRlRiNHY1VXNEMThJdE1YSTlrOUJiYXMtTkduYU40U1c1ZTItR0FfZXB6QWthSjJubXA4MnpV?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "1a000c80732cd623e5": {
+      "id": "1a000c80732cd623e5",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1lWFd3SnFvajJGR05jbTRoY1B5TVpyTk9EM1c1MnFKM3JMX1EzMzg5THppdGtLSENpWjYyaC1BSDV1UFBmTGJGV2psaTFuamx5aE0tRzFn0gFaQVVfeXFMTzQ0c2J1UmVPX3IxOExBaHZkSm9XMHhteHV2T3UtcldFT2pHOXNFZmphR0lOZ0N5LU1rZURiUDBPZEhhNW5FSklpc2VsdWN4Z2ptaTNzbzdJTF9n?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-24T02:53:03+00:00"
+    },
+    "0b221e0e03447648b5": {
+      "id": "0b221e0e03447648b5",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9LVnh3bGw3dDVEY3BVazEzLUhWcGlnOVZ5M25tSUtndGFXR0ZjSDFKMUM1YzlyTHFKTTAzVkFJdk5CZW5XQ09Z?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-24T02:53:03+00:00"
     }
   },
   "history": [
