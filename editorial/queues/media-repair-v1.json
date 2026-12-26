@@ -1162,7 +1162,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "6b3f89f9ece2636a5e": {
@@ -1461,7 +1461,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "47dd063bd53032a206": {
@@ -18010,11 +18010,12 @@
       "id": "6a5678e8e70f561dc7",
       "itemUrl": "https://github.com/explosion/spaCy",
       "kind": "project",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
-      "active": false,
-      "legacyUrls": []
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-26T01:51:31+00:00"
     },
     "1400546783020ebaf6": {
       "id": "1400546783020ebaf6",
@@ -19442,7 +19443,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": false,
+      "active": true,
       "legacyUrls": []
     },
     "d3d12ce9908fa365c2": {
@@ -33202,7 +33203,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-24T17:06:46+00:00"
     },
@@ -33815,7 +33816,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "71388c7918500d78a7": {
@@ -33832,11 +33833,45 @@
       "id": "414d06010e291d0430",
       "itemUrl": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
       "kind": "news",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://substackcdn.com/image/fetch/$s_!OGnv!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb889c5b9-39cf-4192-909e-30774579a1e5_512x512.png",
+          "sourceUrl": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://substackcdn.com/image/fetch/$s_!OGnv!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb889c5b9-39cf-4192-909e-30774579a1e5_512x512.png",
+            "mime": "image/jpeg",
+            "sha256": "bfe9aa1202e24e88a7264ce811b3f84ed65e1a20b0ef952459e171e0e1dae548",
+            "bytes": 33154,
+            "redirects": [],
+            "verifiedAt": "2026-12-26T01:51:31+00:00"
+          }
+        },
+        {
+          "url": "https://substackcdn.com/image/fetch/$s_!5NQe!,f_auto,q_auto:best,fl_progressive:steep/https%3A%2F%2Fremotemcp.substack.com%2Fapi%2Fv1%2Fpost_preview%2F170960866%2Ftwitter.jpg%3Fversion%3D4",
+          "sourceUrl": "https://blog.remote-mcp.com/p/the-grug-brained-ai-developer-an-e3a",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://substackcdn.com/image/fetch/$s_!5NQe!,f_auto,q_auto:best,fl_progressive:steep/https%3A%2F%2Fremotemcp.substack.com%2Fapi%2Fv1%2Fpost_preview%2F170960866%2Ftwitter.jpg%3Fversion%3D4",
+            "mime": "image/jpeg",
+            "sha256": "41d323b697355fe2e50d6964c31014be5b2238eab3dfbbbc3388c62b64291563",
+            "bytes": 703958,
+            "redirects": [],
+            "verifiedAt": "2026-12-26T01:51:31+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-26T01:51:30+00:00"
     },
     "7f368674fb07eba2b2": {
       "id": "7f368674fb07eba2b2",
@@ -33920,11 +33955,12 @@
       "id": "4622e8cc34b22d28af",
       "itemUrl": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9VdzJWRlZQaWVray1MZmNsMDZRUWRIZllBUGNxZmRRM1lFdFluZV9mb0tsTnZodmZhM0xxcFZQQ2xvd2FX?oc=5",
       "kind": "news",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-26T01:51:31+00:00"
     },
     "0ddfa98d3e40d8a8f7": {
       "id": "0ddfa98d3e40d8a8f7",
@@ -34066,11 +34102,12 @@
       "id": "57910cf4900bbbd7e5",
       "itemUrl": "https://news.google.com/rss/articles/CBMiqANBVV95cUxNWFhVcFVGZGdpX3o4eUktaVFSWWlHRWh2Y3BLMGJrQU1MNmJoT205bWhsTFNYS3gxVFhmdjM1VTE1dmVBRjRnQ05WYmhLclJuM2plRFl0YTBjU0s3dXFkdFNsZ0pUWHp1MEFMQjQtdlBLbXV1Sk5kS3JVVHZFRFZObkpuUUpTMU4wemRKRHRfVG1USFVVcUUybGZyMHhqSl9BSkVoSm1iTURsRzlPVk5oRU9SNHNpQllIdERORGRwMkhDOWJmdExaV0NwX2R1ZnQ5aEpDbWJVbElQRXIzeEtSQVNZUVhQR2ItbVpPNEtVMzhBLUdfOVRuM1A4ZGhNc1RtWEQ2SF9OWlM0NHZKWXB1N0IxQjhTajItbkNETUo0anF2VGtoTjZoZmFxaGxOaXZ3eDROaVVCcjZ5V2duRmt5OGFzWER4RFJVdUt6UnB5SXBWU0dpV2g2XzBZQmVaZ2NqdDhRZkE5bFZWd0NKcDEtRmx1THZsQy1VeWZBSzlTMHBXbUhaV2JLdWd1R3lmVUxFdVJJNkVTUGxQLUhwTEZVcFpiX1hjdk1F?oc=5",
       "kind": "news",
-      "attempts": 0,
+      "attempts": 1,
       "candidates": [],
-      "status": "pending",
+      "status": "no-candidate",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-26T01:51:31+00:00"
     },
     "b1c80ddd958bd1119b": {
       "id": "b1c80ddd958bd1119b",
@@ -34089,7 +34126,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "8c8fed670f1fcf0d33": {
@@ -34199,7 +34236,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "18fd0cca96e0123ca2": {
@@ -34209,7 +34246,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2026-12-25T21:41:26+00:00"
     },
@@ -34220,7 +34257,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "30c9e9989bca1a5dd2": {
@@ -34301,7 +34338,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://www.engadget.com/img/gallery/heres-how-much-applecare-cost-in-2020-vs-2026/l-intro-1797103241.jpg"
       ]
@@ -34329,6 +34366,91 @@
     "aaf36e549b52f1b95e": {
       "id": "aaf36e549b52f1b95e",
       "itemUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4wX0NRc3NvbzBKX2ZQRHJFWERTTDA5YkpHeU04Z09XZ3pMZFMzcmQ0RjZUZXp2VWJHd0pPN0dhOW9Ubk5aczJOR0pWRTJfNGxFN3pWdEFTLVVrbFByRVE?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": false,
+      "legacyUrls": []
+    },
+    "1259f653ad5863e499": {
+      "id": "1259f653ad5863e499",
+      "itemUrl": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "retry",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-26T01:51:30+00:00",
+      "lastError": "robots disallows path"
+    },
+    "e08f68b6135e64a00a": {
+      "id": "e08f68b6135e64a00a",
+      "itemUrl": "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "c8166988990c0a49ee": {
+      "id": "c8166988990c0a49ee",
+      "itemUrl": "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "8848a0120791f8a256": {
+      "id": "8848a0120791f8a256",
+      "itemUrl": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": [
+        "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/012f/live/300b4d20-feec-11f1-9d10-b1d652b84ce0.jpg"
+      ]
+    },
+    "b41328d61c54e82063": {
+      "id": "b41328d61c54e82063",
+      "itemUrl": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "c2aa525115d09b425e": {
+      "id": "c2aa525115d09b425e",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcndMbzh4MHdIak9MRGdzMVhIUFY5aENUS3YtOTZzUHFOSWhvOEhzZW11MThzWnRYN1BTM0s2TEJSSnNDNTU3aGVBOGJkVTc2U1U3TE5jelE1NGhGUEJ6aTNOVHhvaWZpM2hFOU5HX0doWWtCRmtvclUtMzZIWHhXOUhwa3JDNGNiN0doS0V0WHdYcmg2TjZMTGdhTmZyTjBseWlpeDRaMml2em54QlNSN3RwWTBSSVdzV3Vz?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "0509036be519c20585": {
+      "id": "0509036be519c20585",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxOblBEQXYtaXBLMjFYd2prRE95Xy1tLU5NN2xSUmhKRlpYMXdodV9nSEk0eXhFbkNvZ2ozeTl1SHFwWVFxZnh1MG5rM1VfSEU5a250YkVqOURtclFSbmpiTEVqYzFNbXJSbFl0SUdaWjlSTnZKS200OS00MmVIQi0tdUQyUmF3TzBuRWVHZ2pSRjBWdlNOWFVIcEZhUDZlMnNaQXo0ZzMxbkhqRk1kOEt5YjUyVllwYUlVdUpQX2pCV1RmQWxkZEdMZmRKQS0zRkdmaG5OTnp1X21ua0xYOHdtblpZeWxQSXpBV1dVVVJpdENGMVM3b0xZWHhoYm44U0Z5QmpHcEpuTjNWTVdxSFFvN2NHY2RxcVlTQ0VBSk5JcTQ4bEs5MFJzREI4cmItemJ1N3Q0NFR0eFphOUFYR1poTU13?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2026-12-26T01:51:30+00:00"
+    },
+    "c0b55c04e7603ab5c3": {
+      "id": "c0b55c04e7603ab5c3",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE81UlhzcE5OOHZqamVJYThmVUp4R2I2TmhEenlld3NIdnc5cXc1OTVrQnhqT1VrckFDZ2ZhSUw3ZHhobldSMEhwSzFn?oc=5",
       "kind": "news",
       "attempts": 0,
       "candidates": [],
