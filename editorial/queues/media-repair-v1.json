@@ -40069,7 +40069,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://huggingface.co/blog/assets/agentic-resource-discovery/thumbnail.gif"
       ]
@@ -40304,7 +40304,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2027-01-01T08:02:12+00:00"
     },
@@ -40391,7 +40391,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "8620696e8b6e97898b": {
@@ -40411,7 +40411,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2027-01-01T16:37:06+00:00"
     },
@@ -40432,7 +40432,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "4db3c5b9931897c716": {
@@ -40442,7 +40442,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "b841cc804b6d7401aa": {
@@ -40462,7 +40462,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "59f3e36a791df126d7": {
@@ -40472,7 +40472,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "5b127232d9d9f501a2": {
@@ -40482,18 +40482,36 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "38cf3dadcbeb782028": {
       "id": "38cf3dadcbeb782028",
       "itemUrl": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
       "kind": "news",
-      "attempts": 0,
-      "candidates": [],
-      "status": "pending",
+      "attempts": 1,
+      "candidates": [
+        {
+          "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/codequeensTOP-1152x648.jpg",
+          "sourceUrl": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
+          "kind": "official-news-image",
+          "discovery": "publisher-metadata",
+          "rightsStatus": "unverified",
+          "visualStatus": "unverified",
+          "network": {
+            "finalUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/codequeensTOP-1152x648.jpg",
+            "mime": "image/jpeg",
+            "sha256": "c1d6e5b2d42f8462c81b66cb90f9673bb5298ccc7d6fa94d7017eb71d72f0c24",
+            "bytes": 136445,
+            "redirects": [],
+            "verifiedAt": "2027-01-01T22:27:38+00:00"
+          }
+        }
+      ],
+      "status": "needs-review",
       "active": true,
-      "legacyUrls": []
+      "legacyUrls": [],
+      "lastAttempt": "2027-01-01T22:27:38+00:00"
     },
     "7cd1756bb2a626e581": {
       "id": "7cd1756bb2a626e581",
@@ -40571,7 +40589,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "32bc92904159869389": {
@@ -40581,7 +40599,7 @@
       "attempts": 1,
       "candidates": [],
       "status": "no-candidate",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2027-01-01T16:37:08+00:00"
     },
@@ -40620,7 +40638,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "7fa2726b9cf5847c0d": {
@@ -40667,7 +40685,7 @@
         }
       ],
       "status": "needs-review",
-      "active": true,
+      "active": false,
       "legacyUrls": [],
       "lastAttempt": "2027-01-01T16:37:07+00:00"
     },
@@ -40678,7 +40696,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://media.wired.com/photos/6b30ba833aa86e463c042af1/master/pass/Review--Hyte-Y50-RGB-Essential-Aesthetics-Case.jpg"
       ]
@@ -40690,7 +40708,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "63984da381ace4ede4": {
@@ -40700,7 +40718,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://media.wired.com/photos/6b25cac6e8a605bae26b5ded/master/pass/The-Best-Humidifiers-for-Dry-Winter-Air.jpg"
       ]
@@ -40712,7 +40730,7 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": [
         "https://media.wired.com/photos/6b29f345b19646b1c0eb802a/master/pass/The-Best-Portable-Blenders-Can-Finally-Crush-Ice.jpg"
       ]
@@ -40724,12 +40742,209 @@
       "attempts": 0,
       "candidates": [],
       "status": "pending",
-      "active": true,
+      "active": false,
       "legacyUrls": []
     },
     "d0d6e2630775f54375": {
       "id": "d0d6e2630775f54375",
       "itemUrl": "https://news.google.com/rss/articles/CBMi8wRBVV95cUxPdkJWeFU3XzQtVmJDOUtMQlNaaXU2WXhKbkZkZl9IazN0T0F1cnBOVUtiQ0ZDYjljVzZnSWpuSU5TYWx1SUc3N2hoUF9pSWdMbWd0c243MVVRNy1ZcTBESl9WUnRWOUhEMlc3azIyOXdSVUplN28yVlVoZ3YxRVE1SVdoWS1Yd09rQkVJbzUyNm5ydGFCUHNRN0QtTG1wZ3M3ak5MX3BxNTFwdldjendTR3pSZ0pCMWgwLXJDV1E0YS1Lc3c1RTlOb1JwOXFWVHI4ZHk2R1h4X0JWUWVjZ21hcHYySkpTYVJjNEFOTW94NWY2ZV9Fa0JRLXNvVzBQOTZKTEZmRW9aOUtPR0pSOGpvaVh2RzZEN1NIcFNET0UtbjNIUWtEMjcxMUZWQ1VnN3VHN0ptWVZyYms4WlYxemEwaHllM0M1M2x1WnZPdkxYWHY0bG90ZnF1S1p3bHR2akxDN19NQ2xIR2toaHNuc2xTaVV1ZWQybk5jWGQzMjVvaFRqOUY2b29SY0xqSlAzTXlIbndvOGtsSFJtMDhZVXpvaHdDOTl3TDFiblJrbTdiMU9Xb0dqVEp1dWlfVVR2TUtFOE5CWkxfWmU2R3VQVzNXUzhTb1dDUE1qQW5lNG04SF82XzJ0SFczNVNlZGZzNVc5RlB5NW50bXEzMDR4VjhFNnhnR0pMMkdxWGVaWGpxUXI5WG52aUlCNElUQTFTLVlBcGg1Z0kxcGZyd0lIZENWNXE5RklQbjNXYzIwLW12clU5TTFOUlNfcDM1QWtvNWp4VG5SVkxqSVBvQWhQOE5YOUs1TUt5VHFvNUJaVE9fUWFiMTQ?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": false,
+      "legacyUrls": []
+    },
+    "44c2a912845df3cfb7": {
+      "id": "44c2a912845df3cfb7",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvUWtZN252dmxvQ2pyd1ZDc0o4MDBhTzR0UkcyWG5GTUFtSE95RWJPalp2RWM5U25KNUFodVBMWjB2R3d2VEd5dTNBLU8wY1RhcloyMmdxWkw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "866a936d2cbc047868": {
+      "id": "866a936d2cbc047868",
+      "itemUrl": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "d17481108cab0c5f09": {
+      "id": "d17481108cab0c5f09",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d9%87%d8%a7%d8%aa%d9%81-vivo-x500-pro-max-%d9%8a%d8%aa%d9%81%d9%88%d9%82-%d8%b9%d9%84%d9%89-oppo-find-x10-pro-max-%d9%81%d9%8a-%d8%a7%d8%ae%d8%aa%d8%a8%d8%a7%d8%b1-dxomark/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "9dd247f8dd66564bdc": {
+      "id": "9dd247f8dd66564bdc",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d9%87%d8%a7%d8%aa%d9%81-honor-play-80a-plus-%d9%8a%d8%b8%d9%87%d8%b1-%d8%b1%d8%b3%d9%85%d9%8a%d8%a7%d9%8b-%d8%a8%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a9-7500mah-%d9%88%d8%b4%d8%ad%d9%86-45w/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "0c4bdd9335be4b6cbb": {
+      "id": "0c4bdd9335be4b6cbb",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d8%b3%d8%a7%d9%85%d8%b3%d9%88%d9%86%d8%ac-galaxy-s27-ultra-%d9%85%d9%88%d8%b9%d8%af-%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86-%d9%88%d8%a7%d9%84%d8%b3%d8%b9%d8%b1-%d8%a7%d9%84%d9%85%d8%aa%d9%88/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "retry",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2027-01-01T22:27:38+00:00",
+      "lastError": "robots unavailable or restricted"
+    },
+    "720785960454a027a0": {
+      "id": "720785960454a027a0",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d9%85%d9%82%d8%a7%d8%b1%d9%86%d8%a9-xiaomi-18-pro-%d9%88xiaomi-18-pro-max-%d8%aa%d9%83%d8%b4%d9%81-%d9%81%d8%b1%d9%82-1050mah-%d9%88200-%d9%8a%d9%88%d8%b1%d9%88/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "180c9d1c524eba7ff0": {
+      "id": "180c9d1c524eba7ff0",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d8%aa%d9%82%d8%af%d9%8a%d8%b1%d8%a7%d8%aa-%d9%85%d8%a8%d9%8a%d8%b9%d8%a7%d8%aa-gta-6-%d8%aa%d8%a8%d9%84%d8%ba-65-4-%d9%85%d9%84%d9%8a%d9%88%d9%86-%d9%86%d8%b3%d8%ae%d8%a9-%d9%81%d9%8a-40-%d9%8a/",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "retry",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2027-01-01T22:27:38+00:00",
+      "lastError": "robots unavailable or restricted"
+    },
+    "9fbd4a75372113ad92": {
+      "id": "9fbd4a75372113ad92",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d8%b3%d8%b9%d8%b1-oppo-a7c-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-%d9%8a%d8%a8%d8%af%d8%a3-%d9%85%d9%86-11500-%d8%ac%d9%86%d9%8a%d9%87-%d9%85%d8%b9-%d8%a8%d8%b7%d8%a7%d8%b1%d9%8a%d8%a9-7000mah/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "a3c8c0ed8c73b48fe5": {
+      "id": "a3c8c0ed8c73b48fe5",
+      "itemUrl": "https://www.tech-wd.com/wd/2027/01/02/%d8%b1%d8%b3%d9%85%d9%8a%d8%a7%d9%8b-honor-%d8%b3%d8%aa%d9%83%d8%b4%d9%81-%d8%b9%d9%86-%d8%a3%d9%88%d9%84-%d9%87%d8%a7%d8%aa%d9%81-%d8%b9%d8%b1%d9%8a%d8%b6-%d9%82%d8%a7%d8%a8%d9%84-%d9%84%d9%84%d8%b7/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "3b6e74bfffc22cf489": {
+      "id": "3b6e74bfffc22cf489",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE5vRDlON0ltOFM5bUdFa18yaWFOdnNRU3drZGVaTnpYazlHaG54VUFLY2FvNWttUjdBTFZiZXFCZ18wcVVmQzNN?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2027-01-01T22:27:38+00:00"
+    },
+    "600a3763f4f7d00823": {
+      "id": "600a3763f4f7d00823",
+      "itemUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQam9pNmxwZlJreWRFSVBTM3Y5WU1EMENvN1JtaWdoOGs2ZjV5aDRjMTI4Vy14UjdVV0hleGtzZ1YyN1pOU0Eza19mWUhHVjU5aEZQdVl4a0MzUlVxdTdrYnE3QVg4aVRyZHBUWGlZSzMwVWJTRFRVOFQzMVlEUjFiSTVLeDNWQnU1bElHQVFPYUxaMms?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "833c886cffe13f7874": {
+      "id": "833c886cffe13f7874",
+      "itemUrl": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "1134589694184a8577": {
+      "id": "1134589694184a8577",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE13MEVZRkxGZGlRbEt1Qy1mQU8yclZ6bW1lanpVdUd3TGRQUGh1N25sU3JjZFZnT2IweXNR?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2027-01-01T22:27:38+00:00"
+    },
+    "f7360632171ccc0463": {
+      "id": "f7360632171ccc0463",
+      "itemUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1CR25xZHZZSTB6d1U5VWNsVDRUbUpyZk9fSmR3WHhXWmRiQ3ZLQS16Si1GdUtSdjFJeXBiQ2tuSk82bU1xbkx1cVRBYmpXMUJ3bzlMMw?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "d7a3fe95efedfcdee4": {
+      "id": "d7a3fe95efedfcdee4",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi6gNBVV95cUxOSlQxc1JfeHhTakNMalRENS1rLUtHdGJWa2JrR0U5RFdHT3ZEaGN3UnpNODhjRnNGTHkyQmxtTmRKTmpfbFV2QXA4cGhlSGxJR3R5blFUS0FTaWNIX2hDZlpqMjYzdS14WllFVmdLeThvUkZZS0JkMU80dUZZazUtWWhjQVpfczh0NkRlWGtmYTlMd24yMC0tR1RjTU1SUS1GZjE0MWFnaVlIVHJ0ZlI2MkJhTFdwcFA0SWNVSkxSMDNfQnBhdG9MYXFpTXRkclhsRVlyNTYyVkpJZGlQTWlXeUpMVWlpdVdBUUdScVNDSUViY05jcUlXMXVfWGlGWlhoQTRwaXpIdGJlYTlqLVpKalRjTHpSZ0xBZ3BZUVVwRlVfQldqek45all0S1hJS3FFcTdhOG1xNkhXVDN0VFVjT2xNMzdLUmQ3UWRaTkNDZXB1eVU0RE1BZkRmR2hpU3o4NktfeTdqN1EwU2VVRV84N1lCSVdyTlRDd0tkaDYwNHM2TFFfMlBXajY2NnBseU9GZEUtNmRUUU1RZWtZLVBWdVNwQ25ESllSVndRTVhBTXNDZmRTemhZZk9XcExael9UZG93dk5ZR0dWOWhpSmVNUVVHalJ1WGpvSk9saE1oQUJhTFJud2NNakxR?oc=5",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "ab2c18cb3db2a7db4c": {
+      "id": "ab2c18cb3db2a7db4c",
+      "itemUrl": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "8c602ccee16405240e": {
+      "id": "8c602ccee16405240e",
+      "itemUrl": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
+      "kind": "news",
+      "attempts": 0,
+      "candidates": [],
+      "status": "pending",
+      "active": true,
+      "legacyUrls": []
+    },
+    "186543842cbc1d8254": {
+      "id": "186543842cbc1d8254",
+      "itemUrl": "https://news.google.com/rss/articles/CBMi3gRBVV95cUxORzFvX3Fpa001cVNkU3J5dEVzbHplYjhaOWlFOFowT0xXZEpyRTJmbG5Bbi1tN09rUHhBMzh5Qk5uR20zTFBMRGdjUjBqRDExOVU5ZksxNGJjemR1d3RQc2E3dkFLbXhFUHJsRy1vNThqbXlLVnY2QTFLZ1BQeXF5VXRmY0g4SjRGRmptRUkyRUJVaW5ERlQ0LUV2Y2dxOURsdHhtR21JTzFhNUFxSlZCRmsyX2dDVDc3RWJESTM2RUwwWE9EVWRJQ1VramJxTUxucFlNVi1mQXlxbVh4NGw2M0FoTzlabjhQMmdLU2RzUGw3clRzLXFpNzczNzJjMi1wSFJvRk50dlZNN01XNmR2bEFNczIyZnpxRWM1YzJtbGVadjNWN1ByYV9QYjJvYWRQZDRuSENvaXhYcEhNTkN0RjVFRHBnN0IyX3JXRWhRVm03X2lNVWZiT0pZZEpfTE9ta0c5MW1lNEhmRzd1UmctQm4tTW9uZ0h5b0hOTFlnamd1QlZVclY3ZWMyWGwtejFUM2s5N0MwSk05NTZCbTdLY1lFS1czT0ppYTVlLVJfT2lpbXlZY2JWM05Mdm1FTkxSUkxUaXRZZzQyNXVXLXJuOVJkSmYzVmY2UjdBVnJDcklSZ1lFLUJBbnBidjZMLUJUc2o0Vmc0dnpmdVRNbTZkd3lEbjVONU5iSU5rZUNmUk1TbkZNZUlHRktzWTVkRHB5NmRmTEdtaXAydmpqdkVkY182ZC1qdGQ3UlgteUhiODNxZ01FYVhsNEhlZWxnWnFiOWZtbTdzWmF0bjllX1E?oc=5",
+      "kind": "news",
+      "attempts": 1,
+      "candidates": [],
+      "status": "no-candidate",
+      "active": true,
+      "legacyUrls": [],
+      "lastAttempt": "2027-01-01T22:27:38+00:00"
+    },
+    "591bfd620038d08a70": {
+      "id": "591bfd620038d08a70",
+      "itemUrl": "https://www.heliosinc.ai/engineer",
       "kind": "news",
       "attempts": 0,
       "candidates": [],
